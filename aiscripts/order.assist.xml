@@ -32,6 +32,7 @@
           <param name="logbookentries" value="if $orderdef.$logbookentries? then $orderdef.$logbookentries else true"/>
           <param name="autoJumpDistanceByLevel" value="if $orderdef.$autoJumpDistanceByLevel? then $orderdef.$autoJumpDistanceByLevel else false"/>
           <param name="factionpriority" value="if $orderdef.$factionpriority? then $orderdef.$factionpriority else false"/>
+          <param name="factionblacklist" value="if $orderdef.$factionblacklist? then $orderdef.$factionblacklist else []"/>
           <param name="sectorwhitelist" value="if $orderdef.$sectorwhitelist? then $orderdef.$sectorwhitelist else []"/>
           <param name="blockedstations" value="if $orderdef.$blockedstations? then $orderdef.$blockedstations else []"/>
           <param name="fleetcoordination" value="if $orderdef.$fleetcoordination? then $orderdef.$fleetcoordination else true"/>
@@ -70,6 +71,7 @@
             $LogbookEntries = if $orderdef.$logbookentries? then $orderdef.$logbookentries else true,
             $AutoJumpDistanceByLevel = if $orderdef.$autoJumpDistanceByLevel? then $orderdef.$autoJumpDistanceByLevel else false,
             $FactionPriority = if $orderdef.$factionpriority? then $orderdef.$factionpriority else false,
+            $FactionBlacklist = if $orderdef.$factionblacklist? then $orderdef.$factionblacklist else [],
             $SectorWhitelist = if $orderdef.$sectorwhitelist? then $orderdef.$sectorwhitelist else [],
             $BlockedStations = if $orderdef.$blockedstations? then $orderdef.$blockedstations else [],
             $FleetCoordination = if $orderdef.$fleetcoordination? then $orderdef.$fleetcoordination else true
@@ -101,6 +103,7 @@
         <set_value name="$orderdef.$logbookentries" exact="if $order.$logbookentries? then $order.$logbookentries else true"/>
         <set_value name="$orderdef.$autoJumpDistanceByLevel" exact="if $order.$autoJumpDistanceByLevel? then $order.$autoJumpDistanceByLevel else false"/>
         <set_value name="$orderdef.$factionpriority" exact="if $order.$factionpriority? then $order.$factionpriority else false"/>
+        <set_value name="$orderdef.$factionblacklist" exact="if $order.$factionblacklist? then $order.$factionblacklist else []"/>
         <set_value name="$orderdef.$sectorwhitelist" exact="if $order.$sectorwhitelist? then $order.$sectorwhitelist else []"/>
         <set_value name="$orderdef.$blockedstations" exact="if $order.$blockedstations? then $order.$blockedstations else []"/>
         <set_value name="$orderdef.$fleetcoordination" exact="if $order.$fleetcoordination? then $order.$fleetcoordination else true"/>
@@ -153,6 +156,7 @@
             $LogbookEntries = if $order.$logbookentries? then $order.$logbookentries else true,
             $AutoJumpDistanceByLevel = if $order.$autoJumpDistanceByLevel? then $order.$autoJumpDistanceByLevel else false,
             $FactionPriority = if $order.$factionpriority? then $order.$factionpriority else false,
+            $FactionBlacklist = if $order.$factionblacklist? then $order.$factionblacklist else [],
             $SectorWhitelist = if $order.$sectorwhitelist? then $order.$sectorwhitelist else [],
             $BlockedStations = if $order.$blockedstations? then $order.$blockedstations else [],
             $FleetCoordination = if $order.$fleetcoordination? then $order.$fleetcoordination else true
@@ -184,6 +188,7 @@
           <param name="logbookentries" value="if $order.$logbookentries? then $order.$logbookentries else true"/>
           <param name="autoJumpDistanceByLevel" value="if $order.$autoJumpDistanceByLevel? then $order.$autoJumpDistanceByLevel else false"/>
           <param name="factionpriority" value="if $order.$factionpriority? then $order.$factionpriority else false"/>
+          <param name="factionblacklist" value="if $order.$factionblacklist? then $order.$factionblacklist else []"/>
           <param name="sectorwhitelist" value="if $order.$sectorwhitelist? then $order.$sectorwhitelist else []"/>
           <param name="blockedstations" value="if $order.$blockedstations? then $order.$blockedstations else []"/>
           <param name="fleetcoordination" value="if $order.$fleetcoordination? then $order.$fleetcoordination else true"/>
@@ -1071,6 +1076,7 @@
             $LogbookEntries = if $orderdef.$logbookentries? then $orderdef.$logbookentries else true,
             $AutoJumpDistanceByLevel = if $orderdef.$autoJumpDistanceByLevel? then $orderdef.$autoJumpDistanceByLevel else false,
             $FactionPriority = if $orderdef.$factionpriority? then $orderdef.$factionpriority else false,
+            $FactionBlacklist = if $orderdef.$factionblacklist? then $orderdef.$factionblacklist else [],
             $SectorWhitelist = if $orderdef.$sectorwhitelist? then $orderdef.$sectorwhitelist else [],
             $BlockedStations = if $orderdef.$blockedstations? then $orderdef.$blockedstations else [],
             $FleetCoordination = if $orderdef.$fleetcoordination? then $orderdef.$fleetcoordination else true
@@ -1249,6 +1255,7 @@
             $LogbookEntries = if $gtBaseOrder.$logbookentries? then $gtBaseOrder.$logbookentries else true,
             $AutoJumpDistanceByLevel = if $gtBaseOrder.$autoJumpDistanceByLevel? then $gtBaseOrder.$autoJumpDistanceByLevel else false,
             $FactionPriority = if $gtBaseOrder.$factionpriority? then $gtBaseOrder.$factionpriority else false,
+            $FactionBlacklist = if $gtBaseOrder.$factionblacklist? then $gtBaseOrder.$factionblacklist else [],
             $SectorWhitelist = if $gtBaseOrder.$sectorwhitelist? then $gtBaseOrder.$sectorwhitelist else [],
             $BlockedStations = if $gtBaseOrder.$blockedstations? then $gtBaseOrder.$blockedstations else [],
             $FleetCoordination = if $gtBaseOrder.$fleetcoordination? then $gtBaseOrder.$fleetcoordination else true
@@ -1446,6 +1453,7 @@
                 <param name="logbookentries" value="if $gtParams.$LogbookEntries? then $gtParams.$LogbookEntries else true"/>
                 <param name="autoJumpDistanceByLevel" value="if $gtParams.$AutoJumpDistanceByLevel? then $gtParams.$AutoJumpDistanceByLevel else false"/>
                 <param name="factionpriority" value="if $gtParams.$FactionPriority? then $gtParams.$FactionPriority else false"/>
+                <param name="factionblacklist" value="if $gtParams.$FactionBlacklist? then $gtParams.$FactionBlacklist else []"/>
                 <param name="sectorwhitelist" value="if $gtParams.$SectorWhitelist? then $gtParams.$SectorWhitelist else []"/>
                 <param name="blockedstations" value="if $gtParams.$BlockedStations? then $gtParams.$BlockedStations else []"/>
                 <param name="fleetcoordination" value="if $gtParams.$FleetCoordination? then $gtParams.$FleetCoordination else true"/>

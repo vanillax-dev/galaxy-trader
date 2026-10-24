@@ -1,250 +1,187 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="GT_MK3_FactionBlacklist" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
   <cues>
-    <cue name="RegisterGTActionGroup" instantiate="true">
-      <conditions>
-        <event_ui_triggered screen="'Interact_Menu_API'" control="'reloaded'"/>
-      </conditions>
+    <library name="ResolveFilter" purpose="run_actions">
+      <params><param name="ship"/></params>
       <actions>
-        <raise_lua_event name="'Interact_Menu_API.Add_Custom_Actions_Group_Id'" param="'gt_actions'"/>
-        <raise_lua_event name="'Interact_Menu_API.Add_Custom_Actions_Group_Text'" param="'GalaxyTrader'"/>
-      </actions>
-    </cue>
-
-    <cue name="Init" instantiate="true">
-      <conditions>
-        <check_any>
-          <event_game_loaded/>
-          <event_player_created/>
-        </check_any>
-      </conditions>
-      <actions>
-        <do_if value="not global.$GT_MK3FactionBlacklist?">
-          <set_value name="global.$GT_MK3FactionBlacklist" exact="table[]"/>
-        </do_if>
-        <do_if value="not global.$GT_MK3FactionBlacklist.$ShipSelections?">
-          <set_value name="global.$GT_MK3FactionBlacklist.$ShipSelections" exact="table[]"/>
-        </do_if>
-        <signal_cue cue="RefreshAvailableFactions"/>
-      </actions>
-    </cue>
-
-    <cue name="OnFactionChanged" instantiate="true">
-      <conditions>
-        <check_any>
-          <event_faction_activated/>
-          <event_faction_deactivated/>
-        </check_any>
-      </conditions>
-      <actions>
-        <signal_cue cue="RefreshAvailableFactions"/>
-      </actions>
-    </cue>
-
-    <cue name="RefreshAvailableFactions" instantiate="true">
-      <conditions>
-        <event_cue_signalled/>
-      </conditions>
-      <actions>
-        <do_if value="not global.$GT_MK3FactionBlacklist?">
-          <set_value name="global.$GT_MK3FactionBlacklist" exact="table[]"/>
-        </do_if>
-        <set_value name="$available" exact="[]"/>
-        <set_value name="$availableByFaction" exact="table[]"/>
-        <do_for_each name="$faction" in="lookup.faction.list">
-          <!-- Keep list practical for MK3 trade use:
-               known, active, economic factions that currently allow player docking. -->
-          <do_if value="$faction.isactive and $faction.knowntoplayer and $faction.iseconomic and $faction != faction.player and not $faction.isvisitor and $faction.hasrelation.dock.{faction.player}">
-            <set_value name="$factionName" exact="$faction.name"/>
-            <do_if value="$factionName != '' and not $availableByFaction.{$faction}?">
-              <append_to_list name="$available" exact="$faction"/>
-              <set_value name="$availableByFaction.{$faction}" exact="true"/>
-            </do_if>
-            <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-              <debug_text text="'[GT-MK3-FBL] Available faction: ' + $faction + ' name=' + (if $factionName != '' then $factionName else '[empty-name]')" chance="100"/>
-            </do_if>
+        <set_value name="$gtFFOwner" exact="null"/>
+        <set_value name="$gtFFOrder" exact="null"/>
+        <set_value name="$gtFFCursor" exact="$ship"/>
+        <set_value name="$gtFFVisited" exact="[]"/>
+        <do_all exact="32">
+          <do_if value="$gtFFCursor == null or not $gtFFCursor.exists or $gtFFVisited.indexof.{$gtFFCursor}"><break/></do_if>
+          <append_to_list name="$gtFFVisited" exact="$gtFFCursor"/>
+          <set_value name="$gtFFCandidate" exact="@$gtFFCursor.defaultorder"/>
+          <do_if value="@$gtFFCandidate.id == null"><break/></do_if>
+          <do_if value="@$gtFFCandidate.id == 'Assist'">
+            <set_value name="$gtFFCandidate" exact="@$gtFFCandidate.$baseorder"/>
           </do_if>
-        </do_for_each>
-        <set_value name="global.$GT_MK3FactionBlacklist.$Available" exact="$available"/>
-      </actions>
-    </cue>
-
-    <cue name="AddMK3BlacklistAction" instantiate="true">
-      <conditions>
-        <event_cue_signalled cue="md.Interact_Menu_API.Get_Actions"/>
-      </conditions>
-      <actions>
-        <set_value name="$target" exact="event.param.$object"/>
-        <do_if value="$target.isclass.{class.ship} and $target.isplayerowned">
-          <!-- Fleet commander only: ship must run MK3 directly and have subordinates. -->
-          <do_if value="$target.defaultorder? and @$target.defaultorder.id == 'GalaxyTraderMK3' and $target.allsubordinates? and @$target.allsubordinates.count gt 0">
-            <signal_cue_instantly cue="md.Interact_Menu_API.Add_Action" param="table[
-              $id = 'gt_mk3_faction_blacklist',
-              $text = 'MK3 Faction Blacklist',
-              $section = 'gt_actions',
-              $callback = GT_MK3FactionBlacklistAction,
-            ]"/>
+          <!-- Assist can retain a non-null handle to a removed base order. Skip
+               that handle while still following the live commander. -->
+          <do_if value="@$gtFFCandidate.id == 'GalaxyTraderMK3' or @$gtFFCandidate.id == 'GalaxyTraderMK4Supply'">
+            <set_value name="$gtFFOwner" exact="$gtFFCursor"/>
+            <set_value name="$gtFFOrder" exact="$gtFFCandidate"/>
           </do_if>
-        </do_if>
-      </actions>
-    </cue>
-
-    <cue name="GT_MK3FactionBlacklistAction" instantiate="true">
-      <conditions>
-        <event_cue_signalled/>
-      </conditions>
-      <actions>
-        <set_value name="$ship" exact="event.param.$object"/>
-        <set_value name="$canOpen" exact="true"/>
-        <do_if value="not $ship? or not $ship.exists">
-          <show_notification text="'[GT] MK3 faction blacklist unavailable: ship missing.'" timeout="5s"/>
-          <set_value name="$canOpen" exact="false"/>
-        </do_if>
-
-        <do_if value="$canOpen">
-          <do_if value="not global.$GT_MK3FactionBlacklist? or not global.$GT_MK3FactionBlacklist.$Available?">
-            <signal_cue cue="RefreshAvailableFactions"/>
+          <do_elseif value="@$gtFFCursor.defaultorder.id != 'Assist'"><break/></do_elseif>
+          <set_value name="$gtFFCursor" exact="@$gtFFCursor.commander"/>
+        </do_all>
+        <set_value name="$gtFFMap" exact="table[]"/>
+        <set_value name="$gtFFIds" exact="[]"/>
+        <do_if value="@$gtFFOrder.id == 'GalaxyTraderMK3'">
+          <!-- Native MD lists and numeric Lua tables can both cross the UI boundary.
+               Never call list properties on an unchecked internal parameter. -->
+          <set_value name="$gtFFRawIds" exact="@$gtFFOrder.$factionblacklist"/>
+          <do_if value="typeof $gtFFRawIds == datatype.list">
+            <set_value name="$gtFFIds" exact="$gtFFRawIds"/>
           </do_if>
-
-          <set_value name="global.$GT_MK3FactionBlacklist.$UIShip" exact="$ship"/>
-          <signal_cue cue="PublishUIData"/>
-          <raise_lua_event name="'gt.openMK3FactionBlacklist'" param="$ship.idcode"/>
+          <do_elseif value="typeof $gtFFRawIds == datatype.table">
+            <do_for_each name="$gtFFKey" in="$gtFFRawIds.keys.list">
+              <do_if value="(typeof $gtFFKey).isnumeric and typeof $gtFFRawIds.{$gtFFKey} == datatype.string">
+                <append_to_list name="$gtFFIds" exact="$gtFFRawIds.{$gtFFKey}"/>
+              </do_if>
+            </do_for_each>
+          </do_elseif>
+          <!-- Resolve IDs against every loaded faction, even if currently inactive/unknown. -->
+          <do_for_each name="$gtFFFaction" in="lookup.faction.list">
+            <do_if value="$gtFFIds.indexof.{$gtFFFaction.id}">
+              <set_value name="$gtFFMap.{$gtFFFaction}" exact="true"/>
+            </do_if>
+          </do_for_each>
         </do_if>
+        <!-- MK4 has no faction filter: a leftover $ShipSelections row from a ship
+             that used to run MK3 must not filter its MK4 trades. -->
+        <return value="table[$Owner = $gtFFOwner, $Order = $gtFFOrder, $Factions = $gtFFMap, $Ids = $gtFFIds]"/>
       </actions>
-    </cue>
+    </library>
 
-    <cue name="PublishUIData" instantiate="true">
-      <conditions>
-        <event_cue_signalled/>
-      </conditions>
+    <library name="MigrateShip" purpose="run_actions">
+      <params><param name="ship"/></params>
       <actions>
-        <set_value name="$ship" exact="@global.$GT_MK3FactionBlacklist.$UIShip"/>
-        <set_value name="$canPublish" exact="true"/>
-        <do_if value="not $ship? or not $ship.exists">
-          <set_value name="$canPublish" exact="false"/>
-        </do_if>
-
-        <do_if value="$canPublish">
-          <set_value name="$data" exact="''"/>
-          <set_value name="$available" exact="if global.$GT_MK3FactionBlacklist.$Available? then global.$GT_MK3FactionBlacklist.$Available else []"/>
-          <do_all exact="$available.count" counter="$i">
-            <set_value name="$faction" exact="$available.{$i}"/>
-            <set_value name="$factionName" exact="$faction.name"/>
-            <set_value name="$factionShort" exact="$faction.shortname"/>
-            <set_value name="$factionDisplay" exact="$factionName"/>
-            <do_if value="$factionShort? and $factionShort != null and $factionShort != '' and $factionName != ''">
-              <set_value name="$factionDisplay" exact="$factionShort + ' - ' + $factionName"/>
-            </do_if>
-            <do_elseif value="$faction.id? and $faction.id != null and $faction.id != '' and $factionName != ''">
-              <set_value name="$factionDisplay" exact="$faction.id + ' - ' + $factionName"/>
-            </do_elseif>
-            <do_if value="$factionName == ''">
-              <set_value name="$factionName" exact="'Faction ' + $i"/>
-              <set_value name="$factionDisplay" exact="$factionName"/>
-            </do_if>
-            <set_value name="$selected" exact="'0'"/>
-            <do_if value="global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}.{$faction}?">
-              <set_value name="$selected" exact="'1'"/>
-            </do_if>
-            <!-- 4th field: the faction id, so a click resolves the faction even if $Available was
-                 rebuilt (faction activated/deactivated) while the menu was open -->
-            <set_value name="$entry" exact="$i + '||' + $factionDisplay + '||' + $selected + '||' + @$faction.id"/>
-            <do_if value="$data == ''">
-              <set_value name="$data" exact="$entry"/>
+        <do_if value="$ship? and $ship != null and $ship.exists">
+          <!-- Migrate the owner's OWN order, never write through inheritance. -->
+          <set_value name="$migrationOrder" exact="@$ship.defaultorder"/>
+          <do_if value="@$migrationOrder.id == 'Assist'">
+            <set_value name="$migrationOrder" exact="@$migrationOrder.$baseorder"/>
+          </do_if>
+          <do_if value="@$migrationOrder.id == 'GalaxyTraderMK3'">
+            <set_value name="$shipKey" exact="'$' + $ship.idcode"/>
+            <set_value name="$hasLegacy" exact="global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}?"/>
+            <!-- A non-null value, INCLUDING [], belongs to the new order. Never
+                 overwrite an explicit selection/clear with old per-ship settings. -->
+            <set_value name="$currentBlacklist" exact="@$migrationOrder.$factionblacklist"/>
+            <do_if value="typeof $currentBlacklist == datatype.null">
+              <set_value name="$migratedIds" exact="[]"/>
+              <do_if value="$hasLegacy">
+                <set_value name="$legacyFactions" exact="global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}.keys.list"/>
+                <do_for_each name="$legacyFaction" in="$legacyFactions">
+                  <do_if value="@$legacyFaction.id != null and @$legacyFaction.id != ''">
+                    <append_to_list name="$migratedIds" exact="$legacyFaction.id"/>
+                  </do_if>
+                </do_for_each>
+                <!-- Retain an upgrade snapshot for pre-upgrade planned orders.
+                     Only null-marked old orders may consume it; live reads never do. -->
+                <do_if value="not global.$GT_MK3FactionBlacklist.$OrderMigration?">
+                  <set_value name="global.$GT_MK3FactionBlacklist.$OrderMigration" exact="table[]"/>
+                </do_if>
+                <set_value name="global.$GT_MK3FactionBlacklist.$OrderMigration.{$shipKey}" exact="$migratedIds"/>
+              </do_if>
+              <do_elseif value="global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$OrderMigration? and global.$GT_MK3FactionBlacklist.$OrderMigration.{$shipKey}?">
+                <set_value name="$migratedIds" exact="global.$GT_MK3FactionBlacklist.$OrderMigration.{$shipKey}"/>
+              </do_elseif>
+              <edit_order_param order="$migrationOrder" param="'factionblacklist'" value="$migratedIds"/>
+              <set_value name="$migrationVerified" exact="$migrationOrder.$factionblacklist? and typeof $migrationOrder.$factionblacklist == datatype.list and $migrationOrder.$factionblacklist.count == $migratedIds.count"/>
+              <do_for_each name="$migratedId" in="$migratedIds">
+                <do_if value="not $migrationOrder.$factionblacklist? or typeof $migrationOrder.$factionblacklist != datatype.list or not $migrationOrder.$factionblacklist.indexof.{$migratedId}">
+                  <set_value name="$migrationVerified" exact="false"/>
+                </do_if>
+              </do_for_each>
             </do_if>
             <do_else>
-              <set_value name="$data" exact="$data + '@@' + $entry"/>
+              <set_value name="$migrationVerified" exact="typeof $migrationOrder.$factionblacklist == datatype.list or typeof $migrationOrder.$factionblacklist == datatype.table"/>
+              <do_if value="typeof $migrationOrder.$factionblacklist == datatype.table">
+                <do_for_each name="$migrationKey" in="$migrationOrder.$factionblacklist.keys.list">
+                  <do_if value="not (typeof $migrationKey).isnumeric or typeof $migrationOrder.$factionblacklist.{$migrationKey} != datatype.string">
+                    <set_value name="$migrationVerified" exact="false"/>
+                  </do_if>
+                </do_for_each>
+              </do_if>
             </do_else>
-            <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging and $i le 60">
-              <debug_text text="'[GT-MK3-FBL] UI row ' + $i + ': faction=' + $faction + ' short=' + (if $factionShort? and $factionShort != '' then $factionShort else '-') + ' name=' + $factionName + ' selected=' + $selected" chance="100"/>
+            <do_if value="$hasLegacy and $migrationVerified">
+              <remove_value name="global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}"/>
             </do_if>
-          </do_all>
+          </do_if>
+        </do_if>
+      </actions>
+    </library>
 
-          <set_value name="player.entity.$GT_MK3FBL_Data" exact="$data"/>
-          <set_value name="player.entity.$GT_MK3FBL_ShipName" exact="$ship.knownname"/>
-          <set_value name="player.entity.$GT_MK3FBL_ShipCode" exact="$ship.idcode"/>
-          <set_value name="player.entity.$GT_MK3FBL_Total" exact="$available.count"/>
-
-          <raise_lua_event name="'gt.refreshMK3FactionBlacklist'" param="$ship.idcode"/>
+    <cue name="Init" instantiate="true" version="1">
+      <conditions><check_any><event_game_loaded/><event_player_created/></check_any></conditions>
+      <actions>
+        <do_if value="global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections?">
+          <set_value name="$legacyShips" exact="global.$GT_MK3FactionBlacklist.$ShipSelections.keys.list"/>
+          <do_for_each name="$legacyShip" in="$legacyShips">
+            <run_actions ref="MigrateShip"><param name="ship" value="$legacyShip"/></run_actions>
+          </do_for_each>
         </do_if>
       </actions>
     </cue>
 
-    <cue name="HandleToggleFaction" instantiate="true">
+    <cue name="OnOrderReady" instantiate="true">
       <conditions>
-        <event_ui_triggered screen="'GT_MK3FactionBlacklist'" control="'ToggleFaction'"/>
+        <event_object_order_ready object="player.galaxy"/>
+        <check_value value="@event.object.isplayerowned and @event.param.id == 'GalaxyTraderMK3' and event.param == @event.object.defaultorder"/>
       </conditions>
       <actions>
-        <set_value name="$idx" exact="0"/>
-        <set_value name="$p" exact="event.param3"/>
-        <do_if value="$p? and $p.$index?">
-          <set_value name="$idx" exact="$p.$index"/>
+        <run_actions ref="MigrateShip"><param name="ship" value="event.object"/></run_actions>
+        <run_actions ref="ResolveFilter" result="$readyFilter"><param name="ship" value="event.object"/></run_actions>
+        <set_value name="$hasBlockedFactions" exact="$readyFilter.$Factions.keys.count gt 0"/>
+        <!-- Default orders become ready repeatedly. Refresh the fleet's names only
+             when the visible CustomBlacklist flag changes, not every trade cycle. -->
+        <do_if value="not event.object.$GT_MK3FilterTagState? or event.object.$GT_MK3FilterTagState != $hasBlockedFactions">
+          <set_value name="event.object.$GT_MK3FilterTagState" exact="$hasBlockedFactions"/>
+          <run_actions ref="RefreshNames"><param name="ship" value="event.object"/></run_actions>
         </do_if>
-        <do_elseif value="event.param2? and event.param2.$index?">
-          <set_value name="$idx" exact="event.param2.$index"/>
-        </do_elseif>
-        <!-- Prefer the faction id sent with the click: the row index refers to the list as it was when
-             the menu was published. An id that is no longer available toggles nothing. -->
-        <set_value name="$clickedFactionId" exact="if $p? and $p.$faction? then '' + $p.$faction else ''"/>
-        <do_if value="$clickedFactionId != '' and global.$GT_MK3FactionBlacklist.$Available?">
-          <set_value name="$idx" exact="0"/>
-          <do_all exact="global.$GT_MK3FactionBlacklist.$Available.count" counter="$ai">
-            <do_if value="@global.$GT_MK3FactionBlacklist.$Available.{$ai}.id == $clickedFactionId">
-              <set_value name="$idx" exact="$ai"/>
-              <break/>
+      </actions>
+    </cue>
+
+    <library name="RefreshNames" purpose="run_actions">
+      <params><param name="ship"/></params>
+      <actions>
+        <run_actions ref="md.GT_Ship_Management.Update_Ship_Name">
+          <param name="ship" value="$ship"/><param name="pilot" value="$ship.pilot"/><param name="forceUpdate" value="true"/>
+        </run_actions>
+        <do_if value="$ship.allsubordinates?">
+          <do_for_each name="$sub" in="$ship.allsubordinates">
+            <do_if value="$sub? and $sub != null and $sub.exists">
+              <run_actions ref="md.GT_Ship_Management.Update_Ship_Name">
+                <param name="ship" value="$sub"/><param name="pilot" value="$sub.pilot"/><param name="forceUpdate" value="true"/>
+              </run_actions>
             </do_if>
-          </do_all>
+          </do_for_each>
         </do_if>
-        <set_value name="$ship" exact="@global.$GT_MK3FactionBlacklist.$UIShip"/>
-        <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-          <debug_text text="'[GT-MK3-FBL] Toggle request param=' + event.param + ' param2=' + event.param2 + ' param3=' + event.param3 + ' resolved_idx=' + $idx" chance="100"/>
+      </actions>
+    </library>
+
+    <!-- Choices only: no global UI ship or draft; Lua owns each editing session. -->
+    <cue name="RequestChoices" instantiate="true">
+      <conditions><event_ui_triggered screen="'GT_MK3FactionBlacklist'" control="'RequestChoices'"/></conditions>
+      <actions>
+        <!-- Always offer OWN, independently of NPC discovery/economy/docking filters. -->
+        <set_value name="$data" exact="faction.player.id + '||' + {77000,33316}.[faction.player.name]"/>
+        <do_for_each name="$faction" in="lookup.faction.list">
+          <do_if value="$faction.isactive and $faction.knowntoplayer and $faction.iseconomic and $faction != faction.player and not $faction.isvisitor and $faction.hasrelation.dock.{faction.player}">
+            <set_value name="$entry" exact="$faction.id + '||' + $faction.name"/>
+            <set_value name="$data" exact="if $data == '' then $entry else $data + '@@' + $entry"/>
+          </do_if>
+        </do_for_each>
+        <set_value name="player.entity.$GT_MK3FBL_Choices" exact="$data"/>
+        <set_value name="$requestShip" exact="event.param3.$ship"/>
+        <set_value name="player.entity.$GT_MK3FBL_LegacyIds" exact="[]"/>
+        <set_value name="$requestKey" exact="if @$requestShip.idcode != null then '$' + $requestShip.idcode else ''"/>
+        <do_if value="$requestKey != '' and global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$OrderMigration? and global.$GT_MK3FactionBlacklist.$OrderMigration.{$requestKey}?">
+          <set_value name="player.entity.$GT_MK3FBL_LegacyIds" exact="global.$GT_MK3FactionBlacklist.$OrderMigration.{$requestKey}"/>
         </do_if>
-
-        <do_if value="$idx gt 0 and $ship? and $ship.exists and global.$GT_MK3FactionBlacklist.$Available? and global.$GT_MK3FactionBlacklist.$Available.{$idx}?">
-          <set_value name="$faction" exact="global.$GT_MK3FactionBlacklist.$Available.{$idx}"/>
-
-          <do_if value="not global.$GT_MK3FactionBlacklist.$ShipSelections?">
-            <set_value name="global.$GT_MK3FactionBlacklist.$ShipSelections" exact="table[]"/>
-          </do_if>
-          <do_if value="not global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}?">
-            <set_value name="global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}" exact="table[]"/>
-          </do_if>
-
-          <do_if value="global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}.{$faction}?">
-            <remove_value name="global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}.{$faction}"/>
-            <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-              <debug_text text="'[GT-MK3-FBL] Unblocked faction idx=' + $idx + ' faction=' + $faction" chance="100"/>
-            </do_if>
-          </do_if>
-          <do_else>
-            <set_value name="global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}.{$faction}" exact="true"/>
-            <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-              <debug_text text="'[GT-MK3-FBL] Blocked faction idx=' + $idx + ' faction=' + $faction" chance="100"/>
-            </do_if>
-          </do_else>
-
-          <!-- Refresh names immediately for this blacklist owner + subordinates.
-               Do not use GT_CoreSystem.UpdateAllShipNames here: that path rebuilds names with
-               legacy logic and can delay/omit CustomBlacklist tag updates until order cycle. -->
-          <run_actions ref="md.GT_Ship_Management.Update_Ship_Name">
-            <param name="ship" value="$ship"/>
-            <param name="pilot" value="$ship.pilot"/>
-            <param name="forceUpdate" value="true"/>
-          </run_actions>
-          <do_if value="$ship.allsubordinates? and $ship.allsubordinates.count gt 0">
-            <do_all exact="$ship.allsubordinates.count" counter="$si">
-              <set_value name="$sub" exact="$ship.allsubordinates.{$si}"/>
-              <do_if value="$sub? and $sub.exists and $sub.isclass.ship">
-                <run_actions ref="md.GT_Ship_Management.Update_Ship_Name">
-                  <param name="ship" value="$sub"/>
-                  <param name="pilot" value="$sub.pilot"/>
-                  <param name="forceUpdate" value="true"/>
-                </run_actions>
-              </do_if>
-            </do_all>
-          </do_if>
-          <signal_cue cue="PublishUIData"/>
-        </do_if>
+        <raise_lua_event name="'gt.mk3FactionFilterChoices'" param="event.param3.$token"/>
       </actions>
     </cue>
   </cues>

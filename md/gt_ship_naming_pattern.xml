@@ -2,6 +2,46 @@
 <mdscript name="GT_Ship_Naming_Pattern" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
   <cues>
 
+    <!-- Re-read the live queue after assignment/completion. Only orders the
+         naming collector reads (Equip/Resupply queue scan, active Repair) can
+         change a tag, so other order ids (trade cycles, docking, moves) skip
+         the refresh. The id is read with @ in case the reference is stale. -->
+    <cue name="RefreshNameOnOrderChange" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_object_order_ready object="player.galaxy"/>
+          <event_object_order_finished object="player.galaxy"/>
+        </check_any>
+        <check_value value="@event.param.id == 'Equip' or @event.param.id == 'Resupply' or @event.param.id == 'Repair'"/>
+        <check_value value="@event.object.exists and @event.object.isplayerowned and @event.object.isclass.ship"/>
+        <check_value value="global.$GT_Ships? and (global.$GT_Ships.{event.object}? or (event.object.commander? and global.$GT_Ships.{event.object.commander}?))"/>
+      </conditions>
+      <actions>
+        <run_actions ref="md.GT_Ship_State_Utilities.GT_RequestShipNameRefresh">
+          <param name="ship" value="event.object"/>
+          <param name="pilot" value="@event.object.pilot"/>
+          <param name="reason" value="'order_queue_changed'"/>
+        </run_actions>
+      </actions>
+    </cue>
+
+    <!-- A cancelled order reference may already be gone, so its id cannot be
+         inspected: refresh on every cancellation of a tracked ship (rare). -->
+    <cue name="RefreshNameOnOrderCancelled" instantiate="true">
+      <conditions>
+        <event_object_order_cancelled object="player.galaxy"/>
+        <check_value value="@event.object.exists and @event.object.isplayerowned and @event.object.isclass.ship"/>
+        <check_value value="global.$GT_Ships? and (global.$GT_Ships.{event.object}? or (event.object.commander? and global.$GT_Ships.{event.object.commander}?))"/>
+      </conditions>
+      <actions>
+        <run_actions ref="md.GT_Ship_State_Utilities.GT_RequestShipNameRefresh">
+          <param name="ship" value="event.object"/>
+          <param name="pilot" value="@event.object.pilot"/>
+          <param name="reason" value="'order_queue_changed'"/>
+        </run_actions>
+      </actions>
+    </cue>
+
     <!-- Shared op-state flag detection for legacy + pattern naming -->
     <library name="GT_Collect_Ship_OpState_Flags" purpose="run_actions">
       <params>
@@ -19,26 +59,11 @@
           $HasResupply = false
         ]"/>
 
-        <set_value name="$mk3BlacklistOwnerForTag" exact="$ship"/>
-        <set_value name="$isShipAffectedByCustomBlacklist" exact="false"/>
-        <do_if value="$ship.commander? and $ship.commander.exists">
-          <do_if value="$ship.commander.defaultorder?">
-            <do_if value="@$ship.commander.defaultorder.id == 'GalaxyTraderMK3'">
-              <set_value name="$mk3BlacklistOwnerForTag" exact="$ship.commander"/>
-              <set_value name="$isShipAffectedByCustomBlacklist" exact="true"/>
-            </do_if>
-          </do_if>
-        </do_if>
-        <do_elseif value="$ship.defaultorder? and @$ship.defaultorder.id == 'GalaxyTraderMK3'">
-          <set_value name="$mk3BlacklistOwnerForTag" exact="$ship"/>
-          <set_value name="$isShipAffectedByCustomBlacklist" exact="true"/>
-        </do_elseif>
-        <do_if value="$isShipAffectedByCustomBlacklist and global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwnerForTag}? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwnerForTag}.keys.count gt 0">
+        <run_actions ref="md.GT_MK3_FactionBlacklist.ResolveFilter" result="$namingFactionFilter">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="$namingFactionFilter.$Factions.keys.count gt 0">
           <set_value name="$flags.$ShowCustomBlacklist" exact="true"/>
-        </do_if>
-
-        <do_if value="global.$GT_ResupplyOrders? and global.$GT_ResupplyOrders.{$ship}?">
-          <set_value name="$flags.$HasResupply" exact="true"/>
         </do_if>
 
         <set_value name="$isGTRelated" exact="false"/>
@@ -60,6 +85,16 @@
           <do_elseif value="$activeOrderId == 'Repair'">
             <set_value name="$flags.$HasRepair" exact="true"/>
           </do_elseif>
+          <!-- GT_ResupplyOrders stores a prepared shopping list, not an engine
+               order. Only an issued running/queued Equip or Resupply earns RS;
+               stale waiting flags and build references must not keep it alive. -->
+          <do_all exact="$ship.orders.count" counter="$resupplyOrderIndex">
+            <set_value name="$queuedOrderId" exact="@$ship.orders.{$resupplyOrderIndex}.id"/>
+            <do_if value="$queuedOrderId == 'Equip' or $queuedOrderId == 'Resupply'">
+              <set_value name="$flags.$HasResupply" exact="true"/>
+              <break/>
+            </do_if>
+          </do_all>
         </do_if>
 
         <do_if value="global.$GT_Ships? and global.$GT_Ships.{$ship}?">

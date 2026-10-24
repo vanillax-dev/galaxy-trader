@@ -3,7 +3,7 @@
   <order id="GalaxyTraderMK1" name="{77000, 30002}" description="{77000, 30102}" category="trade" infinite="true" allowinloop="false" canplayercancel="true">
     <params>
       <!-- Home Station (required — must be player-owned station) -->
-      <param name="homeStation" type="object" default="null" text="{77000, 30010}" comment="{77000, 30110}">
+      <param name="homeStation" type="object" required="true" text="{77000, 30010}" comment="{77000, 30110}">
         <input_param name="class" value="[class.station]"/>
       </param>
 

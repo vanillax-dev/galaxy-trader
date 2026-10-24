@@ -149,15 +149,12 @@
 
       <do_if value="not $activeEquipment and global.$GT_ResupplyOrders? and global.$GT_ResupplyOrders.{$ship}?">
         <set_value name="$resupplyData" exact="global.$GT_ResupplyOrders.{$ship}"/>
-        <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-          <debug_text text="'[' + $logPrefix + '] ' + $ship.idcode + ': CREATING RESUPPLY BUILD ORDER at ' + $resupplyData.$Station.knownname" chance="100"/>
-        </do_if>
 
         <set_value name="$buildSuccessful" exact="false"/>
-        <set_value name="$ammoTableKeys" exact="@$resupplyData.$AmmoTable.keys"/>
-        <set_value name="$ammoTableCount" exact="@$ammoTableKeys.count"/>
-        <set_value name="$unitTableKeys" exact="@$resupplyData.$UnitTable.keys"/>
-        <set_value name="$unitTableCount" exact="@$unitTableKeys.count"/>
+        <!-- keys.count is one compound property. Bare .keys is not a value:
+             storing it first turns a populated shopping list into a null count. -->
+        <set_value name="$ammoTableCount" exact="if typeof @$resupplyData.$AmmoTable == datatype.table then $resupplyData.$AmmoTable.keys.count else 0"/>
+        <set_value name="$unitTableCount" exact="if typeof @$resupplyData.$UnitTable == datatype.table then $resupplyData.$UnitTable.keys.count else 0"/>
 
         <do_if value="@$ammoTableCount gt 0 or @$unitTableCount gt 0">
           <set_value name="$resupplyStation" exact="$resupplyData.$Station"/>
@@ -182,6 +179,9 @@
           </do_if>
 
           <do_if value="$canDockResupply">
+            <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+              <debug_text text="'[' + $logPrefix + '] ' + $ship.idcode + ': Creating resupply build order at ' + $resupplyStation.knownname + ' (Ammo types=' + $ammoTableCount + ', Unit types=' + $unitTableCount + ')'" chance="100"/>
+            </do_if>
             <set_value name="this.$maintenance_transition" exact="true"/>
             <add_build_to_modify_ship
                 object="$resupplyStation"
@@ -233,6 +233,12 @@
           </do_if>
 
         </do_else>
+        <!-- Refresh after dispatch as well as rejection. Naming checks actual
+             engine orders, never the prepared shopping list or build flag. -->
+        <run_script name="'lib.gt.attention.refresh_ship_name'">
+          <param name="ship" value="$ship"/>
+          <param name="force" value="true"/>
+        </run_script>
       </do_if>
 
       <do_if value="global.$GT_MaintenanceOrders? and global.$GT_MaintenanceOrders.{$ship}?">

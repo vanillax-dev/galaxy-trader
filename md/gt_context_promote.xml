@@ -102,6 +102,7 @@
               <param name="idleParking" value="$src.$idleParking"/>
               <param name="autoJumpDistanceByLevel" value="$src.$autoJumpDistanceByLevel"/>
               <param name="factionpriority" value="$src.$factionpriority"/>
+              <param name="factionblacklist" value="if $src.$factionblacklist? then $src.$factionblacklist else []"/>
               <param name="autowares" value="$src.$autowares"/>
               <param name="warebasket" value="$src.$warebasket"/>
               <param name="sectorwhitelist" value="$src.$sectorwhitelist"/>

@@ -4059,6 +4059,9 @@
         <do_if value="global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}?">
           <remove_value name="global.$GT_MK3FactionBlacklist.$ShipSelections.{$ship}"/>
         </do_if>
+        <do_if value="@$ship.idcode != null and global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$OrderMigration? and global.$GT_MK3FactionBlacklist.$OrderMigration.{'$' + $ship.idcode}?">
+          <remove_value name="global.$GT_MK3FactionBlacklist.$OrderMigration.{'$' + $ship.idcode}"/>
+        </do_if>
         <!-- Tables the destroy path did not cover before. -->
         <do_if value="global.$GT_CommanderGTState? and global.$GT_CommanderGTState.{$ship}?">
           <remove_value name="global.$GT_CommanderGTState.{$ship}"/>

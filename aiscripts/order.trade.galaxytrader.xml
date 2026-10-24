@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<aiscript name="order.trade.galaxytrader" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/aiscripts.xsd" version="8">
+<aiscript name="order.trade.galaxytrader" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/aiscripts.xsd" version="9">
   <order id="GalaxyTraderMK3" name="{77000, 10002}" description="{77000, 10102}" category="trade" infinite="true" allowinloop="false" canplayercancel="true">
     <params>
       <!-- ========================================== -->
@@ -104,6 +104,12 @@
         <input_param name="step" value="1"/>
       </param>
       <param name="tradeeval" default="false" type="bool" text="{77000,1051}" advanced="true" comment="{77000,1040}"/>
+      <!-- Stable faction IDs, edited by the custom selector through planneddefault.
+           Append parameters to preserve existing parameter indexes and saved orders. -->
+      <param name="factionblacklist" type="internal" default="[]">
+        <!-- null marks a pre-upgrade order; newly created orders start with []. -->
+        <patch value="null" sinceversion="9"/>
+      </param>
     </params>
     <requires>
       <match shiptype="shiptype.lasertower" negate="true"/>
@@ -3934,14 +3940,8 @@
         <!-- Per-ship dispatch filter:
              Keep cache content faction-agnostic for reuse by other fleets/ships,
              but remove blocked-faction entries from the list sent to validation. -->
-        <set_value name="$mk3BlacklistOwnerDispatch" exact="this.ship"/>
-        <do_if value="this.ship.commander? and this.ship.commander.exists and this.ship.commander.defaultorder? and (@this.ship.commander.defaultorder.id == 'GalaxyTraderMK3' or (@this.ship.commander.defaultorder.id == 'Assist' and this.ship.commander.defaultorder.$baseorder? and @this.ship.commander.defaultorder.$baseorder.id == 'GalaxyTraderMK3'))">
-          <set_value name="$mk3BlacklistOwnerDispatch" exact="this.ship.commander"/>
-        </do_if>
-        <set_value name="$mk3FactionBlacklistDispatch" exact="table[]"/>
-        <do_if value="global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwnerDispatch}?">
-          <set_value name="$mk3FactionBlacklistDispatch" exact="global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwnerDispatch}"/>
-        </do_if>
+        <include_interrupt_actions ref="GT_ResolveFactionFilter"/>
+        <set_value name="$mk3FactionBlacklistDispatch" exact="$gtFFMap"/>
         <do_if value="$pipelineFound and $pipelineTradeList.count gt 0 and $mk3FactionBlacklistDispatch.keys.count gt 0">
           <set_value name="$pipelineTradeListBeforeDispatchFilter" exact="$pipelineTradeList.count"/>
           <create_list name="$pipelineTradeListFiltered"/>
@@ -4207,14 +4207,8 @@
       <set_value name="$enfIgnoreCarrierAux" exact="$effectiveIgnoreCarrierAux"/>
 
       <!-- Resolve MK3 faction blacklist once for this validation pass (commander for subordinates). -->
-      <set_value name="$mk3BlacklistOwnerLoop" exact="this.ship"/>
-      <do_if value="this.ship.commander? and this.ship.commander.exists and this.ship.commander.defaultorder? and (@this.ship.commander.defaultorder.id == 'GalaxyTraderMK3' or (@this.ship.commander.defaultorder.id == 'Assist' and this.ship.commander.defaultorder.$baseorder? and @this.ship.commander.defaultorder.$baseorder.id == 'GalaxyTraderMK3'))">
-        <set_value name="$mk3BlacklistOwnerLoop" exact="this.ship.commander"/>
-      </do_if>
-      <set_value name="$mk3FactionBlacklistLoop" exact="table[]"/>
-      <do_if value="global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwnerLoop}?">
-        <set_value name="$mk3FactionBlacklistLoop" exact="global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwnerLoop}"/>
-      </do_if>
+      <include_interrupt_actions ref="GT_ResolveFactionFilter"/>
+      <set_value name="$mk3FactionBlacklistLoop" exact="$gtFFMap"/>
       
       <!-- Priority-first reorder: when priority wares are set, put priority-ware trades at the front.
            Score multiplier alone cannot overcome large profit gaps (e.g. 238k Cr vs 2k Cr).
@@ -6429,14 +6423,8 @@
           <set_value name="$finalSellAmount" exact="if $pendingTrade.$FinalSellAmount? then $pendingTrade.$FinalSellAmount else $pendingTrade.$Amount"/>
           
           <!-- Re-resolve MK3 faction blacklist at final stage (path-independent safety). -->
-          <set_value name="$mk3BlacklistOwnerFinal" exact="this.ship"/>
-          <do_if value="this.ship.commander? and this.ship.commander.exists and this.ship.commander.defaultorder? and (@this.ship.commander.defaultorder.id == 'GalaxyTraderMK3' or (@this.ship.commander.defaultorder.id == 'Assist' and this.ship.commander.defaultorder.$baseorder? and @this.ship.commander.defaultorder.$baseorder.id == 'GalaxyTraderMK3'))">
-            <set_value name="$mk3BlacklistOwnerFinal" exact="this.ship.commander"/>
-          </do_if>
-          <set_value name="$mk3FactionBlacklistFinal" exact="table[]"/>
-          <do_if value="global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwnerFinal}?">
-            <set_value name="$mk3FactionBlacklistFinal" exact="global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwnerFinal}"/>
-          </do_if>
+          <include_interrupt_actions ref="GT_ResolveFactionFilter"/>
+          <set_value name="$mk3FactionBlacklistFinal" exact="$gtFFMap"/>
           
           <!-- CRITICAL FIX: Final validation immediately before order creation -->
           <!-- This catches cases where trade rules changed between earlier validation and order creation -->

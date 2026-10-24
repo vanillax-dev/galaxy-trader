@@ -333,26 +333,19 @@
         <append_to_list name="$sec1.$Rows" exact="table[$Check = 'GT Order', $Status = $orderResult, $Detail = $orderStatus]"/>
 
         <!-- MK3/MK4 Custom Faction Blacklist (commander + subordinate inheritance) -->
-        <set_value name="$mk3BlacklistApplies" exact="false"/>
-        <set_value name="$mk3BlacklistOwner" exact="null"/>
-        <set_value name="$mk3BlacklistOwnerDetail" exact="'N/A (MK3/MK4 only)'"/>
-        <do_if value="$ship.defaultorder? and (@$ship.defaultorder.id == 'GalaxyTraderMK3' or @$ship.defaultorder.id == 'GalaxyTraderMK4Supply')">
-          <set_value name="$mk3BlacklistApplies" exact="true"/>
-          <set_value name="$mk3BlacklistOwner" exact="$ship"/>
-          <set_value name="$mk3BlacklistOwnerDetail" exact="'Self (' + $ship.idcode + ')'"/>
-        </do_if>
-        <do_elseif value="$ship.commander? and $ship.commander.exists and $ship.commander.defaultorder? and ((@$ship.commander.defaultorder.id == 'GalaxyTraderMK3' or @$ship.commander.defaultorder.id == 'GalaxyTraderMK4Supply') or (@$ship.commander.defaultorder.id == 'Assist' and $ship.commander.defaultorder.$baseorder? and (@$ship.commander.defaultorder.$baseorder.id == 'GalaxyTraderMK3' or @$ship.commander.defaultorder.$baseorder.id == 'GalaxyTraderMK4Supply')))">
-          <set_value name="$mk3BlacklistApplies" exact="true"/>
-          <set_value name="$mk3BlacklistOwner" exact="$ship.commander"/>
-          <set_value name="$mk3BlacklistOwnerDetail" exact="'Commander ' + $ship.commander.idcode"/>
-        </do_elseif>
+        <run_actions ref="md.GT_MK3_FactionBlacklist.ResolveFilter" result="$diagnosticFactionFilter">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <set_value name="$mk3BlacklistOwner" exact="$diagnosticFactionFilter.$Owner"/>
+        <set_value name="$mk3BlacklistApplies" exact="$mk3BlacklistOwner != null"/>
+        <set_value name="$mk3BlacklistOwnerDetail" exact="if not $mk3BlacklistApplies then 'N/A (MK3/MK4 only)' else if $mk3BlacklistOwner == $ship then ('Self (' + $ship.idcode + ')') else ('Commander ' + $mk3BlacklistOwner.idcode)"/>
         <append_to_list name="$sec1.$Rows" exact="table[$Check = 'Custom Blacklist Owner', $Status = if $mk3BlacklistApplies then 'INFO' else 'WARN', $Detail = $mk3BlacklistOwnerDetail]"/>
 
         <set_value name="$mk3BlockedCount" exact="0"/>
         <set_value name="$mk3BlacklistActive" exact="false"/>
         <set_value name="$mk3BlockedListText" exact="''"/>
-        <do_if value="$mk3BlacklistApplies and $mk3BlacklistOwner? and global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwner}?">
-          <set_value name="$mk3BlockedFactions" exact="global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwner}.keys.list"/>
+        <do_if value="$mk3BlacklistApplies">
+          <set_value name="$mk3BlockedFactions" exact="$diagnosticFactionFilter.$Factions.keys.list"/>
           <set_value name="$mk3BlockedCount" exact="$mk3BlockedFactions.count"/>
           <set_value name="$mk3BlacklistActive" exact="$mk3BlockedCount gt 0"/>
           <do_if value="$mk3BlockedCount gt 0">
@@ -7909,8 +7902,8 @@
               </do_elseif>
             </do_if>
 
-            <do_if value="$pairVerdict == 'PASS' and $mk3BlacklistApplies and $mk3BlacklistOwner? and global.$GT_MK3FactionBlacklist? and global.$GT_MK3FactionBlacklist.$ShipSelections? and global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwner}?">
-              <set_value name="$diagMk3Blacklist" exact="global.$GT_MK3FactionBlacklist.$ShipSelections.{$mk3BlacklistOwner}"/>
+            <do_if value="$pairVerdict == 'PASS' and $mk3BlacklistApplies">
+              <set_value name="$diagMk3Blacklist" exact="$diagnosticFactionFilter.$Factions"/>
               <set_value name="$diagBuyFaction" exact="null"/>
               <set_value name="$diagSellFaction" exact="null"/>
               <do_if value="$buyStation.owner?">

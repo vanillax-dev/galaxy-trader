@@ -2221,8 +2221,8 @@
                 <set_value name="$ammoTableFromOrder" exact="@$resupplyOrder.$AmmoTable"/>
                 <set_value name="$unitTableFromOrder" exact="@$resupplyOrder.$UnitTable"/>
                 
-                <!-- Extract .keys with @, then extract .count with @, then check if count exists and > 0 -->
-                <set_value name="$ammoTableKeys" exact="@$ammoTableFromOrder.keys"/>
+                <!-- Materialise the key list; bare .keys is not an MD value. -->
+                <set_value name="$ammoTableKeys" exact="@$ammoTableFromOrder.keys.list"/>
                 <set_value name="$ammoTableKeysCount" exact="@$ammoTableKeys.count"/>
                 <do_if value="$ammoTableKeysCount? and $ammoTableKeysCount gt 0">
                   <!-- Sum countermeasures and deployable laser towers ordered -->
@@ -2241,8 +2241,8 @@
                   <remove_value name="$sTowerWare"/>
                 </do_if>
                 
-                <!-- Extract .keys with @, then extract .count with @, then check if count exists and > 0 -->
-                <set_value name="$unitTableKeys" exact="@$unitTableFromOrder.keys"/>
+                <!-- Materialise the key list; bare .keys is not an MD value. -->
+                <set_value name="$unitTableKeys" exact="@$unitTableFromOrder.keys.list"/>
                 <set_value name="$unitTableKeysCount" exact="@$unitTableKeys.count"/>
                 <do_if value="$unitTableKeysCount? and $unitTableKeysCount gt 0">
                   <set_value name="$defenseWare" exact="macro.ship_gen_s_fightingdrone_01_a_macro.ware"/>
@@ -2987,51 +2987,49 @@
       <actions>
         <!-- Process all deferred UI updates -->
         <do_if value="global.$GT_DeferredUIUpdates?">
-          <set_value name="$updateKeys" exact="@global.$GT_DeferredUIUpdates.keys"/>
-          <do_if value="$updateKeys?">
-            <set_value name="$updateKeysCount" exact="@$updateKeys.count"/>
-            <do_if value="$updateKeysCount? and $updateKeysCount gt 0">
-              <do_all exact="$updateKeysCount" counter="$i">
-                <set_value name="$ship" exact="$updateKeys.{$i}"/>
-                <!-- A list of entries per ship; a single table is an entry saved by an older version -->
-                <set_value name="$updates" exact="global.$GT_DeferredUIUpdates.{$ship}"/>
-                <do_if value="typeof $updates != datatype.list">
-                  <set_value name="$updates" exact="[$updates]"/>
+          <set_value name="$updateKeys" exact="@global.$GT_DeferredUIUpdates.keys.list"/>
+          <set_value name="$updateKeysCount" exact="@$updateKeys.count"/>
+          <do_if value="$updateKeysCount? and $updateKeysCount gt 0">
+            <do_all exact="$updateKeysCount" counter="$i">
+              <set_value name="$ship" exact="$updateKeys.{$i}"/>
+              <!-- A list of entries per ship; a single table is an entry saved by an older version -->
+              <set_value name="$updates" exact="global.$GT_DeferredUIUpdates.{$ship}"/>
+              <do_if value="typeof $updates != datatype.list">
+                <set_value name="$updates" exact="[$updates]"/>
+              </do_if>
+              <set_value name="$shipRenamed" exact="false"/>
+              <do_all exact="$updates.count" counter="$ui">
+                <set_value name="$update" exact="$updates.{$ui}"/>
+
+                <!-- Ship rename (for repair and equipment orders), once per ship -->
+                <do_if value="not $shipRenamed and ($update.$Type == 'repair' or $update.$Type == 'equipment') and $update.$Pilot? and global.$GT_Pilots? and global.$GT_Pilots.{$update.$Pilot}?">
+                  <run_actions ref="md.GT_Ship_Management.Update_Ship_Name">
+                    <param name="ship" value="$update.$Ship"/>
+                    <param name="pilot" value="$update.$Pilot"/>
+                    <param name="xp" value="global.$GT_Pilots.{$update.$Pilot}.$XP"/>
+                    <param name="level" value="global.$GT_Pilots.{$update.$Pilot}.$Level"/>
+                    <param name="rank" value="@global.$GT_Pilots.{$update.$Pilot}.$CurrentRank"/>
+                    <param name="nameType" value="'trader'"/>
+                  </run_actions>
+                  <set_value name="$shipRenamed" exact="true"/>
                 </do_if>
-                <set_value name="$shipRenamed" exact="false"/>
-                <do_all exact="$updates.count" counter="$ui">
-                  <set_value name="$update" exact="$updates.{$ui}"/>
 
-                  <!-- Ship rename (for repair and equipment orders), once per ship -->
-                  <do_if value="not $shipRenamed and ($update.$Type == 'repair' or $update.$Type == 'equipment') and $update.$Pilot? and global.$GT_Pilots? and global.$GT_Pilots.{$update.$Pilot}?">
-                    <run_actions ref="md.GT_Ship_Management.Update_Ship_Name">
-                      <param name="ship" value="$update.$Ship"/>
-                      <param name="pilot" value="$update.$Pilot"/>
-                      <param name="xp" value="global.$GT_Pilots.{$update.$Pilot}.$XP"/>
-                      <param name="level" value="global.$GT_Pilots.{$update.$Pilot}.$Level"/>
-                      <param name="rank" value="@global.$GT_Pilots.{$update.$Pilot}.$CurrentRank"/>
-                      <param name="nameType" value="'trader'"/>
-                    </run_actions>
-                    <set_value name="$shipRenamed" exact="true"/>
-                  </do_if>
-
-                  <!-- Logbook message -->
-                  <do_if value="$update.$LogbookMessage?">
-                    <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
-                      <param name="Message" value="$update.$LogbookMessage"/>
-                      <param name="Category" value="$update.$LogbookCategory"/>
-                      <param name="Title" value="$update.$LogbookTitle"/>
-                      <param name="Object" value="$update.$LogbookObject"/>
-                      <param name="Interaction" value="$update.$LogbookInteraction"/>
-                      <param name="CheckGlobalSettings" value="false"/>
-                    </run_actions>
-                  </do_if>
-                </do_all>
-
-                <!-- Clean up -->
-                <remove_value name="global.$GT_DeferredUIUpdates.{$ship}"/>
+                <!-- Logbook message -->
+                <do_if value="$update.$LogbookMessage?">
+                  <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
+                    <param name="Message" value="$update.$LogbookMessage"/>
+                    <param name="Category" value="$update.$LogbookCategory"/>
+                    <param name="Title" value="$update.$LogbookTitle"/>
+                    <param name="Object" value="$update.$LogbookObject"/>
+                    <param name="Interaction" value="$update.$LogbookInteraction"/>
+                    <param name="CheckGlobalSettings" value="false"/>
+                  </run_actions>
+                </do_if>
               </do_all>
-            </do_if>
+
+              <!-- Clean up -->
+              <remove_value name="global.$GT_DeferredUIUpdates.{$ship}"/>
+            </do_all>
           </do_if>
         </do_if>
       </actions>

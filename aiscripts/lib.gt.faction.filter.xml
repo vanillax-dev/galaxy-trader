@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<aiscript xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="lib.gt.faction.filter" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/aiscripts.xsd">
+  <interrupts>
+    <library>
+      <!-- Synchronous: preserves the caller's trade snapshot and does not yield.
+           Input: this.ship. Output: $gtFFMap. Scratch locals all use $gtFF*. -->
+      <actions name="GT_ResolveFactionFilter">
+        <set_value name="$gtFFOwner" exact="null"/>
+        <set_value name="$gtFFOrder" exact="null"/>
+        <set_value name="$gtFFCursor" exact="this.ship"/>
+        <set_value name="$gtFFVisited" exact="[]"/>
+        <do_all exact="32">
+          <do_if value="$gtFFCursor == null or not $gtFFCursor.exists or $gtFFVisited.indexof.{$gtFFCursor}">
+            <break/>
+          </do_if>
+          <append_to_list name="$gtFFVisited" exact="$gtFFCursor"/>
+          <set_value name="$gtFFCandidate" exact="@$gtFFCursor.defaultorder"/>
+          <do_if value="@$gtFFCandidate.id == null">
+            <break/>
+          </do_if>
+          <do_if value="@$gtFFCandidate.id == 'Assist'">
+            <set_value name="$gtFFCandidate" exact="@$gtFFCandidate.$baseorder"/>
+          </do_if>
+          <!-- Assist can retain a non-null handle to a removed base order. Skip
+               that handle while still following the live commander. -->
+          <do_if value="@$gtFFCandidate.id == 'GalaxyTraderMK3' or @$gtFFCandidate.id == 'GalaxyTraderMK4Supply'">
+            <set_value name="$gtFFOwner" exact="$gtFFCursor"/>
+            <set_value name="$gtFFOrder" exact="$gtFFCandidate"/>
+          </do_if>
+          <do_elseif value="@$gtFFCursor.defaultorder.id != 'Assist'">
+            <break/>
+          </do_elseif>
+          <set_value name="$gtFFCursor" exact="@$gtFFCursor.commander"/>
+        </do_all>
+        <set_value name="$gtFFMap" exact="table[]"/>
+        <set_value name="$gtFFIds" exact="[]"/>
+        <do_if value="@$gtFFOrder.id == 'GalaxyTraderMK3'">
+          <!-- Native MD lists and numeric Lua tables can both cross the UI boundary.
+               Never call list properties on an unchecked internal parameter. -->
+          <set_value name="$gtFFRawIds" exact="@$gtFFOrder.$factionblacklist"/>
+          <do_if value="typeof $gtFFRawIds == datatype.list">
+            <set_value name="$gtFFIds" exact="$gtFFRawIds"/>
+          </do_if>
+          <do_elseif value="typeof $gtFFRawIds == datatype.table">
+            <do_for_each name="$gtFFKey" in="$gtFFRawIds.keys.list">
+              <do_if value="(typeof $gtFFKey).isnumeric and typeof $gtFFRawIds.{$gtFFKey} == datatype.string">
+                <append_to_list name="$gtFFIds" exact="$gtFFRawIds.{$gtFFKey}"/>
+              </do_if>
+            </do_for_each>
+          </do_elseif>
+          <!-- Resolve IDs against every loaded faction, even if currently inactive/unknown. -->
+          <do_for_each name="$gtFFFaction" in="lookup.faction.list">
+            <do_if value="$gtFFIds.indexof.{$gtFFFaction.id}">
+              <set_value name="$gtFFMap.{$gtFFFaction}" exact="true"/>
+            </do_if>
+          </do_for_each>
+        </do_if>
+        <!-- MK4 has no faction filter: a leftover $ShipSelections row from a ship
+             that used to run MK3 must not filter its MK4 trades. -->
+      </actions>
+    </library>
+  </interrupts>
+</aiscript>
