@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="GT_Mod_Refit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
+  <cues>
+    <cue name="Recover" instantiate="true" version="1">
+      <conditions>
+        <check_any>
+          <event_game_loaded/>
+          <event_ui_triggered screen="'GT_ModRefit'" control="'Ready'"/>
+        </check_any>
+      </conditions>
+      <delay exact="100ms"/>
+      <actions><raise_lua_event name="'GT_Refit.Recover'"/></actions>
+    </cue>
+    <cue name="BuildCancelled" instantiate="true">
+      <conditions>
+        <event_player_build_cancelled/>
+        <check_value value="@player.entity.$GT_RefitState != null and @player.entity.$GT_RefitState != ''"/>
+      </conditions>
+      <!-- Let the engine remove the task before inspecting the surviving queue. -->
+      <delay exact="1ms"/>
+      <actions><raise_lua_event name="'GT_Refit.Check'" param="'cancel'"/></actions>
+    </cue>
+    <cue name="BuildFinished" instantiate="true">
+      <conditions>
+        <event_player_build_finished/>
+        <check_value value="@player.entity.$GT_RefitState != null and @player.entity.$GT_RefitState != ''"/>
+      </conditions>
+      <delay exact="1ms"/>
+      <actions><raise_lua_event name="'GT_Refit.Check'" param="'finish'"/></actions>
+    </cue>
+    <cue name="Undocked" instantiate="true">
+      <conditions>
+        <event_object_undocked object="player.galaxy"/>
+        <check_value value="event.object.owner == faction.player"/>
+        <check_value value="@player.entity.{'$GT_Refit_' + event.object.idcode} == 1"/>
+      </conditions>
+      <delay exact="1ms"/>
+      <actions><raise_lua_event name="'GT_Refit.Check'" param="'undock'"/></actions>
+    </cue>
+    <cue name="Restore" instantiate="true">
+      <conditions><event_object_signalled object="player.entity" param="'gt_refit_restore'"/></conditions>
+      <actions>
+        <set_value name="$ship" exact="event.param2"/>
+        <do_if value="@$ship.exists and not @$ship.iswreck and @$ship.isoperational">
+          <set_value name="$gt" exact="false"/>
+          <do_if value="$ship.owner == faction.player">
+            <do_if value="$ship.defaultorder? and @global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.id}">
+              <set_value name="$gt" exact="true"/>
+            </do_if>
+            <!-- No short-circuit: every term must be safe on a ship without a commander. -->
+            <do_elseif value="@$ship.commander.exists and @global.$GT_ProtectedOrderIDs.indexof.{@$ship.commander.defaultorder.id}">
+              <set_value name="$gt" exact="true"/>
+            </do_elseif>
+          </do_if>
+          <do_if value="not @$ship.pilot.exists">
+            <!-- Without a pilot both reconcile paths defer and never send GT_Mods.Reconcile, so the
+                 record would wait forever. The suspension flag is already cleared: release the
+                 record and let the normal pilot-assignment refresh install whatever GT mods apply. -->
+            <raise_lua_event name="'GT_Refit.Released'" param="$ship.idcode"/>
+          </do_if>
+          <do_elseif value="$gt">
+            <do_if value="global.$GT_ModRefreshLast?">
+              <remove_value name="global.$GT_ModRefreshLast.{$ship}"/>
+            </do_if>
+            <run_actions ref="md.GT_Ship_Modifications.GT_Invalidate_Mod_Probe_Cache"><param name="ship" value="$ship"/></run_actions>
+            <signal_cue_instantly cue="md.GT_Ship_Modifications.DeferredShipModificationRefresh" param="table[$Ship=$ship, $source='refit_resume']"/>
+          </do_elseif>
+          <do_else>
+            <run_actions ref="md.GT_Ship_Modifications.GT_Reconcile_Ship_Modifications">
+              <param name="ship" value="$ship"/>
+              <param name="removeGTModsOnly" value="true"/>
+            </run_actions>
+          </do_else>
+        </do_if>
+      </actions>
+    </cue>
+    <!-- Lua blackboard writes cannot delete a key; remove a finished ship's suspension flag here. -->
+    <cue name="ClearFlag" instantiate="true">
+      <conditions><event_object_signalled object="player.entity" param="'gt_refit_clear'"/></conditions>
+      <actions>
+        <do_if value="typeof event.param2 == datatype.string and event.param2 != ''">
+          <!-- remove_value logs an error for a key that is already gone. -->
+          <do_if value="player.entity.{'$GT_Refit_' + event.param2}?">
+            <remove_value name="player.entity.{'$GT_Refit_' + event.param2}"/>
+          </do_if>
+        </do_if>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

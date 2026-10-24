@@ -340,6 +340,11 @@ local function GT_ReconcileSlots(_, params)
     local desiredEngine = payload.desiredEngineWare
     local reason = payload.reason or "reconcile"
 
+    -- UI removal is synchronous; stale MD refresh events must not undo it.
+    if _G.GT_ModRefit and _G.GT_ModRefit.IsSuspended(shipId) then
+        desiredShip, desiredEngine = "none", "none"
+    end
+
     local hasShip, shipWare, hasEngine, engineWare = ReadInstalledSlotWares(shipId)
 
     if hasShip and not IsGTShipModWareId(shipWare) then
@@ -379,6 +384,11 @@ local function GT_ReconcileSlots(_, params)
     end
 
     hasShip, shipWare, hasEngine, engineWare = ReadInstalledSlotWares(shipId)
+    if _G.GT_ModRefit and _G.GT_ModRefit.OnReconciled then
+        local shipOK = shipWare == desiredShip or (hasShip and not IsGTShipModWareId(shipWare))
+        local engineOK = engineWare == desiredEngine or (hasEngine and not IsGTEngineModWareId(engineWare))
+        _G.GT_ModRefit.OnReconciled(shipId, shipOK and engineOK)
+    end
     -- Muted: routine reconcile noise. Set to true (and keep debug toggle) to re-enable.
     if false and isDebugLoggingEnabled() then
         logDebug(string.format(
@@ -525,6 +535,8 @@ local function GT_InstallMod(_, params)
     local shipId = ToUniverseID(payload.component)
     local wareId = payload.wareId
 
+    if _G.GT_ModRefit and _G.GT_ModRefit.IsSuspended(shipId) then return end
+
     local hasShip, shipWare, hasEngine, engineWare = ReadInstalledSlotWares(shipId)
     if type == "ship" then
         if hasShip and not IsGTShipModWareId(shipWare) then
@@ -653,5 +665,12 @@ end
 init()
 
 -- Export module
+GT_ModRemoval.ReadInstalledSlotWares = ReadInstalledSlotWares
+GT_ModRemoval.IsGTShipModWareId = IsGTShipModWareId
+GT_ModRemoval.IsGTEngineModWareId = IsGTEngineModWareId
+GT_ModRemoval.RemoveGTMods = function(ship)
+    GT_ReconcileSlots(nil, tostring(ship).."|refit|none|none|refit")
+end
+_G.GT_ModRemoval = GT_ModRemoval
 return GT_ModRemoval
 

@@ -286,8 +286,14 @@
           <do_if value="not player.entity.$GT_ModProbeByShip?">
             <set_value name="player.entity.$GT_ModProbeByShip" exact="table[]"/>
           </do_if>
-          <remove_value name="player.entity.$GT_ModProbeByShip.{'$' + $ship.idcode}"/>
-          <remove_value name="player.entity.$GT_ModProbeByShip.{$ship.idcode}"/>
+          <!-- remove_value logs "Failed to remove" for a missing key. The bridge writes '$'-prefixed
+               keys; the unprefixed form only exists in very old saves. -->
+          <do_if value="player.entity.$GT_ModProbeByShip.{'$' + $ship.idcode}?">
+            <remove_value name="player.entity.$GT_ModProbeByShip.{'$' + $ship.idcode}"/>
+          </do_if>
+          <do_if value="player.entity.$GT_ModProbeByShip.{$ship.idcode}?">
+            <remove_value name="player.entity.$GT_ModProbeByShip.{$ship.idcode}"/>
+          </do_if>
         </do_if>
         <return value="true"/>
       </actions>
@@ -535,6 +541,10 @@
         <!-- Wreck/non-operational components do not reliably expose equipment mod properties. -->
         <do_if value="@$ship.iswreck or not @$ship.isoperational">
           <return value="false"/>
+        </do_if>
+        <!-- Refit suspension survives save/reload and takes precedence over automatic refreshes. -->
+        <do_if value="not $removeGTModsOnly and @player.entity.{'$GT_Refit_' + $ship.idcode} == 1">
+          <return value="true"/>
         </do_if>
 
         <set_value name="$hadRegistryEntry" exact="global.$GT_Ships? and global.$GT_Ships.{$ship}?"/>
@@ -1049,9 +1059,14 @@
             <set_value name="$probeEngineWare" exact="if $probeEntry.$EngineWare? then $probeEntry.$EngineWare else 'none'"/>
             <set_value name="$probeShipNonGT" exact="$probeEntry.$ShipNonGT? and $probeEntry.$ShipNonGT != 0"/>
             <set_value name="$probeEngineNonGT" exact="$probeEntry.$EngineNonGT? and $probeEntry.$EngineNonGT != 0"/>
-            <remove_value name="player.entity.$GT_ModProbeByShip.{$probeCacheKey}"/>
+            <do_if value="player.entity.$GT_ModProbeByShip.{$probeCacheKey}?">
+              <remove_value name="player.entity.$GT_ModProbeByShip.{$probeCacheKey}"/>
+            </do_if>
+            <!-- Nested: X4 evaluates every `and` term, and {''} would be a bogus key. -->
             <do_if value="$shipIdCode? and $shipIdCode != ''">
-              <remove_value name="player.entity.$GT_ModProbeByShip.{$shipIdCode}"/>
+              <do_if value="player.entity.$GT_ModProbeByShip.{$shipIdCode}?">
+                <remove_value name="player.entity.$GT_ModProbeByShip.{$shipIdCode}"/>
+              </do_if>
             </do_if>
             <run_actions ref="GT_Store_Lua_Mod_Probe">
               <param name="ship" value="$ship"/>
