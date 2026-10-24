@@ -754,6 +754,30 @@
             </do_if>
           </do_all>
         </do_if>
+        <!-- MK3 per-fleet cache migration: saves before 1.0.3 stored home -> list (one pool shared by
+             every MK3 ship of the home) and home -> MaxDistance scalar. The pool is now
+             home -> fleetKey -> list like MK4: discard (do not migrate) the flat values; each fleet
+             refills its own bucket on its next refresh. -->
+        <do_if value="global.$GT_TradeCache? and typeof global.$GT_TradeCache == datatype.table and @global.$GT_TradeCache.keys.count gt 0">
+          <set_value name="$mk3LegacySectorKeys" exact="global.$GT_TradeCache.keys.list"/>
+          <do_all exact="$mk3LegacySectorKeys.count" counter="$mk3LegacySi">
+            <set_value name="$mk3LegacySector" exact="$mk3LegacySectorKeys.{$mk3LegacySi}"/>
+            <do_if value="$mk3LegacySector? and typeof global.$GT_TradeCache.{$mk3LegacySector} == datatype.list">
+              <remove_value name="global.$GT_TradeCache.{$mk3LegacySector}"/>
+              <set_value name="$initCount" exact="$initCount + 1"/>
+            </do_if>
+          </do_all>
+        </do_if>
+        <do_if value="global.$GT_TradeCacheMaxDistance? and typeof global.$GT_TradeCacheMaxDistance == datatype.table and @global.$GT_TradeCacheMaxDistance.keys.count gt 0">
+          <set_value name="$mk3LegacyMdSectorKeys" exact="global.$GT_TradeCacheMaxDistance.keys.list"/>
+          <do_all exact="$mk3LegacyMdSectorKeys.count" counter="$mk3LegacyMdSi">
+            <set_value name="$mk3LegacyMdSector" exact="$mk3LegacyMdSectorKeys.{$mk3LegacyMdSi}"/>
+            <do_if value="$mk3LegacyMdSector? and typeof global.$GT_TradeCacheMaxDistance.{$mk3LegacyMdSector} != datatype.table">
+              <remove_value name="global.$GT_TradeCacheMaxDistance.{$mk3LegacyMdSector}"/>
+              <set_value name="$initCount" exact="$initCount + 1"/>
+            </do_if>
+          </do_all>
+        </do_if>
         <!-- Ensure cache version is set -->
         <do_if value="not global.$GT_TradeCacheVersion?">
           <set_value name="global.$GT_TradeCacheVersion" exact="6"/>

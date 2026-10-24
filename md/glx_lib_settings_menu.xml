@@ -3462,6 +3462,9 @@
           <set_value name="global.$GT_TradeCacheMK4ByWare" exact="table[]"/>
         </do_if>
 
+        <!-- Clear the MK3 cache_refresh offer index (lib.gt.live.search); keep the version-3 empty shape. -->
+        <set_value name="global.$GT_OfferIndex" exact="table[$Version = 3]"/>
+
         <!-- Clear cache max distance tracking (MK3) -->
         <do_if value="global.$GT_TradeCacheMaxDistance?">
           <set_value name="global.$GT_TradeCacheMaxDistance" exact="table[]"/>
@@ -3527,12 +3530,21 @@
 
         <set_value name="$homeKeys" exact="[]"/>
         <do_if value="not $isLegacyList">
-          <!-- Live pool keys (the old $GT_TradeCacheHomes registry was never updated after its first seed). -->
+          <!-- Live pool keys (the old $GT_TradeCacheHomes registry was never updated after its first seed).
+               The pool is home -> fleetKey -> list: one dump bucket per (home, fleet). -->
           <set_value name="$cacheObj" exact="@global.$GT_TradeCache"/>
-          <set_value name="$homeKeys" exact="@$cacheObj.keys.list"/>
-          <do_if value="$homeKeys == null">
-            <set_value name="$homeKeys" exact="[]"/>
+          <set_value name="$dumpHomes" exact="@$cacheObj.keys.list"/>
+          <do_if value="$dumpHomes == null">
+            <set_value name="$dumpHomes" exact="[]"/>
           </do_if>
+          <do_for_each name="$dumpHome" in="$dumpHomes">
+            <set_value name="$dumpHomeTable" exact="@$cacheObj.{$dumpHome}"/>
+            <do_if value="typeof $dumpHomeTable == datatype.table and @$dumpHomeTable.keys.count gt 0">
+              <do_for_each name="$dumpFleet" in="$dumpHomeTable.keys.list">
+                <append_to_list name="$homeKeys" exact="table[$Home = $dumpHome, $Fleet = $dumpFleet]"/>
+              </do_for_each>
+            </do_if>
+          </do_for_each>
         </do_if>
 
         <set_value name="global.$GT_CacheDumpState" exact="table[
@@ -3616,8 +3628,14 @@
               <break/>
             </do_if>
 
-            <set_value name="$home" exact="$homeKeys.{$hi}"/>
-            <set_value name="$sectorCache" exact="@global.$GT_TradeCache.{$home}"/>
+            <!-- One (home, fleet) bucket per index; see the dump start cue. -->
+            <set_value name="$dumpBucket" exact="$homeKeys.{$hi}"/>
+            <set_value name="$home" exact="@$dumpBucket.$Home"/>
+            <set_value name="$dumpFleet" exact="@$dumpBucket.$Fleet"/>
+            <set_value name="$sectorCache" exact="null"/>
+            <do_if value="$home != null and $dumpFleet != null">
+              <set_value name="$sectorCache" exact="@global.$GT_TradeCache.{$home}.{$dumpFleet}"/>
+            </do_if>
             <do_if value="$sectorCache == null or not $sectorCache.count? or $sectorCache.count le 0">
               <!-- Move to next home -->
               <set_value name="global.$GT_CacheDumpState.$HomeIndex" operation="add"/>
@@ -3631,7 +3649,7 @@
               <do_if value="not $homeName?">
                 <set_value name="$homeName" exact="'[unknown home sector]'"/>
               </do_if>
-              <debug_text text="'[GT-Cache-Dump] HOME ' + $homeName + ' entries=' + $sectorCache.count" chance="100"/>
+              <debug_text text="'[GT-Cache-Dump] HOME ' + $homeName + ' fleet=' + $dumpFleet + ' entries=' + $sectorCache.count" chance="100"/>
               <set_value name="global.$GT_CacheDumpState.$Lines" operation="add"/>
               <set_value name="global.$GT_CacheDumpState.$CurrentHomeHeaderPrinted" exact="true"/>
               <set_value name="$emitted" operation="add"/>
@@ -3888,10 +3906,20 @@
               <break/>
             </do_if>
             <set_value name="$home" exact="$homeKeys.{$hk}"/>
-            <set_value name="$sectorCache" exact="@global.$GT_TradeCache.{$home}"/>
-            <do_if value="$sectorCache == null or not $sectorCache.count?">
+            <!-- home -> fleetKey -> list: summarise all fleet buckets of the home together. -->
+            <set_value name="$homeTable" exact="@global.$GT_TradeCache.{$home}"/>
+            <do_if value="typeof $homeTable != datatype.table or not (@$homeTable.keys.count gt 0)">
               <continue/>
             </do_if>
+            <set_value name="$homeFleetCount" exact="$homeTable.keys.count"/>
+            <set_value name="$sectorCache" exact="[]"/>
+            <do_for_each name="$homeFleet" in="$homeTable.keys.list">
+              <do_if value="typeof $homeTable.{$homeFleet} == datatype.list">
+                <do_for_each name="$homeFleetEntry" in="$homeTable.{$homeFleet}">
+                  <append_to_list name="$sectorCache" exact="$homeFleetEntry"/>
+                </do_for_each>
+              </do_if>
+            </do_for_each>
             <set_value name="$homesShown" operation="add"/>
 
             <set_value name="$homeName" exact="@$home.knownname"/>
@@ -3942,7 +3970,7 @@
               </do_if>
             </do_all>
 
-            <set_value name="$msg" exact="$msg + '  HOME ' + $homeName + ': entries=' + $sectorCache.count + ' distinctWares=' + $distinctWares + ' underfilled=' + $underfilled"/>
+            <set_value name="$msg" exact="$msg + '  HOME ' + $homeName + ': fleets=' + $homeFleetCount + ' entries=' + $sectorCache.count + ' distinctWares=' + $distinctWares + ' underfilled=' + $underfilled"/>
             <do_if value="$underfilled gt 0">
               <set_value name="$msg" exact="$msg + ' sample=' + $underList"/>
             </do_if>

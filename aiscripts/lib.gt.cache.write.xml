@@ -21,7 +21,7 @@
     <param name="sellPriceMax" default="1.0" comment="Unused at write; per-ship band filter runs at cache read."/>
     <param name="buyPriceMin" default="-1.0" comment="Unused at write; per-ship band filter runs at cache read."/>
     <param name="signalCacheUpdated" default="true" comment="When false, caller signals GT_MK4_Cache_Updated after its own post-write work (MK3 post-refresh)."/>
-    <param name="fleetKey" default="''" comment="MK4 fleet bucket key (e.g. $MK4F_...). Required when cachePool=mk4."/>
+    <param name="fleetKey" default="''" comment="Fleet bucket key: $MK3F_... (cachePool=mk3) or $MK4F_... (cachePool=mk4). Required: empty writes nothing."/>
     <param name="debugchance" default="0"/>
   </params>
   <patch sinceversion="3">
@@ -37,11 +37,13 @@
   <attention min="unknown">
     <actions>
       <set_value name="this.$gt_cachePoolIsMk4" exact="$cachePool == 'mk4'"/>
-      <do_if value="this.$gt_cachePoolIsMk4">
-        <do_if value="not $fleetKey? or $fleetKey == '' or $fleetKey == null">
-          <return value="table[$Written = 0, $Cleaned = 0, $CacheSize = 0]"/>
-        </do_if>
-        <set_value name="this.$gt_mk4FleetKey" exact="$fleetKey"/>
+      <!-- Both pools are nested home -> fleetKey -> list (MK3: '$MK3F_' + fleet root idcode,
+           MK4: $Mk4FleetKey). Without a key there is no bucket: write nothing and never touch the
+           flat legacy shape. Reads use the $fleetKey param directly (locals survive waits); the
+           former pilot copy this.$gt_mk4FleetKey is retired. -->
+      <remove_value name="this.$gt_mk4FleetKey"/>
+      <do_if value="not $fleetKey? or $fleetKey == '' or $fleetKey == null">
+        <return value="table[$Written = 0, $Cleaned = 0, $CacheSize = 0]"/>
       </do_if>
 
       <!-- Read performance settings from global settings -->
@@ -76,16 +78,23 @@
         <do_if value="not global.$GT_TradeCacheMK4.{$homeSector}? or typeof global.$GT_TradeCacheMK4.{$homeSector} != datatype.table">
           <set_value name="global.$GT_TradeCacheMK4.{$homeSector}" exact="table[]"/>
         </do_if>
-        <do_if value="not global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}?">
-          <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}" exact="[]"/>
+        <do_if value="not global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}?">
+          <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}" exact="[]"/>
         </do_if>
       </do_if>
       <do_else>
         <do_if value="not global.$GT_TradeCache?">
           <set_value name="global.$GT_TradeCache" exact="table[]"/>
         </do_if>
-        <do_if value="not global.$GT_TradeCache.{$homeSector}?">
-          <set_value name="global.$GT_TradeCache.{$homeSector}" exact="[]"/>
+        <!-- Pre-fleet-key save shape (flat list per home): discard, never migrate. -->
+        <do_if value="global.$GT_TradeCache.{$homeSector}? and typeof global.$GT_TradeCache.{$homeSector} == datatype.list">
+          <remove_value name="global.$GT_TradeCache.{$homeSector}"/>
+        </do_if>
+        <do_if value="not global.$GT_TradeCache.{$homeSector}? or typeof global.$GT_TradeCache.{$homeSector} != datatype.table">
+          <set_value name="global.$GT_TradeCache.{$homeSector}" exact="table[]"/>
+        </do_if>
+        <do_if value="not global.$GT_TradeCache.{$homeSector}.{$fleetKey}?">
+          <set_value name="global.$GT_TradeCache.{$homeSector}.{$fleetKey}" exact="[]"/>
         </do_if>
       </do_else>
 
@@ -101,36 +110,36 @@
       <set_value name="$expiredCount" exact="0"/>
       <set_value name="$cleanupSize" exact="0"/>
       <do_if value="this.$gt_cachePoolIsMk4">
-        <set_value name="$cleanupSize" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count else 0"/>
+        <set_value name="$cleanupSize" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count else 0"/>
       </do_if>
       <do_else>
-        <set_value name="$cleanupSize" exact="if @global.$GT_TradeCache.{$homeSector}.count != null then @global.$GT_TradeCache.{$homeSector}.count else 0"/>
+        <set_value name="$cleanupSize" exact="if @global.$GT_TradeCache.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCache.{$homeSector}.{$fleetKey}.count else 0"/>
       </do_else>
       <do_all exact="$cleanupSize" counter="$ci" reverse="true">
         <set_value name="$liveCleanupCount" exact="0"/>
         <do_if value="this.$gt_cachePoolIsMk4">
-          <set_value name="$liveCleanupCount" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count else 0"/>
+          <set_value name="$liveCleanupCount" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count else 0"/>
         </do_if>
         <do_else>
-          <set_value name="$liveCleanupCount" exact="if @global.$GT_TradeCache.{$homeSector}.count != null then @global.$GT_TradeCache.{$homeSector}.count else 0"/>
+          <set_value name="$liveCleanupCount" exact="if @global.$GT_TradeCache.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCache.{$homeSector}.{$fleetKey}.count else 0"/>
         </do_else>
         <do_if value="$ci gt $liveCleanupCount">
           <continue/>
         </do_if>
         <set_value name="$oldEntry" exact="null"/>
         <do_if value="this.$gt_cachePoolIsMk4">
-          <set_value name="$oldEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$ci}"/>
+          <set_value name="$oldEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$ci}"/>
         </do_if>
         <do_else>
-          <set_value name="$oldEntry" exact="@global.$GT_TradeCache.{$homeSector}.{$ci}"/>
+          <set_value name="$oldEntry" exact="@global.$GT_TradeCache.{$homeSector}.{$fleetKey}.{$ci}"/>
         </do_else>
         <do_if value="$oldEntry == null">
           <do_if value="$ci le $liveCleanupCount">
             <do_if value="this.$gt_cachePoolIsMk4">
-              <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$ci}"/>
+              <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$ci}"/>
             </do_if>
             <do_else>
-              <remove_value name="global.$GT_TradeCache.{$homeSector}.{$ci}"/>
+              <remove_value name="global.$GT_TradeCache.{$homeSector}.{$fleetKey}.{$ci}"/>
             </do_else>
             <set_value name="$expiredCount" operation="add"/>
           </do_if>
@@ -203,17 +212,17 @@
         <do_if value="$isStale">
           <set_value name="$liveBeforeRemove" exact="0"/>
           <do_if value="this.$gt_cachePoolIsMk4">
-            <set_value name="$liveBeforeRemove" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count else 0"/>
+            <set_value name="$liveBeforeRemove" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count else 0"/>
           </do_if>
           <do_else>
-            <set_value name="$liveBeforeRemove" exact="if @global.$GT_TradeCache.{$homeSector}.count != null then @global.$GT_TradeCache.{$homeSector}.count else 0"/>
+            <set_value name="$liveBeforeRemove" exact="if @global.$GT_TradeCache.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCache.{$homeSector}.{$fleetKey}.count else 0"/>
           </do_else>
           <do_if value="$ci le $liveBeforeRemove">
             <do_if value="this.$gt_cachePoolIsMk4">
-              <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$ci}"/>
+              <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$ci}"/>
             </do_if>
             <do_else>
-              <remove_value name="global.$GT_TradeCache.{$homeSector}.{$ci}"/>
+              <remove_value name="global.$GT_TradeCache.{$homeSector}.{$fleetKey}.{$ci}"/>
             </do_else>
             <set_value name="$expiredCount" operation="add"/>
           </do_if>
@@ -238,10 +247,10 @@
       <do_if value="$expiredCount gt 0 and @global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
         <set_value name="$remainingAfterCleanup" exact="0"/>
         <do_if value="this.$gt_cachePoolIsMk4">
-          <set_value name="$remainingAfterCleanup" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count else 0"/>
+          <set_value name="$remainingAfterCleanup" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count else 0"/>
         </do_if>
         <do_else>
-          <set_value name="$remainingAfterCleanup" exact="if @global.$GT_TradeCache.{$homeSector}.count != null then @global.$GT_TradeCache.{$homeSector}.count else 0"/>
+          <set_value name="$remainingAfterCleanup" exact="if @global.$GT_TradeCache.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCache.{$homeSector}.{$fleetKey}.count else 0"/>
         </do_else>
         <debug_text text="'[GT-CacheWrite] ' + this.ship.idcode + ': (' + $poolLabel + ') Write-time cleanup removed ' + $expiredCount + ' expired/stale entries from ' + $homeSector.knownname + ' (remaining: ' + $remainingAfterCleanup + ')'" chance="100"/>
       </do_if>
@@ -258,12 +267,19 @@
         <set_value name="this.$gt_cacheMaxEntries" exact="(this.$gt_cacheMaxEntries)i"/>
       </do_if>
 
-      <!-- MK3 pool the insert/dedupe/trim below work on: the live pool (tables are references), or a
-           staging table during a full refresh, swapped in once at the end. -->
-      <do_if value="not this.$gt_cachePoolIsMk4 and not global.$GT_TradeCache?">
-        <set_value name="global.$GT_TradeCache" exact="table[]"/>
+      <!-- MK3 home table the insert/dedupe/trim below work on through $mk3Pool.{$fleetKey}: the live
+           home table global.$GT_TradeCache.{home} (tables are references; re-bound per row below), or a
+           staging table during a full refresh, whose fleet list is swapped in once at the end. -->
+      <set_value name="$mk3Pool" exact="null"/>
+      <do_if value="not this.$gt_cachePoolIsMk4">
+        <do_if value="not global.$GT_TradeCache?">
+          <set_value name="global.$GT_TradeCache" exact="table[]"/>
+        </do_if>
+        <do_if value="typeof @global.$GT_TradeCache.{$homeSector} != datatype.table">
+          <set_value name="global.$GT_TradeCache.{$homeSector}" exact="table[]"/>
+        </do_if>
+        <set_value name="$mk3Pool" exact="global.$GT_TradeCache.{$homeSector}"/>
       </do_if>
-      <set_value name="$mk3Pool" exact="@global.$GT_TradeCache"/>
       <set_value name="$coverageRefresh" exact="false"/>
       <!-- Bulk MK3 refresh: writing >= cap rows means replace the pool. Prevents insert-to-2k then
            O(n^2) age-trim hitch (log: silent ~1s between trim and CacheSearch BEGIN). -->
@@ -297,7 +313,7 @@
         <!-- Stage the refill: readers keep the previous pool until the one swap after the trim,
              instead of an empty or partial pool while rows are inserted with a yield each. -->
         <set_value name="$mk3Pool" exact="table[]"/>
-        <set_value name="$mk3Pool.{$homeSector}" exact="[]"/>
+        <set_value name="$mk3Pool.{$fleetKey}" exact="[]"/>
       </do_if>
 
       <!-- Phase 2: Sorted insertion by $Score descending -->
@@ -331,11 +347,11 @@
         <set_value name="$newTrade" exact="$tradeList.{$ti}"/>
         <!-- MK3 at-cap skip: score-sorted pool - if this row cannot beat the tail, skip enrichment. -->
         <do_if value="not this.$gt_cachePoolIsMk4">
-          <set_value name="$preInsertSize" exact="if @$mk3Pool.{$homeSector}.count != null then @$mk3Pool.{$homeSector}.count else 0"/>
+          <set_value name="$preInsertSize" exact="if @$mk3Pool.{$fleetKey}.count != null then @$mk3Pool.{$fleetKey}.count else 0"/>
           <do_if value="$preInsertSize ge this.$gt_cacheMaxEntries">
             <!-- Count accepted unique rows, so rejected/duplicate candidates leave room for later ones. -->
             <do_if value="@$coverageRefresh"><break/></do_if>
-            <set_value name="$tailScore" exact="if @$mk3Pool.{$homeSector}.{$preInsertSize}.$Score != null then @$mk3Pool.{$homeSector}.{$preInsertSize}.$Score else 0"/>
+            <set_value name="$tailScore" exact="if @$mk3Pool.{$fleetKey}.{$preInsertSize}.$Score != null then @$mk3Pool.{$fleetKey}.{$preInsertSize}.$Score else 0"/>
             <set_value name="$incomingScore" exact="if $newTrade.$Score? then @$newTrade.$Score else 0"/>
             <do_if value="$incomingScore le $tailScore">
               <continue/>
@@ -602,6 +618,11 @@
           </do_if>
         </do_if>
 
+        <!-- Resume guard: a save taken inside this loop by a build without per-fleet MK3 keys resumes
+             here past the entry guard with $fleetKey == ''. Never create or fill an unreadable bucket. -->
+        <do_if value="not $fleetKey? or $fleetKey == '' or $fleetKey == null">
+          <return value="table[$Written = 0, $Cleaned = 0, $CacheSize = 0]"/>
+        </do_if>
         <do_if value="this.$gt_cachePoolIsMk4">
           <do_if value="not global.$GT_TradeCacheMK4?">
             <set_value name="global.$GT_TradeCacheMK4" exact="table[]"/>
@@ -612,16 +633,24 @@
           <do_if value="not global.$GT_TradeCacheMK4.{$homeSector}? or typeof global.$GT_TradeCacheMK4.{$homeSector} != datatype.table">
             <set_value name="global.$GT_TradeCacheMK4.{$homeSector}" exact="table[]"/>
           </do_if>
-          <do_if value="not global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}?">
-            <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}" exact="[]"/>
+          <do_if value="not global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}?">
+            <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}" exact="[]"/>
           </do_if>
         </do_if>
         <do_else>
           <do_if value="not global.$GT_TradeCache?">
             <set_value name="global.$GT_TradeCache" exact="table[]"/>
           </do_if>
-          <do_if value="not $mk3Pool.{$homeSector}?">
-            <set_value name="$mk3Pool.{$homeSector}" exact="[]"/>
+          <!-- Live write: re-bind to the live home table after the yield above (the TTL sweep or a
+               purge may have dropped an emptied home), so rows never land in a detached table. -->
+          <do_if value="not $coverageRefresh">
+            <do_if value="typeof @global.$GT_TradeCache.{$homeSector} != datatype.table">
+              <set_value name="global.$GT_TradeCache.{$homeSector}" exact="table[]"/>
+            </do_if>
+            <set_value name="$mk3Pool" exact="global.$GT_TradeCache.{$homeSector}"/>
+          </do_if>
+          <do_if value="not $mk3Pool.{$fleetKey}?">
+            <set_value name="$mk3Pool.{$fleetKey}" exact="[]"/>
           </do_if>
         </do_else>
 
@@ -630,12 +659,12 @@
         <set_value name="$dedupeRemoved" exact="0"/>
         <set_value name="$writeUpserted" exact="false"/>
         <do_if value="not this.$gt_cachePoolIsMk4">
-          <set_value name="$dedupeCacheSize" exact="if @$mk3Pool.{$homeSector}.count != null then @$mk3Pool.{$homeSector}.count else 0"/>
+          <set_value name="$dedupeCacheSize" exact="if @$mk3Pool.{$fleetKey}.count != null then @$mk3Pool.{$fleetKey}.count else 0"/>
           <do_if value="$dedupeCacheSize gt 0 and $newTrade.$RouteKey? and $newTrade.$RouteKey != '?' and $newTrade.$RouteKey != '?|?|?'">
             <do_all exact="$dedupeCacheSize" counter="$dui" reverse="true">
               <set_value name="$dupEntry" exact="null"/>
-              <do_if value="$dui le @$mk3Pool.{$homeSector}.count">
-                <set_value name="$dupEntry" exact="@$mk3Pool.{$homeSector}.{$dui}"/>
+              <do_if value="$dui le @$mk3Pool.{$fleetKey}.count">
+                <set_value name="$dupEntry" exact="@$mk3Pool.{$fleetKey}.{$dui}"/>
               </do_if>
               <do_if value="$dupEntry != null">
                 <set_value name="$dupKey" exact="if $dupEntry.$RouteKey? then $dupEntry.$RouteKey else null"/>
@@ -666,7 +695,7 @@
                       <append_to_list name="$newTrade.$FailedShipIdcodes" exact="$dupEntry.$FailedShipIdcodes.{$dfi}"/>
                     </do_all>
                   </do_if>
-                  <remove_value name="$mk3Pool.{$homeSector}.{$dui}"/>
+                  <remove_value name="$mk3Pool.{$fleetKey}.{$dui}"/>
                   <set_value name="$dedupeRemoved" operation="add"/>
                 </do_if>
               </do_if>
@@ -697,10 +726,10 @@
             <set_value name="$writeBuyKey" exact="'' + @$newTrade.$BuyStation.idcode"/>
           </do_if>
           <set_value name="$writePairKey" exact="$writeDestKey + '|' + $writeWareKey + '|' + $writeBuyKey"/>
-          <set_value name="$cacheSize" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count else 0"/>
+          <set_value name="$cacheSize" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count else 0"/>
           <do_if value="$writePairKey != '||' and $cacheSize gt 0">
             <do_all exact="$cacheSize" counter="$ui">
-              <set_value name="$upEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$ui}"/>
+              <set_value name="$upEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$ui}"/>
               <do_if value="$upEntry == null">
                 <continue/>
               </do_if>
@@ -727,7 +756,7 @@
               <do_if value="($upDestKey + '|' + $upWareKey + '|' + $upBuyKey) == $writePairKey">
                 <set_value name="$upScore" exact="if $upEntry.$Score? then @$upEntry.$Score else 0"/>
                 <do_if value="$newScore ge $upScore">
-                  <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$ui}" exact="$newTrade"/>
+                  <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$ui}" exact="$newTrade"/>
                   <set_value name="$writtenCount" operation="add"/>
                 </do_if>
                 <set_value name="$writeUpserted" exact="true"/>
@@ -743,19 +772,19 @@
           <set_value name="$insertFound" exact="false"/>
           <set_value name="$cacheSize" exact="0"/>
           <do_if value="this.$gt_cachePoolIsMk4">
-            <set_value name="$cacheSize" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count else 0"/>
+            <set_value name="$cacheSize" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count else 0"/>
           </do_if>
           <do_else>
-            <set_value name="$cacheSize" exact="if @$mk3Pool.{$homeSector}.count != null then @$mk3Pool.{$homeSector}.count else 0"/>
+            <set_value name="$cacheSize" exact="if @$mk3Pool.{$fleetKey}.count != null then @$mk3Pool.{$fleetKey}.count else 0"/>
           </do_else>
           <do_if value="$cacheSize gt 0">
             <do_all exact="$cacheSize" counter="$si">
               <set_value name="$existingScore" exact="0"/>
               <do_if value="this.$gt_cachePoolIsMk4">
-                <set_value name="$existingScore" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$si}.$Score != null then @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$si}.$Score else 0"/>
+                <set_value name="$existingScore" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$si}.$Score != null then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$si}.$Score else 0"/>
               </do_if>
               <do_else>
-                <set_value name="$existingScore" exact="if @$mk3Pool.{$homeSector}.{$si}.$Score != null then @$mk3Pool.{$homeSector}.{$si}.$Score else 0"/>
+                <set_value name="$existingScore" exact="if @$mk3Pool.{$fleetKey}.{$si}.$Score != null then @$mk3Pool.{$fleetKey}.{$si}.$Score else 0"/>
               </do_else>
               <do_if value="$newScore gt $existingScore">
                 <set_value name="$insertIdx" exact="$si"/>
@@ -767,26 +796,26 @@
 
           <do_if value="$insertFound">
             <do_if value="this.$gt_cachePoolIsMk4">
-              <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$insertIdx}" exact="$newTrade" operation="insert"/>
+              <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$insertIdx}" exact="$newTrade" operation="insert"/>
             </do_if>
             <do_else>
-              <set_value name="$mk3Pool.{$homeSector}.{$insertIdx}" exact="$newTrade" operation="insert"/>
+              <set_value name="$mk3Pool.{$fleetKey}.{$insertIdx}" exact="$newTrade" operation="insert"/>
             </do_else>
           </do_if>
           <do_else>
             <do_if value="this.$gt_cachePoolIsMk4">
-              <append_to_list name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}" exact="$newTrade"/>
+              <append_to_list name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}" exact="$newTrade"/>
             </do_if>
             <do_else>
-              <append_to_list name="$mk3Pool.{$homeSector}" exact="$newTrade"/>
+              <append_to_list name="$mk3Pool.{$fleetKey}" exact="$newTrade"/>
             </do_else>
           </do_else>
 
           <!-- MK3: stay at cap during insert (score-sorted). Avoids growing to thousands then trimming. -->
           <do_if value="not this.$gt_cachePoolIsMk4">
-            <set_value name="$postInsertSize" exact="if @$mk3Pool.{$homeSector}.count != null then @$mk3Pool.{$homeSector}.count else 0"/>
+            <set_value name="$postInsertSize" exact="if @$mk3Pool.{$fleetKey}.count != null then @$mk3Pool.{$fleetKey}.count else 0"/>
             <do_if value="$postInsertSize gt this.$gt_cacheMaxEntries">
-              <remove_value name="$mk3Pool.{$homeSector}.{$postInsertSize}"/>
+              <remove_value name="$mk3Pool.{$fleetKey}.{$postInsertSize}"/>
             </do_if>
           </do_if>
         </do_if>
@@ -796,10 +825,10 @@
 
       <set_value name="$finalCacheSize" exact="0"/>
       <do_if value="this.$gt_cachePoolIsMk4">
-        <set_value name="$finalCacheSize" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.count else 0"/>
+        <set_value name="$finalCacheSize" exact="if @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count != null then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.count else 0"/>
       </do_if>
       <do_else>
-        <set_value name="$finalCacheSize" exact="if @$mk3Pool.{$homeSector}.count != null then @$mk3Pool.{$homeSector}.count else 0"/>
+        <set_value name="$finalCacheSize" exact="if @$mk3Pool.{$fleetKey}.count != null then @$mk3Pool.{$fleetKey}.count else 0"/>
       </do_else>
       <!-- MK3 safety-net trim: insert path already keeps size <= cap. Yielding age-trim only if still over. -->
       <do_if value="not this.$gt_cachePoolIsMk4 and $finalCacheSize gt this.$gt_cacheMaxEntries">
@@ -809,7 +838,7 @@
           <set_value name="$oldestIdx" exact="1"/>
           <set_value name="$oldestTs" exact="null"/>
           <do_all exact="$finalCacheSize" counter="$trimIdx">
-            <set_value name="$trimEntry" exact="@$mk3Pool.{$homeSector}.{$trimIdx}"/>
+            <set_value name="$trimEntry" exact="@$mk3Pool.{$fleetKey}.{$trimIdx}"/>
             <set_value name="$trimTs" exact="null"/>
             <do_if value="$trimEntry != null">
               <set_value name="$trimTs" exact="@$trimEntry.$CachedAt"/>
@@ -825,7 +854,7 @@
               <set_value name="$oldestIdx" exact="$trimIdx"/>
             </do_if>
           </do_all>
-          <remove_value name="$mk3Pool.{$homeSector}.{$oldestIdx}"/>
+          <remove_value name="$mk3Pool.{$fleetKey}.{$oldestIdx}"/>
           <set_value name="$finalCacheSize" operation="subtract"/>
           <set_value name="$trimEvicted" operation="add"/>
           <do_if value="(($trimEvicted)i % 5) == 0">
@@ -833,8 +862,19 @@
           </do_if>
         </do_while>
       </do_if>
+      <!-- Resume guard (see the row loop): no swap-in, MaxDistance or wake without a fleet key. -->
+      <do_if value="not $fleetKey? or $fleetKey == '' or $fleetKey == null">
+        <return value="table[$Written = 0, $Cleaned = 0, $CacheSize = 0]"/>
+      </do_if>
       <do_if value="$coverageRefresh">
-        <set_value name="global.$GT_TradeCache.{$homeSector}" exact="$mk3Pool.{$homeSector}"/>
+        <!-- Swap only this fleet's list in; other fleets' buckets at this home are untouched. -->
+        <do_if value="not global.$GT_TradeCache?">
+          <set_value name="global.$GT_TradeCache" exact="table[]"/>
+        </do_if>
+        <do_if value="typeof @global.$GT_TradeCache.{$homeSector} != datatype.table">
+          <set_value name="global.$GT_TradeCache.{$homeSector}" exact="table[]"/>
+        </do_if>
+        <set_value name="global.$GT_TradeCache.{$homeSector}.{$fleetKey}" exact="$mk3Pool.{$fleetKey}"/>
       </do_if>
       <!-- Cap MK4 home pool (CacheQueryMaxEntries, same setting as MK3). Share slots across delivery
            classes present via waterfill: soft equal share, unused quota goes to classes that still
@@ -847,7 +887,7 @@
           <set_value name="$shareCountSt" exact="0"/>
           <set_value name="$shareCountAx" exact="0"/>
           <do_all exact="$finalCacheSize" counter="$shareCntIdx">
-            <set_value name="$shareCntEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$shareCntIdx}"/>
+            <set_value name="$shareCntEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$shareCntIdx}"/>
             <do_if value="$shareCntEntry == null">
               <continue/>
             </do_if>
@@ -962,7 +1002,7 @@
             <set_value name="$oldestTs" exact="null"/>
             <set_value name="$oldestFound" exact="false"/>
             <do_all exact="$finalCacheSize" counter="$trimIdx">
-              <set_value name="$trimEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$trimIdx}"/>
+              <set_value name="$trimEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$trimIdx}"/>
               <do_if value="$trimEntry == null">
                 <continue/>
               </do_if>
@@ -996,7 +1036,7 @@
             <do_if value="not $oldestFound">
               <break/>
             </do_if>
-            <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$oldestIdx}"/>
+            <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$oldestIdx}"/>
             <set_value name="$finalCacheSize" operation="subtract"/>
             <do_if value="$shareVictimClass == 'Buildstorage'">
               <set_value name="$shareCountBs" operation="subtract"/>
@@ -1035,7 +1075,7 @@
           <set_value name="$oldestIdx" exact="1"/>
           <set_value name="$oldestTs" exact="null"/>
           <do_all exact="$finalCacheSize" counter="$trimIdx">
-            <set_value name="$trimEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$trimIdx}"/>
+            <set_value name="$trimEntry" exact="@global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$trimIdx}"/>
             <set_value name="$trimTs" exact="0"/>
             <do_if value="$trimEntry != null">
               <set_value name="$trimTs" exact="@$trimEntry.$CachedAt"/>
@@ -1051,7 +1091,7 @@
               <set_value name="$oldestIdx" exact="$trimIdx"/>
             </do_if>
           </do_all>
-          <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{this.$gt_mk4FleetKey}.{$oldestIdx}"/>
+          <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}.{$oldestIdx}"/>
           <set_value name="$finalCacheSize" operation="subtract"/>
           <do_if value="($finalCacheSize % this.$cleanupBatchSize) == 0">
             <set_value name="this.$cw_finalCacheSize" exact="$finalCacheSize"/>
@@ -1068,6 +1108,9 @@
 
       <!-- Phase 3: Update per-pool max-distance metadata -->
       <set_value name="$metadataUpdated" exact="false"/>
+      <do_if value="not $fleetKey? or $fleetKey == '' or $fleetKey == null">
+        <return value="table[$Written = 0, $Cleaned = 0, $CacheSize = 0]"/>
+      </do_if>
       <do_if value="$maxSearchDistance gt 0">
         <do_if value="this.$gt_cachePoolIsMk4">
           <do_if value="not global.$GT_TradeCacheMK4MaxDistance?">
@@ -1080,8 +1123,8 @@
           <do_if value="not global.$GT_TradeCacheMK4MaxDistance.{$homeSector}? or typeof global.$GT_TradeCacheMK4MaxDistance.{$homeSector} != datatype.table">
             <set_value name="global.$GT_TradeCacheMK4MaxDistance.{$homeSector}" exact="table[]"/>
           </do_if>
-          <do_if value="not global.$GT_TradeCacheMK4MaxDistance.{$homeSector}.{this.$gt_mk4FleetKey}? or $maxSearchDistance gt global.$GT_TradeCacheMK4MaxDistance.{$homeSector}.{this.$gt_mk4FleetKey}">
-            <set_value name="global.$GT_TradeCacheMK4MaxDistance.{$homeSector}.{this.$gt_mk4FleetKey}" exact="$maxSearchDistance"/>
+          <do_if value="not global.$GT_TradeCacheMK4MaxDistance.{$homeSector}.{$fleetKey}? or $maxSearchDistance gt global.$GT_TradeCacheMK4MaxDistance.{$homeSector}.{$fleetKey}">
+            <set_value name="global.$GT_TradeCacheMK4MaxDistance.{$homeSector}.{$fleetKey}" exact="$maxSearchDistance"/>
             <set_value name="$metadataUpdated" exact="true"/>
           </do_if>
         </do_if>
@@ -1089,8 +1132,15 @@
           <do_if value="not global.$GT_TradeCacheMaxDistance?">
             <set_value name="global.$GT_TradeCacheMaxDistance" exact="table[]"/>
           </do_if>
-          <do_if value="not global.$GT_TradeCacheMaxDistance.{$homeSector}? or $maxSearchDistance gt global.$GT_TradeCacheMaxDistance.{$homeSector}">
-            <set_value name="global.$GT_TradeCacheMaxDistance.{$homeSector}" exact="$maxSearchDistance"/>
+          <!-- Same nested shape as the pool: discard flat legacy scalars, do not migrate. -->
+          <do_if value="global.$GT_TradeCacheMaxDistance.{$homeSector}? and typeof global.$GT_TradeCacheMaxDistance.{$homeSector} != datatype.table">
+            <remove_value name="global.$GT_TradeCacheMaxDistance.{$homeSector}"/>
+          </do_if>
+          <do_if value="not global.$GT_TradeCacheMaxDistance.{$homeSector}? or typeof global.$GT_TradeCacheMaxDistance.{$homeSector} != datatype.table">
+            <set_value name="global.$GT_TradeCacheMaxDistance.{$homeSector}" exact="table[]"/>
+          </do_if>
+          <do_if value="not global.$GT_TradeCacheMaxDistance.{$homeSector}.{$fleetKey}? or $maxSearchDistance gt global.$GT_TradeCacheMaxDistance.{$homeSector}.{$fleetKey}">
+            <set_value name="global.$GT_TradeCacheMaxDistance.{$homeSector}.{$fleetKey}" exact="$maxSearchDistance"/>
             <set_value name="$metadataUpdated" exact="true"/>
           </do_if>
         </do_else>
@@ -1107,7 +1157,7 @@
       <do_if value="$cacheWakeNeeded and $doCacheUpdatedSignal">
         <signal_objects object="player.galaxy" param="'GT_MK4_Cache_Updated'" param2="table[
           $HomeSector = $homeSector,
-          $FleetKey = if this.$gt_mk4FleetKey? then this.$gt_mk4FleetKey else null,
+          $FleetKey = if this.$gt_cachePoolIsMk4 then $fleetKey else null,
           $MaxDistance = $maxSearchDistance,
           $Written = $writtenCount,
           $CacheSize = $finalCacheSize,

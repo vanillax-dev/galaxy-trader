@@ -1,12 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="GLX_Lib_Cache" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
   <cues>
-    <!-- Per-home trade cache: total count + cross-home purge (split from gt_libraries_general). AI reads global.$GT_TradeCache directly. -->
+    <!-- Per-home trade cache: total count + cross-home purge (split from gt_libraries_general). AI reads
+         global.$GT_TradeCache / global.$GT_TradeCacheMK4 directly. Both pools are nested
+         home -> fleetKey -> list: MK3 keys are '$MK3F_' + fleet root idcode (GLX_ResolveMk3FleetKey),
+         MK4 keys come from $GT_Ships.{ship}.$Mk4FleetKey. -->
 
     <!-- ========================================= -->
     <!-- CACHE UTILITIES -->
     <!-- ========================================= -->
-    
+
+    <!-- MK3 cache fleet key for a ship. Must stay identical to the AI interrupt library
+         GT_ResolveMk3FleetKey (aiscripts/lib.gt.fleet.key.xml, parity test): walk ship commanders
+         up to 8 levels; a station (non-ship) commander, a self-commander or a missing commander
+         ends the walk. Returns '' when the ship does not exist (no cache access). -->
+    <library name="GLX_ResolveMk3FleetKey" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+      </params>
+      <actions>
+        <set_value name="$gtFKKey" exact="''"/>
+        <set_value name="$gtFKRoot" exact="$ship"/>
+        <do_if value="@$gtFKRoot.exists">
+          <do_all exact="8">
+            <set_value name="$gtFKNext" exact="@$gtFKRoot.commander"/>
+            <do_if value="not @$gtFKNext.exists or $gtFKNext == $gtFKRoot or not @$gtFKNext.isclass.ship">
+              <break/>
+            </do_if>
+            <set_value name="$gtFKRoot" exact="$gtFKNext"/>
+          </do_all>
+          <set_value name="$gtFKKey" exact="'$MK3F_' + $gtFKRoot.idcode"/>
+        </do_if>
+        <return value="$gtFKKey"/>
+      </actions>
+    </library>
+
     <!-- Calculate Total Cache Count (MK3 + MK4 pools combined) -->
     <library name="GLX_CalculateTotalCacheCount" purpose="run_actions">
       <params>
@@ -29,45 +57,30 @@
       </params>
       <actions>
         <set_value name="$totalCount" exact="0"/>
-        <set_value name="$isMk4Pool" exact="$cachePool == 'mk4'"/>
-        <set_value name="$cacheTable" exact="null"/>
-        <do_if value="$isMk4Pool">
-          <set_value name="$cacheTable" exact="@global.$GT_TradeCacheMK4"/>
-        </do_if>
-        <do_else>
-          <set_value name="$cacheTable" exact="@global.$GT_TradeCache"/>
-        </do_else>
-        <do_if value="$cacheTable?">
+        <set_value name="$cacheTable" exact="if $cachePool == 'mk4' then @global.$GT_TradeCacheMK4 else @global.$GT_TradeCache"/>
+        <do_if value="typeof $cacheTable == datatype.table">
           <!-- Live pool keys. The $GT_TradeCacheHomes registry was seeded once and never updated
                when homes were added or removed, so counts froze at the first seed. -->
           <set_value name="$homes" exact="@$cacheTable.keys.list"/>
           <do_if value="$homes == null">
             <set_value name="$homes" exact="[]"/>
           </do_if>
-
           <do_all exact="$homes.count" counter="$sectorIdx">
-            <set_value name="$home" exact="$homes.{$sectorIdx}"/>
-            <set_value name="$sectorCache" exact="null"/>
-            <do_if value="$isMk4Pool">
-              <!-- MK4 is nested home -> fleetKey -> list (CONTEXT-009); sum every fleet bucket.
-                   A flat legacy list here is a pre-fleet-key save row - discard, don't count. -->
-              <set_value name="$sectorCache" exact="@global.$GT_TradeCacheMK4.{$home}"/>
-              <do_if value="$sectorCache != null and typeof $sectorCache == datatype.table">
-                <set_value name="$fleetKeys" exact="@$sectorCache.keys"/>
-                <do_all exact="$fleetKeys.count" counter="$fleetIdx">
-                  <set_value name="$fleetBucket" exact="$sectorCache.{$fleetKeys.{$fleetIdx}}"/>
-                  <do_if value="$fleetBucket?">
-                    <set_value name="$totalCount" exact="$totalCount + $fleetBucket.count"/>
-                  </do_if>
-                </do_all>
+            <!-- Sum every fleet bucket. A flat legacy list here is a pre-fleet-key save row -
+                 not counted (init discards it on the next load). -->
+            <set_value name="$sectorCache" exact="@$cacheTable.{$homes.{$sectorIdx}}"/>
+            <do_if value="typeof $sectorCache == datatype.table">
+              <set_value name="$fleetKeys" exact="@$sectorCache.keys.list"/>
+              <do_if value="$fleetKeys == null">
+                <set_value name="$fleetKeys" exact="[]"/>
               </do_if>
+              <do_all exact="$fleetKeys.count" counter="$fleetIdx">
+                <set_value name="$fleetBucket" exact="@$sectorCache.{$fleetKeys.{$fleetIdx}}"/>
+                <do_if value="typeof $fleetBucket == datatype.list">
+                  <set_value name="$totalCount" exact="$totalCount + $fleetBucket.count"/>
+                </do_if>
+              </do_all>
             </do_if>
-            <do_else>
-              <set_value name="$sectorCache" exact="@global.$GT_TradeCache.{$home}"/>
-              <do_if value="$sectorCache != null">
-                <set_value name="$totalCount" exact="$totalCount + $sectorCache.count"/>
-              </do_if>
-            </do_else>
           </do_all>
         </do_if>
         <return value="$totalCount"/>
@@ -77,8 +90,9 @@
     <!-- Event-driven TTL cleanup for one cache pool. Removes expired rows only: rows with a dead
          offer are left to the read/write purges in lib.gt.cache.search / lib.gt.cache.write, which
          deliberately keep re-resolvable rows (permanent keys, live MK4 BuyStation, sell-only rows
-         without a BuyOffer). The *ByWare indexes have no reader, so their bucket is dropped rather
-         than rebuilt. -->
+         without a BuyOffer). Empty fleet buckets are dropped, then empty homes, so buckets stranded
+         by a commander or fleet-root change age out here. The *ByWare indexes have no reader, so
+         their bucket is dropped rather than rebuilt. -->
     <library name="GLX_CachePool_EventCleanup" purpose="run_actions">
       <params>
         <param name="cachePool" default="'mk3'"/>
@@ -87,13 +101,12 @@
       <actions>
         <set_value name="$cleanedEntries" exact="0"/>
         <set_value name="$isMk4Pool" exact="$cachePool == 'mk4'"/>
+        <!-- Tables are references: writes through $poolRoot land in the global pool. -->
+        <set_value name="$poolRoot" exact="if $isMk4Pool then @global.$GT_TradeCacheMK4 else @global.$GT_TradeCache"/>
         <set_value name="$cacheKeys" exact="[]"/>
-        <do_if value="$isMk4Pool and global.$GT_TradeCacheMK4?">
-          <set_value name="$cacheKeys" exact="@global.$GT_TradeCacheMK4.keys.list"/>
+        <do_if value="typeof $poolRoot == datatype.table">
+          <set_value name="$cacheKeys" exact="@$poolRoot.keys.list"/>
         </do_if>
-        <do_elseif value="not $isMk4Pool and global.$GT_TradeCache?">
-          <set_value name="$cacheKeys" exact="@global.$GT_TradeCache.keys.list"/>
-        </do_elseif>
         <set_value name="$cacheKeysCount" exact="@$cacheKeys.count"/>
         <do_if value="$cacheKeysCount == null">
           <set_value name="$cacheKeysCount" exact="0"/>
@@ -103,33 +116,33 @@
           <do_if value="$homeSector == null">
             <continue/>
           </do_if>
-          <!-- Collect the lists to sweep: MK4 is nested home -> fleetKey -> list (CONTEXT-009);
-               a flat legacy MK4 list predates fleet keys and is discarded, not migrated. -->
-          <set_value name="$bucketKeys" exact="[]"/>
           <do_if value="$isMk4Pool">
             <do_if value="global.$GT_TradeCacheMK4ByWare? and global.$GT_TradeCacheMK4ByWare.{$homeSector}?">
               <remove_value name="global.$GT_TradeCacheMK4ByWare.{$homeSector}"/>
             </do_if>
-            <set_value name="$sectorBucket" exact="@global.$GT_TradeCacheMK4.{$homeSector}"/>
-            <do_if value="$sectorBucket != null and typeof $sectorBucket == datatype.list">
-              <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}"/>
-              <continue/>
-            </do_if>
-            <do_if value="$sectorBucket != null and typeof $sectorBucket == datatype.table">
-              <set_value name="$bucketKeys" exact="@$sectorBucket.keys.list"/>
-            </do_if>
           </do_if>
-          <do_else>
-            <do_if value="global.$GT_TradeCacheByWare? and global.$GT_TradeCacheByWare.{$homeSector}?">
-              <remove_value name="global.$GT_TradeCacheByWare.{$homeSector}"/>
-            </do_if>
-            <!-- MK3 is a flat list per home: one pass, no fleet key. -->
-            <set_value name="$bucketKeys" exact="[null]"/>
-          </do_else>
+          <do_elseif value="global.$GT_TradeCacheByWare? and global.$GT_TradeCacheByWare.{$homeSector}?">
+            <remove_value name="global.$GT_TradeCacheByWare.{$homeSector}"/>
+          </do_elseif>
+          <!-- A flat legacy list predates fleet keys and is discarded, not migrated. -->
+          <set_value name="$sectorBucket" exact="@$poolRoot.{$homeSector}"/>
+          <do_if value="typeof $sectorBucket != datatype.table">
+            <remove_value name="$poolRoot.{$homeSector}"/>
+            <continue/>
+          </do_if>
+          <set_value name="$bucketKeys" exact="@$sectorBucket.keys.list"/>
+          <do_if value="$bucketKeys == null">
+            <set_value name="$bucketKeys" exact="[]"/>
+          </do_if>
           <do_all exact="$bucketKeys.count" counter="$fleetIdx">
             <set_value name="$fleetKey" exact="$bucketKeys.{$fleetIdx}"/>
-            <set_value name="$sectorCache" exact="if $isMk4Pool then @global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey} else @global.$GT_TradeCache.{$homeSector}"/>
-            <do_if value="$sectorCache == null or @$sectorCache.count == 0">
+            <set_value name="$sectorCache" exact="@$sectorBucket.{$fleetKey}"/>
+            <do_if value="typeof $sectorCache != datatype.list">
+              <remove_value name="$poolRoot.{$homeSector}.{$fleetKey}"/>
+              <continue/>
+            </do_if>
+            <do_if value="$sectorCache.count == 0">
+              <remove_value name="$poolRoot.{$homeSector}.{$fleetKey}"/>
               <continue/>
             </do_if>
             <set_value name="$cleanSectorCache" exact="[]"/>
@@ -149,29 +162,115 @@
             <do_if value="$cleanSectorCache.count == $sectorCache.count">
               <continue/>
             </do_if>
-            <do_if value="$isMk4Pool">
-              <do_if value="$cleanSectorCache.count == 0">
-                <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}"/>
-              </do_if>
-              <do_else>
-                <set_value name="global.$GT_TradeCacheMK4.{$homeSector}.{$fleetKey}" exact="$cleanSectorCache"/>
-              </do_else>
+            <do_if value="$cleanSectorCache.count == 0">
+              <remove_value name="$poolRoot.{$homeSector}.{$fleetKey}"/>
             </do_if>
-            <do_elseif value="$cleanSectorCache.count == 0">
-              <remove_value name="global.$GT_TradeCache.{$homeSector}"/>
-            </do_elseif>
             <do_else>
-              <set_value name="global.$GT_TradeCache.{$homeSector}" exact="$cleanSectorCache"/>
+              <set_value name="$poolRoot.{$homeSector}.{$fleetKey}" exact="$cleanSectorCache"/>
             </do_else>
           </do_all>
-          <do_if value="$isMk4Pool and global.$GT_TradeCacheMK4.{$homeSector}? and @global.$GT_TradeCacheMK4.{$homeSector}.keys.count == 0">
-            <remove_value name="global.$GT_TradeCacheMK4.{$homeSector}"/>
+          <do_if value="@$poolRoot.{$homeSector}.keys.count == 0">
+            <remove_value name="$poolRoot.{$homeSector}"/>
           </do_if>
         </do_all>
+        <!-- MaxDistance follows the buckets just removed (and any orphan left by older builds). -->
+        <run_actions ref="md.GLX_Lib_Cache.GLX_CachePool_SyncMaxDistance">
+          <param name="cachePool" value="$cachePool"/>
+        </run_actions>
         <return value="$cleanedEntries"/>
       </actions>
     </library>
-    
+
+    <!-- MaxDistance metadata lives exactly as long as its fleet bucket. The writer only ever raises it
+         (lib.gt.cache.write: $maxSearchDistance gt existing), so an entry that outlived its bucket
+         would keep a stale, larger radius forever. Drops entries whose bucket is gone, then empty or
+         non-table (legacy scalar) homes. home = null: every home of the pool. -->
+    <library name="GLX_CachePool_SyncMaxDistance" purpose="run_actions">
+      <params>
+        <param name="cachePool" default="'mk3'"/>
+        <param name="home" default="null"/>
+      </params>
+      <actions>
+        <set_value name="$isMk4Pool" exact="$cachePool == 'mk4'"/>
+        <set_value name="$poolRoot" exact="if $isMk4Pool then @global.$GT_TradeCacheMK4 else @global.$GT_TradeCache"/>
+        <set_value name="$distRoot" exact="if $isMk4Pool then @global.$GT_TradeCacheMK4MaxDistance else @global.$GT_TradeCacheMaxDistance"/>
+        <set_value name="$removedDist" exact="0"/>
+        <do_if value="typeof $distRoot == datatype.table">
+          <set_value name="$distHomes" exact="[]"/>
+          <do_if value="$home != null">
+            <do_if value="$distRoot.{$home}?">
+              <append_to_list name="$distHomes" exact="$home"/>
+            </do_if>
+          </do_if>
+          <do_elseif value="@$distRoot.keys.count gt 0">
+            <set_value name="$distHomes" exact="$distRoot.keys.list"/>
+          </do_elseif>
+          <do_for_each name="$distHome" in="$distHomes">
+            <set_value name="$distTable" exact="@$distRoot.{$distHome}"/>
+            <set_value name="$distPoolHome" exact="null"/>
+            <do_if value="typeof $poolRoot == datatype.table">
+              <set_value name="$distPoolHome" exact="@$poolRoot.{$distHome}"/>
+            </do_if>
+            <do_if value="typeof $distTable == datatype.table and @$distTable.keys.count gt 0">
+              <do_for_each name="$distFleet" in="$distTable.keys.list">
+                <do_if value="typeof $distPoolHome != datatype.table or typeof @$distPoolHome.{$distFleet} != datatype.list">
+                  <remove_value name="$distRoot.{$distHome}.{$distFleet}"/>
+                  <set_value name="$removedDist" operation="add"/>
+                </do_if>
+              </do_for_each>
+            </do_if>
+            <do_if value="typeof @$distRoot.{$distHome} != datatype.table or @$distRoot.{$distHome}.keys.count == 0">
+              <remove_value name="$distRoot.{$distHome}"/>
+            </do_if>
+          </do_for_each>
+        </do_if>
+        <return value="$removedDist"/>
+      </actions>
+    </library>
+
+    <!-- Event-driven cleanup of the MK3 cache_refresh offer index (lib.gt.live.search):
+         home -> fleet slot -> profiles. Same rule and TTL ($Fleet.$CacheTTL) as the live-search
+         prune: a slot is stale when its newest profile $LastUsed is older than the TTL. Stale slots
+         are dropped, then empty homes, so indexes of homes no live search visits again do not stay
+         in the save. Only the version-3 shape is touched; the next live search resets others. -->
+    <library name="GLX_OfferIndex_EventCleanup" purpose="run_actions">
+      <params>
+        <param name="cacheMaxAge" default="300s"/>
+      </params>
+      <actions>
+        <set_value name="$removedSlots" exact="0"/>
+        <do_if value="@global.$GT_OfferIndex.$Version == 3">
+          <set_value name="$indexHomeKeys" exact="global.$GT_OfferIndex.keys.list"/>
+          <do_for_each name="$indexHomeKey" in="$indexHomeKeys">
+            <set_value name="$indexHome" exact="global.$GT_OfferIndex.{$indexHomeKey}"/>
+            <!-- Skips the $Version marker (not a table). -->
+            <do_if value="typeof $indexHome == datatype.table">
+              <do_if value="@$indexHome.keys.count gt 0">
+                <do_for_each name="$indexSlot" in="$indexHome.keys.list">
+                  <set_value name="$indexSlotUsed" exact="-1"/>
+                  <do_if value="typeof $indexHome.{$indexSlot} == datatype.list">
+                    <do_for_each name="$indexProfile" in="$indexHome.{$indexSlot}">
+                      <do_if value="@$indexProfile.$LastUsed gt $indexSlotUsed">
+                        <set_value name="$indexSlotUsed" exact="$indexProfile.$LastUsed"/>
+                      </do_if>
+                    </do_for_each>
+                  </do_if>
+                  <do_if value="(player.age - $indexSlotUsed) gt $cacheMaxAge">
+                    <remove_value name="$indexHome.{$indexSlot}"/>
+                    <set_value name="$removedSlots" operation="add"/>
+                  </do_if>
+                </do_for_each>
+              </do_if>
+              <do_if value="@$indexHome.keys.count == 0">
+                <remove_value name="global.$GT_OfferIndex.{$indexHomeKey}"/>
+              </do_if>
+            </do_if>
+          </do_for_each>
+        </do_if>
+        <return value="$removedSlots"/>
+      </actions>
+    </library>
+
 
     <!-- Accumulate fleet cache statistics for one pool. -->
     <library name="GLX_CachePool_AccumulateFleetStats" purpose="run_actions">
@@ -186,46 +285,31 @@
           $NewestEntry = 0,
           $TotalAge = 0
         ]"/>
-        <set_value name="$isMk4Pool" exact="$cachePool == 'mk4'"/>
-        <set_value name="$cacheExists" exact="false"/>
-        <do_if value="$isMk4Pool">
-          <set_value name="$cacheExists" exact="global.$GT_TradeCacheMK4?"/>
-        </do_if>
-        <do_else>
-          <set_value name="$cacheExists" exact="global.$GT_TradeCache?"/>
-        </do_else>
-        <do_if value="$cacheExists">
+        <set_value name="$poolRoot" exact="if $cachePool == 'mk4' then @global.$GT_TradeCacheMK4 else @global.$GT_TradeCache"/>
+        <do_if value="typeof $poolRoot == datatype.table">
           <!-- Membership table, not a list: only the COUNT is consumed (:352), and the list form
                deduped by scanning the whole list per entry (O(entries x uniqueWares)). A table
                gives the identical distinct-count in O(1) per entry. -->
           <set_value name="$uniqueWareSeen" exact="table[]"/>
-          <set_value name="$keys" exact="[]"/>
-          <do_if value="$isMk4Pool">
-            <set_value name="$keys" exact="@global.$GT_TradeCacheMK4.keys"/>
-          </do_if>
-          <do_else>
-            <set_value name="$keys" exact="@global.$GT_TradeCache.keys"/>
-          </do_else>
+          <set_value name="$keys" exact="@$poolRoot.keys.list"/>
           <set_value name="$keysCount" exact="@$keys.count"/>
           <do_if value="$keysCount? and $keysCount gt 0">
             <do_all exact="$keysCount" counter="$sectorIdx">
               <set_value name="$homeSector" exact="@$keys.{$sectorIdx}"/>
               <set_value name="$statsLists" exact="[]"/>
-              <do_if value="$homeSector? and $isMk4Pool">
-                <!-- MK4 nested home -> fleetKey -> list (CONTEXT-009): collect every fleet bucket
-                     under this home as a flat list-of-lists to walk below. A flat legacy list here
-                     predates fleet keys - skip it (init discards it on next load, not here). -->
-                <set_value name="$sectorBucket" exact="@global.$GT_TradeCacheMK4.{$homeSector}"/>
-                <do_if value="$sectorBucket? and typeof $sectorBucket == datatype.table">
-                  <set_value name="$fleetKeys" exact="@$sectorBucket.keys"/>
-                  <do_all exact="$fleetKeys.count" counter="$fleetIdx">
-                    <append_to_list name="$statsLists" exact="$sectorBucket.{$fleetKeys.{$fleetIdx}}"/>
-                  </do_all>
+              <!-- Nested home -> fleetKey -> list: collect every fleet bucket under this home as a
+                   flat list-of-lists to walk below. A flat legacy list here predates fleet keys -
+                   skip it (init discards it on next load, not here). -->
+              <set_value name="$sectorBucket" exact="if $homeSector != null then @$poolRoot.{$homeSector} else null"/>
+              <do_if value="typeof $sectorBucket == datatype.table">
+                <set_value name="$fleetKeys" exact="@$sectorBucket.keys.list"/>
+                <do_if value="$fleetKeys == null">
+                  <set_value name="$fleetKeys" exact="[]"/>
                 </do_if>
+                <do_all exact="$fleetKeys.count" counter="$fleetIdx">
+                  <append_to_list name="$statsLists" exact="$sectorBucket.{$fleetKeys.{$fleetIdx}}"/>
+                </do_all>
               </do_if>
-              <do_elseif value="$homeSector?">
-                <append_to_list name="$statsLists" exact="@global.$GT_TradeCache.{$homeSector}"/>
-              </do_elseif>
               <do_all exact="$statsLists.count" counter="$listIdx">
                 <set_value name="$sectorCache" exact="$statsLists.{$listIdx}"/>
                 <do_if value="$sectorCache?">
@@ -274,7 +358,7 @@
          With per-home-sector caching, the same BuyOffer/SellOffer pair can be cached under multiple home sectors.
          If we only remove from the executing ship's home sector, other home caches retain stale entries and ships revalidate "ghost" trades.
          This helper removes matching entries from:
-           - global.$GT_TradeCache.{home}
+           - global.$GT_TradeCache.{home}.{fleetKey} (every fleet bucket; MK4 pool likewise)
            - global.$GT_TradeCacheByWare.{home}.{wareKey} (best-effort for both ware object key and ware.id string key) -->
     <library name="GLX_PurgeCacheOfferPair_AllHomes" purpose="run_actions">
       <params>
@@ -409,98 +493,67 @@
           <!-- Continue with empty homes list - will result in 0 removals, which is correct -->
         </do_if>
 
+        <!-- Both pools are nested home -> fleetKey -> list: the same offer pair may be cached under
+             several fleets' buckets at this home, so purge every bucket, not just one. A flat
+             legacy list here predates fleet keys - drop it whole. Tables are references: removals
+             through $poolHome land in the global pool. -->
+        <set_value name="$poolRoot" exact="if $isMk4Pool then @global.$GT_TradeCacheMK4 else @global.$GT_TradeCache"/>
         <do_all exact="$homes.count" counter="$hi">
           <set_value name="$home" exact="$homes.{$hi}"/>
-          <set_value name="$purgeFleetKeys" exact="['']"/>
-          <do_if value="$isMk4Pool">
-            <!-- MK4 nested home -> fleetKey -> list (CONTEXT-009): the same offer pair may be
-                 cached under several fleets' buckets at this home, so purge every bucket, not
-                 just one. A flat legacy list here predates fleet keys - drop it whole. -->
-            <set_value name="$purgeFleetKeys" exact="[]"/>
-            <set_value name="$mk4HomeBucket" exact="if $home? then @global.$GT_TradeCacheMK4.{$home} else null"/>
-            <do_if value="$mk4HomeBucket != null and typeof $mk4HomeBucket == datatype.list">
-              <remove_value name="global.$GT_TradeCacheMK4.{$home}"/>
+          <set_value name="$purgeFleetKeys" exact="[]"/>
+          <set_value name="$poolHome" exact="null"/>
+          <do_if value="$home != null and typeof $poolRoot == datatype.table">
+            <set_value name="$poolHome" exact="@$poolRoot.{$home}"/>
+          </do_if>
+          <do_if value="typeof $poolHome == datatype.list">
+            <remove_value name="$poolRoot.{$home}"/>
+            <do_if value="$isMk4Pool">
               <do_if value="global.$GT_TradeCacheMK4ByWare? and global.$GT_TradeCacheMK4ByWare.{$home}?">
                 <remove_value name="global.$GT_TradeCacheMK4ByWare.{$home}"/>
               </do_if>
             </do_if>
-            <do_elseif value="$mk4HomeBucket != null and typeof $mk4HomeBucket == datatype.table">
-              <set_value name="$purgeFleetKeys" exact="@$mk4HomeBucket.keys"/>
+            <do_elseif value="global.$GT_TradeCacheByWare? and global.$GT_TradeCacheByWare.{$home}?">
+              <remove_value name="global.$GT_TradeCacheByWare.{$home}"/>
             </do_elseif>
           </do_if>
-          <do_all exact="$purgeFleetKeys.count" counter="$pfki">
-          <set_value name="$purgeFleetKey" exact="$purgeFleetKeys.{$pfki}"/>
-          <set_value name="$homeHasCache" exact="false"/>
-          <do_if value="$isMk4Pool">
-            <set_value name="$homeHasCache" exact="$home? and global.$GT_TradeCacheMK4? and global.$GT_TradeCacheMK4.{$home}? and global.$GT_TradeCacheMK4.{$home}.{$purgeFleetKey}?"/>
-          </do_if>
-          <do_else>
-            <set_value name="$homeHasCache" exact="$home? and global.$GT_TradeCache? and global.$GT_TradeCache.{$home}?"/>
-          </do_else>
-          <do_if value="$homeHasCache">
-            <set_value name="$sectorCache" exact="[]"/>
-            <do_if value="$isMk4Pool">
-              <set_value name="$sectorCache" exact="global.$GT_TradeCacheMK4.{$home}.{$purgeFleetKey}"/>
+          <do_elseif value="typeof $poolHome == datatype.table">
+            <set_value name="$purgeFleetKeys" exact="@$poolHome.keys.list"/>
+            <do_if value="$purgeFleetKeys == null">
+              <set_value name="$purgeFleetKeys" exact="[]"/>
             </do_if>
-            <do_else>
-              <set_value name="$sectorCache" exact="global.$GT_TradeCache.{$home}"/>
-            </do_else>
-            <do_all exact="$sectorCache.count" counter="$i" reverse="true">
-              <set_value name="$entry" exact="$sectorCache.{$i}"/>
-              <do_if value="$entry != null">
-                <set_value name="$buyOfferMatches" exact="false"/>
-                <set_value name="$sellOfferMatches" exact="false"/>
+          </do_elseif>
+          <do_all exact="$purgeFleetKeys.count" counter="$pfki">
+            <set_value name="$purgeFleetKey" exact="$purgeFleetKeys.{$pfki}"/>
+            <set_value name="$sectorCache" exact="@$poolHome.{$purgeFleetKey}"/>
+            <do_if value="typeof $sectorCache == datatype.list">
+              <do_all exact="$sectorCache.count" counter="$i" reverse="true">
+                <set_value name="$entry" exact="$sectorCache.{$i}"/>
+                <do_if value="$entry != null">
+                  <set_value name="$buyOfferMatches" exact="false"/>
+                  <set_value name="$sellOfferMatches" exact="false"/>
 
-                <!-- Sell-only match: buyOffer is null => only match sell offer -->
-                <do_if value="$buyOffer == null">
-                  <set_value name="$buyOfferMatches" exact="true"/>
-                  <do_if value="$entry.$SellOffer? and $entry.$SellOffer == $sellOffer">
-                    <set_value name="$sellOfferMatches" exact="true"/>
-                  </do_if>
-                </do_if>
-                <do_else>
-                  <do_if value="$entry.$BuyOffer? and $entry.$BuyOffer == $buyOffer">
+                  <!-- Sell-only match: buyOffer is null => only match sell offer -->
+                  <do_if value="$buyOffer == null">
                     <set_value name="$buyOfferMatches" exact="true"/>
-                  </do_if>
-                  <do_if value="$entry.$SellOffer? and $entry.$SellOffer == $sellOffer">
-                    <set_value name="$sellOfferMatches" exact="true"/>
-                  </do_if>
-                </do_else>
-
-                <do_if value="$buyOfferMatches and $sellOfferMatches">
-                  <!-- Remove from main cache -->
-                  <do_if value="$isMk4Pool">
-                    <remove_value name="global.$GT_TradeCacheMK4.{$home}.{$purgeFleetKey}.{$i}"/>
-                  </do_if>
-                  <do_else>
-                    <remove_value name="global.$GT_TradeCache.{$home}.{$i}"/>
-                  </do_else>
-                  <set_value name="$removedTotal" operation="add"/>
-
-                  <!-- Best-effort: remove from per-ware index -->
-                  <do_if value="$isMk4Pool">
-                    <do_if value="global.$GT_TradeCacheMK4ByWare? and global.$GT_TradeCacheMK4ByWare.{$home}? and global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}?">
-                      <set_value name="$wareObj" exact="null"/>
-                      <set_value name="$wareIdKey" exact="null"/>
-                      <do_if value="$entry.$BuyOffer?">
-                        <set_value name="$wareObj" exact="@$entry.$BuyOffer.ware"/>
-                        <do_if value="$wareObj?">
-                          <set_value name="$wareIdKey" exact="@$wareObj.id"/>
-                        </do_if>
-                      </do_if>
-                      <do_elseif value="$entry.$WareId?">
-                        <set_value name="$wareIdKey" exact="@$entry.$WareId"/>
-                      </do_elseif>
-                      <do_if value="$wareObj? and global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}.{$wareObj}?">
-                        <remove_from_list name="global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}.{$wareObj}" exact="$entry"/>
-                      </do_if>
-                      <do_if value="$wareIdKey? and global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}.{$wareIdKey}?">
-                        <remove_from_list name="global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}.{$wareIdKey}" exact="$entry"/>
-                      </do_if>
+                    <do_if value="$entry.$SellOffer? and $entry.$SellOffer == $sellOffer">
+                      <set_value name="$sellOfferMatches" exact="true"/>
                     </do_if>
                   </do_if>
                   <do_else>
-                    <do_if value="global.$GT_TradeCacheByWare? and global.$GT_TradeCacheByWare.{$home}?">
+                    <do_if value="$entry.$BuyOffer? and $entry.$BuyOffer == $buyOffer">
+                      <set_value name="$buyOfferMatches" exact="true"/>
+                    </do_if>
+                    <do_if value="$entry.$SellOffer? and $entry.$SellOffer == $sellOffer">
+                      <set_value name="$sellOfferMatches" exact="true"/>
+                    </do_if>
+                  </do_else>
+
+                  <do_if value="$buyOfferMatches and $sellOfferMatches">
+                    <!-- Remove from main cache -->
+                    <remove_value name="$poolHome.{$purgeFleetKey}.{$i}"/>
+                    <set_value name="$removedTotal" operation="add"/>
+
+                    <!-- Best-effort: remove from per-ware index (MK4 is fleet-nested, MK3 is per home) -->
                     <set_value name="$wareObj" exact="null"/>
                     <set_value name="$wareIdKey" exact="null"/>
                     <do_if value="$entry.$BuyOffer?">
@@ -512,46 +565,57 @@
                     <do_elseif value="$entry.$WareId?">
                       <set_value name="$wareIdKey" exact="@$entry.$WareId"/>
                     </do_elseif>
-
-                    <!-- Remove by ware object key -->
-                    <do_if value="$wareObj? and global.$GT_TradeCacheByWare.{$home}.{$wareObj}?">
-                      <remove_from_list name="global.$GT_TradeCacheByWare.{$home}.{$wareObj}" exact="$entry"/>
+                    <do_if value="$isMk4Pool">
+                      <do_if value="global.$GT_TradeCacheMK4ByWare? and global.$GT_TradeCacheMK4ByWare.{$home}? and global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}?">
+                        <do_if value="$wareObj? and global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}.{$wareObj}?">
+                          <remove_from_list name="global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}.{$wareObj}" exact="$entry"/>
+                        </do_if>
+                        <do_if value="$wareIdKey? and global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}.{$wareIdKey}?">
+                          <remove_from_list name="global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}.{$wareIdKey}" exact="$entry"/>
+                        </do_if>
+                      </do_if>
                     </do_if>
-                    <!-- Remove by ware id key (legacy / mixed saves) -->
-                    <do_if value="$wareIdKey? and global.$GT_TradeCacheByWare.{$home}.{$wareIdKey}?">
-                      <remove_from_list name="global.$GT_TradeCacheByWare.{$home}.{$wareIdKey}" exact="$entry"/>
-                    </do_if>
+                    <do_elseif value="global.$GT_TradeCacheByWare? and global.$GT_TradeCacheByWare.{$home}?">
+                      <!-- Remove by ware object key -->
+                      <do_if value="$wareObj? and global.$GT_TradeCacheByWare.{$home}.{$wareObj}?">
+                        <remove_from_list name="global.$GT_TradeCacheByWare.{$home}.{$wareObj}" exact="$entry"/>
+                      </do_if>
+                      <!-- Remove by ware id key (legacy / mixed saves) -->
+                      <do_if value="$wareIdKey? and global.$GT_TradeCacheByWare.{$home}.{$wareIdKey}?">
+                        <remove_from_list name="global.$GT_TradeCacheByWare.{$home}.{$wareIdKey}" exact="$entry"/>
+                      </do_if>
+                    </do_elseif>
                   </do_if>
-                  </do_else>
                 </do_if>
-              </do_if>
-            </do_all>
+              </do_all>
 
-            <!-- Clean up empty fleet/home cache lists -->
-            <do_if value="$isMk4Pool">
-              <do_if value="global.$GT_TradeCacheMK4.{$home}.{$purgeFleetKey}? and global.$GT_TradeCacheMK4.{$home}.{$purgeFleetKey}.count == 0">
-                <remove_value name="global.$GT_TradeCacheMK4.{$home}.{$purgeFleetKey}"/>
-                <do_if value="global.$GT_TradeCacheMK4ByWare? and global.$GT_TradeCacheMK4ByWare.{$home}? and global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}?">
+              <!-- Clean up an emptied fleet bucket -->
+              <do_if value="@$poolHome.{$purgeFleetKey}.count == 0">
+                <remove_value name="$poolHome.{$purgeFleetKey}"/>
+                <do_if value="$isMk4Pool and global.$GT_TradeCacheMK4ByWare? and global.$GT_TradeCacheMK4ByWare.{$home}? and global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}?">
                   <remove_value name="global.$GT_TradeCacheMK4ByWare.{$home}.{$purgeFleetKey}"/>
                 </do_if>
               </do_if>
-              <do_if value="global.$GT_TradeCacheMK4.{$home}? and global.$GT_TradeCacheMK4.{$home}.keys.count == 0">
-                <remove_value name="global.$GT_TradeCacheMK4.{$home}"/>
-                <do_if value="global.$GT_TradeCacheMK4ByWare? and global.$GT_TradeCacheMK4ByWare.{$home}?">
-                  <remove_value name="global.$GT_TradeCacheMK4ByWare.{$home}"/>
-                </do_if>
+            </do_if>
+          </do_all>
+          <!-- Clean up an emptied home -->
+          <do_if value="typeof $poolHome == datatype.table and @$poolHome.keys.count == 0">
+            <remove_value name="$poolRoot.{$home}"/>
+            <do_if value="$isMk4Pool">
+              <do_if value="global.$GT_TradeCacheMK4ByWare? and global.$GT_TradeCacheMK4ByWare.{$home}?">
+                <remove_value name="global.$GT_TradeCacheMK4ByWare.{$home}"/>
               </do_if>
             </do_if>
-            <do_else>
-              <do_if value="global.$GT_TradeCache.{$home}? and global.$GT_TradeCache.{$home}.count == 0">
-                <remove_value name="global.$GT_TradeCache.{$home}"/>
-                <do_if value="global.$GT_TradeCacheByWare? and global.$GT_TradeCacheByWare.{$home}?">
-                  <remove_value name="global.$GT_TradeCacheByWare.{$home}"/>
-                </do_if>
-              </do_if>
-            </do_else>
+            <do_elseif value="global.$GT_TradeCacheByWare? and global.$GT_TradeCacheByWare.{$home}?">
+              <remove_value name="global.$GT_TradeCacheByWare.{$home}"/>
+            </do_elseif>
           </do_if>
-          </do_all>
+          <do_if value="$home != null">
+            <run_actions ref="md.GLX_Lib_Cache.GLX_CachePool_SyncMaxDistance">
+              <param name="cachePool" value="$cachePool"/>
+              <param name="home" value="$home"/>
+            </run_actions>
+          </do_if>
         </do_all>
 
         <!-- PHASE 1: Remove from index after invalidation -->

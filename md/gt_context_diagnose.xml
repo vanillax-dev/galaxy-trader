@@ -4274,6 +4274,12 @@
              itself searches/writes; a flat legacy sector value is a pre-migration save and is
              reported as empty (init discards it on the next load, not here). -->
         <set_value name="$diagMk4FleetKey" exact="if global.$GT_Ships? and global.$GT_Ships.{$ship}? and global.$GT_Ships.{$ship}.$Mk4FleetKey? then global.$GT_Ships.{$ship}.$Mk4FleetKey else ''"/>
+        <set_value name="$diagMk3FleetKey" exact="''"/>
+        <do_if value="$orderId == 'GalaxyTraderMK3'">
+          <run_actions ref="md.GLX_Lib_Cache.GLX_ResolveMk3FleetKey" result="$diagMk3FleetKey">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+        </do_if>
         <do_if value="$orderId == 'GalaxyTraderMK4Supply'">
           <do_if value="$homeSector? and $homeSector.exists and $diagMk4FleetKey != '' and global.$GT_TradeCacheMK4? and global.$GT_TradeCacheMK4.{$homeSector}? and typeof global.$GT_TradeCacheMK4.{$homeSector} == datatype.table and global.$GT_TradeCacheMK4.{$homeSector}.{$diagMk4FleetKey}?">
             <set_value name="$cacheExists" exact="true"/>
@@ -4284,9 +4290,10 @@
           </do_if>
         </do_if>
         <do_elseif value="$orderId == 'GalaxyTraderMK3'">
-          <do_if value="$homeSector? and $homeSector.exists and global.$GT_TradeCache? and global.$GT_TradeCache.{$homeSector}?">
+          <!-- MK3 pool is nested home -> fleetKey -> list; same root walk as the order. -->
+          <do_if value="$homeSector? and $homeSector.exists and $diagMk3FleetKey != '' and typeof @global.$GT_TradeCache.{$homeSector}.{$diagMk3FleetKey} == datatype.list">
             <set_value name="$cacheExists" exact="true"/>
-            <set_value name="$cacheList" exact="global.$GT_TradeCache.{$homeSector}"/>
+            <set_value name="$cacheList" exact="global.$GT_TradeCache.{$homeSector}.{$diagMk3FleetKey}"/>
             <do_if value="$cacheList.count?">
               <set_value name="$cacheEntryCount" exact="$cacheList.count"/>
             </do_if>
@@ -4297,6 +4304,9 @@
           <do_if value="$orderId == 'GalaxyTraderMK4Supply'">
             <set_value name="$diagCacheExistsDetail" exact="$diagCacheExistsDetail + ', fleetKey=' + (if $diagMk4FleetKey != '' then $diagMk4FleetKey else 'NONE (not registered in GT_Ships yet)')"/>
           </do_if>
+          <do_elseif value="$orderId == 'GalaxyTraderMK3'">
+            <set_value name="$diagCacheExistsDetail" exact="$diagCacheExistsDetail + ', fleetKey=' + (if $diagMk3FleetKey != '' then $diagMk3FleetKey else 'NONE') + ' (bucket of the fleet root; other fleets at this home keep their own)'"/>
+          </do_elseif>
           <append_to_list name="$sec7.$Rows" exact="table[$Check = 'Cache Exists', $Status = if $cacheExists then 'PASS' else 'FAIL', $Detail = $diagCacheExistsDetail]"/>
           <!-- MK4 fleet key vs the cache fleet root's (same root walk as the MK4 fleet key guard):
                a subordinate on a different key reads and writes a bucket of its own. -->
@@ -4341,10 +4351,10 @@
           </do_if>
         </do_if>
         <do_else>
-          <do_if value="$homeSector? and global.$GT_TradeCacheMaxDistance? and global.$GT_TradeCacheMaxDistance.{$homeSector}?">
-            <set_value name="$cacheMaxDist" exact="global.$GT_TradeCacheMaxDistance.{$homeSector}"/>
+          <do_if value="$homeSector? and $diagMk3FleetKey != '' and typeof @global.$GT_TradeCacheMaxDistance.{$homeSector} == datatype.table and global.$GT_TradeCacheMaxDistance.{$homeSector}.{$diagMk3FleetKey}?">
+            <set_value name="$cacheMaxDist" exact="global.$GT_TradeCacheMaxDistance.{$homeSector}.{$diagMk3FleetKey}"/>
             <set_value name="$cacheDistResult" exact="if $cacheMaxDist ge $maxDistance then 'PASS' else 'WARN'"/>
-            <set_value name="$cacheDistDetail" exact="'MK3 cache max distance metadata: ' + $cacheMaxDist + ' jumps; ship needs ' + $maxDistance + ' jumps'"/>
+            <set_value name="$cacheDistDetail" exact="'MK3 cache max distance metadata: ' + $cacheMaxDist + ' jumps; ship needs ' + $maxDistance + ' jumps (fleetKey=' + $diagMk3FleetKey + ')'"/>
           </do_if>
         </do_else>
         <append_to_list name="$sec7.$Rows" exact="table[$Check = 'Cache Max Distance', $Status = $cacheDistResult, $Detail = $cacheDistDetail]"/>
@@ -4447,7 +4457,7 @@
             <set_value name="$diagCacheTTL" exact="@global.$GT_GlobalSettings.$Fleet.$CacheTTL"/>
           </do_if>
 
-          <!-- Cache Validation section: per-entry PASS/FAIL with first failing gate (mirrors lib.gt.cache.search gate order). -->
+          <!-- Cache Validation: per-ship cache search, including early faction rejection. -->
           <set_value name="$sec7v" exact="table[]"/>
           <set_value name="$sec7v.$Name" exact="'Cache Validation'"/>
           <set_value name="$sec7v.$Rows" exact="[]"/>
@@ -4688,6 +4698,34 @@
               <set_value name="$cacheEntryTs" exact="if $wareEntry.$CachedAt? then @$wareEntry.$CachedAt else (if $wareEntry.$Timestamp? then @$wareEntry.$Timestamp else null)"/>
               <set_value name="$tempPreBuyAmt" exact="0"/>
               <set_value name="$tempPreSellAmt" exact="0"/>
+
+              <!-- Per-ship faction rejection precedes cache eligibility and result limits.
+                   Sell-only rows have no buy leg: like the runtime gate, check the buyer only. -->
+              <do_if value="$cvReason == '' and $mk3BlacklistActive">
+                <set_value name="$cvBuyFaction" exact="null"/>
+                <do_if value="not @$wareEntry.$IsSellOnly">
+                  <set_value name="$cvBuyFaction" exact="@$tempBuyStation.owner"/>
+                </do_if>
+                <set_value name="$cvSellFaction" exact="@$tempSellStation.owner"/>
+                <do_if value="@$cvBuyFaction.owner != null">
+                  <set_value name="$cvBuyFaction" exact="$cvBuyFaction.owner"/>
+                </do_if>
+                <do_if value="@$cvSellFaction.owner != null">
+                  <set_value name="$cvSellFaction" exact="$cvSellFaction.owner"/>
+                </do_if>
+                <do_if value="$cvBuyFaction != null">
+                  <do_if value="$diagnosticFactionFilter.$Factions.{$cvBuyFaction}?">
+                    <set_value name="$cvReason" exact="'mk3_faction_blacklist_buy'"/>
+                    <set_value name="$cvDetail" exact="$cvBuyFaction.name"/>
+                  </do_if>
+                </do_if>
+                <do_if value="$cvReason == '' and $cvSellFaction != null">
+                  <do_if value="$diagnosticFactionFilter.$Factions.{$cvSellFaction}?">
+                    <set_value name="$cvReason" exact="'mk3_faction_blacklist_sell'"/>
+                    <set_value name="$cvDetail" exact="$cvSellFaction.name"/>
+                  </do_if>
+                </do_if>
+              </do_if>
 
               <!-- Gate walk (first fail wins; order mirrors lib.gt.cache.search). -->
               <do_if value="$cvReason == ''">
@@ -5482,7 +5520,8 @@
               <set_value name="$cvFailHistDetail" exact="$cvFailHistDetail + $cvhKey + '=' + $cvhCnt"/>
             </do_all>
           </do_if>
-          <append_to_list name="$sec7v.$Rows" exact="table[$Check = 'Summary', $Status = if $cvPassCount gt 0 then 'PASS' else 'FAIL', $Detail = '' + $cvPassCount + ' / ' + $cacheEntryCount + ' PASS (re-simulation of the per-ship gates; see Last Cache Search Result for the runtime verdict)']"/>
+          <append_to_list name="$sec7v.$Rows" exact="table[$Check = 'Summary', $Status = if $cvPassCount gt 0 then 'PASS' else 'FAIL', $Detail = '' + $cvPassCount + ' / ' + $cacheEntryCount + ' PASS (simulated cache-search gates including faction filter; final trade validation can still reject)']"/>
+          <append_to_list name="$sec7v.$Rows" exact="table[$Check = 'Faction Filter Stage', $Status = 'INFO', $Detail = 'The pool is per fleet and its refresh skips blocked factions, but rows written before a filter change can still contain them. Per-ship cache selection rejects them before scoring or result limits, using the effective commander filter. The final execution check remains active.']"/>
           <do_if value="$ignorePlayerPricing and $orderId == 'GalaxyTraderMK3'">
             <append_to_list name="$sec7v.$Rows" exact="table[$Check = 'IPP Cache Policy', $Status = 'INFO', $Detail = 'Player-supplier entries: gross NPC income, skip margin ROI + negative-margin dropoff, supplier price band bypassed, require NPC delivery']"/>
             <append_to_list name="$sec7v.$Rows" exact="table[$Check = 'IPP Cache Entries', $Status = if $cvIppEntryCount gt 0 then 'INFO' else 'WARN', $Detail = '' + $cvIppPassCount + ' / ' + $cvIppEntryCount + ' player-supplier entries PASS (tagged [IPP] in per-entry rows)']"/>
@@ -5505,7 +5544,7 @@
           <append_to_list name="$sec7.$Rows" exact="table[$Check = 'Cargo-Incompatible Entries', $Status = if $cargoIncompatCount gt 0 then 'WARN' else 'PASS', $Detail = '' + $cargoIncompatCount + ' entries for other hold types']"/>
           <append_to_list name="$sec7.$Rows" exact="table[$Check = 'Missing Sell Station (stale cache)', $Status = if $cacheRejectNoSellStation gt 0 then 'WARN' else 'PASS', $Detail = '' + $cacheRejectNoSellStation + ' / ' + $cacheEntryCount + ' entries have no resolvable $SellStation / $SellOffer.buyer (this tool retries by DeliveryStationId/Name, so a PASS here does not prove the runtime agrees)']"/>
           <append_to_list name="$sec7.$Rows" exact="table[$Check = 'Missing Buy Station (stale cache)', $Status = if $cacheRejectNoBuyStation gt 0 then 'WARN' else 'PASS', $Detail = '' + $cacheRejectNoBuyStation + ' / ' + $cacheEntryCount + ' entries have no resolvable $BuyStation / $BuyOffer.seller']"/>
-          <append_to_list name="$sec7.$Rows" exact="table[$Check = 'Cache Runtime Readable (simulated)', $Status = if $cacheRuntimeReadableCount gt 0 then 'PASS' else (if $cacheEntryCount gt 0 then 'WARN' else 'INFO'), $Detail = '' + $cacheRuntimeReadableCount + ' / ' + $cacheEntryCount + ' pass this tools re-simulation of the cache-search gates (see Cache Validation tab; TTL=' + (($diagCacheTTL / 1s)i) + 's). Last Cache Search Result below is the authoritative runtime verdict.']"/>
+          <append_to_list name="$sec7.$Rows" exact="table[$Check = 'Cache Runtime Readable (simulated)', $Status = if $cacheRuntimeReadableCount gt 0 then 'PASS' else (if $cacheEntryCount gt 0 then 'WARN' else 'INFO'), $Detail = '' + $cacheRuntimeReadableCount + ' / ' + $cacheEntryCount + ' pass the simulated cache-search gates INCLUDING the faction filter (TTL=' + (($diagCacheTTL / 1s)i) + 's). Last Cache Search Result below is authoritative for the runtime search.']"/>
           <!-- Authoritative runtime verdict, published by lib.gt.cache.search (cachePool=mk4). The simulated walk
                above can disagree with it; when it does, trust this and report the mismatch loudly. -->
           <set_value name="$diagCacheSnap" exact="null"/>

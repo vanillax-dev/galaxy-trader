@@ -3,11 +3,11 @@
   <interrupts>
     <library>
       <!-- Synchronous: preserves the caller's trade snapshot and does not yield.
-           Input: this.ship. Output: $gtFFMap. Scratch locals all use $gtFF*. -->
-      <actions name="GT_ResolveFactionFilter">
+           Input: $gtFFShip. Output: $gtFFMap. Scratch locals all use $gtFF*. -->
+      <actions name="GT_ResolveFactionFilterForShip">
         <set_value name="$gtFFOwner" exact="null"/>
         <set_value name="$gtFFOrder" exact="null"/>
-        <set_value name="$gtFFCursor" exact="this.ship"/>
+        <set_value name="$gtFFCursor" exact="$gtFFShip"/>
         <set_value name="$gtFFVisited" exact="[]"/>
         <do_all exact="32">
           <do_if value="$gtFFCursor == null or not $gtFFCursor.exists or $gtFFVisited.indexof.{$gtFFCursor}">
@@ -57,6 +57,39 @@
         </do_if>
         <!-- MK4 has no faction filter: a leftover $ShipSelections row from a ship
              that used to run MK3 must not filter its MK4 trades. -->
+      </actions>
+      <!-- Order-side safety checks always re-read the live confirmed policy. -->
+      <actions name="GT_ResolveFactionFilter">
+        <set_value name="$gtFFShip" exact="this.ship"/>
+        <include_interrupt_actions ref="GT_ResolveFactionFilterForShip"/>
+      </actions>
+      <!-- Search-local snapshot, never global/pilot state. Callers remove the map on
+           fresh entry. Lazy initialization also covers saves resumed inside a scan.
+           Input: $gtSearchOwners (factions or owning components) and the search ship:
+           $gtSearchFactionShip when the caller sets it (lib.gt.live.search: $gtlsShip, which
+           survives its resume rebuild), else $ship (lib.gt.cache.search).
+           Output: $gtSearchFactionBlocked. Does not mutate offers or shared caches. -->
+      <actions name="GT_CheckSearchFactions">
+        <do_if value="not $gtSearchFactionMap?">
+          <set_value name="$gtFFShip" exact="if @$gtSearchFactionShip != null then $gtSearchFactionShip else $ship"/>
+          <include_interrupt_actions ref="GT_ResolveFactionFilterForShip"/>
+          <set_value name="$gtSearchFactionMap" exact="$gtFFMap"/>
+        </do_if>
+        <set_value name="$gtSearchFactionBlocked" exact="false"/>
+        <do_if value="@$gtSearchFactionMap.keys.count gt 0">
+          <do_for_each name="$gtSearchOwner" in="$gtSearchOwners">
+            <set_value name="$gtSearchFaction" exact="$gtSearchOwner"/>
+            <do_if value="@$gtSearchOwner.owner != null">
+              <set_value name="$gtSearchFaction" exact="$gtSearchOwner.owner"/>
+            </do_if>
+            <do_if value="$gtSearchFaction != null">
+              <do_if value="$gtSearchFactionMap.{$gtSearchFaction}?">
+                <set_value name="$gtSearchFactionBlocked" exact="true"/>
+                <break/>
+              </do_if>
+            </do_if>
+          </do_for_each>
+        </do_if>
       </actions>
     </library>
   </interrupts>

@@ -41,6 +41,7 @@
     <param name="enableVolumeThresholds" default="true" comment="When false (MK4), force totalvolume floors to 1 / no meaningful max. MK3 default true keeps fleet-min / cargotarget floors."/>
     <param name="searchPurpose" default="'direct_live'" comment="cache_refresh = fleet-min totalvolume for shared cache; direct_live = this ship min/max"/>
     <param name="cargoTargetPercent" default="0" comment="Override cargotarget percent (0 = resolve from ship/order)"/>
+    <param name="fleetKey" default="''" comment="MK3 cache fleet key ($MK3F_...): cache_refresh offer index is per fleet under the home. Empty = one shared index per home."/>
     <param name="debugchance" default="0"/>
   </params>
   <patch sinceversion="5">
@@ -54,6 +55,10 @@
   </patch>
   <attention min="unknown">
     <actions>
+      <!-- Per-call faction policy, resolved lazily for $gtSearchFactionShip ($gtlsShip; also set in
+           gtls_ensure_state so a resumed search resolves for the same ship). Blocked offers are
+           rejected before any validation work, including the offer-index snapshot. -->
+      <remove_value name="$gtSearchFactionMap"/>
       <create_list name="$sellOffers"/>
       <create_list name="$buyOffers"/>
       <!-- Per-ware offer tracking: ensures EVERY tradeable ware gets representation.
@@ -73,6 +78,7 @@
       </do_if>
       <!-- Copy params to locals; sector-loop waits restore from global.$GT_LiveSearchScratch (lib.gt.tradematch pattern). -->
       <set_value name="$gtlsShip" exact="$ship"/>
+      <set_value name="$gtSearchFactionShip" exact="$gtlsShip"/>
       <set_value name="$gtlsSearchMode" exact="$searchMode"/>
       <set_value name="$gtlsBuySpaces" exact="if $buySpaces? then $buySpaces else []"/>
       <set_value name="$gtlsSellSpaces" exact="if $sellSpaces? then $sellSpaces else []"/>
@@ -87,6 +93,7 @@
       <set_value name="$gtlsMaxOffersPerWare" exact="$maxOffersPerWare"/>
       <set_value name="$gtlsBuildStorageReservePerWare" exact="[1, [4, $maxOffersPerWare].min].max"/>
       <set_value name="$gtlsMaxOffersPerSearch" exact="$maxOffersPerSearch"/>
+      <set_value name="$gtlsFleetKey" exact="if $fleetKey? then $fleetKey else ''"/>
       <set_value name="$gtlsSellPriceMax" exact="$sellPriceMax"/>
       <set_value name="$gtlsBuyPriceMin" exact="$buyPriceMin"/>
       <set_value name="$gtlsIncludePlayerBuyOffers" exact="$includePlayerBuyOffers"/>
@@ -209,8 +216,8 @@
         <set_value name="this.$gtlsTvMaxLiquid" exact="999999999"/>
       </do_if>
       <set_value name="$gtlsUseAllWares" exact="(not $gtlsWareBasket? or $gtlsWareBasket.count == 0)"/>
-      <!-- Phase 5: home-scoped offer index (MK3 cache_refresh, all-wares only).
-           Atomic per-sector upsert after find; reuse fresh buckets to skip find_*_offer.
+      <!-- Phase 5: fleet-scoped offer index (MK3 cache_refresh, all-wares only), home -> fleet slot ->
+           profiles. Atomic per-sector upsert after find; reuse fresh buckets to skip find_*_offer.
            Ship-specific clamp / trade_found remain the eligibility authority. -->
       <set_value name="this.$gtlsOfferIndexEnabled" exact="false"/>
       <set_value name="$gtlsOfferIndexBucket" exact="null"/>
@@ -222,17 +229,52 @@
       </do_if>
       <do_if value="this.$gtlsSearchPurpose == 'cache_refresh' and $gtlsSearchMode == 'buy_and_sell' and $gtlsUseAllWares and $gtlsHomeSector? and @$gtlsHomeSector.exists and not $gtlsRetainCheapestSellPerWare and not $gtlsUseScoreAwareBuyCap and not $gtlsRequirePlayerBuyOfferOwner and (not this.$gtlsDemandLedSupplierScan? or not this.$gtlsDemandLedSupplierScan)">
         <set_value name="this.$gtlsOfferIndexEnabled" exact="true"/>
-        <set_value name="this.$gtlsOfferIndexProfile" exact="'cr|' + $gtlsMaxDistance + '|' + $gtlsSellPriceMax + '|' + $gtlsBuyPriceMin + '|' + $gtlsOwnerFilter + '|' + (if $gtlsIgnoreTradeRules then 1 else 0) + '|' + (if $gtlsIncludePlayerSellOffers then 1 else 0) + '|' + (if $gtlsIncludeNpcSellOffers then 1 else 0) + '|' + (if $gtlsIncludePlayerBuyOffers then 1 else 0) + '|' + (if $gtlsBypassPlayerSellerPricing then 1 else 0) + '|' + (if $gtlsExcludePlayerBuyers then 1 else 0) + '|' + (if $gtlsAllowIllegal then 1 else 0) + '|' + (if $gtlsIgnoreMK1Supply then 1 else 0) + '|' + $gtlsMaxOffersPerWare"/>
-        <!-- Keep a bounded set of profiles per stable home key. A worker keeps its bucket
-             reference across yields, so another profile cannot replace its snapshots mid-scan. -->
-        <do_if value="@global.$GT_OfferIndex.$Version != 2">
-          <set_value name="global.$GT_OfferIndex" exact="table[$Version = 2]"/>
+        <!-- Snapshots hold only offers this ship's effective faction filter allows, so the filter is
+             part of the profile: an edited filter, or another filter sharing the slot, gets its own
+             snapshots instead of reusing offers selected under a different filter. -->
+        <set_value name="$gtSearchOwners" exact="[]"/>
+        <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+        <set_value name="$gtlsIndexFactionSig" exact="''"/>
+        <do_if value="@$gtSearchFactionMap.keys.count gt 0">
+          <do_for_each name="$gtlsIndexFaction" in="$gtSearchFactionMap.keys.list">
+            <set_value name="$gtlsIndexFactionSig" exact="$gtlsIndexFactionSig + ',' + $gtlsIndexFaction.id"/>
+          </do_for_each>
+        </do_if>
+        <set_value name="this.$gtlsOfferIndexProfile" exact="'cr|' + $gtlsMaxDistance + '|' + $gtlsSellPriceMax + '|' + $gtlsBuyPriceMin + '|' + $gtlsOwnerFilter + '|' + (if $gtlsIgnoreTradeRules then 1 else 0) + '|' + (if $gtlsIncludePlayerSellOffers then 1 else 0) + '|' + (if $gtlsIncludeNpcSellOffers then 1 else 0) + '|' + (if $gtlsIncludePlayerBuyOffers then 1 else 0) + '|' + (if $gtlsBypassPlayerSellerPricing then 1 else 0) + '|' + (if $gtlsExcludePlayerBuyers then 1 else 0) + '|' + (if $gtlsAllowIllegal then 1 else 0) + '|' + (if $gtlsIgnoreMK1Supply then 1 else 0) + '|' + $gtlsMaxOffersPerWare + '|ff' + $gtlsIndexFactionSig"/>
+        <!-- Keep a bounded set of profiles per fleet slot under a stable home key. The slot is the
+             caller's fleet key; callers without one share '$shared' (one index per home). A worker
+             keeps its bucket reference across yields, so another profile cannot replace its
+             snapshots mid-scan. Version 2 (home -> profile list) is discarded: a rebuildable cache. -->
+        <do_if value="@global.$GT_OfferIndex.$Version != 3">
+          <set_value name="global.$GT_OfferIndex" exact="table[$Version = 3]"/>
         </do_if>
         <set_value name="$gtlsIndexHomeKey" exact="'$' + $gtlsHomeSector.macro.id"/>
-        <do_if value="not global.$GT_OfferIndex.{$gtlsIndexHomeKey}?">
-          <set_value name="global.$GT_OfferIndex.{$gtlsIndexHomeKey}" exact="[]"/>
+        <set_value name="$gtlsIndexSlotKey" exact="if $gtlsFleetKey != '' then $gtlsFleetKey else '$shared'"/>
+        <do_if value="typeof @global.$GT_OfferIndex.{$gtlsIndexHomeKey} != datatype.table">
+          <set_value name="global.$GT_OfferIndex.{$gtlsIndexHomeKey}" exact="table[]"/>
         </do_if>
-        <set_value name="$gtlsIndexProfiles" exact="global.$GT_OfferIndex.{$gtlsIndexHomeKey}"/>
+        <set_value name="$gtlsIndexHome" exact="global.$GT_OfferIndex.{$gtlsIndexHomeKey}"/>
+        <!-- Drop other slots at this home that nobody used within the TTL (dissolved fleet, changed
+             commander): their snapshots are past reuse and would otherwise stay in the save. -->
+        <do_if value="@$gtlsIndexHome.keys.count gt 0">
+          <do_for_each name="$gtlsIndexSlot" in="$gtlsIndexHome.keys.list">
+            <set_value name="$gtlsIndexSlotUsed" exact="-1"/>
+            <do_if value="typeof $gtlsIndexHome.{$gtlsIndexSlot} == datatype.list">
+              <do_for_each name="$gtlsIndexSlotProfile" in="$gtlsIndexHome.{$gtlsIndexSlot}">
+                <do_if value="@$gtlsIndexSlotProfile.$LastUsed gt $gtlsIndexSlotUsed">
+                  <set_value name="$gtlsIndexSlotUsed" exact="$gtlsIndexSlotProfile.$LastUsed"/>
+                </do_if>
+              </do_for_each>
+            </do_if>
+            <do_if value="$gtlsIndexSlot != $gtlsIndexSlotKey and (player.age - $gtlsIndexSlotUsed) gt this.$gtlsOfferIndexTTL">
+              <remove_value name="$gtlsIndexHome.{$gtlsIndexSlot}"/>
+            </do_if>
+          </do_for_each>
+        </do_if>
+        <do_if value="typeof @$gtlsIndexHome.{$gtlsIndexSlotKey} != datatype.list">
+          <set_value name="$gtlsIndexHome.{$gtlsIndexSlotKey}" exact="[]"/>
+        </do_if>
+        <set_value name="$gtlsIndexProfiles" exact="$gtlsIndexHome.{$gtlsIndexSlotKey}"/>
         <do_all exact="$gtlsIndexProfiles.count" counter="$profileIdx">
           <do_if value="$gtlsIndexProfiles.{$profileIdx}.$Profile == this.$gtlsOfferIndexProfile">
             <set_value name="$gtlsOfferIndexBucket" exact="$gtlsIndexProfiles.{$profileIdx}"/>
@@ -551,6 +593,8 @@
           <set_value name="global.$GT_LiveSearchActiveShip" exact="$gtlsShip"/>
         </do_if>
       </do_else>
+      <!-- Faction policy follows the rebuilt search ship, never a stale or missing $ship param. -->
+      <set_value name="$gtSearchFactionShip" exact="$gtlsShip"/>
       <do_if value="not this.$gtlsDemandLedSupplierScan?">
         <set_value name="this.$gtlsDemandLedSupplierScan" exact="false"/>
       </do_if>
@@ -818,6 +862,9 @@
           <do_if value="$foundSellOffers? and $foundSellOffers.count gt 0">
             <do_all exact="$foundSellOffers.count" counter="$oi">
               <set_value name="$offer" exact="$foundSellOffers.{$oi}"/>
+              <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+              <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+              <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
               <do_if value="not $gtlsAllowIllegal and $offer.ware? and @$offer.ware.illegal">
                 <continue/>
               </do_if>
@@ -937,6 +984,10 @@
               <set_value name="this.$gtlsOfferIndexHits" operation="add"/>
               <do_all exact="$gtlsIdxBucket.$Offers.count" counter="$oi">
                 <set_value name="$offer" exact="$gtlsIdxBucket.$Offers.{$oi}"/>
+                <!-- Safety net: the fleet snapshot was filtered when written; re-check against the live filter. -->
+                <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                 <do_if value="not $offer? or not @$offer.exists">
                   <continue/>
                 </do_if>
@@ -1058,6 +1109,9 @@
             <do_if value="$foundSellOffers? and $foundSellOffers.count gt 0">
               <do_all exact="$foundSellOffers.count" counter="$oi">
                 <set_value name="$offer" exact="$foundSellOffers.{$oi}"/>
+                <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                 <do_if value="not $gtlsAllowIllegal and $offer.ware? and @$offer.ware.illegal">
                   <continue/>
                 </do_if>
@@ -1119,7 +1173,7 @@
                 <do_else>
                   <continue/>
                 </do_else>
-                <!-- Offer index: snapshot before the per-ware cap (see the buy side). -->
+                <!-- Offer index: snapshot after the faction filter and clamp, before the per-ware cap (see the buy side). -->
                 <append_to_list name="$gtlsSectorSellSnap" exact="$offer"/>
                 <!-- Per-ware cap: ensure ware diversity. Build-storage suppliers get a reserved
                      slot budget (mirrors buy-side build-storage reserve) so HQ supply is not
@@ -1237,6 +1291,9 @@
               </do_if>
               <do_all exact="$foundSellOffers.count" counter="$oi">
                 <set_value name="$offer" exact="$foundSellOffers.{$oi}"/>
+                <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                 <set_value name="$isBuildStorageSellSupplier" exact="$offer.owner? and @$offer.owner.isclass.buildstorage"/>
                 <set_value name="$isPlayerSellSupplier" exact="$offer.owner? and @$offer.owner.isplayerowned and not $isBuildStorageSellSupplier"/>
                 <do_if value="$isBuildStorageSellSupplier">
@@ -1483,6 +1540,9 @@
           <set_value name="$gtlsWlStaAdded" exact="0"/>
           <do_all exact="$foundSellOffers.count" counter="$gtlsWlOi">
             <set_value name="$offer" exact="$foundSellOffers.{$gtlsWlOi}"/>
+            <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+            <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+            <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
             <do_if value="$gtlsWlSeenSell.{$offer}?">
               <set_value name="$gtlsWlSkipDup" operation="add"/>
               <continue/>
@@ -1612,6 +1672,9 @@
             <do_if value="$bpSellOffers? and $bpSellOffers.count gt 0">
               <do_all exact="$bpSellOffers.count" counter="$bpOi">
                 <set_value name="$offer" exact="$bpSellOffers.{$bpOi}"/>
+                <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                 <do_if value="$gtlsSeenSellOffers.{$offer}?">
                   <continue/>
                 </do_if>
@@ -1674,6 +1737,9 @@
                     <break/>
                   </do_if>
                   <set_value name="$offer" exact="$bpSellOffers.{$bpOi}"/>
+                  <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                  <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                  <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                   <do_if value="$gtlsSeenSellOffers.{$offer}?">
                     <continue/>
                   </do_if>
@@ -1859,6 +1925,9 @@
           <do_if value="$completionBuyOffers? and $completionBuyOffers.count gt 0">
             <do_all exact="$completionBuyOffers.count" counter="$cpoi">
               <set_value name="$offer" exact="$completionBuyOffers.{$cpoi}"/>
+              <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+              <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+              <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
               <do_if value="not $gtlsAllowIllegal and $offer.ware? and @$offer.ware.illegal">
                 <continue/>
               </do_if>
@@ -2025,6 +2094,10 @@
               <set_value name="this.$gtlsOfferIndexHits" operation="add"/>
               <do_all exact="$gtlsIdxBucket.$Offers.count" counter="$oi">
                 <set_value name="$offer" exact="$gtlsIdxBucket.$Offers.{$oi}"/>
+                <!-- Safety net: the fleet snapshot was filtered when written; re-check against the live filter. -->
+                <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                 <do_if value="not $offer? or not @$offer.exists">
                   <continue/>
                 </do_if>
@@ -2145,6 +2218,9 @@
             <do_if value="$foundBuyOffers? and $foundBuyOffers.count gt 0">
               <do_all exact="$foundBuyOffers.count" counter="$oi">
                 <set_value name="$offer" exact="$foundBuyOffers.{$oi}"/>
+                <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                 <do_if value="not $gtlsAllowIllegal and $offer.ware? and @$offer.ware.illegal">
                   <continue/>
                 </do_if>
@@ -2178,8 +2254,8 @@
                 <do_if value="$gtlsSeenBuyOffers.{$offer}?">
                   <continue/>
                 </do_if>
-                <!-- Offer index: snapshot before the per-ware cap. Readers re-apply the cap from their own
-                     counts, so a cap-truncated snapshot would starve them of later-sector offers. -->
+                <!-- Offer index: snapshot after the faction filter, before the per-ware cap. Readers re-apply the
+                     cap from their own counts, so a cap-truncated snapshot would starve them of later-sector offers. -->
                 <append_to_list name="$gtlsSectorBuySnap" exact="$offer"/>
                 <set_value name="$offerWare" exact="@$offer.ware"/>
                 <do_if value="$offerWare?">
@@ -2439,6 +2515,9 @@
               </do_if>
               <do_all exact="$foundBuyOffers.count" counter="$oi">
                 <set_value name="$offer" exact="$foundBuyOffers.{$oi}"/>
+                <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                 <set_value name="$isBuildStorageBuyer" exact="$offer.owner? and @$offer.owner.isplayerowned and @$offer.owner.isclass.buildstorage"/>
                 <do_if value="$isBuildStorageBuyer">
                   <do_if value="not $gtlsBuildStorageReservePerWare?">
@@ -2733,6 +2812,9 @@
             <do_if value="$playerBuyOffers? and $playerBuyOffers.count gt 0">
               <do_all exact="$playerBuyOffers.count" counter="$oi">
                 <set_value name="$offer" exact="$playerBuyOffers.{$oi}"/>
+                <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                 <do_if value="not $gtlsAllowIllegal and $offer.ware? and @$offer.ware.illegal">
                   <continue/>
                 </do_if>
@@ -2913,6 +2995,9 @@
                 </do_if>
                 <do_all exact="$playerBuyOffers.count" counter="$oi">
                   <set_value name="$offer" exact="$playerBuyOffers.{$oi}"/>
+                  <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                  <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                  <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                   <set_value name="$isBuildStorageBuyer" exact="$offer.owner? and @$offer.owner.isplayerowned and @$offer.owner.isclass.buildstorage"/>
                   <do_if value="$isBuildStorageBuyer">
                     <do_if value="not $gtlsBuildStorageReservePerWare?">
@@ -3160,6 +3245,9 @@
                   </do_if>
                   <do_all exact="$foundSellOffers.count" counter="$oi">
                     <set_value name="$offer" exact="$foundSellOffers.{$oi}"/>
+                    <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                    <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                    <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                     <!-- Saved mid-pass by a build without the set: start empty rather than fail the lookup. -->
                     <do_if value="@$gtlsPwSeenSell == null">
                       <set_value name="$gtlsPwSeenSell" exact="table[]"/>
@@ -3304,6 +3392,9 @@
                   </do_if>
                   <do_all exact="$foundBuyOffers.count" counter="$oi">
                     <set_value name="$offer" exact="$foundBuyOffers.{$oi}"/>
+                    <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                    <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                    <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                     <set_value name="$isBuildStorageBuyer" exact="$offer.owner? and @$offer.owner.isplayerowned and @$offer.owner.isclass.buildstorage"/>
                     <do_if value="$isBuildStorageBuyer">
                       <do_if value="not $gtlsBuildStorageReservePerWare?">
@@ -3453,6 +3544,9 @@
                 <do_if value="$gtlsBsoOffers? and $gtlsBsoOffers.count gt 0">
                   <do_all exact="$gtlsBsoOffers.count" counter="$gtlsBsoBi">
                     <set_value name="$offer" exact="$gtlsBsoOffers.{$gtlsBsoBi}"/>
+                    <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                    <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                    <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                     <do_if value="not $gtlsAllowIllegal and $offer.ware? and @$offer.ware.illegal">
                       <continue/>
                     </do_if>
@@ -3511,6 +3605,9 @@
                 <do_if value="$gtlsBsoOffers? and $gtlsBsoOffers.count gt 0">
                   <do_all exact="$gtlsBsoOffers.count" counter="$gtlsBsoBi">
                     <set_value name="$offer" exact="$gtlsBsoOffers.{$gtlsBsoBi}"/>
+                    <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
+                    <include_interrupt_actions ref="GT_CheckSearchFactions"/>
+                    <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
                     <do_if value="not $gtlsAllowIllegal and $offer.ware? and @$offer.ware.illegal">
                       <continue/>
                     </do_if>
