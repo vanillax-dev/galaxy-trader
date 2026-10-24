@@ -974,6 +974,7 @@
     <t id="33038">Schließt diese Stationen von Abbaulieferungen aus, einschließlich der Heimatstation und zusätzlicher Ziele.</t>
     <t id="33039">Der Heimatstation zuweisen. Beim Ausschalten wird auch die Heimatstation gelöscht und eine bestehende Stationszuweisung entfernt.</t>
     <t id="33040">Sektoranker für stationsloses Schürfen und das Sammeln im Heimatsektor. Eine eingestellte Heimatstation bleibt ebenfalls erhalten; ihr Sektor wird für die normalen stationszentrierten Reichweiten verwendet.</t>
+    <t id="33041">Prioritätswaren hinzufügen / entfernen</t>
     <t id="33101">Wählen Sie eine gültige spielereigene Heimatstation.</t>
     <t id="33102">Die Heimatstation muss dem Spieler gehören: %1.</t>
     <t id="33103">Unbekannte Station</t>

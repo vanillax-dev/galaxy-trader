@@ -167,10 +167,13 @@
       <conditions><event_ui_triggered screen="'GT_MK3FactionBlacklist'" control="'RequestChoices'"/></conditions>
       <actions>
         <!-- Always offer OWN, independently of NPC discovery/economy/docking filters. -->
-        <set_value name="$data" exact="faction.player.id + '||' + {77000,33316}.[faction.player.name]"/>
+        <set_value name="$data" exact="faction.player.id + '||OWN - ' + faction.player.name"/>
         <do_for_each name="$faction" in="lookup.faction.list">
           <do_if value="$faction.isactive and $faction.knowntoplayer and $faction.iseconomic and $faction != faction.player and not $faction.isvisitor and $faction.hasrelation.dock.{faction.player}">
-            <set_value name="$entry" exact="$faction.id + '||' + $faction.name"/>
+            <!-- Mod factions may lack a shortname: show the full name alone, never ' - Name'. -->
+            <set_value name="$shortName" exact="@$faction.shortname"/>
+            <set_value name="$label" exact="if $shortName != null and $shortName != '' then $shortName + ' - ' + $faction.name else $faction.name"/>
+            <set_value name="$entry" exact="$faction.id + '||' + $label"/>
             <set_value name="$data" exact="if $data == '' then $entry else $data + '@@' + $entry"/>
           </do_if>
         </do_for_each>

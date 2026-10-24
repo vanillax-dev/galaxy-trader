@@ -974,6 +974,7 @@
     <t id="33038">Vyloučí tyto stanice z dodávek z těžby, včetně domácí stanice a dalších cílů.</t>
     <t id="33039">Přiřadí k domácí stanici. Vypnutím se také vymaže domácí stanice a odstraní se stávající přiřazení ke stanici.</t>
     <t id="33040">Sektorová kotva pro těžbu bez stanice a sběr v domovském sektoru. Nastavená domácí stanice se také zachovává; její sektor se používá pro běžné dosahy se středem ve stanici.</t>
+    <t id="33041">Přidat / Odebrat prioritní zboží</t>
     <t id="33101">Vyberte platnou domácí stanici vlastněnou hráčem.</t>
     <t id="33102">Domácí stanice musí být vlastněna hráčem: %1.</t>
     <t id="33103">Neznámá stanice</t>

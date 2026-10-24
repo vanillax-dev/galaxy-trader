@@ -1115,6 +1115,7 @@
     <t id="33038">Exclude these stations from mining deliveries, including home and additional targets.</t>
     <t id="33039">Assign to the Home Station. Turning this off also clears the Home Station and removes an existing station assignment.</t>
     <t id="33040">Sector anchor for stationless mining and home-sector gathering. A configured Home Station is also retained; its sector is used for normal station-centered ranges.</t>
+    <t id="33041">Add / Remove Priority Wares</t>
     <t id="33101">Choose a valid player-owned Home Station.</t>
     <t id="33102">Home Station must be player-owned: %1.</t>
     <t id="33103">Unknown station</t>

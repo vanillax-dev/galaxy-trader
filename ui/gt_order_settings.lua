@@ -212,7 +212,8 @@ local function render(original,kind,ftable,mode,titlerow,instance,...)
         if type(rowdata)=="table" then
             local index=rowdata[1]==kind and rowdata[2] or rowdata[3]=="new" and rowdata[2]
             if index and rawParams[index] then
-                rows[#rows+1]={row=row,name=rawParams[index].name,listIndex=rowdata[1]==kind and rowdata[3] or nil}
+                rows[#rows+1]={row=row,name=rawParams[index].name,listIndex=rowdata[1]==kind and rowdata[3] or nil,
+                    isListButton=rowdata[3]=="new"}
             end
         end
         return row
@@ -223,6 +224,11 @@ local function render(original,kind,ftable,mode,titlerow,instance,...)
     order.params=rawParams; menu.gtOrderSettingsRendering=previousRendering
     if not result[1] then error(result[2],0) end
     for _,entry in ipairs(rows) do
+        -- Native ware-list buttons use a generic caption regardless of param.text.
+        -- Keep the existing widget and handler so editing still follows native planning.
+        if order.orderdef=="GalaxyTraderMK3" and entry.name=="prioritywares" and entry.isListButton then
+            entry.row[2]:setText("  "..P.text(33041),{halign="center"})
+        end
         local tip=presentation.tips[entry.name]
         local entryTips=presentation.entryTips and presentation.entryTips[entry.name]
         local entryTip=entryTips and entryTips[entry.listIndex]

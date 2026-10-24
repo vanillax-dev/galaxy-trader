@@ -974,6 +974,7 @@
     <t id="33038">Exclui estas estações das entregas de mineração, incluindo a inicial e os destinos adicionais.</t>
     <t id="33039">Atribui à estação inicial. Desativar também limpa a estação inicial e remove a atribuição de estação existente.</t>
     <t id="33040">Âncora de setor para mineração sem estação e coleta no setor inicial. Uma estação inicial configurada também é mantida; seu setor é usado para os alcances normais centrados na estação.</t>
+    <t id="33041">Adicionar / Remover mercadorias prioritárias</t>
     <t id="33101">Escolha uma estação inicial válida que pertença ao jogador.</t>
     <t id="33102">A estação inicial deve pertencer ao jogador: %1.</t>
     <t id="33103">Estação desconhecida</t>
