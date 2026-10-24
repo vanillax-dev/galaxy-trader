@@ -130,6 +130,9 @@
           <remove_value name="global.$GT_RepairOrders.{$ship}"/>
           <set_value name="$repairOrderIssued" exact="@$issuedRepair.exists"/>
           <set_value name="global.$GT_MaintenanceOrders.{$ship}.$WaitingForRepair" exact="$repairOrderIssued"/>
+          <do_if value="$repairOrderIssued">
+            <signal_objects object="player.galaxy" param="'GT_Maintenance_OrderIssued'" param2="table[$Ship = $ship, $Kind = 'repair', $StationName = $repairStation.knownname, $Hull = $ship.hullpercentage, $Budget = $repairData.$AcceptedCost / 1Cr]"/>
+          </do_if>
           <run_script name="'lib.gt.attention.refresh_ship_name'">
             <param name="ship" value="$ship"/>
             <param name="force" value="true"/>
@@ -183,6 +186,30 @@
               <debug_text text="'[' + $logPrefix + '] ' + $ship.idcode + ': Creating resupply build order at ' + $resupplyStation.knownname + ' (Ammo types=' + $ammoTableCount + ', Unit types=' + $unitTableCount + ')'" chance="100"/>
             </do_if>
             <set_value name="this.$maintenance_transition" exact="true"/>
+            <!-- Build tables contain target stock, not purchase quantities. Snapshot the
+                 difference before submitting: the build may change stock before MD runs. -->
+            <set_value name="$maintenanceChanges" exact="[]"/>
+            <do_all exact="2" counter="$stockKind">
+              <set_value name="$stockTargets" exact="if $stockKind == 1 then $resupplyData.$AmmoTable else $resupplyData.$UnitTable"/>
+              <!-- Every term is evaluated (no short-circuit): @ keeps a non-table or empty table safe. -->
+              <do_if value="typeof $stockTargets == datatype.table and @$stockTargets.keys.count gt 0">
+                <do_for_each name="$stockWare" in="$stockTargets.keys.list">
+                  <!-- units.{macro}.count is null on ships with no capacity for that unit. -->
+                  <set_value name="$stockBefore" exact="if $stockKind == 1 then @$ship.ammostorage.{$stockWare.objectmacro}.count else @$ship.units.{$stockWare.objectmacro}.count"/>
+                  <do_if value="typeof $stockBefore == datatype.null">
+                    <set_value name="$stockBefore" exact="0"/>
+                  </do_if>
+                  <set_value name="$stockTarget" exact="@$stockTargets.{$stockWare}"/>
+                  <do_if value="typeof $stockTarget == datatype.null">
+                    <set_value name="$stockTarget" exact="0"/>
+                  </do_if>
+                  <set_value name="$stockChange" exact="$stockTarget - $stockBefore"/>
+                  <do_if value="$stockChange != 0">
+                    <append_to_list name="$maintenanceChanges" exact="table[$Ware = $stockWare, $Amount = $stockChange]"/>
+                  </do_if>
+                </do_for_each>
+              </do_if>
+            </do_all>
             <add_build_to_modify_ship
                 object="$resupplyStation"
                 buildobject="$ship"
@@ -194,6 +221,7 @@
             <do_if value="$buildSuccessful">
               <set_value name="global.$GT_MaintenanceOrders.{$ship}.$EquipmentBuild" exact="$buildSuccessful"/>
               <set_value name="global.$GT_MaintenanceOrders.{$ship}.$WaitingForEquipment" exact="true"/>
+              <signal_objects object="player.galaxy" param="'GT_Maintenance_OrderIssued'" param2="table[$Ship = $ship, $Kind = 'equipment', $StationName = $resupplyStation.knownname, $Changes = $maintenanceChanges]"/>
             </do_if>
 
 

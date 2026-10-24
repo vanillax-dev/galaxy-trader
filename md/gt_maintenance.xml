@@ -1,6 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="GT_Maintenance" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
   <cues>
+    <!-- Only the AI executor emits this after the engine accepts an order. Prepared,
+         rejected and already-running maintenance must not announce another dispatch. -->
+    <cue name="LogMaintenanceOrderIssued" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_Maintenance_OrderIssued'"/>
+      </conditions>
+      <actions>
+        <set_value name="$dispatch" exact="event.param2"/>
+        <set_value name="$ship" exact="$dispatch.$Ship"/>
+        <do_if value="@$ship.exists">
+          <run_actions ref="md.GT_Libraries_General.GT_IsLogbookEnabled" result="$logbookEnabled">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <do_if value="$logbookEnabled">
+            <set_value name="$message" exact="''"/>
+            <do_if value="$dispatch.$Kind == 'repair'">
+              <set_value name="$message" exact="{77000,3256}.[$dispatch.$StationName, $dispatch.$Hull, $dispatch.$Budget]"/>
+            </do_if>
+            <!-- A resupply that changes no stock has nothing to report. -->
+            <do_elseif value="@$dispatch.$Changes.count gt 0">
+              <set_value name="$items" exact="''"/>
+              <do_for_each name="$change" in="$dispatch.$Changes">
+                <do_if value="$change.$Amount gt 0">
+                  <set_value name="$item" exact="{77000,3258}.[$change.$Amount, $change.$Ware.name]"/>
+                </do_if>
+                <do_else>
+                  <set_value name="$item" exact="{77000,3259}.[-$change.$Amount, $change.$Ware.name]"/>
+                </do_else>
+                <set_value name="$items" exact="$items + '\n' + $item"/>
+              </do_for_each>
+              <set_value name="$message" exact="{77000,3257}.[$dispatch.$StationName, $items]"/>
+            </do_elseif>
+            <do_if value="$message != ''">
+              <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
+                <param name="Message" value="$message"/>
+                <param name="Category" value="'upkeep'"/>
+                <param name="Title" value="('' + {77000,8303}) + ': ' + $ship.knownname + ' (' + $ship.idcode + ')'"/>
+                <param name="Object" value="$ship"/>
+                <param name="Interaction" value="'showonmap'"/>
+                <param name="CheckGlobalSettings" value="false"/>
+              </run_actions>
+            </do_if>
+          </do_if>
+        </do_if>
+      </actions>
+    </cue>
+
     <!-- ============================================================================= -->
     <!-- GALAXY TRADER MK3 - UNIFIED MAINTENANCE SYSTEM                                -->
     <!-- Handles ALL ship maintenance (repair + equipment) in one place                -->
@@ -719,17 +766,12 @@
               <do_elseif value="typeof global.$GT_DeferredUIUpdates.{$ship} != datatype.list">
                 <set_value name="global.$GT_DeferredUIUpdates.{$ship}" exact="[global.$GT_DeferredUIUpdates.{$ship}]"/>
               </do_elseif>
-              <!-- TextDB lookup, not a string that spells one out -->
-              <set_value name="$repairLogbookMessage" exact="{77000,3205}.[$hullPercentage, $repairThreshold, $pilotLevel, $repairStation.knownname, ($estimatedCost / 1Cr), $ship.knownname]"/>
+              <!-- Rename only. The logbook entry is written by LogMaintenanceOrderIssued once the
+                   engine accepts the order; preparation may still be rejected. -->
               <append_to_list name="global.$GT_DeferredUIUpdates.{$ship}" exact="table[
                 $Type = 'repair',
                 $Ship = $ship,
-                $Pilot = @$ship.pilot,
-                $LogbookMessage = $repairLogbookMessage,
-                $LogbookCategory = 'upkeep',
-                $LogbookTitle = 'Auto-Repair: ' + $ship.knownname,
-                $LogbookObject = $repairStation,
-                $LogbookInteraction = 'showonmap'
+                $Pilot = @$ship.pilot
               ]"/>
               <signal_cue_instantly cue="md.GT_Maintenance.ProcessDeferredUIUpdates"/>
               
@@ -2001,17 +2043,12 @@
             <do_elseif value="typeof global.$GT_DeferredUIUpdates.{$ship} != datatype.list">
               <set_value name="global.$GT_DeferredUIUpdates.{$ship}" exact="[global.$GT_DeferredUIUpdates.{$ship}]"/>
             </do_elseif>
-            <!-- TextDB lookup, not a string that spells one out -->
-            <set_value name="$equipmentLogbookMessage" exact="{77000,3207}.[$pilotLevel, $equipmentStation.knownname, $ship.knownname]"/>
+            <!-- Rename only. The logbook entry is written by LogMaintenanceOrderIssued once the
+                 engine accepts the build; preparation may still be rejected. -->
             <append_to_list name="global.$GT_DeferredUIUpdates.{$ship}" exact="table[
               $Type = 'equipment',
               $Ship = $ship,
-              $Pilot = $pilot,
-              $LogbookMessage = $equipmentLogbookMessage,
-              $LogbookCategory = 'upkeep',
-              $LogbookTitle = 'Defensive Equipment Auto-Replenishment: ' + $ship.knownname,
-              $LogbookObject = $equipmentStation,
-              $LogbookInteraction = 'showonmap'
+              $Pilot = $pilot
             ]"/>
             <signal_cue_instantly cue="md.GT_Maintenance.ProcessDeferredUIUpdates"/>
             
