@@ -979,6 +979,7 @@
     <t id="33039">Ana İstasyona atar. Bunu kapatmak Ana İstasyonu da temizler ve mevcut istasyon atamasını kaldırır.</t>
     <t id="33040">İstasyonsuz madencilik ve ana sektörde toplama için sektör çapası. Yapılandırılmış bir Ana İstasyon da korunur; sektörü, normal istasyon merkezli aralıklar için kullanılır.</t>
     <t id="33041">Öncelikli mal ekle / kaldır</t>
+    <t id="33042">Ayar yardımını göster</t>
     <t id="33101">Oyuncuya ait geçerli bir Ana İstasyon seçin.</t>
     <t id="33102">Ana İstasyon oyuncuya ait olmalıdır: %1.</t>
     <t id="33103">Bilinmeyen istasyon</t>

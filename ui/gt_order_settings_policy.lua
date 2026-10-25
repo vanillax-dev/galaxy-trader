@@ -14,7 +14,7 @@ local supported = {
 }
 P.supported = supported
 
--- Player-visible text lives in t/0001-l*.xml (page 77000, ids 33001-33040).
+-- Player-visible text lives in t/0001-l*.xml (page 77000).
 -- "%1", "%2"... are substituted positionally. Pure module: a missing ReadText
 -- (no game, tests without a stub) yields an empty string.
 function P.text(id, ...)
@@ -27,6 +27,164 @@ function P.text(id, ...)
     end))
 end
 local T = P.text
+
+-- XML comment attributes are documentation-only. Map order/parameter names to
+-- their existing localized help IDs; parity is checked against the order XML in tests.
+local helpTextIds = {
+    GalaxyTraderMK1 = {
+        homeStation = 30110,
+        maxsell = 30111,
+        ignoretraderules = 1059,
+        allowillegal = 1025,
+        enforceRouteIllegalLegality = 1071,
+        warebasket = 30113,
+        selltarget = 30114,
+        sellselectionmode = 30124,
+        buytarget = 30116,
+        backtrackTolerance = 30115,
+        allowmultitrade = 30125,
+        logbookentries = 1041,
+        notifications = 1032,
+        fleetcoordination = 1029,
+        debuglevel = 1035,
+        supply = 30121,
+        minstorage = 30122,
+        minsellstorage = 30127,
+        pricerange = 30129,
+        returnhome = 30126,
+        autoJumpDistanceByLevel = 1099,
+    },
+    GalaxyTraderMK2 = {
+        homeStation = 20117,
+        homeSector = 20132,
+        destList = 20111,
+        sourceList = 20110,
+        sourceStation = 20110,
+        minStorage = 20112,
+        staticStorage = 20113,
+        maxStorage = 20114,
+        autowares = 1023,
+        warebasket = 20115,
+        ignoretraderules = 1059,
+        ignoreoffersettings = 30128,
+        allowillegal = 1025,
+        enforceRouteIllegalLegality = 1071,
+        bidirectional = 20116,
+        maxDistance = 20118,
+        supplierPriceRange = 20133,
+        fleetcoordination = 1029,
+        logbookentries = 1041,
+        notifications = 1032,
+        debuglevel = 1035,
+        allowlowvolume = 20130,
+        lowvolumefloorpercent = 20131,
+        idleParking = 1097,
+        autoJumpDistanceByLevel = 1099,
+    },
+    GalaxyTraderMK3 = {
+        home = 1020,
+        maxbuy = 1021,
+        maxsell = 1022,
+        allowillegal = 1025,
+        enforceRouteIllegalLegality = 1071,
+        ignorecarrieraux = 1055,
+        ignorebuildstorage = 1057,
+        ignoretraderules = 1059,
+        ignoreplayerpricing = 1093,
+        ignoremk1supply = 1061,
+        logbookentries = 1041,
+        idleParking = 1097,
+        autoJumpDistanceByLevel = 1099,
+        factionpriority = 1062,
+        autowares = 1023,
+        warebasket = 1024,
+        sectorwhitelist = 1053,
+        blockedstations = 1095,
+        priorityscoremultiplier = 1067,
+        prioritywares = 1066,
+        distancepenalty = 1110,
+        notifications = 1032,
+        fleetcoordination = 1029,
+        cargotarget = 1033,
+        marketupdatefreq = 1034,
+        debuglevel = 1035,
+        tradeeval = 1040,
+    },
+    GalaxyTraderMK4Supply = {
+        home = 1020,
+        assignHome = 1111,
+        jumpDistanceCoverage = 1088,
+        jumpDistanceBuy = 1087,
+        serveHomeOnly = 1089,
+        buyFromPlayer = 1112,
+        buyFromFaction = 1113,
+        priorityBuildstorage = 11005,
+        priorityStations = 11005,
+        priorityAux = 11005,
+        allowResources = 32116,
+        allowIntermediates = 32117,
+        allowTradewares = 1090,
+        autowares = 1023,
+        warebasket = 1024,
+        priorityscoremultiplier = 11006,
+        prioritywares = 1066,
+        maxTrades = 1114,
+        backtrackTolerance = 30115,
+        useMinCargoThreshold = 1116,
+        minCargoUsed = 1117,
+        allowSmallDestinationFills = 1101,
+        minstorage = 30122,
+        allowillegal = 1025,
+        enforceRouteIllegalLegality = 1071,
+        ignoretraderules = 1059,
+        ignoremk1supply = 1061,
+        logbookentries = 1041,
+        idleParking = 1097,
+        autoJumpDistanceByLevel = 1099,
+        sectorwhitelist = 1053,
+        stationwhitelist = 11016,
+        stationblacklist = 11018,
+        distancepenalty = 1110,
+        fleetcoordination = 1029,
+        marketupdatefreq = 1034,
+        debuglevel = 1035,
+        tradeeval = 1040,
+    },
+    GalaxyMiner = {
+        homeStation = 31110,
+        homePosition = 31111,
+        resourceBasket = 31112,
+        stationList = 31113,
+        blockedstations = 1095,
+        overflowThreshold = 31114,
+        allowOverflowSellToOthers = 31115,
+        assignToStation = 31116,
+        playerStationsOnly = 31128,
+        checkDemandFirst = 31131,
+        allowillegal = 1025,
+        enforceRouteIllegalLegality = 1071,
+        stayAtHome = 31117,
+        idleParking = 1097,
+        autoJumpDistanceByLevel = 1099,
+        maxCollectorDronesToBuy = 31130,
+        maxGatherDistance = 31119,
+        maxSellDistance = 31120,
+        fleetBalancing = 31121,
+        demandRecheckInterval = 31122,
+        physicalStorageAbortPercent = 31132,
+        criticalDemandDelta = 31123,
+        minSwitchCooldown = 31124,
+        minCargoCommitPercent = 31125,
+        hardEmergencyDelta = 31126,
+        notifications = 1032,
+        logbookentries = 1041,
+        debuglevel = 1035,
+    },
+}
+function P.helpText(orderdef, name)
+    local ids = helpTextIds[orderdef]
+    return ids and ids[name] and T(ids[name]) or nil
+end
 
 function P.boolean(value)
     if value == true or value == 1 then return true end
@@ -149,6 +307,9 @@ function P.evaluate(order, context)
     context = context or {}
     local values = P.values(order)
     local hidden, labels, tips, notes = result.hidden, result.labels, result.tips, result.notes
+    for _, param in ipairs(order.params or {}) do
+        tips[param.name] = P.helpText(order.orderdef, param.name)
+    end
     local function hide(...) for _, name in ipairs({...}) do hidden[name] = true end end
 
     -- G01. A missing/invalid boolean is unknown, never implicitly OFF.
@@ -156,9 +317,6 @@ function P.evaluate(order, context)
     tips.autoJumpDistanceByLevel = T(33001)
 
     local kind = order.orderdef
-    if (kind == "GalaxyTraderMK1" or kind == "GalaxyTraderMK2") and P.boolean(context.globalDebugEnabled) == false then
-        notes[#notes + 1] = T(33002)
-    end
     if kind == "GalaxyTraderMK1" then
         -- A01 / A02. Supply supplements selling; no sell controls disappear.
         if P.boolean(values.supply) == false then hide("buytarget", "minstorage") end

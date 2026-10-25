@@ -979,6 +979,7 @@
     <t id="33039">Assegna alla stazione domestica. Disattivandolo si cancella anche la stazione domestica e si rimuove l'assegnazione di stazione esistente.</t>
     <t id="33040">Ancora di settore per l'estrazione senza stazione e la raccolta nel settore di origine. Anche una stazione domestica configurata viene mantenuta; il suo settore è usato per i normali raggi centrati sulla stazione.</t>
     <t id="33041">Aggiungi / Rimuovi merce prioritaria</t>
+    <t id="33042">Mostra aiuto per le impostazioni</t>
     <t id="33101">Scegli una stazione domestica valida di proprietà del giocatore.</t>
     <t id="33102">La stazione domestica deve essere di proprietà del giocatore: %1.</t>
     <t id="33103">Stazione sconosciuta</t>

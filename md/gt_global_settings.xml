@@ -172,6 +172,7 @@
           <!-- UI Settings -->
           <set_value name="global.$GT_GlobalSettings.$UI" exact="table[]"/>
           <set_value name="global.$GT_GlobalSettings.$UI.$UseGTCreditsDueOverride" exact="false"/>
+          <set_value name="global.$GT_GlobalSettings.$UI.$ShowSettingHelp" exact="true"/>
 
           <!-- Cheat Settings -->
           <set_value name="global.$GT_GlobalSettings.$Cheats" exact="table[]"/>
@@ -922,6 +923,12 @@
           <set_value name="global.$GT_GlobalSettings.$UI.$UseGTCreditsDueOverride" exact="false"/>
           <set_value name="$MissingVarCount" exact="1" operation="add"/>
           <set_value name="$restored" exact="$restored + ' $UI.$UseGTCreditsDueOverride=false'"/>
+        </do_if>
+
+        <do_if value="not global.$GT_GlobalSettings.$UI.$ShowSettingHelp?">
+          <set_value name="global.$GT_GlobalSettings.$UI.$ShowSettingHelp" exact="true"/>
+          <set_value name="$MissingVarCount" exact="1" operation="add"/>
+          <set_value name="$restored" exact="$restored + ' $UI.$ShowSettingHelp=true'"/>
         </do_if>
 
         <!-- Cheat Settings Validation -->

@@ -979,6 +979,7 @@
     <t id="33039">Affecter à la station d'attache. La désactiver efface aussi la station d'attache et supprime l'affectation de station existante.</t>
     <t id="33040">Ancrage de secteur pour l'extraction sans station et la récolte dans le secteur d'attache. Une station d'attache configurée est aussi conservée ; son secteur sert aux portées habituelles centrées sur la station.</t>
     <t id="33041">Ajouter / Retirer des marchandises prioritaires</t>
+    <t id="33042">Afficher l'aide des paramètres</t>
     <t id="33101">Choisissez une station d'attache valide appartenant au joueur.</t>
     <t id="33102">La station d'attache doit appartenir au joueur : %1.</t>
     <t id="33103">Station inconnue</t>

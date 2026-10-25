@@ -18,6 +18,22 @@ if not menu or not P or not V then
     return
 end
 local supported = P.supported
+-- Saved global UI preference is published on load, settings changes and reset.
+-- Until the initial publication arrives, use the same enabled default as MD.
+local lastHelpSetting
+local function settingHelpEnabled()
+    local value=GT_PlayerBridge and GetNPCBlackboard(GT_PlayerBridge.GetPlayerBlackboardId(),"$GT_UI_ShowSettingHelp")
+    local enabled=value==nil or value==true or value==1
+    lastHelpSetting=enabled
+    return enabled
+end
+RegisterEvent("gt.orderSettingsHelpChanged",function(_,value)
+    local enabled=value==true or value==1
+    if lastHelpSetting==nil or lastHelpSetting==enabled then return end
+    lastHelpSetting=enabled
+    -- The native refreshInfoFrame also refreshes the right instance.
+    if menu.infoSubmenuObject then menu.refreshInfoFrame() end
+end)
 local lastRequest, requestToken, requestInstance = -100, 0, "left"
 local cachedContext
 local logged = {}
@@ -176,10 +192,30 @@ local function addText(ftable,addRow,titlerow,text,severity)
     row[2]:setColSpan(11):createText(text,{wordwrap=true,color=Color[severity=="error" and "text_error" or severity=="warning" and "text_warning" or "text_normal"]})
     titlerow[1].properties.helpOverlayHeight=(titlerow[1].properties.helpOverlayHeight or 0)+row:getHeight()+Helper.borderSize
 end
+local function helpTooltip(cell, text)
+    if not text or text=="" then return end
+    local existing=cell.properties.mouseOverText
+    local function combine(old)
+        return old and old~="" and old~=text and (old.."\n"..text) or text
+    end
+    cell.properties.mouseOverText=type(existing)=="function" and function(...) return combine(existing(...)) end or combine(existing)
+end
+-- The faction-filter button tooltip explains local vs inherited editing: it is setting help.
+local function applyFactionRowHelp(row, enabled)
+    local text=row[5].properties.mouseOverText
+    if enabled then
+        helpTooltip(row[2],text)
+    else
+        row[5].properties.mouseOverText=nil
+    end
+end
+-- Assist's faction row is drawn outside render (gt_mk3_faction_blacklist.lua).
+Mods.GalaxyTrader.ApplyFactionRowHelp=function(row) applyFactionRowHelp(row,settingHelpEnabled()) end
 local function render(original,kind,ftable,mode,titlerow,instance,...)
     local data=menu.infoTableData and menu.infoTableData[instance]
     local order=data and data[kind=="default" and "defaultorder" or "planneddefaultorder"]
     if not order or not supported[order.orderdef] then return original(ftable,mode,titlerow,instance,...) end
+    local showSettingHelp=settingHelpEnabled()
     local ship=menu.infoSubmenuObject
     local originalGet,originalAdd=GetOrderParams,ftable.addRow
     local previousRendering=menu.gtOrderSettingsRendering
@@ -200,17 +236,20 @@ local function render(original,kind,ftable,mode,titlerow,instance,...)
     end
     menu.gtOrderSettingsRendering=true
     ftable.addRow=function(self,rowdata,...)
+        local index=type(rowdata)=="table" and (rowdata[1]==kind and rowdata[2] or rowdata[3]=="new" and rowdata[2])
         if type(rowdata)=="table" and rowdata[1]=="defaultbuttons" then
             if Mods.GalaxyTrader.AddFactionFilterRow then
                 local row=Mods.GalaxyTrader.AddFactionFilterRow(ftable,kind,instance,order)
-                if row then titlerow[1].properties.helpOverlayHeight=titlerow[1].properties.helpOverlayHeight+row:getHeight()+Helper.borderSize end
+                if row then
+                    titlerow[1].properties.helpOverlayHeight=titlerow[1].properties.helpOverlayHeight+row:getHeight()+Helper.borderSize
+                    applyFactionRowHelp(row,showSettingHelp)
+                end
             end
             for _,note in ipairs(presentation.notes or {}) do addText(ftable,originalAdd,titlerow,note) end
             for _,finding in ipairs(findings or {}) do addText(ftable,originalAdd,titlerow,finding.message,finding.severity) end
         end
         local row=originalAdd(self,rowdata,...)
         if type(rowdata)=="table" then
-            local index=rowdata[1]==kind and rowdata[2] or rowdata[3]=="new" and rowdata[2]
             if index and rawParams[index] then
                 rows[#rows+1]={row=row,name=rawParams[index].name,listIndex=rowdata[1]==kind and rowdata[3] or nil,
                     isListButton=rowdata[3]=="new"}
@@ -229,7 +268,7 @@ local function render(original,kind,ftable,mode,titlerow,instance,...)
         if order.orderdef=="GalaxyTraderMK3" and entry.name=="prioritywares" and entry.isListButton then
             entry.row[2]:setText("  "..P.text(33041),{halign="center"})
         end
-        local tip=presentation.tips[entry.name]
+        local tip=showSettingHelp and presentation.tips[entry.name] or nil
         local entryTips=presentation.entryTips and presentation.entryTips[entry.name]
         local entryTip=entryTips and entryTips[entry.listIndex]
         if entryTip then tip=tip and (tip.."\n"..entryTip) or entryTip end
@@ -247,8 +286,8 @@ local function render(original,kind,ftable,mode,titlerow,instance,...)
             entry.row[1]:createText("!",{color=Color["text_warning"],mouseOverText=explanation})
         end
         if tip then
-            entry.row[2].properties.mouseOverText=tip
-            entry.row[5].properties.mouseOverText=tip
+            helpTooltip(entry.row[2],tip)
+            if not entry.isListButton then helpTooltip(entry.row[5],tip) end
         end
     end
     return unpack(result,2,result.n)

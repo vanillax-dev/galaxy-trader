@@ -979,6 +979,7 @@
     <t id="33039">Przypisuje do stacji domowej. Wyłączenie czyści także stację domową i usuwa istniejące przypisanie do stacji.</t>
     <t id="33040">Kotwica sektora dla wydobycia bez stacji i zbierania w sektorze domowym. Skonfigurowana stacja domowa również jest zachowywana; jej sektor służy do zwykłych zasięgów wyśrodkowanych na stacji.</t>
     <t id="33041">Dodaj / Usuń towary priorytetowe</t>
+    <t id="33042">Pokaż pomoc ustawień</t>
     <t id="33101">Wybierz prawidłową stację domową należącą do gracza.</t>
     <t id="33102">Stacja domowa musi należeć do gracza: %1.</t>
     <t id="33103">Nieznana stacja</t>

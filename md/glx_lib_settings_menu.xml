@@ -2262,6 +2262,26 @@
               $echo = table[$section = '$NumberFormat', $setting = '$MSuffixThreshold']
             ]"/>
 
+            <!-- Order setting tooltips: one saved preference for every GT order. -->
+            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
+              $col = 1,
+              $colSpan = 6,
+              $text = {77000,33042}
+            ]"/>
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Button" param="table[
+              $col = 7,
+              $colSpan = 2,
+              $text = table[
+                $text = if global.$GT_GlobalSettings.$UI.$ShowSettingHelp then {1001,4825} else {1001,8942},
+                $color = if global.$GT_GlobalSettings.$UI.$ShowSettingHelp then $TextGreen else $TextRed,
+                $halign = 'center'
+              ],
+              $onClick = GT_Setting_Toggle,
+              $onRightClick = GT_Setting_Toggle,
+              $echo = ['$UI', '$ShowSettingHelp', global.$GT_GlobalSettings.$UI.$ShowSettingHelp]
+            ]"/>
+
             <!-- Credits Due UI Override -->
             <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
             <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
@@ -3302,6 +3322,11 @@
           <set_value name="global.$GT_GlobalSettings.$NumberFormat.$MSuffixThreshold" exact="999999"/>
         </do_if>
         
+        <do_if value="not global.$GT_GlobalSettings.$UI.$ShowSettingHelp?">
+          <set_value name="global.$GT_GlobalSettings.$UI.$ShowSettingHelp" exact="true"/>
+        </do_if>
+        <set_value name="player.entity.$GT_UI_ShowSettingHelp" exact="global.$GT_GlobalSettings.$UI.$ShowSettingHelp"/>
+        <raise_lua_event name="'gt.orderSettingsHelpChanged'" param="global.$GT_GlobalSettings.$UI.$ShowSettingHelp"/>
         <set_value name="player.entity.$GT_UI_UseCreditsDueOverride" exact="global.$GT_GlobalSettings.$UI.$UseGTCreditsDueOverride"/>
         <set_value name="player.entity.$GT_UI_NumberFormat" exact="global.$GT_GlobalSettings.$NumberFormat.$Format"/>
         <set_value name="player.entity.$GT_UI_UseMSuffix" exact="global.$GT_GlobalSettings.$NumberFormat.$UseMSuffix"/>
@@ -4529,6 +4554,7 @@
         <!-- UI Settings -->
         <set_value name="global.$GT_GlobalSettings.$UI" exact="table[]"/>
         <set_value name="global.$GT_GlobalSettings.$UI.$UseGTCreditsDueOverride" exact="false"/>
+        <set_value name="global.$GT_GlobalSettings.$UI.$ShowSettingHelp" exact="true"/>
 
         <!-- Cheat Settings -->
         <set_value name="global.$GT_GlobalSettings.$Cheats" exact="table[]"/>

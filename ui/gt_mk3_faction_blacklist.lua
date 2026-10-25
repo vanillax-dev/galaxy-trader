@@ -310,7 +310,11 @@ function menu.displayDefaultBehaviour(ftable, mode, titlerow, instance, ...)
     local order = menu.infoTableData[instance].defaultorder
     if order and order.orderdef == "Assist" then
         local row = addFilterRow(ftable, "default", instance, order)
-        if row then titlerow[1].properties.helpOverlayHeight = titlerow[1].properties.helpOverlayHeight + row:getHeight() + Helper.borderSize end
+        if row then
+            titlerow[1].properties.helpOverlayHeight = titlerow[1].properties.helpOverlayHeight + row:getHeight() + Helper.borderSize
+            -- Same global "Show setting help" switch as the GT order editors.
+            if Mods.GalaxyTrader.ApplyFactionRowHelp then Mods.GalaxyTrader.ApplyFactionRowHelp(row) end
+        end
     end
     return result
 end

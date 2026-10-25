@@ -979,6 +979,7 @@
     <t id="33039">Asignar a la estación de inicio. Al desactivarlo también se borra la estación de inicio y se elimina la asignación de estación existente.</t>
     <t id="33040">Ancla de sector para minería sin estación y recolección en el sector de inicio. También se conserva una estación de inicio configurada; su sector se usa para los alcances normales centrados en la estación.</t>
     <t id="33041">Añadir / Eliminar mercancías prioritarias</t>
+    <t id="33042">Mostrar ayuda de los ajustes</t>
     <t id="33101">Elige una estación de inicio válida que pertenezca al jugador.</t>
     <t id="33102">La estación de inicio debe pertenecer al jugador: %1.</t>
     <t id="33103">Estación desconocida</t>
