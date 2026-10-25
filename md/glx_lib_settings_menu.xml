@@ -2530,16 +2530,31 @@
             ]"/>
             
             <!-- Ship State Naming Section -->
+            <!-- Paged 8 / 7: the engine displays at most 15 editboxes per menu, and the name pattern
+                 editbox plus all 15 abbreviations would be 16 (the last one is silently skipped). -->
+            <set_value name="$stateAbbrPage" exact="if @GT_StateAbbreviation_PageToggle.$Page == 2 then 2 else 1"/>
             <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
             <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
               $col = 1,
-              $colSpan = 8,
+              $colSpan = 6,
               $text = {77000,9250},
               $halign = 'center',
               $color = 'Color.text_positive',
               $mouseOverText = {77000,9350}
             ]"/>
-            
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Button" param="table[
+              $col = 7,
+              $colSpan = 2,
+              $text = table[
+                $text = $stateAbbrPage + ' / 2',
+                $color = 'Color.text_normal',
+                $halign = 'center'
+              ],
+              $onClick = GT_StateAbbreviation_PageToggle,
+              $onRightClick = GT_StateAbbreviation_PageToggle
+            ]"/>
+
+            <do_if value="$stateAbbrPage == 1">
             <!-- Resupply State Abbreviation -->
             <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
             <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
@@ -2707,6 +2722,8 @@
               $onEditBoxDeactivated = GT_StateAbbreviation_Update,
               $echo = table[$state = 'Unreachable', $setting = '$Unreachable']
             ]"/>
+            </do_if>
+            <do_else>
 
             <!-- Pilot Exchange State Abbreviation -->
             <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
@@ -2854,6 +2871,7 @@
               $onEditBoxDeactivated = GT_StateAbbreviation_Update,
               $echo = table[$state = 'Idle', $setting = '$Idle']
             ]"/>
+            </do_else>
 
             <!-- Cheats Section -->
             <set_value name="$cheatScope" exact="'off'"/>
@@ -4913,6 +4931,17 @@
             
             <!-- Refresh the menu to show updated value -->
             <signal_cue_instantly cue="md.Simple_Menu_API.Refresh_Menu"/>
+      </actions>
+    </cue>
+
+    <!-- State abbreviation page toggle (see Ship State Naming Section) -->
+    <cue name="GT_StateAbbreviation_PageToggle" instantiate="true">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <set_value name="static.$Page" exact="if @static.$Page == 2 then 1 else 2"/>
+        <signal_cue_instantly cue="md.Simple_Menu_API.Refresh_Menu"/>
       </actions>
     </cue>
 

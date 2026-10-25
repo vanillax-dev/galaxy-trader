@@ -3035,34 +3035,45 @@
                 <set_value name="$updates" exact="[$updates]"/>
               </do_if>
               <set_value name="$shipRenamed" exact="false"/>
-              <do_all exact="$updates.count" counter="$ui">
-                <set_value name="$update" exact="$updates.{$ui}"/>
+              <!-- Up to 1.0.2 this cue never read its keys, so saves can carry thousands of stale
+                   entries per ship. Only the newest logbook entry is written, legacy 'equipment'
+                   entries carry a logbook that LogMaintenanceOrderIssued now writes, and nothing
+                   is written for a ship that no longer exists. -->
+              <set_value name="$logbookUpdate" exact="null"/>
+              <do_if value="@$ship.exists">
+                <do_all exact="$updates.count" counter="$ui">
+                  <set_value name="$update" exact="$updates.{$ui}"/>
 
-                <!-- Ship rename (for repair and equipment orders), once per ship -->
-                <do_if value="not $shipRenamed and ($update.$Type == 'repair' or $update.$Type == 'equipment') and $update.$Pilot? and global.$GT_Pilots? and global.$GT_Pilots.{$update.$Pilot}?">
-                  <run_actions ref="md.GT_Ship_Management.Update_Ship_Name">
-                    <param name="ship" value="$update.$Ship"/>
-                    <param name="pilot" value="$update.$Pilot"/>
-                    <param name="xp" value="global.$GT_Pilots.{$update.$Pilot}.$XP"/>
-                    <param name="level" value="global.$GT_Pilots.{$update.$Pilot}.$Level"/>
-                    <param name="rank" value="@global.$GT_Pilots.{$update.$Pilot}.$CurrentRank"/>
-                    <param name="nameType" value="'trader'"/>
-                  </run_actions>
-                  <set_value name="$shipRenamed" exact="true"/>
-                </do_if>
+                  <!-- Ship rename (for repair and equipment orders), once per ship -->
+                  <do_if value="not $shipRenamed and ($update.$Type == 'repair' or $update.$Type == 'equipment') and $update.$Pilot? and global.$GT_Pilots? and global.$GT_Pilots.{$update.$Pilot}?">
+                    <run_actions ref="md.GT_Ship_Management.Update_Ship_Name">
+                      <param name="ship" value="$update.$Ship"/>
+                      <param name="pilot" value="$update.$Pilot"/>
+                      <param name="xp" value="global.$GT_Pilots.{$update.$Pilot}.$XP"/>
+                      <param name="level" value="global.$GT_Pilots.{$update.$Pilot}.$Level"/>
+                      <param name="rank" value="@global.$GT_Pilots.{$update.$Pilot}.$CurrentRank"/>
+                      <param name="nameType" value="'trader'"/>
+                    </run_actions>
+                    <set_value name="$shipRenamed" exact="true"/>
+                  </do_if>
 
-                <!-- Logbook message -->
-                <do_if value="$update.$LogbookMessage?">
-                  <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
-                    <param name="Message" value="$update.$LogbookMessage"/>
-                    <param name="Category" value="$update.$LogbookCategory"/>
-                    <param name="Title" value="$update.$LogbookTitle"/>
-                    <param name="Object" value="$update.$LogbookObject"/>
-                    <param name="Interaction" value="$update.$LogbookInteraction"/>
-                    <param name="CheckGlobalSettings" value="false"/>
-                  </run_actions>
-                </do_if>
-              </do_all>
+                  <do_if value="$update.$LogbookMessage? and $update.$Type != 'equipment'">
+                    <set_value name="$logbookUpdate" exact="$update"/>
+                  </do_if>
+                </do_all>
+              </do_if>
+
+              <!-- Logbook message -->
+              <do_if value="$logbookUpdate != null">
+                <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
+                  <param name="Message" value="$logbookUpdate.$LogbookMessage"/>
+                  <param name="Category" value="$logbookUpdate.$LogbookCategory"/>
+                  <param name="Title" value="$logbookUpdate.$LogbookTitle"/>
+                  <param name="Object" value="$logbookUpdate.$LogbookObject"/>
+                  <param name="Interaction" value="$logbookUpdate.$LogbookInteraction"/>
+                  <param name="CheckGlobalSettings" value="false"/>
+                </run_actions>
+              </do_if>
 
               <!-- Clean up -->
               <remove_value name="global.$GT_DeferredUIUpdates.{$ship}"/>

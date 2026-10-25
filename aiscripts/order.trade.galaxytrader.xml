@@ -5993,6 +5993,8 @@
                     <set_value name="$wareName" exact="if $currentTrade.$BuyOffer? and $currentTrade.$BuyOffer.ware? then @$currentTrade.$BuyOffer.ware.name else (if $currentTrade.$SellOffer? and $currentTrade.$SellOffer.ware? then @$currentTrade.$SellOffer.ware.name else 'NULL')"/>
                     <set_value name="$priceSource" exact="'live_offer_at_validation'"/>
                     <set_value name="$amountStatus" exact="if $amountChanged then 'YES (was ' + $originalAmount + ', now ' + $finalAmountForProfit + ')' else 'NO (unchanged: ' + $finalAmountForProfit + ')'"/>
+                    <!-- Same buy cost as the recalculation above: free player supplier costs nothing. -->
+                    <set_value name="$verifyBuyPrice" exact="if $validationIppSupplier then 0 else $buyPriceForRecalc"/>
                     <debug_text text="'[GT-AI-PROFIT] (' + this.ship.idcode + ') PROFIT RECALCULATION (ALWAYS):' + 
                       '\n  Ware: ' + $wareName +
                       '\n  Price Source: ' + $priceSource +
@@ -6003,7 +6005,7 @@
                       '\n  Recalculated Profit (validated): ' + ($recalculatedProfitRAW/100) + ' Cr (RAW: ' + $recalculatedProfitRAW + ')' +
                       '\n  Buy Price: ' + ($buyPriceForRecalc/100) + ' Cr (RAW: ' + $buyPriceForRecalc + ')' +
                       '\n  Sell Price: ' + ($sellPriceForRecalc/100) + ' Cr (RAW: ' + $sellPriceForRecalc + ')' +
-                      '\n  Verification: (' + ($sellPriceForRecalc/100) + ' - ' + ($buyPriceForRecalc/100) + ') * ' + $finalAmountForProfit + ' = ' + (($sellPriceForRecalc - $buyPriceForRecalc) * $finalAmountForProfit / 100) + ' Cr'" chance="100"/>
+                      '\n  Verification: (' + ($sellPriceForRecalc/100) + ' - ' + ($verifyBuyPrice/100) + ') * ' + $finalAmountForProfit + ' = ' + (($sellPriceForRecalc - $verifyBuyPrice) * $finalAmountForProfit / 100) + ' Cr'" chance="100"/>
                   </do_if>
                 </do_if>
                 <do_else>
@@ -7070,7 +7072,9 @@
               <set_value name="$originalAmount" exact="if $pendingTrade.$Amount? then $pendingTrade.$Amount else 'NULL'"/>
               <set_value name="$buyPrice" exact="$buyPriceRawCanonical"/>
               <set_value name="$sellPrice" exact="$sellPriceRawCanonical"/>
-              <debug_text text="'[GT-AI-PROFIT] (' + this.ship.idcode + ') LOGBOOK ENTRY PREPARATION:' + 
+              <!-- Free player supplier: profit carries no buy cost, so neither does its check. -->
+              <set_value name="$verifyBuyPrice" exact="if @$ippPlayerSupplier or @$pendingTrade.$PlayerFreeSupplier then 0 else $buyPrice"/>
+              <debug_text text="'[GT-AI-PROFIT] (' + this.ship.idcode + ') LOGBOOK ENTRY PREPARATION:' +
                 '\n  Ware: ' + $wareName +
                 '\n  Buy Station: ' + $buyStationName + ' @ ' + ($buyPrice/100) + ' Cr (RAW: ' + $buyPrice + ')' +
                 '\n  Sell Station: ' + $sellStationName + ' @ ' + ($sellPrice/100) + ' Cr (RAW: ' + $sellPrice + ')' +
@@ -7079,7 +7083,7 @@
                 '\n  Final Sell Amount (clamped): ' + $finalSellAmount + ' units' +
                 '\n  Log Amount (used for display): ' + $logAmount + ' units' +
                 '\n  Profit (RAW): ' + $profitRawForSignal + ' = ' + ($profitRawForSignal/100) + ' Cr' +
-                '\n  Verification with log amount: (' + ($sellPrice/100) + ' - ' + ($buyPrice/100) + ') * ' + $logAmount + ' = ' + (($sellPrice - $buyPrice) * $logAmount / 100) + ' Cr'" chance="100"/>
+                '\n  Verification with log amount: (' + ($sellPrice/100) + ' - ' + ($verifyBuyPrice/100) + ') * ' + $logAmount + ' = ' + (($sellPrice - $verifyBuyPrice) * $logAmount / 100) + ' Cr'" chance="100"/>
             </do_if>
             
             <set_value name="$buyPriceForSignal" exact="$buyPriceRawCanonical / 100"/>

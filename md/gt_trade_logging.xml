@@ -206,7 +206,7 @@
             <set_value name="$debugMsg" exact="$debugMsg + '\nSellOffer: [INVALID/EXPIRED]'"/>
           </do_else>
           
-          <set_value name="$debugMsg" exact="$debugMsg + '\nAmount: ' + $amount + '\nProfit: ' + ($profit/100) + ' Cr (RAW: ' + $profit + ')' + '\nBuyPrice snapshot: ' + $buyPrice + ' Cr (RAW: ' + $buyPriceRaw + ')' + '\nSellPrice snapshot: ' + $sellPrice + ' Cr (RAW: ' + $sellPriceRaw + ')' + '\nCalculated profit check: (' + $sellPrice + ' - ' + $buyPrice + ') * ' + $amount + ' = ' + (($sellPrice - $buyPrice) * $amount) + ' Cr'"/>
+          <set_value name="$debugMsg" exact="$debugMsg + '\nAmount: ' + $amount + '\nProfit: ' + ($profit/100) + ' Cr (RAW: ' + $profit + ')' + '\nBuyPrice snapshot: ' + $buyPrice + ' Cr (RAW: ' + $buyPriceRaw + ')' + '\nSellPrice snapshot: ' + $sellPrice + ' Cr (RAW: ' + $sellPriceRaw + ')' + '\nCalculated profit check (RAW): (' + $sellPriceRaw + ' - ' + (if $playerFreeSupplier then 0 else $buyPriceRaw) + ') * ' + $amount + ' = ' + (($sellPriceRaw - (if $playerFreeSupplier then 0 else $buyPriceRaw)) * $amount) + ' (' + (($sellPriceRaw - (if $playerFreeSupplier then 0 else $buyPriceRaw)) * $amount / 100) + ' Cr)'"/>
           <debug_text text="$debugMsg" chance="100"/>
         </do_if>
         
@@ -504,7 +504,10 @@
               <set_value name="$buyStationName" exact="if $buyOfferValid and $buyOffer.owner? then @$buyOffer.owner.knownname else 'NULL'"/>
               <set_value name="$sellStationName" exact="if $sellOfferValid and $sellOffer.owner? then @$sellOffer.owner.knownname else 'NULL'"/>
               <set_value name="$debugWareName" exact="if $isMultiTrade then 'MULTITRADE' else (if @$wareInfo != null and $wareInfo.name? then @$wareInfo.name else 'NULL')"/>
-              <set_value name="$calculatedProfitCheck" exact="(($sellPrice - $buyPrice) * $amount)"/>
+              <!-- Check in RAW cents ($buyPrice/$sellPrice are truncated to whole Cr), with the same
+                   zero buy cost as the profit itself for a free player supplier. -->
+              <set_value name="$verifyBuyPriceRaw" exact="if $playerFreeSupplier then 0 else $buyPriceRaw"/>
+              <set_value name="$calculatedProfitCheckRaw" exact="($sellPriceRaw - $verifyBuyPriceRaw) * $amount"/>
               <debug_text text="'[GT-TradeLogging-PROFIT] ========== LOGBOOK DATA BEING WRITTEN ==========' + 
                 '\nMessage type: ' + $msgType + 
                 '\nWare: ' + $debugWareName +
@@ -513,8 +516,8 @@
                 '\nAmount: ' + $amount + ' units (from param)' +
                 '\nProfit (RAW from param): ' + $profit + ' = ' + ($profit/100) + ' Cr' +
                 '\nProfit (formatted for display): ' + $debugProfit +
-                '\nVerification calculation: (' + $sellPrice + ' - ' + $buyPrice + ') * ' + $amount + ' = ' + $calculatedProfitCheck + ' Cr' +
-                '\nProfit matches verification: ' + (if abs(($profit/100) - $calculatedProfitCheck) lt 0.01 then 'YES' else 'NO (DIFF: ' + abs(($profit/100) - $calculatedProfitCheck) + ' Cr)') +
+                '\nVerification calculation (RAW): (' + $sellPriceRaw + ' - ' + $verifyBuyPriceRaw + ') * ' + $amount + ' = ' + $calculatedProfitCheckRaw + ' = ' + ($calculatedProfitCheckRaw/100) + ' Cr' +
+                '\nProfit matches verification: ' + (if $profit == $calculatedProfitCheckRaw then 'YES' else 'NO (DIFF RAW: ' + abs($profit - $calculatedProfitCheckRaw) + ')') +
                 '\nMoney field: -' + $debugMoney + 
                 '\nBonus field: ' + $debugProfit + 
                 '\nFinal message text: ' + $logbookMessage" chance="100"/>

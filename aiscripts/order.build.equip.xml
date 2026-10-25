@@ -139,9 +139,23 @@
     </do_if>
   </add>
 
-  <!-- Cancelled Equip: release the WaitingForEquipment marker (MD treats nothing gained as a failed resupply). -->
+  <!-- Cancelled Equip: release the WaitingForEquipment marker (MD treats nothing gained as a failed resupply).
+       Equip's own immediate DockAndWait (callerid = this Equip) also fires on_abort; the order then
+       restarts from init once docked, so that handoff is not an end of the order. -->
   <add sel="//aiscript[@name='order.build.equip']/on_abort">
-    <do_if value="this.ship.isplayerowned and @global.$GT_MaintenanceOrders.{this.ship} != null">
+    <set_value name="$gtDockHandoff" exact="false"/>
+    <do_if value="this.ship.order? and @this.ship.order.id == 'DockAndWait' and @this.ship.order.$callerid.id == 'Equip'">
+      <set_value name="$gtDockHandoff" exact="true"/>
+    </do_if>
+    <do_elseif value="this.ship.orders? and this.ship.orders.count gt 0">
+      <do_all exact="this.ship.orders.count" counter="$gtOrderIdx">
+        <do_if value="@this.ship.orders.{$gtOrderIdx}.id == 'DockAndWait' and @this.ship.orders.{$gtOrderIdx}.$callerid.id == 'Equip'">
+          <set_value name="$gtDockHandoff" exact="true"/>
+          <break/>
+        </do_if>
+      </do_all>
+    </do_elseif>
+    <do_if value="not $gtDockHandoff and this.ship.isplayerowned and @global.$GT_MaintenanceOrders.{this.ship} != null">
       <do_if value="not global.$GT_ResupplyCompleteQueue?">
         <set_value name="global.$GT_ResupplyCompleteQueue" exact="[]"/>
       </do_if>
