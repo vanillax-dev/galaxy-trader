@@ -305,8 +305,23 @@ local function readSnapshot(header, rawShips, session, request)
     for i = 1, count do
         local row, invalid = readRow(rawShips[i])
         if not row then
-            local idcode = type(rawShips[i]) == "table" and text(field(rawShips[i], "IdCode")) or "?"
-            return nil, "malformed", string.format("row %d (%s): %s", i, idcode or "?", invalid)
+            local raw, idcode, values = rawShips[i], "?", {}
+            if type(raw) == "table" then
+                idcode = text(field(raw, "IdCode")) or "?"
+                for key, value in pairs(raw) do
+                    local shown = tostring(value)
+                    if type(value) == "table" then
+                        local first = {}
+                        for k, v in pairs(type(value[1]) == "table" and value[1] or {}) do
+                            first[#first + 1] = string.format("%s=%s:%s", tostring(k), type(v), tostring(v))
+                        end
+                        shown = string.format("#%d{%s}", #value, table.concat(first, ","))
+                    end
+                    values[#values + 1] = string.format("%s=%s:%s", tostring(key), type(value), shown)
+                end
+                table.sort(values)
+            end
+            return nil, "malformed", string.format("row %d (%s): %s [%s]", i, idcode, invalid, table.concat(values, " "))
         end
         -- A reason cannot have started after MD observed the ship (same player.age clock).
         if byId[row.id] or (row.noTrade and row.noTrade.since > observedAt) then
