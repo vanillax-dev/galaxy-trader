@@ -31,6 +31,9 @@ local TXT = {
     -- 31011 Home Sector); the home values are the ticket 03 row fields.
     activity = 8617, destination = 8618, cargo = 8619, home = 31011, homeStation = 30010, buy = 8630, sell = 8631,
     showOnMap = 8632, openOrders = 8633, unknown = 8629,
+    -- ticket 06 attention view and activity filter (ids 8790-8806; "Unqualified" reuses 8745, "Show all ships" 8752).
+    attention = 8790, attentionCount = 8791, allActivities = 8792, lasting = 8803, lastingAtLeast = 8804,
+    noDuration = 8805, staleReason = 8806,
     -- ticket 08 bulk edit (ids 8760-8786; "Close" reuses 8205, "Unknown" 8629).
     editRange = 8760, editScope = 8761, keep = 8762, current = 8763, mixed = 8764, previewSummary = 8765,
     apply = 8766, cancel = 8767, close = 8205, changeLine = 8768, now = 8769, afterQueued = 8770,
@@ -51,8 +54,17 @@ local ACTIVITY_TEXT = {
     working = 8621, waiting = 8622, searching = 8623, training = 8302, repair = 8625,
     resupply = 8626, retreat = 8627, exchange = 8628, unknown = 8629,
 }
+-- One text per GT_FleetModel.ATTENTION code.
+local REASON_TEXT = {
+    unqualified = 8745, training_funds = 8800, training_station = 8801, funds = 8794, no_trade = 8793,
+    trade_rules = 8795, route_blocked = 8796, no_home = 8797, unreachable = 8798, cargo_unsellable = 8799,
+    no_trade_unknown = 8802,
+}
 local ALL = "all"
-local LIST_COLS = 4 -- Ship, Role, Pilot, selection check box (last); a badge column precedes the check box while qualification is shown
+local ALL_ACTIVITIES = "all_activities"
+-- Ship, Role, Pilot, selection check box (always last). A qualification badge column (while qualification is
+-- shown) and an attention column (while the Attention needed filter is on) precede the check box.
+local LIST_COLS = 4
 local GROUPINGS = {
     { id = "none", text = TXT.groupNone }, { id = "commander", text = TXT.groupCommander },
     { id = "homeStation", text = TXT.groupHomeStation }, { id = "homeSector", text = TXT.groupHomeSector },
@@ -102,9 +114,42 @@ local function badgeCell(row)
     return "?"
 end
 
--- Number of list columns: the badge column exists only while qualification is shown.
+-- Attention texts: reason, and how long it has lasted up to the snapshot (unknown when no start was recorded).
+local function reasonText(reason)
+    return T(REASON_TEXT[reason.code])
+end
+
+local function durationText(reason)
+    if not reason.duration then
+        return T(TXT.noDuration)
+    end
+    return format1(reason.sinceExact and TXT.lasting or TXT.lastingAtLeast, ConvertTimeString(reason.duration, "%h:%M:%S"))
+end
+
+-- Number of list columns: the badge column exists only while qualification is shown, the attention
+-- column only while the Attention needed filter is on.
 local function listColumns(projection)
-    return projection.qualification.shown and LIST_COLS + 1 or LIST_COLS
+    local cols = LIST_COLS
+    if projection.qualification.shown then
+        cols = cols + 1
+    end
+    if projection.filters.attention then
+        cols = cols + 1
+    end
+    return cols
+end
+
+-- Width percents of every column but the check box.
+local function listPercents(projection)
+    local badge, attention = projection.qualification.shown, projection.filters.attention
+    if badge and attention then
+        return { 24, 15, 14, 12, 25 }
+    elseif badge then
+        return { 34, 22, 20, 14 }
+    elseif attention then
+        return { 28, 18, 16, 28 }
+    end
+    return { 40, 26, 24 }
 end
 
 -- Non-selectable group header inside the scroll list (not fixed: fixed rows pin to the top).
@@ -135,6 +180,10 @@ local function addListRows(list, projection, intent)
     end
     if badge then
         headers[#headers + 1] = T(TXT.qualification)
+    end
+    local attention = projection.filters.attention and projection.attention.byId
+    if attention then
+        headers[#headers + 1] = T(TXT.attention)
     end
     headers[#headers + 1] = T(TXT.markColumn)
     GT_UI.addHeaderRow(list, headers)
@@ -169,6 +218,10 @@ local function addListRows(list, projection, intent)
         local cells = { shipLabel(row.name, row.idcode), roleText(row), pilotText(row) }
         if badge then
             cells[#cells + 1] = badgeCell(row)
+        end
+        if attention then
+            local main = attention[row.id].reasons[1]
+            cells[#cells + 1] = reasonText(main) .. " - " .. durationText(main)
         end
         local added = GT_UI.addDataRow(list, cells, { rowData = { FleetView.ROW_TAG, row.id } })
         local shipId = row.id
@@ -403,6 +456,18 @@ local function actionNote(item)
     return T(item.note)
 end
 
+local function addActionButton(detail, row, item, ctx)
+    local line = detail:addRow(true, {})
+    GT_UI.createButton(line[1], T(item.label), {
+        active = item.state == "available",
+        onClick = function() ctx.onAction(row.id, item.id) end,
+    })
+    local note = actionNote(item)
+    if note ~= "" then
+        line[2]:createText(note, { wordwrap = true, color = Color["text_inactive"] })
+    end
+end
+
 local function addActionRows(detail, projection, ctx)
     local row = projection.selected
     if not row then
@@ -411,16 +476,52 @@ local function addActionRows(detail, projection, ctx)
     GT_UI.addDataRow(detail, { { text = T(TXT.actions), colSpan = 2, halign = "center" } },
         { selectable = false, bgColor = GT_UI.COLORS.headerBg })
     for _, item in ipairs(ctx.actions(row)) do
-        local line = detail:addRow(true, {})
-        GT_UI.createButton(line[1], T(item.label), {
-            active = item.state == "available",
-            onClick = function() ctx.onAction(row.id, item.id) end,
-        })
-        local note = actionNote(item)
-        if note ~= "" then
-            line[2]:createText(note, { wordwrap = true, color = Color["text_inactive"] })
+        addActionButton(detail, row, item, ctx)
+    end
+end
+
+-- Attention section of the detail pane (ticket 06), only for a ship with an attention entry: each recorded
+-- reason with its duration (a stale one says so), then the actions relevant to these reasons with the same
+-- availability, notes and request handling as the actions band.
+local function addAttentionRows(detail, projection, ctx)
+    local row = projection.selected
+    local entry = row and projection.attention.byId[row.id]
+    if not entry then
+        return
+    end
+    GT_UI.addDataRow(detail, { { text = T(TXT.attention), colSpan = 2, halign = "center" } },
+        { selectable = false, bgColor = GT_UI.COLORS.headerBg })
+    for _, reason in ipairs(entry.reasons) do
+        GT_UI.addDataRow(detail, { { text = reasonText(reason), wordwrap = true, color = GT_UI.COLORS.textWarning },
+                                   durationText(reason) }, { selectable = false })
+        if reason.stale then
+            GT_UI.addDataRow(detail, { { text = T(TXT.staleReason), colSpan = 2, wordwrap = true,
+                                         color = Color["text_inactive"] } }, { selectable = false })
         end
     end
+    for _, item in ipairs(ctx.actions(row)) do
+        if entry.actions[item.id] then
+            addActionButton(detail, row, item, ctx)
+        end
+    end
+end
+
+-- Activity filter and the Attention needed toggle (one controls row, only with an accepted snapshot).
+local function addAttentionControls(controls, projection, intent)
+    local row = controls:addRow(true, { fixed = true })
+    local options = { dropdownOption(ALL_ACTIVITIES, T(TXT.allActivities)) }
+    for _, activity in ipairs(projection.activities) do
+        options[#options + 1] = dropdownOption(activity.id, formatN(TXT.groupTotal, T(ACTIVITY_TEXT[activity.id]), activity.count))
+    end
+    row[1]:createDropDown(options, { startOption = projection.filters.activity or ALL_ACTIVITIES,
+                                     height = GT_UI.DEFAULTS.rowHeight })
+    row[1].handlers.onDropDownConfirmed = function(_, id)
+        intent("setFilter", "activity", id ~= ALL_ACTIVITIES and id or nil)
+    end
+    row[2]:setColSpan(2):createText(format1(TXT.attentionCount, projection.attention.count))
+    local active = projection.filters.attention == true
+    GT_UI.createButton(row[4], T(active and TXT.showAll or TXT.attention), {
+        onClick = function() intent("setFilter", "attention", (not active) or nil) end })
 end
 
 -- Bulk edit section (ticket 08): replaces the detail pane while an edit is open. Shows the scope,
@@ -566,7 +667,7 @@ function FleetView.render(frame, projection, ctx)
     local innerWidth = ctx.width - 2 * border
 
     local list = GT_UI.createScrollTable(frame, listColumns(projection), { tabOrder = 2, x = border, width = innerWidth })
-    GT_UI.setColPercents(list, projection.qualification.shown and { 34, 22, 20, 14 } or { 40, 26, 24 })
+    GT_UI.setColPercents(list, listPercents(projection))
 
     local title = frame:addTable(1, { tabOrder = 1, x = border, y = border, width = innerWidth, reserveScrollBar = false })
     title:addRow(nil, { fixed = true })[1]:createText(T(TXT.title), Helper.headerRowCenteredProperties)
@@ -582,6 +683,7 @@ function FleetView.render(frame, projection, ctx)
         controls = frame:addTable(4, { tabOrder = 4, x = border, y = listTop, width = innerWidth, reserveScrollBar = false })
         GT_UI.setColPercents(controls, { 30, 30, 30 })
         addControlRows(controls, projection, ctx.onIntent, ctx)
+        addAttentionControls(controls, projection, ctx.onIntent)
         listTop = listTop + controls:getFullHeight() + border
     end
 
@@ -596,6 +698,7 @@ function FleetView.render(frame, projection, ctx)
     else
         addDetailRows(detail, projection, ctx)
         addQualificationRows(detail, projection)
+        addAttentionRows(detail, projection, ctx)
         addActionRows(detail, projection, ctx)
         detailHeight = detail:getFullHeight()
     end

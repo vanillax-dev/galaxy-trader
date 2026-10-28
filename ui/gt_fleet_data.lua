@@ -12,6 +12,8 @@ Row detail keys (all optional, see readDetail): Activity, ActivitySource, Destin
 DestinationName, DestinationSector, DestinationLeg, CargoCapacity, CargoUsed, CargoWares.
 Row qualification keys (see readQualification): QualState, QualClass, QualPilotLevel, QualRequiredLevel,
 QualResearchTier.
+Row reason keys (all optional, see readReasons): NoTradeReason, NoTradeSince, NoTradeSinceExact, OpUnreachable,
+OpCargoDisposal, TrainingState.
 Wire (MD -> Lua), written by md.GT_Fleet_Data.GT_Fleet_ModificationsChanged before 'gt.fleetModificationsChanged':
   player.entity.$GT_FleetModifications  table: Effective (bool), ReasonCode
 ]]
@@ -206,6 +208,26 @@ local function readQualification(raw)
                       researchTier = researchTier })
 end
 
+-- Recorded attention facts (md.GT_Fleet_Data.GT_Fleet_ReadReasons), all optional. The no-trade record
+-- is reason, start time and exactness together or nothing; anything else present but invalid rejects
+-- the snapshot. Returns the fields, or nil when invalid.
+local function readReasons(raw)
+    local reason, since, exact = field(raw, "NoTradeReason"), field(raw, "NoTradeSince"), field(raw, "NoTradeSinceExact")
+    local training = field(raw, "TrainingState")
+    local noTrade
+    if reason ~= nil or since ~= nil or exact ~= nil then
+        if type(reason) ~= "string" or not amount(since) or (exact ~= true and exact ~= false and exact ~= 1 and exact ~= 0) then
+            return nil
+        end
+        noTrade = readOnly({ reason = reason, since = since, sinceExact = exact == true or exact == 1 })
+    end
+    if training ~= nil and type(training) ~= "string" then
+        return nil
+    end
+    return { noTrade = noTrade, trainingState = training, opUnreachable = flag(field(raw, "OpUnreachable")),
+             opCargoDisposal = flag(field(raw, "OpCargoDisposal")) }
+end
+
 local function readRow(raw)
     if type(raw) ~= "table" then
         return nil
@@ -214,8 +236,12 @@ local function readRow(raw)
     local idcode, name, roleOrderId = text(field(raw, "IdCode")), text(field(raw, "Name")), text(field(raw, "RoleOrderId"))
     local detail = readDetail(raw)
     local qualification = readQualification(raw)
-    if not id or not idcode or not name or not roleOrderId or not detail or not qualification then
+    local reasons = readReasons(raw)
+    if not id or not idcode or not name or not roleOrderId or not detail or not qualification or not reasons then
         return nil
+    end
+    for key, value in pairs(reasons) do
+        detail[key] = value
     end
     detail.id = id
     detail.idcode = idcode
@@ -261,7 +287,8 @@ local function readSnapshot(header, rawShips, session, request)
     local ships, byId = {}, {}
     for i = 1, count do
         local row = readRow(rawShips[i])
-        if not row or byId[row.id] then
+        -- A reason cannot have started after MD observed the ship (same player.age clock).
+        if not row or byId[row.id] or (row.noTrade and row.noTrade.since > observedAt) then
             return nil, "malformed"
         end
         ships[i], byId[row.id] = row, row

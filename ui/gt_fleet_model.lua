@@ -111,13 +111,113 @@ function FleetModel.setSearch(view, text)
 end
 
 -- Filter kinds: view.filters[kind] = value (nil = inactive). A row is listed when every
--- active kind accepts it.
+-- active kind accepts it. ctx.attention is the attention entry per ship id (see attentionEntries).
 FleetModel.FILTERS = {
     role = function(row, value) return row.roleOrderId == value end,
+    activity = function(row, value) return row.activity == value end,
     -- Only a known pilot below the first bonus tier of a known class. A research block (qualified), an
     -- unknown pilot and an unknown class never match.
     unqualified = function(row) return row.qualification.state == "unqualified" end,
+    attention = function(row, _, ctx) return ctx.attention[row.id] ~= nil end,
 }
+
+--[[
+Attention needed: reasons the domain recorded for a ship that the player can act on. Nothing is
+inferred from idle time; a ship with no recorded reason has no entry, whatever it is doing.
+FleetModel.ATTENTION lists the reason codes in display order with the FleetActions ids that are
+relevant to them (the entry offers these, with their availability).
+Sources (row fields from md GT_Fleet_ReadReasons):
+  qualification.state "unqualified"  only while qualification is shown
+  trainingState                      training_unavailable_funds / _station (the pilot's last training attempt)
+  noTrade                            latest no-trade retry reason of a MK3/MK4 ship. The record outlives the
+                                     retry loop (it is cleared only by a found trade), so it is current only
+                                     while the ship is waiting or searching, stale when its activity is
+                                     unknown, and not shown while the ship is doing anything else
+  opUnreachable, opCargoDisposal     op-state flags; not shown while the ship is working (resolving them)
+]]
+FleetModel.ATTENTION = {
+    { code = "unqualified", actions = { academy = true, exchange = true } },
+    { code = "training_funds", actions = { academy = true } },
+    { code = "training_station", actions = { academy = true } },
+    { code = "funds", actions = { diagnose = true } },
+    { code = "no_trade", actions = { diagnose = true } },
+    { code = "trade_rules", actions = { diagnose = true } },
+    { code = "route_blocked", actions = { diagnose = true } },
+    { code = "no_home", actions = { diagnose = true } },
+    { code = "unreachable", actions = { diagnose = true } },
+    { code = "cargo_unsellable", actions = { diagnose = true } },
+    { code = "no_trade_unknown", actions = { diagnose = true } },
+}
+
+-- No-trade retry reasons ($GT_NoTradeHistory.$Reason) the screen explains; any other recorded code is
+-- "no_trade_unknown". busy, busy_batch and home_refresh are system load: the ship retries by itself.
+local NO_TRADE_REASONS = {
+    no_trade = "no_trade", insufficient_funds = "funds", trade_rules_violation = "trade_rules",
+    route_illegal_pre_transit = "route_blocked", no_home_sector = "no_home", no_training_stations = "training_station",
+}
+local ORDINARY_NO_TRADE = { busy = true, busy_batch = true, home_refresh = true }
+local TRAINING_REASONS = { training_unavailable_funds = "training_funds", training_unavailable_station = "training_station" }
+local NO_TRADE_ACTIVITY = { waiting = "current", searching = "current", unknown = "stale" }
+
+-- Entry of one ship or nil: { reasons = { { code, since, sinceExact, duration, stale } } in ATTENTION order,
+-- actions = { [actionId] = true } }. duration is in game seconds up to the snapshot's observation, nil when
+-- the start was not recorded. Two sources of the same code merge: the known start wins, and the reason is
+-- stale only when every source is.
+local function attentionEntry(row, observedAt, qualificationShown)
+    local found = {}
+    local function add(code, since, sinceExact, stale)
+        local reason = found[code]
+        if not reason then
+            reason = { code = code, stale = stale }
+            found[code] = reason
+        else
+            reason.stale = reason.stale and stale
+        end
+        if since and not reason.since then
+            reason.since, reason.sinceExact, reason.duration = since, sinceExact, observedAt - since
+        end
+    end
+    if qualificationShown and row.qualification.state == "unqualified" then
+        add("unqualified", nil, nil, false)
+    end
+    if TRAINING_REASONS[row.trainingState] then
+        add(TRAINING_REASONS[row.trainingState], nil, nil, false)
+    end
+    local noTrade, freshness = row.noTrade, NO_TRADE_ACTIVITY[row.activity]
+    if noTrade and freshness and not ORDINARY_NO_TRADE[noTrade.reason] then
+        add(NO_TRADE_REASONS[noTrade.reason] or "no_trade_unknown", noTrade.since, noTrade.sinceExact, freshness == "stale")
+    end
+    if row.activity ~= "working" then
+        if row.opUnreachable then
+            add("unreachable", nil, nil, false)
+        end
+        if row.opCargoDisposal then
+            add("cargo_unsellable", nil, nil, false)
+        end
+    end
+    local entry = { reasons = {}, actions = {} }
+    for _, kind in ipairs(FleetModel.ATTENTION) do
+        if found[kind.code] then
+            entry.reasons[#entry.reasons + 1] = found[kind.code]
+            for id in pairs(kind.actions) do
+                entry.actions[id] = true
+            end
+        end
+    end
+    return entry.reasons[1] and entry or nil
+end
+
+local function attentionEntries(snapshot, qualificationShown)
+    local attention = { count = 0, byId = {} }
+    for _, row in ipairs(snapshot.ships) do
+        local entry = attentionEntry(row, snapshot.observedAt, qualificationShown)
+        if entry then
+            attention.byId[row.id] = entry
+            attention.count = attention.count + 1
+        end
+    end
+    return attention
+end
 
 --- Qualification is shown only while modifications are effectively on. When they are not, an active
 --- Unqualified filter is cleared (the list must not stay filtered by something that is not shown).
@@ -141,9 +241,9 @@ function FleetModel.setFilter(view, kind, value)
     return changed(view)
 end
 
-local function passesFilters(row, filters)
+local function passesFilters(row, filters, ctx)
     for kind, value in pairs(filters) do
-        if not FleetModel.FILTERS[kind](row, value) then
+        if not FleetModel.FILTERS[kind](row, value, ctx) then
             return false
         end
     end
@@ -172,6 +272,26 @@ local function roleOptions(ships, active)
     end)
     if active and not byId[active] then
         options[#options + 1] = { id = active, name = active, count = 0 }
+    end
+    return options
+end
+
+-- Activity filter options { id, count } over the whole snapshot, ordered by code; an active activity no
+-- ship has any more stays offered with count 0, like the role options.
+local function activityOptions(ships, active)
+    local options, byId = {}, {}
+    for _, row in ipairs(ships) do
+        local option = byId[row.activity]
+        if not option then
+            option = { id = row.activity, count = 0 }
+            byId[row.activity] = option
+            options[#options + 1] = option
+        end
+        option.count = option.count + 1
+    end
+    table.sort(options, function(a, b) return a.id < b.id end)
+    if active and not byId[active] then
+        options[#options + 1] = { id = active, count = 0 }
     end
     return options
 end
@@ -366,6 +486,9 @@ Projection:
   qualification { shown, unqualified, research, unknown } - shown is the effective modifications flag;
                 counts are over the whole snapshot and are 0 while not shown
   roles         role filter options { id, name, count } over the whole snapshot
+  activities    activity filter options { id, count } over the whole snapshot
+  attention     { count, byId = { [shipId] = { reasons, actions } } } over the whole snapshot (see
+                attentionEntry); unqualified reasons only while qualification is shown
   selected      row of the selected ship, or nil
   selectedGone  a ship was selected but is not in the accepted snapshot
   page          { number, count, first, last }: the listed slice rows[first .. last]
@@ -380,16 +503,19 @@ function FleetModel.project(state, view)
     end
     local projection = { status = state.status, error = state.error, rows = {}, total = 0, search = view.search,
                          sort = { column = view.sort.column, descending = view.sort.descending },
-                         filters = filters, roles = {}, groupBy = view.groupBy,
-                         qualification = { shown = false, unqualified = 0, research = 0, unknown = 0 } }
+                         filters = filters, roles = {}, activities = {}, groupBy = view.groupBy,
+                         qualification = { shown = false, unqualified = 0, research = 0, unknown = 0 },
+                         attention = { count = 0, byId = {} } }
     local snapshot = state.snapshot
     if not snapshot then
         return projection
     end
     projection.qualification = qualificationSummary(snapshot, state.modifications)
+    projection.attention = attentionEntries(snapshot, projection.qualification.shown)
+    local ctx = { attention = projection.attention.byId }
     local needle = string.lower(view.search)
     for _, row in ipairs(snapshot.ships) do
-        if matchesSearch(row, needle) and passesFilters(row, view.filters) then
+        if matchesSearch(row, needle) and passesFilters(row, view.filters, ctx) then
             projection.rows[#projection.rows + 1] = row
         end
     end
@@ -398,6 +524,7 @@ function FleetModel.project(state, view)
         projection.groups, projection.rows = groupRows(projection.rows, view.groupBy, snapshot)
     end
     projection.roles = roleOptions(snapshot.ships, view.filters.role)
+    projection.activities = activityOptions(snapshot.ships, view.filters.activity)
     projection.total = #snapshot.ships
     projection.status = (projection.total == 0) and "empty" or "ready"
     if view.selectedId then
