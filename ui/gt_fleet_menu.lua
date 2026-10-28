@@ -1,0 +1,94 @@
+--[[
+GalaxyTrader fleet screen - MapMenu entry
+Composes FleetData (snapshots), FleetModel (projection), FleetView (rendering) and
+FleetMenuAdapter (MapMenu hosting). Holds the per-session view state only.
+]]
+
+local PAGE = 77000
+local TXT = {
+    sidebar = 8000, sidebarHelp = 8001, refreshFailed = 8609, stale = 8608, loading = 8604,
+    selectionUnavailable = 8611, unavailable = 8612,
+}
+
+local function T(id)
+    return GT_UI.safeReadText(PAGE, id)
+end
+
+local function format1(id, value)
+    return (string.gsub(T(id), "%%1", function() return value end))
+end
+
+local menu = Helper.getMenu("MapMenu")
+if not menu then
+    DebugError("[GT Fleet] MapMenu not found - fleet screen unavailable")
+    return
+end
+
+local Data, Model, View, Adapter = GT_FleetData, GT_FleetModel, GT_FleetView, GT_FleetMenuAdapter
+local view = Model.newView()
+local notices = {}
+
+local function statusLine(session)
+    local state = Data.view(session)
+    if state.status ~= "ready" then
+        return ""
+    end
+    if state.pending then
+        return T(TXT.loading)
+    end
+    if state.error then
+        return T(TXT.refreshFailed)
+    end
+    if Data.age(state.snapshot) > Data.STALE_AFTER then
+        return T(TXT.stale)
+    end
+    return ""
+end
+
+local host = {}
+
+function host.entry()
+    return { name = T(TXT.sidebar), icon = "mapst_ol_fleets", helpOverlayID = "gt_fleet_sidebar",
+             helpOverlayText = T(TXT.sidebarHelp) }
+end
+
+function host.onOpen(session)
+    view = Model.newView()
+    Data.open(session)
+    Data.request(session)
+end
+
+function host.onClose(session)
+    Data.close(session)
+end
+
+function host.render(frame, session, ctx)
+    View.render(frame, Model.project(Data.view(session), view), {
+        width = ctx.width,
+        height = ctx.height,
+        topRow = ctx.topRow,
+        notices = notices,
+        status = function() return statusLine(session) end,
+        onRefresh = function() Data.request(session) end,
+    })
+end
+
+function host.onRowSelected(session, rowdata)
+    if rowdata[1] == View.ROW_TAG and Model.select(view, rowdata[2]) then
+        Adapter.invalidate(session)
+    end
+end
+
+function host.onUnavailable(missing)
+    local names = table.concat(missing, ", ")
+    DebugError("[GT Fleet] fleet screen not installed, missing UI Extensions callbacks: " .. names)
+    AddUITriggeredEvent("gt_fleet_ui", "Unavailable", names)
+end
+
+local caps = Adapter.install(menu, host)
+if caps then
+    if not caps.ic_onRowChanged then
+        notices[#notices + 1] = format1(TXT.selectionUnavailable, "ic_onRowChanged")
+    end
+    Data.setListener(Adapter.invalidate)
+end

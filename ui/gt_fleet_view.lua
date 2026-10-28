@@ -1,0 +1,141 @@
+--[[
+GalaxyTrader fleet screen - FleetView
+Renders a FleetModel projection into a MapMenu info frame with the shared GT_UI helpers:
+title band (title, live status line, notices, Refresh) on top, selected-ship detail pinned
+at the bottom, ship list as the scroll viewport between them. The list is the frame's first
+table so MapMenu binds it as menu.infoTable. No data access, eligibility or mutation here.
+
+List rows carry rowdata { ROW_TAG, shipId }.
+]]
+
+local FleetView = { ROW_TAG = "gt_fleet_ship" }
+
+local PAGE = 77000
+local TXT = {
+    title = 8000, shipId = 8100, pilot = 8101, ship = 8102, location = 8108, refresh = 8200,
+    role = 8602, subordinate = 8603, loading = 8604, empty = 8605, malformed = 8606,
+    unsupported = 8607, selectHint = 8610, noPilot = 8613, notRegistered = 8614,
+    commander = 8615, shipGone = 8616,
+}
+
+local function T(id)
+    return GT_UI.safeReadText(PAGE, id)
+end
+
+local function format1(id, value)
+    return (string.gsub(T(id), "%%1", function() return value end))
+end
+
+local function roleText(row)
+    local role = row.roleName or row.roleOrderId
+    return row.isSubordinate and format1(TXT.subordinate, role) or role
+end
+
+local function pilotText(row)
+    if row.pilotName then
+        return row.pilotName
+    end
+    return row.pilotId and "?" or T(TXT.noPilot)
+end
+
+local function addListRows(list, projection)
+    GT_UI.addHeaderRow(list, { T(TXT.ship), T(TXT.role), T(TXT.pilot) })
+    local message
+    if projection.status == "loading" then
+        message = T(TXT.loading)
+    elseif projection.status == "error" then
+        message = T(projection.error == "unsupported" and TXT.unsupported or TXT.malformed)
+    elseif projection.status == "empty" then
+        message = T(TXT.empty)
+    end
+    if message then
+        GT_UI.addEmptyRow(list, message, 3)
+        return nil
+    end
+    local selectedIndex
+    for _, row in ipairs(projection.rows) do
+        local added = GT_UI.addDataRow(list, {
+            row.name .. " (" .. row.idcode .. ")",
+            roleText(row),
+            pilotText(row),
+        }, { rowData = { FleetView.ROW_TAG, row.id } })
+        if projection.selected == row then
+            selectedIndex = added.index
+        end
+    end
+    return selectedIndex
+end
+
+local function addDetailRows(detail, projection)
+    local row = projection.selected
+    if not row then
+        if projection.selectedGone then
+            GT_UI.addCaptionRow(detail, T(TXT.shipGone), { colSpan = 2 })
+        elseif projection.status == "ready" then
+            GT_UI.addCaptionRow(detail, T(TXT.selectHint), { colSpan = 2 })
+        end
+        return
+    end
+    local function line(labelId, value)
+        GT_UI.addDataRow(detail, { T(labelId), value }, { selectable = false })
+    end
+    line(TXT.ship, row.name)
+    line(TXT.shipId, row.idcode)
+    line(TXT.role, roleText(row))
+    if row.isSubordinate then
+        line(TXT.commander, row.commanderName or "?")
+    end
+    if row.pilotId and not row.pilotKnown then
+        line(TXT.pilot, pilotText(row) .. " (" .. T(TXT.notRegistered) .. ")")
+    else
+        line(TXT.pilot, pilotText(row))
+    end
+    line(TXT.location, row.sector or "?")
+end
+
+--[[
+ctx:
+  width, height  info frame size
+  status()       live status line text ("" when nothing to report); drawn every frame
+  notices        player-visible capability notices (strings)
+  onRefresh()    Refresh button handler
+  topRow         list top row to restore, or nil
+]]
+function FleetView.render(frame, projection, ctx)
+    local border = Helper.borderSize
+    local innerWidth = ctx.width - 2 * border
+
+    local list = GT_UI.createScrollTable(frame, 3, { tabOrder = 2, x = border, width = innerWidth })
+    GT_UI.setColPercents(list, { 45, 30 })
+
+    local title = frame:addTable(1, { tabOrder = 1, x = border, y = border, width = innerWidth, reserveScrollBar = false })
+    title:addRow(nil, { fixed = true })[1]:createText(T(TXT.title), Helper.headerRowCenteredProperties)
+    title:addRow(nil, { fixed = true })[1]:createText(ctx.status, { wordwrap = true })
+    for _, notice in ipairs(ctx.notices or {}) do
+        GT_UI.addCaptionRow(title, notice, { color = GT_UI.COLORS.textWarning })
+    end
+    GT_UI.createButton(title:addRow(true, { fixed = true })[1], T(TXT.refresh), { onClick = ctx.onRefresh })
+
+    local detail = GT_UI.createScrollTable(frame, 2, { tabOrder = 3, x = border, width = innerWidth })
+    GT_UI.setColPercents(detail, { 30 })
+    addDetailRows(detail, projection)
+    detail.properties.y = ctx.height - detail:getFullHeight() - border
+
+    list.properties.y = title.properties.y + title:getFullHeight() + border
+    local budget = detail.properties.y - list.properties.y - border
+    list.properties.maxVisibleHeight = math.max(budget, 4 * Helper.standardTextHeight)
+    local selectedIndex = addListRows(list, projection)
+    if ctx.topRow then
+        list:setTopRow(ctx.topRow)
+    end
+    if selectedIndex then
+        list:setSelectedRow(selectedIndex)
+    end
+
+    title:addConnection(1, 2, true)
+    list:addConnection(2, 2)
+    detail:addConnection(3, 2)
+end
+
+_G.GT_FleetView = FleetView
+return FleetView

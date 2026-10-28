@@ -790,6 +790,21 @@
     <t id="8512">Show help and keyboard shortcuts</t>
     <t id="8600">No GalaxyTrader pilots found</t>
     <t id="8601">Create pilots by assigning ships to GalaxyTrader, or wait for data to load.</t>
+    <t id="8602">Role</t>
+    <t id="8603">%1 - subordinate</t>
+    <t id="8604">Loading fleet data...</t>
+    <t id="8605">No ships are in GalaxyTrader service.</t>
+    <t id="8606">Fleet data could not be read. Press Refresh to try again.</t>
+    <t id="8607">Fleet data has an unsupported format. Make sure all GalaxyTrader files are from the same version.</t>
+    <t id="8608">Fleet data is out of date. Press Refresh to update.</t>
+    <t id="8609">The latest fleet update could not be read. Showing earlier data.</t>
+    <t id="8610">Select a ship to see its details.</t>
+    <t id="8611">Ship selection is unavailable: UI Extensions does not provide %1.</t>
+    <t id="8612">GalaxyTrader Fleet is unavailable: UI Extensions does not provide %1.</t>
+    <t id="8613">No pilot</t>
+    <t id="8614">Not registered with GalaxyTrader</t>
+    <t id="8615">Commander</t>
+    <t id="8616">This ship is no longer in GalaxyTrader service.</t>
     
     
     <t id="9001">GT Rename</t>
