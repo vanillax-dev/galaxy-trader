@@ -20,6 +20,22 @@ Host contract (install(menu, host)):
   host.render(frame, session, ctx)     build the info frame; ctx = { width, height, topRow }
   host.onRowSelected(session, rowdata) a row of the GT list became current
   host.onUnavailable(missing)          required capabilities are missing; nothing was installed
+
+Native navigation (ticket 05), both through code the native MapMenu already runs:
+  Adapter.showOnMap(shipId)   C.SetFocusMapComponent on the map holomap (the call every native Show on
+                              map button makes); the fleet screen stays open
+  Adapter.openOrders(shipId)  menu.handlePlannedDefaultOrder (native discard question for an outstanding
+                              planned default order), then menu.openDetails on the order queue tab.
+                              The fleet session stays alive, so returning through the sidebar restores
+                              selection and rows without a new collection.
+Both return false when nothing was done (ship gone or not orderable), so the caller can refresh.
+]]
+
+local ffi = require("ffi")
+local C = ffi.C
+pcall(ffi.cdef, "typedef uint64_t UniverseID;")
+ffi.cdef[[
+    void SetFocusMapComponent(UniverseID holomapid, UniverseID componentid, bool resetplayerpan);
 ]]
 
 local Adapter = {
@@ -170,6 +186,57 @@ function Adapter.install(menu, host)
         end
     end
     return state.caps
+end
+
+-- The native id of a ship the engine still reports as operational, or nil.
+local function liveShip(shipId)
+    local id = ConvertStringTo64Bit(shipId)
+    if IsComponentOperational(id) then
+        return id
+    end
+    return nil
+end
+
+-- Runs a native call; an error is logged and reported as "nothing done" instead of reaching the frame.
+local function guarded(label, fn)
+    local ok, result = pcall(fn)
+    if not ok then
+        DebugError("[GT Fleet] " .. label .. " failed: " .. tostring(result))
+        return false
+    end
+    return result
+end
+
+function Adapter.showOnMap(shipId)
+    local m = state.menu
+    local id = liveShip(shipId)
+    if not id or not m.holomap or m.holomap == 0 then
+        return false
+    end
+    return guarded("show on map", function()
+        C.SetFocusMapComponent(m.holomap, id, true)
+        return true
+    end)
+end
+
+function Adapter.openOrders(shipId, confirmed)
+    local m = state.menu
+    local id = liveShip(shipId)
+    if not id then
+        return false
+    end
+    return guarded("open orders", function()
+        -- A false answer means the native discard question is showing; its confirmation re-enters here.
+        if not m.handlePlannedDefaultOrder("left", confirmed, function() Adapter.openOrders(shipId, true) end) then
+            return true
+        end
+        if not m.isInfoModeValidFor(id, "orderqueue") then
+            return false
+        end
+        m.infoMode.left = "orderqueue"
+        m.openDetails(id)
+        return true
+    end)
 end
 
 --- Marks the session's view dirty. The rebuild happens later at the safe point, never here.

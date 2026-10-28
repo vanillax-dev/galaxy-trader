@@ -65,6 +65,16 @@ function host.onClose(session)
     Data.close(session)
 end
 
+-- A jump that did nothing means the ship is no longer there: collect a fresh snapshot (bounded to one
+-- outstanding request) so the list and the selected-ship line catch up.
+local function jump(session, go)
+    return function(shipId)
+        if not go(shipId) then
+            Data.request(session)
+        end
+    end
+end
+
 -- The snapshot an action is judged against: the latest accepted one of the session.
 local function launchAction(session, shipId, actionId)
     local snapshot = Data.view(session).snapshot
@@ -84,6 +94,8 @@ function host.render(frame, session, ctx)
         notices = notices,
         status = function() return statusLine(session) end,
         onRefresh = function() Data.request(session) end,
+        onShowMap = jump(session, Adapter.showOnMap),
+        onOpenOrders = jump(session, function(shipId) return Adapter.openOrders(shipId) end),
         onIntent = function(name, ...)
             if Model[name](view, ...) then
                 Adapter.invalidate(session)

@@ -150,6 +150,41 @@ Helper = {
 -- refreshInfoFrame / viewCreated / onUpdate / cleanup), reduced to the parts the fleet mode touches.
 menu = { name = "MapMenu", uix_callbacks = {}, infoTableWidth = 800, infoTableOffsetY = 40, borderOffset = 10 }
 Helper.getMenu = function(name) assert(name == "MapMenu"); return menu end
+
+-- Native navigation as menu_map.lua defines it (openDetails 5611, isInfoModeValidFor 28846,
+-- handlePlannedDefaultOrder 2391, C.SetFocusMapComponent used by every "show on map" button).
+-- Tests steer them through deadShips (engine reports the component as gone), notShips (not a
+-- player ship) and guardBlocks (a native planned-order confirmation is pending).
+menu.holomap = 77
+menu.infoMode = { left = "objectinfo", right = "objectinfo" }
+focusCalls, openedDetails, guardCalls, deadShips, notShips = {}, {}, {}, {}, {}
+guardBlocks, guardCallback = false, nil
+C.SetFocusMapComponent = function(holomap, component, reset)
+    focusCalls[#focusCalls + 1] = { holomap = holomap, id = tostring(component), reset = reset }
+end
+IsComponentOperational = function(component) return not deadShips[(tostring(component):gsub("ULL$", ""))] end
+function menu.isInfoModeValidFor(component, mode)
+    assert(mode == "orderqueue" or mode == "objectinfo", mode)
+    return not notShips[(tostring(component):gsub("ULL$", ""))]
+end
+function menu.handlePlannedDefaultOrder(instance, confirmed, callback)
+    guardCalls[#guardCalls + 1] = { instance = instance, confirmed = confirmed }
+    if guardBlocks and not confirmed then
+        guardCallback = callback
+        return false
+    end
+    return true
+end
+function menu.openDetails(component)
+    openedDetails[#openedDetails + 1] = { id = tostring(component), mode = menu.infoMode.left }
+    menu.infoTableMode = "info"
+    menu.infoSubmenuObject = ConvertStringTo64Bit(tostring(component))
+    if not menu.isInfoModeValidFor(menu.infoSubmenuObject, menu.infoMode.left) then
+        menu.infoMode.left = "objectinfo"
+    end
+    menu.refreshMainFrame = true
+    menu.refreshInfoFrame()
+end
 config = { leftBar = {
     { mode = "propertyowned" }, { mode = "objectlist" }, { spacing = true },
     { mode = "info" }, { spacing = true }, { mode = "plots" },
@@ -228,6 +263,11 @@ function mdShip(i, o)
     if o.homeStation then row.HomeStation, row.HomeStationName = luaId(o.homeStation), o.homeStationName end
     if o.homeSector then row.HomeSector, row.HomeSectorName = luaId(o.homeSector), o.homeSectorName end
     if o.pilot ~= false then row.Pilot = luaId(o.pilotId or string.format("922337203685477%04d", i)) end
+    -- Detail fields (ticket 05). Every one is optional: an absent key is "not observed".
+    row.Activity, row.ActivitySource = o.activity, o.activitySource
+    if o.destination then row.DestinationStation = luaId(o.destination) end
+    row.DestinationName, row.DestinationSector, row.DestinationLeg = o.destinationName, o.destinationSector, o.leg
+    row.CargoCapacity, row.CargoUsed, row.CargoWares = o.cargoCapacity, o.cargoUsed, o.cargoWares
     return row
 end
 function mdShips(n)
