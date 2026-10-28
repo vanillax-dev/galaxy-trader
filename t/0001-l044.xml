@@ -871,6 +871,23 @@
     <t id="8751">Only unqualified</t>
     <t id="8752">Show all ships</t>
     <t id="8753">Unqualified: %1 - research needed: %2 - unknown: %3</t>
+    <t id="8790">Attention needed</t>
+    <t id="8791">Ships needing attention: %1</t>
+    <t id="8792">All activities</t>
+    <t id="8793">No profitable trade found</t>
+    <t id="8794">Not enough funds to trade</t>
+    <t id="8795">Blocked by trade rules</t>
+    <t id="8796">Route blocked by sector restrictions</t>
+    <t id="8797">No home sector set</t>
+    <t id="8798">Trade partners out of reach</t>
+    <t id="8799">Unsellable cargo - looking for a buyer</t>
+    <t id="8800">Training blocked - not enough funds</t>
+    <t id="8801">Training blocked - no training station</t>
+    <t id="8802">No trade found - reason unknown</t>
+    <t id="8803">For %1</t>
+    <t id="8804">For at least %1</t>
+    <t id="8805">Duration unknown</t>
+    <t id="8806">Last recorded - may no longer apply</t>
     
     
     <t id="9001">GT Rename</t>

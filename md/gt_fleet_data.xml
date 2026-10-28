@@ -222,6 +222,55 @@
       </actions>
     </library>
 
+    <!-- Attention facts of one ship, exactly as the owners recorded them (the fleet model in
+         ui/gt_fleet_model.lua decides which are actionable). Read-only; nothing is inferred from idle time.
+         - $NoTradeReason/$NoTradeSince/$NoTradeSinceExact: latest entry of $GT_NoTradeHistory (MK3/MK4
+           no_trade_retry; cleared when a trade is found) and the time of the first entry of the run of
+           that same reason. The order scripts keep only the last 12 entries, so a run reaching the
+           start of a full list is a lower bound (SinceExact false).
+         - $OpUnreachable/$OpCargoDisposal: GT_ShipOpState set/clear flags (no start time recorded).
+         - $TrainingState: the pilot's $GT_Pilots state, null without a pilot. -->
+    <library name="GT_Fleet_ReadReasons" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+        <param name="pilot"/>
+      </params>
+      <actions>
+        <set_value name="$shipData" exact="@global.$GT_Ships.{$ship}"/>
+        <set_value name="$result" exact="table[]"/>
+        <set_value name="$result.$OpUnreachable" exact="@$shipData.$Unreachable == true"/>
+        <set_value name="$result.$OpCargoDisposal" exact="@$shipData.$CargoDisposal == true"/>
+        <set_value name="$result.$TrainingState" exact="null"/>
+        <do_if value="@$pilot.exists">
+          <set_value name="$result.$TrainingState" exact="@global.$GT_Pilots.{$pilot}.$TrainingState"/>
+        </do_if>
+        <set_value name="$result.$NoTradeReason" exact="null"/>
+        <set_value name="$result.$NoTradeSince" exact="null"/>
+        <set_value name="$result.$NoTradeSinceExact" exact="null"/>
+        <set_value name="$history" exact="@global.$GT_NoTradeHistory.{$ship}"/>
+        <do_if value="typeof $history == datatype.list and @$history.count gt 0">
+          <set_value name="$reason" exact="@$history.{$history.count}.$Reason"/>
+          <set_value name="$since" exact="@$history.{$history.count}.$Time"/>
+          <do_if value="typeof $reason == datatype.string and $since != null">
+            <set_value name="$exact" exact="$history.count lt 12"/>
+            <do_all exact="$history.count - 1" counter="$k" reverse="true">
+              <do_if value="@$history.{$k}.$Reason == $reason and @$history.{$k}.$Time != null">
+                <set_value name="$since" exact="$history.{$k}.$Time"/>
+              </do_if>
+              <do_else>
+                <set_value name="$exact" exact="true"/>
+                <break/>
+              </do_else>
+            </do_all>
+            <set_value name="$result.$NoTradeReason" exact="$reason"/>
+            <set_value name="$result.$NoTradeSince" exact="$since"/>
+            <set_value name="$result.$NoTradeSinceExact" exact="$exact"/>
+          </do_if>
+        </do_if>
+        <return value="$result"/>
+      </actions>
+    </library>
+
     <library name="GT_Fleet_CollectSnapshot" purpose="run_actions">
       <params>
         <param name="session"/>
@@ -329,6 +378,16 @@
             <set_value name="$row.$CargoCapacity" exact="$detail.$CargoCapacity"/>
             <set_value name="$row.$CargoUsed" exact="$detail.$CargoUsed"/>
             <set_value name="$row.$CargoWares" exact="$detail.$CargoWares"/>
+            <run_actions ref="GT_Fleet_ReadReasons" result="$reasons">
+              <param name="ship" value="$ship"/>
+              <param name="pilot" value="$pilot"/>
+            </run_actions>
+            <set_value name="$row.$NoTradeReason" exact="$reasons.$NoTradeReason"/>
+            <set_value name="$row.$NoTradeSince" exact="$reasons.$NoTradeSince"/>
+            <set_value name="$row.$NoTradeSinceExact" exact="$reasons.$NoTradeSinceExact"/>
+            <set_value name="$row.$OpUnreachable" exact="$reasons.$OpUnreachable"/>
+            <set_value name="$row.$OpCargoDisposal" exact="$reasons.$OpCargoDisposal"/>
+            <set_value name="$row.$TrainingState" exact="$reasons.$TrainingState"/>
             <append_to_list name="$rows" exact="$row"/>
           </do_if>
         </do_all>
