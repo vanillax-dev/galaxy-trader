@@ -325,7 +325,45 @@
       </actions>
     </library>
 
-    <!-- Compute desired GT modification state from pilot level, ship class, research, and toggle. -->
+    <!-- Side-effect-free read: are GT ship modifications effectively on?
+         Effective = modifications toggle on AND vanilla-XP-only mode off. An unset toggle is off (default is off).
+         toggleOverride replaces the stored toggle (settings-changed signal) but never vanilla-XP-only mode.
+         Returns table[$Effective, $ReasonCode ('enabled'|'toggle_off'|'toggle_unset'|'vanilla_xp_mode'),
+         $ToggleSource ('override'|'global_setting'|'unset')]. Used by reconciliation and read-only callers. -->
+    <library name="GT_Read_Modifications_Effective" purpose="run_actions">
+      <params>
+        <param name="toggleOverride" default="null" comment="Optional override for the stored toggle (e.g. from settings-changed signal)"/>
+      </params>
+      <actions>
+        <set_value name="$toggle" exact="false"/>
+        <set_value name="$toggleSource" exact="'unset'"/>
+        <do_if value="$toggleOverride != null">
+          <set_value name="$toggle" exact="$toggleOverride"/>
+          <set_value name="$toggleSource" exact="'override'"/>
+        </do_if>
+        <do_elseif value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$Modifications? and global.$GT_GlobalSettings.$Modifications.$Enabled?">
+          <set_value name="$toggle" exact="global.$GT_GlobalSettings.$Modifications.$Enabled"/>
+          <set_value name="$toggleSource" exact="'global_setting'"/>
+        </do_elseif>
+
+        <set_value name="$reasonCode" exact="'enabled'"/>
+        <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly">
+          <set_value name="$reasonCode" exact="'vanilla_xp_mode'"/>
+        </do_if>
+        <do_elseif value="not $toggle">
+          <set_value name="$reasonCode" exact="if $toggleSource == 'unset' then 'toggle_unset' else 'toggle_off'"/>
+        </do_elseif>
+
+        <return value="table[$Effective = $reasonCode == 'enabled', $ReasonCode = $reasonCode, $ToggleSource = $toggleSource]"/>
+      </actions>
+    </library>
+
+    <!-- Compute desired GT modification state from pilot level, ship class, research, and toggle.
+         Side-effect free. Besides the desired wares it returns, for read-only callers (no text parsing):
+         $QualificationState ('qualified'|'unqualified'|'unknown_class'; independent of the toggle and of research),
+         $QualifyBonusLevel (0 = below the first bonus threshold; null when the ship class is unrecognised),
+         $ReasonCode ('ready'|'disabled'|'unknown_class'|'below_threshold'|'research_partial'|'research_blocked'),
+         $ResearchBlockedTier (highest qualified tier whose Consortium research is missing, 0 = none). -->
     <library name="GT_Compute_Desired_Modifications" purpose="run_actions">
       <params>
         <param name="ship" comment="Ship to evaluate"/>
@@ -393,6 +431,14 @@
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_elseif>
+
+        <!-- Unrecognised class is unknown, never "level 0 = unqualified". Internal level stays 0 so no tier is desired. -->
+        <set_value name="$qualificationState" exact="if $qualifyBonusLevel gt 0 then 'qualified' else 'unqualified'"/>
+        <set_value name="$reportedQualifyBonusLevel" exact="$qualifyBonusLevel"/>
+        <do_if value="$shipClass == 'unknown'">
+          <set_value name="$qualificationState" exact="'unknown_class'"/>
+          <set_value name="$reportedQualifyBonusLevel" exact="null"/>
+        </do_if>
 
         <!-- Exclusive Consortium research gate (no vanilla research_mod_* dependency). -->
         <set_value name="$researchMk1Done" exact="ware.research_gt_consortium_mod_mk1.research.unlocked"/>
@@ -487,24 +533,34 @@
 
         <set_value name="$bonusThresholdDetail" exact="'S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15'"/>
         <set_value name="$blockReason" exact="'Ready'"/>
+        <set_value name="$reasonCode" exact="'ready'"/>
         <do_if value="not $modificationsEnabled">
           <set_value name="$blockReason" exact="'Disabled in Global Settings (off by default)'"/>
+          <set_value name="$reasonCode" exact="'disabled'"/>
         </do_if>
+        <do_elseif value="$qualificationState == 'unknown_class'">
+          <set_value name="$blockReason" exact="'Ship class not recognised'"/>
+          <set_value name="$reasonCode" exact="'unknown_class'"/>
+        </do_elseif>
         <do_elseif value="$qualifyBonusLevel == 0">
           <set_value name="$blockReason" exact="'Pilot below bonus threshold (' + $bonusThresholdDetail + ')'"/>
+          <set_value name="$reasonCode" exact="'below_threshold'"/>
         </do_elseif>
         <do_elseif value="$desiredBonusLevel gt 0 and $desiredBonusLevel lt $qualifyBonusLevel and $researchFallbackDetail != ''">
           <set_value name="$blockReason" exact="'Tier ' + $desiredBonusLevel + ' ready (' + $researchFallbackDetail + ')'"/>
+          <set_value name="$reasonCode" exact="'research_partial'"/>
         </do_elseif>
         <do_elseif value="$desiredBonusLevel == 0 and $qualifyBonusLevel gt 0 and $researchGateDetail != ''">
           <set_value name="$blockReason" exact="$researchGateDetail"/>
+          <set_value name="$reasonCode" exact="'research_blocked'"/>
         </do_elseif>
 
         <set_value name="$result" exact="table[
           $ShipClass = $shipClass,
           $PilotLevel = $pilotLevel,
           $QualifyPenaltyLevel = 0,
-          $QualifyBonusLevel = $qualifyBonusLevel,
+          $QualifyBonusLevel = $reportedQualifyBonusLevel,
+          $QualificationState = $qualificationState,
           $PilotModLevel = $pilotModLevel,
           $DesiredPenaltyLevel = 0,
           $DesiredBonusLevel = $desiredBonusLevel,
@@ -520,6 +576,8 @@
           $ResearchGateDetail = $researchGateDetail,
           $ResearchFallbackDetail = $researchFallbackDetail,
           $BlockReason = $blockReason,
+          $ReasonCode = $reasonCode,
+          $ResearchBlockedTier = $researchBlockedTier,
           $BonusThresholdDetail = $bonusThresholdDetail
         ]"/>
         <return value="$result"/>
@@ -567,25 +625,12 @@
           <set_value name="$pilot" exact="@$ship.pilot"/>
         </do_if>
 
-        <!-- Read global toggle (or use override from settings-changed for immediate install) -->
-        <set_value name="$globalModificationsEnabled" exact="true"/>
-        <set_value name="$modificationsEnabledSource" exact="'implicit_true'"/>
-        <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$Modifications? and global.$GT_GlobalSettings.$Modifications.$Enabled?">
-          <set_value name="$globalModificationsEnabled" exact="global.$GT_GlobalSettings.$Modifications.$Enabled"/>
-          <set_value name="$modificationsEnabledSource" exact="'global_setting'"/>
-        </do_if>
-        <set_value name="$modificationsEnabled" exact="true"/>
-        <do_if value="$modificationsEnabledOverride != null">
-          <set_value name="$modificationsEnabled" exact="$modificationsEnabledOverride"/>
-          <set_value name="$modificationsEnabledSource" exact="'override'"/>
-        </do_if>
-        <do_elseif value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$Modifications? and global.$GT_GlobalSettings.$Modifications.$Enabled?">
-          <set_value name="$modificationsEnabled" exact="global.$GT_GlobalSettings.$Modifications.$Enabled"/>
-        </do_elseif>
-        <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly">
-          <set_value name="$modificationsEnabled" exact="false"/>
-          <set_value name="$modificationsEnabledSource" exact="'vanilla_xp_mode'"/>
-        </do_if>
+        <!-- Effective toggle (override from settings-changed for immediate install) - shared with read-only callers. -->
+        <run_actions ref="GT_Read_Modifications_Effective" result="$modsRead">
+          <param name="toggleOverride" value="$modificationsEnabledOverride"/>
+        </run_actions>
+        <set_value name="$modificationsEnabled" exact="$modsRead.$Effective"/>
+        <set_value name="$modificationsEnabledSource" exact="$modsRead.$ReasonCode"/>
         
         <!-- Active GT refreshes are authoritative: the caller already decided that this ship
              should converge to the GT-managed set. Only explicit removal paths disable mods. -->
@@ -610,7 +655,7 @@
           <do_if value="global.$GT_Ships.{$ship}.$GTModifications.$GTInstalledSlots?">
             <set_value name="$trackedSlotsCount" exact="global.$GT_Ships.{$ship}.$GTModifications.$GTInstalledSlots.count"/>
           </do_if>
-          <debug_text text="'[GT-Mods] Reconcile entry ship=' + $ship.idcode + ', pilot=' + (if $pilot and $pilot.exists and $pilot.name? then $pilot.name else 'NONE') + ', override=' + (if $modificationsEnabledOverride != null then $modificationsEnabledOverride else 'NULL') + ', removeOnly=' + $removeGTModsOnly + ', globalEnabled=' + $globalModificationsEnabled + ', effectiveEnabled=' + $modificationsEnabled + ', source=' + $modificationsEnabledSource + ', default=' + $defaultOrderId + ', current=' + $currentOrderId + ', commander=' + $commanderId + ', commanderOrder=' + $commanderOrderId + ', trackedSlots=' + $trackedSlotsCount" chance="100"/>
+          <debug_text text="'[GT-Mods] Reconcile entry ship=' + $ship.idcode + ', pilot=' + (if $pilot and $pilot.exists and $pilot.name? then $pilot.name else 'NONE') + ', override=' + (if $modificationsEnabledOverride != null then $modificationsEnabledOverride else 'NULL') + ', removeOnly=' + $removeGTModsOnly + ', effectiveEnabled=' + $modificationsEnabled + ', source=' + $modificationsEnabledSource + ', default=' + $defaultOrderId + ', current=' + $currentOrderId + ', commander=' + $commanderId + ', commanderOrder=' + $commanderOrderId + ', trackedSlots=' + $trackedSlotsCount" chance="100"/>
         </do_if>
 
         <!-- Determine pilot level (GT registry only - no fallback; missing level means state is not ready yet). -->
