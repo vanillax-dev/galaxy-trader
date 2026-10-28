@@ -510,26 +510,23 @@
         <set_value name="$target" exact="event.param.$object"/>
         <set_value name="$useVanillaXPOnly" exact="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly"/>
 
-        <do_if value="$target.isclass.{class.ship} and $target.isplayerowned and not $useVanillaXPOnly and global.$GT_Config? and global.$GT_Config.$Academy? and global.$GT_Config.$Academy.$Enabled">
-          <run_actions ref="GT_Academy_GetMaxCourseLevel" result="$maxCourseLevel"/>
-          <do_if value="$maxCourseLevel gt 0">
-            <run_actions ref="GT_CollectAcademyEligibleShips" result="$academySelection">
-              <param name="target" value="$target"/>
-              <param name="eventParam" value="event.param"/>
-              <param name="maxCourseLevel" value="$maxCourseLevel"/>
-            </run_actions>
-            <do_if value="$academySelection.$Count ge 1">
-              <signal_cue_instantly
-                cue="md.Interact_Menu_API.Add_Action"
-                param="table[
-                  $id       = 'gt_mk3_academy',
-                  $text     = {77000,9910},
-                  $section  = 'gt_actions',
-                  $callback = GT_AcademyAction
-                ]"/>
-              <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-                <debug_text text="'[GT Academy] Added context entry for ' + $academySelection.$Count + ' eligible ship(s); trigger=' + $target.idcode" chance="100"/>
-              </do_if>
+        <do_if value="$target.isclass.{class.ship} and $target.isplayerowned">
+          <!-- Offered rule shared with the fleet screen: md/gt_action_availability.xml -->
+          <run_actions ref="md.GT_Action_Availability.GT_Avail_Academy" result="$academyAvail">
+            <param name="ship" value="$target"/>
+            <param name="eventParam" value="event.param"/>
+          </run_actions>
+          <do_if value="$academyAvail == 'ok'">
+            <signal_cue_instantly
+              cue="md.Interact_Menu_API.Add_Action"
+              param="table[
+                $id       = 'gt_mk3_academy',
+                $text     = {77000,9910},
+                $section  = 'gt_actions',
+                $callback = GT_AcademyAction
+              ]"/>
+            <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+              <debug_text text="'[GT Academy] Added context entry; trigger=' + $target.idcode" chance="100"/>
             </do_if>
           </do_if>
         </do_if>

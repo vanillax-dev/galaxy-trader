@@ -820,6 +820,24 @@
     <t id="8631">Sell at %1</t>
     <t id="8632">Show on map</t>
     <t id="8633">Open orders</t>
+    <t id="8701">Run diagnosis</t>
+    <t id="8702">Promote</t>
+    <t id="8703">Exchange Pilots in fleet</t>
+    <t id="8704">Ship actions</t>
+    <t id="8710">This ship is not under GalaxyTrader control.</t>
+    <t id="8711">Not available while vanilla XP only mode is on.</t>
+    <t id="8712">The Trading Academy is switched off in the GalaxyTrader settings.</t>
+    <t id="8713">No Trading Academy courses are set up.</t>
+    <t id="8714">This ship has no pilot.</t>
+    <t id="8715">The pilot is already at the highest course level.</t>
+    <t id="8716">This ship has no commander.</t>
+    <t id="8717">The commander of this ship is not a GalaxyTrader commander.</t>
+    <t id="8718">This ship has no subordinates. To exchange two ships, select both on the map and use the ship menu.</t>
+    <t id="8719">Availability is not known. Press Refresh.</t>
+    <t id="8720">This ship no longer exists.</t>
+    <t id="8721">Request sent.</t>
+    <t id="8722">Requested. Press Refresh to see the result.</t>
+    <t id="8723">The game refused this action: %1</t>
     
     
     <t id="9001">GT Rename</t>

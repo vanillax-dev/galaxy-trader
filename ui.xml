@@ -11,6 +11,7 @@
     <!-- Fleet screen: data, model, view, MapMenu adapter, then the entry that composes them -->
     <file name="ui/gt_fleet_data.lua" />
     <file name="ui/gt_fleet_model.lua" />
+    <file name="ui/gt_fleet_actions.lua" />
     <file name="ui/gt_fleet_view.lua" />
     <file name="ui/gt_fleet_menu_adapter.lua" />
     <file name="ui/gt_fleet_menu.lua" />

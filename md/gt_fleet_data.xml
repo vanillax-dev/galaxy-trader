@@ -205,6 +205,23 @@
             <param name="ship" value="$ship"/>
           </run_actions>
           <do_if value="$inService">
+            <!-- Action availability: the same libraries the ship context menu offers its actions by
+                 (md/gt_action_availability.xml). 'ok' or a reason code; side-effect free. -->
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Diagnose" result="$actDiagnose">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Academy" result="$actAcademy">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Rename" result="$actRename">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Promote" result="$actPromote">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_ExchangeFleet" result="$actExchange">
+              <param name="ship" value="$ship"/>
+            </run_actions>
             <!-- An Assist member serves the GT commander at the top of its Assist chain. -->
             <set_value name="$roleShip" exact="$ship"/>
             <set_value name="$isSubordinate" exact="false"/>
@@ -231,6 +248,11 @@
             </do_if>
             <set_value name="$row" exact="table[
               $Ship = $ship,
+              $ActDiagnose = $actDiagnose,
+              $ActAcademy = $actAcademy,
+              $ActRename = $actRename,
+              $ActPromote = $actPromote,
+              $ActExchange = $actExchange,
               $IdCode = $ship.idcode,
               $Name = $ship.knownname,
               $RoleOrderId = $roleOrderId,
