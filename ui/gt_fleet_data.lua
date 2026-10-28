@@ -16,7 +16,12 @@ Row reason keys (all optional, see readReasons): NoTradeReason, NoTradeSince, No
 OpCargoDisposal, TrainingState.
 Wire (MD -> Lua), written by md.GT_Fleet_Data.GT_Fleet_ModificationsChanged before 'gt.fleetModificationsChanged':
   player.entity.$GT_FleetModifications  table: Effective (bool), ReasonCode
-Event (MD -> Lua) 'gt.fleetShipsChanged' from md.GT_Fleet_Data.GT_Fleet_ShipsChanged: no payload.
+Refresh events (MD -> Lua) from md.GT_Fleet_Data; each asks open sessions for a newer snapshot, at most one
+request outstanding plus one follow-up. Nothing runs while the screen is closed.
+  'gt.fleetShipsChanged'  no payload: level up, training completion, a pilot change with a known previous
+                          pilot (not the init re-registration every GT order sends after each trade), Promote
+  'gt.fleetShipStarted'   param = ship: a GT order started; refreshes only for a ship not in the snapshot
+  'gt.fleetShipStopped'   param = ship: a GT order ended; refreshes only for a ship in the snapshot
 ]]
 
 local ffi = require("ffi")
@@ -335,15 +340,46 @@ local function onSnapshotReady(_, param)
     end
 end
 
--- md.GT_Fleet_Data.GT_Fleet_ShipsChanged: a GT ship changed (training, level, pilot exchange, promotion,
--- joined or left GT service). Each open session asks for a newer snapshot. While a request is outstanding
--- its reply may predate the change, so one more request follows that reply; further changes add nothing.
+-- Asks for a newer snapshot. While a request is outstanding its reply may predate the change, so one more
+-- request follows that reply; further changes add nothing.
+local function refresh(id, s)
+    if s.request then
+        s.again = true
+    else
+        FleetData.request(id)
+    end
+end
+
+-- 'gt.fleetShipsChanged': a level up, a training completion, a real pilot change or a finished Promote.
 local function onShipsChanged()
     for id, s in pairs(sessions) do
-        if s.request then
-            s.again = true
-        else
-            FleetData.request(id)
+        refresh(id, s)
+    end
+end
+
+-- 'gt.fleetShipStarted' / 'gt.fleetShipStopped' (param = ship): a GT order started or ended. Every GT order
+-- also restarts after each trade, so only a membership change refreshes: a ship that is not in the
+-- session's snapshot started (joined), or a ship that is in it stopped (left).
+local function onShipStarted(_, ship)
+    local key = FleetData.idKey(ship)
+    if not key then
+        return
+    end
+    for id, s in pairs(sessions) do
+        if not (s.snapshot and s.snapshot.byId[key]) then
+            refresh(id, s)
+        end
+    end
+end
+
+local function onShipStopped(_, ship)
+    local key = FleetData.idKey(ship)
+    if not key then
+        return
+    end
+    for id, s in pairs(sessions) do
+        if s.snapshot and s.snapshot.byId[key] then
+            refresh(id, s)
         end
     end
 end
@@ -429,6 +465,8 @@ end
 RegisterEvent("gt.fleetSnapshotReady", onSnapshotReady)
 RegisterEvent("gt.fleetModificationsChanged", onModificationsChanged)
 RegisterEvent("gt.fleetShipsChanged", onShipsChanged)
+RegisterEvent("gt.fleetShipStarted", onShipStarted)
+RegisterEvent("gt.fleetShipStopped", onShipStopped)
 
 _G.GT_FleetData = FleetData
 return FleetData
