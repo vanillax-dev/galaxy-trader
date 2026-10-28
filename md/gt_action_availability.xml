@@ -24,13 +24,6 @@
       </actions>
     </library>
 
-    <!-- True when GT XP is switched off (vanilla XP only): GT context actions are not offered. -->
-    <library name="GT_Avail_VanillaXpOnly" purpose="run_actions">
-      <actions>
-        <return value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly"/>
-      </actions>
-    </library>
-
     <!-- Diagnose: GT order on the ship (or Assist under a GT base order) or on its direct commander. -->
     <library name="GT_Avail_Diagnose" purpose="run_actions">
       <params>
@@ -65,7 +58,7 @@
         <do_if value="not $playerShip">
           <return value="'notPlayerShip'"/>
         </do_if>
-        <run_actions ref="GT_Avail_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
         <do_if value="$vanillaXpOnly">
           <return value="'vanillaXp'"/>
         </do_if>
@@ -94,7 +87,7 @@
         <do_if value="not $playerShip">
           <return value="'notPlayerShip'"/>
         </do_if>
-        <run_actions ref="GT_Avail_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
         <do_if value="$vanillaXpOnly">
           <return value="'vanillaXp'"/>
         </do_if>

@@ -979,17 +979,10 @@
         <set_value name="$sec1b.$Name" exact="'Ship Modifications'"/>
         <set_value name="$sec1b.$Rows" exact="[]"/>
 
-        <set_value name="$diagModsGlobalEnabled" exact="false"/>
-        <set_value name="$diagModsEnabledSource" exact="'default_off'"/>
-        <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$Modifications? and global.$GT_GlobalSettings.$Modifications.$Enabled?">
-          <set_value name="$diagModsGlobalEnabled" exact="global.$GT_GlobalSettings.$Modifications.$Enabled"/>
-          <set_value name="$diagModsEnabledSource" exact="'global_setting'"/>
-        </do_if>
-        <set_value name="$diagModsEffectiveEnabled" exact="$diagModsGlobalEnabled"/>
-        <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly">
-          <set_value name="$diagModsEffectiveEnabled" exact="false"/>
-          <set_value name="$diagModsEnabledSource" exact="'vanilla_xp_mode'"/>
-        </do_if>
+        <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$diagModsRead"/>
+        <set_value name="$diagModsGlobalEnabled" exact="$diagModsRead.$Toggle"/>
+        <set_value name="$diagModsEffectiveEnabled" exact="$diagModsRead.$Effective"/>
+        <set_value name="$diagModsEnabledSource" exact="$diagModsRead.$ReasonCode"/>
         <append_to_list name="$sec1b.$Rows" exact="table[$Check = 'Global Setting', $Status = if $diagModsGlobalEnabled then 'PASS' else 'INFO', $Detail = if $diagModsGlobalEnabled then 'Enabled' else 'Disabled (off by default - enable in Global Settings)']"/>
         <append_to_list name="$sec1b.$Rows" exact="table[$Check = 'Effective Enabled', $Status = if $diagModsEffectiveEnabled then 'PASS' else 'INFO', $Detail = if $diagModsEffectiveEnabled then 'Yes' else ('No (' + $diagModsEnabledSource + ')')]"/>
 

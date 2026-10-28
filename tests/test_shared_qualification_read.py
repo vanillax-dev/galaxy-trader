@@ -80,10 +80,16 @@ def ware_paths(monkeypatch):
     monkeypatch.setattr(fm, "TOKEN", re.compile(r"'[^']*'|" + path + r"|\b(?:true|false|null|gt|lt|ge|le)\b"))
 
 
+def shared_reads(mod_root):
+    """Libraries outside gt_ship_modifications.xml that its reads call, keyed by their md.* reference."""
+    tree = etree.parse(str(mod_root / "md" / "gt_libraries_general.xml"))
+    return {"md.GT_Libraries_General." + lib.get("name"): lib for lib in tree.xpath("//library")}
+
+
 @pytest.fixture
 def libraries(mod_root):
     tree = etree.parse(str(mod_root / "md" / "gt_ship_modifications.xml"))
-    return {lib.get("name"): lib for lib in tree.xpath("//library")}
+    return {**shared_reads(mod_root), **{lib.get("name"): lib for lib in tree.xpath("//library")}}
 
 
 def make_ship(cls="s"):
