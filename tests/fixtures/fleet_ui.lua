@@ -243,11 +243,26 @@ function menu.onUpdate()
 end
 -- One frame: the engine reports a displayed frame (viewCreated) before the next menu update,
 -- unless a test holds the build open.
+-- Presentation-wide handlers (SetScript/RemoveScript with two arguments); the engine calls every
+-- "onUpdate" handler once per frame.
+updateScripts = {}
+SetScript = function(kind, fn)
+    assert(kind == "onUpdate", "unexpected global script " .. tostring(kind))
+    for _, f in ipairs(updateScripts) do assert(f ~= fn, "onUpdate handler attached twice") end
+    updateScripts[#updateScripts + 1] = fn
+end
+RemoveScript = function(kind, fn)
+    for i, f in ipairs(updateScripts) do
+        if f == fn then table.remove(updateScripts, i); return end
+    end
+    error("RemoveScript of a handler that is not attached")
+end
 function tick(n)
     for _ = 1, n or 1 do
         elapsed = elapsed + 0.02
         if menu.createInfoFrameRunning and not holdView then viewCreated() end
         menu.onUpdate()
+        for _, fn in ipairs({ table.unpack(updateScripts) }) do fn() end
     end
 end
 function menu.cleanup()

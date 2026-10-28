@@ -11,6 +11,12 @@ View intents (each returns true when the view changed; the caller then invalidat
   setGroup(view, groupBy)     "none" or a key of FleetModel.GROUPS
   setPage(view, number)       explicit list page (PAGE_SIZE ships each)
   setMarked(view, shipId, on) multi-selection; markAll(view, shipIds); clearMarked(view)
+  resort(view)                re-sort on the next accepted snapshot (explicit Refresh)
+
+Row order is frozen between explicit view changes: syncOrder ranks every ship of the snapshot by the sort
+when the order is unset (first snapshot, sort/search/filter/grouping change) or a resort is pending and a
+newer snapshot arrived. Background updates keep each listed ship's place even when its sort key changed
+(names carry level and XP); ships new to the fleet follow, in sort order.
 ]]
 
 local FleetModel = { PAGE_SIZE = 50 }
@@ -21,6 +27,7 @@ local FleetModel = { PAGE_SIZE = 50 }
 local function changed(view)
     view.page = nil
     view.listVersion = view.listVersion + 1
+    view.order = nil
     return true
 end
 
@@ -36,7 +43,8 @@ end
 
 function FleetModel.newView()
     return { selectedId = nil, search = "", sort = { column = "name", descending = false }, filters = {},
-             groupBy = "none", page = nil, listVersion = 0, marked = {} }
+             groupBy = "none", page = nil, listVersion = 0, marked = {}, order = nil, resortPending = false,
+             orderSnapshot = nil }
 end
 
 --- Returns true when the selection changed.
@@ -446,6 +454,45 @@ local function comparator(sort)
     end
 end
 
+--- Explicit Refresh: the next accepted snapshot is sorted afresh. Returns false (nothing to redraw yet).
+function FleetModel.resort(view)
+    view.resortPending = true
+    return false
+end
+
+--- Fixes the row order for this snapshot (see header). Call before project.
+function FleetModel.syncOrder(view, state)
+    local snapshot = state.snapshot
+    if not snapshot or (view.order and not (view.resortPending and snapshot ~= view.orderSnapshot)) then
+        return
+    end
+    local ships = {}
+    for i, row in ipairs(snapshot.ships) do
+        ships[i] = row
+    end
+    table.sort(ships, comparator(view.sort))
+    local order = {}
+    for i, row in ipairs(ships) do
+        order[row.id] = i
+    end
+    view.order, view.orderSnapshot, view.resortPending = order, snapshot, false
+end
+
+-- Frozen order: ranked ships keep their rank; unranked (new) ships follow in sort order.
+local function frozenComparator(view)
+    local order, sorted = view.order, comparator(view.sort)
+    return function(a, b)
+        local ra, rb = order[a.id], order[b.id]
+        if ra and rb then
+            return ra < rb
+        end
+        if ra or rb then
+            return ra ~= nil
+        end
+        return sorted(a, b)
+    end
+end
+
 -- Counts over the whole snapshot while qualification is shown. The three counts never overlap:
 -- unqualified = known pilot below the first tier of a known class; research = qualified but a tier
 -- is blocked by Consortium research (not counted as unqualified); unknown = no registered pilot,
@@ -519,7 +566,7 @@ function FleetModel.project(state, view)
             projection.rows[#projection.rows + 1] = row
         end
     end
-    table.sort(projection.rows, comparator(view.sort))
+    table.sort(projection.rows, view.order and frozenComparator(view) or comparator(view.sort))
     if view.groupBy ~= "none" then
         projection.groups, projection.rows = groupRows(projection.rows, view.groupBy, snapshot)
     end

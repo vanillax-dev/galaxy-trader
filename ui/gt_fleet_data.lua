@@ -457,9 +457,24 @@ function FleetData.request(session)
         return false
     end
     lastRequest = lastRequest + 1
-    s.request = lastRequest
+    s.request, s.requestedAt = lastRequest, C.GetCurrentGameTime()
     AddUITriggeredEvent("gt_fleet_data", "RequestSnapshot", { session = session, request = lastRequest })
     return true
+end
+
+--- Bounded refresh while the screen is open: one request once the accepted snapshot is STALE_AFTER old,
+--- and never sooner than STALE_AFTER after the previous request, so a rejected reply is not retried at once.
+--- Without an accepted snapshot nothing is requested here (the open request or Refresh supplies one).
+function FleetData.refreshIfStale(session)
+    local s = sessions[session]
+    if not s or s.request or not s.snapshot then
+        return false
+    end
+    local now = C.GetCurrentGameTime()
+    if now - s.snapshot.observedAt < FleetData.STALE_AFTER or now - s.requestedAt < FleetData.STALE_AFTER then
+        return false
+    end
+    return FleetData.request(session)
 end
 
 --- Session state: status "closed" | "loading" | "error" | "ready".

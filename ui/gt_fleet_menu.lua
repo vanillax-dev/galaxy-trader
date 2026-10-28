@@ -55,17 +55,32 @@ function host.entry()
              helpOverlayText = T(TXT.sidebarHelp) }
 end
 
+-- Per-frame handler, attached only while a session is open: bounded refresh of stale data
+-- (FleetData.refreshIfStale requests at most once per STALE_AFTER).
+local openSession
+local function onUpdate()
+    Data.refreshIfStale(openSession)
+end
+
 function host.onOpen(session)
     view = Model.newView()
     renderedListVersion = view.listVersion
     Data.open(session)
     Data.request(session)
+    if not openSession then
+        SetScript("onUpdate", onUpdate)
+    end
+    openSession = session
 end
 
 function host.onClose(session)
     Actions.close(session)
     Bulk.close(session)
     Data.close(session)
+    if openSession == session then
+        RemoveScript("onUpdate", onUpdate)
+        openSession = nil
+    end
 end
 
 -- A jump that did nothing means the ship is no longer there: collect a fresh snapshot (bounded to one
@@ -115,6 +130,7 @@ function host.render(frame, session, ctx)
     if Model.syncQualification(view, state) then
         sameList = false
     end
+    Model.syncOrder(view, state)
     renderedListVersion = view.listVersion
     View.render(frame, Model.project(state, view), {
         width = ctx.width,
@@ -122,7 +138,10 @@ function host.render(frame, session, ctx)
         topRow = sameList and ctx.topRow or nil,
         notices = notices,
         status = function() return statusLine(session) end,
-        onRefresh = function() Data.request(session) end,
+        onRefresh = function()
+            Model.resort(view)
+            Data.request(session)
+        end,
         onShowMap = jump(session, Adapter.showOnMap),
         onOpenOrders = jump(session, function(shipId) return Adapter.openOrders(shipId) end),
         onIntent = function(name, ...)
