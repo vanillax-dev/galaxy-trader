@@ -16,6 +16,7 @@ Row reason keys (all optional, see readReasons): NoTradeReason, NoTradeSince, No
 OpCargoDisposal, TrainingState.
 Wire (MD -> Lua), written by md.GT_Fleet_Data.GT_Fleet_ModificationsChanged before 'gt.fleetModificationsChanged':
   player.entity.$GT_FleetModifications  table: Effective (bool), ReasonCode
+Event (MD -> Lua) 'gt.fleetShipsChanged' from md.GT_Fleet_Data.GT_Fleet_ShipsChanged: no payload.
 ]]
 
 local ffi = require("ffi")
@@ -323,6 +324,23 @@ local function onSnapshotReady(_, param)
     if listener then
         listener(session)
     end
+    if s.again then
+        s.again = nil
+        FleetData.request(session)
+    end
+end
+
+-- md.GT_Fleet_Data.GT_Fleet_ShipsChanged: a GT ship changed (training, level, pilot exchange, promotion,
+-- joined or left GT service). Each open session asks for a newer snapshot. While a request is outstanding
+-- its reply may predate the change, so one more request follows that reply; further changes add nothing.
+local function onShipsChanged()
+    for id, s in pairs(sessions) do
+        if s.request then
+            s.again = true
+        else
+            FleetData.request(id)
+        end
+    end
 end
 
 -- md.GT_Fleet_Data.GT_Fleet_ModificationsChanged: the settings menu changed the modifications toggle or the
@@ -405,6 +423,7 @@ end
 
 RegisterEvent("gt.fleetSnapshotReady", onSnapshotReady)
 RegisterEvent("gt.fleetModificationsChanged", onModificationsChanged)
+RegisterEvent("gt.fleetShipsChanged", onShipsChanged)
 
 _G.GT_FleetData = FleetData
 return FleetData

@@ -646,6 +646,7 @@ local function processPendingPromotionReassign()
                     logFleetSnapshot("POST_VERIFY_NEW_TREE", newCommander)
                     local newName = GetComponentData(newCommander, "name") or "ship"
                     debugLog(string.format("[GT Promote] Promotion complete: %s is new commander (moved=%d, failed=%d)", tostring(newName), job.moved or 0, job.failed or 0))
+                    AddUITriggeredEvent("GT_Promote", "Completed")
 
                     pendingPromotionReassign[key] = nil
                 end
