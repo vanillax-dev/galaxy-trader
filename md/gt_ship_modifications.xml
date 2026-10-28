@@ -363,6 +363,7 @@
          $QualificationState ('qualified'|'unqualified'|'unknown_class'; independent of the toggle and of research),
          $QualifyBonusLevel (0 = below the first bonus threshold; null when the ship class is unrecognised),
          $ReasonCode ('ready'|'disabled'|'unknown_class'|'below_threshold'|'research_partial'|'research_blocked'),
+         $FirstBonusLevel (pilot level of the first bonus tier for the class, the "required level"; null when the class is unrecognised),
          $ResearchBlockedTier (highest qualified tier whose Consortium research is missing, 0 = none). -->
     <library name="GT_Compute_Desired_Modifications" purpose="run_actions">
       <params>
@@ -387,7 +388,9 @@
 
         <!-- Bonus qualification by pilot level + ship class (penalty mods removed). -->
         <set_value name="$qualifyBonusLevel" exact="0"/>
+        <set_value name="$firstBonusLevel" exact="null"/>
         <do_if value="$shipClass == 's'">
+          <set_value name="$firstBonusLevel" exact="2"/>
           <do_if value="$pilotLevel ge 7">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
@@ -399,6 +402,7 @@
           </do_elseif>
         </do_if>
         <do_elseif value="$shipClass == 'm'">
+          <set_value name="$firstBonusLevel" exact="4"/>
           <do_if value="$pilotLevel ge 10">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
@@ -410,6 +414,7 @@
           </do_elseif>
         </do_elseif>
         <do_elseif value="$shipClass == 'l'">
+          <set_value name="$firstBonusLevel" exact="7"/>
           <do_if value="$pilotLevel ge 13">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
@@ -421,6 +426,7 @@
           </do_elseif>
         </do_elseif>
         <do_elseif value="$shipClass == 'xl'">
+          <set_value name="$firstBonusLevel" exact="10"/>
           <do_if value="$pilotLevel ge 15">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
@@ -561,6 +567,7 @@
           $QualifyPenaltyLevel = 0,
           $QualifyBonusLevel = $reportedQualifyBonusLevel,
           $QualificationState = $qualificationState,
+          $FirstBonusLevel = $firstBonusLevel,
           $PilotModLevel = $pilotModLevel,
           $DesiredPenaltyLevel = 0,
           $DesiredBonusLevel = $desiredBonusLevel,

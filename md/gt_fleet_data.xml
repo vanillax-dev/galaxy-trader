@@ -1,6 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="GT_Fleet_Data" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
   <cues>
+    <!-- Qualification facts of one ship for the fleet screen. Read-only: the pilot is looked up in the GT
+         registry, never registered, and a pilot without a registry level is 'unknown_pilot' (the shared
+         library is not called for it, a missing level would otherwise read as level 0 = unqualified).
+         The thresholds live only in md.GT_Ship_Modifications.GT_Compute_Desired_Modifications.
+         Returns table[$State ('qualified'|'unqualified'|'unknown_class'|'unknown_pilot'), $Class ('s'|'m'|'l'|'xl'|null),
+         $PilotLevel, $RequiredLevel (first bonus tier level of the class), $ResearchBlockedTier].
+         Independent of the modifications toggle: the screen decides visibility from the effective flag. -->
+    <library name="GT_Fleet_ReadQualification" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+        <param name="pilot" default="null"/>
+      </params>
+      <actions>
+        <set_value name="$level" exact="null"/>
+        <do_if value="@$pilot.exists and global.$GT_Pilots?">
+          <do_if value="global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$Level?">
+            <set_value name="$level" exact="global.$GT_Pilots.{$pilot}.$Level"/>
+          </do_if>
+        </do_if>
+        <do_if value="$level == null">
+          <return value="table[$State = 'unknown_pilot', $Class = null, $PilotLevel = null, $RequiredLevel = null, $ResearchBlockedTier = 0]"/>
+        </do_if>
+        <run_actions ref="md.GT_Ship_Modifications.GT_Compute_Desired_Modifications" result="$desired">
+          <param name="ship" value="$ship"/>
+          <param name="pilotLevel" value="$level"/>
+          <param name="modificationsEnabled" value="false"/>
+        </run_actions>
+        <set_value name="$class" exact="$desired.$ShipClass"/>
+        <do_if value="$class == 'unknown'">
+          <set_value name="$class" exact="null"/>
+        </do_if>
+        <return value="table[$State = $desired.$QualificationState, $Class = $class, $PilotLevel = $level, $RequiredLevel = $desired.$FirstBonusLevel, $ResearchBlockedTier = $desired.$ResearchBlockedTier]"/>
+      </actions>
+    </library>
+
     <!-- Fleet screen snapshot (ui/gt_fleet_data.lua). Observational only: no pilot registration,
          equipment change, registry repair or order edit. Membership is GLX_ShipIsInGTService. -->
     <library name="GT_Fleet_CollectSnapshot" purpose="run_actions">
@@ -60,6 +95,10 @@
               <param name="ship" value="$roleShip"/>
             </run_actions>
             <set_value name="$pilot" exact="@$ship.pilot"/>
+            <run_actions ref="md.GT_Fleet_Data.GT_Fleet_ReadQualification" result="$qual">
+              <param name="ship" value="$ship"/>
+              <param name="pilot" value="$pilot"/>
+            </run_actions>
             <set_value name="$pilotKnown" exact="false"/>
             <do_if value="@$pilot.exists and global.$GT_Pilots?">
               <do_if value="global.$GT_Pilots.{$pilot}?">
@@ -86,10 +125,17 @@
               $HomeStation = $homeStation,
               $HomeStationName = @$homeStation.knownname,
               $HomeSector = $homeSector,
-              $HomeSectorName = @$homeSector.knownname
+              $HomeSectorName = @$homeSector.knownname,
+              $QualState = $qual.$State,
+              $QualClass = $qual.$Class,
+              $QualPilotLevel = $qual.$PilotLevel,
+              $QualRequiredLevel = $qual.$RequiredLevel,
+              $QualResearchTier = $qual.$ResearchBlockedTier
             ]"/>
           </do_if>
         </do_all>
+        <!-- Effective = modifications toggle on and vanilla-XP-only off; the screen shows no qualification otherwise. -->
+        <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$mods"/>
         <return value="table[
           $Rows = $rows,
           $Header = table[
@@ -98,7 +144,9 @@
             $Request = $request,
             $ObservedAt = player.age,
             $Complete = true,
-            $ShipCount = $rows.count
+            $ShipCount = $rows.count,
+            $ModificationsEffective = $mods.$Effective,
+            $ModificationsReason = $mods.$ReasonCode
           ]
         ]"/>
       </actions>
@@ -124,6 +172,20 @@
         <do_else>
           <debug_text text="'[GT Fleet] ignored snapshot request without session/request: ' + event.param3" chance="100"/>
         </do_else>
+      </actions>
+    </cue>
+
+    <!-- The settings menu signals this when the modifications toggle or the vanilla-XP-only mode changes
+         (also on reset to defaults). The new effective state goes to the open screen, which hides or shows
+         every qualification element at once. Event only: no timer, no polling, no gameplay write. -->
+    <cue name="GT_Fleet_ModificationsChanged" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_Modifications_Settings_Changed'"/>
+      </conditions>
+      <actions>
+        <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$mods"/>
+        <set_value name="player.entity.$GT_FleetModifications" exact="table[$Effective = $mods.$Effective, $ReasonCode = $mods.$ReasonCode]"/>
+        <raise_lua_event name="'gt.fleetModificationsChanged'"/>
       </actions>
     </cue>
 

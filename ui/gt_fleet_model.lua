@@ -114,7 +114,21 @@ end
 -- active kind accepts it.
 FleetModel.FILTERS = {
     role = function(row, value) return row.roleOrderId == value end,
+    -- Only a known pilot below the first bonus tier of a known class. A research block (qualified), an
+    -- unknown pilot and an unknown class never match.
+    unqualified = function(row) return row.qualification.state == "unqualified" end,
 }
+
+--- Qualification is shown only while modifications are effectively on. When they are not, an active
+--- Unqualified filter is cleared (the list must not stay filtered by something that is not shown).
+--- Called by the entry before every projection; returns true when the filter was cleared.
+function FleetModel.syncQualification(view, state)
+    local modifications = state.modifications
+    if modifications and modifications.effective then
+        return false
+    end
+    return FleetModel.setFilter(view, "unqualified", nil)
+end
 
 function FleetModel.setFilter(view, kind, value)
     if not FleetModel.FILTERS[kind] then
@@ -312,6 +326,31 @@ local function comparator(sort)
     end
 end
 
+-- Counts over the whole snapshot while qualification is shown. The three counts never overlap:
+-- unqualified = known pilot below the first tier of a known class; research = qualified but a tier
+-- is blocked by Consortium research (not counted as unqualified); unknown = no registered pilot,
+-- unrecognised class or no data.
+local function qualificationSummary(snapshot, modifications)
+    local summary = { shown = modifications ~= nil and modifications.effective == true, unqualified = 0, research = 0,
+                      unknown = 0 }
+    if not summary.shown then
+        return summary
+    end
+    for _, row in ipairs(snapshot.ships) do
+        local q = row.qualification
+        if q.state == "unqualified" then
+            summary.unqualified = summary.unqualified + 1
+        elseif q.state == "qualified" then
+            if q.researchTier > 0 then
+                summary.research = summary.research + 1
+            end
+        else
+            summary.unknown = summary.unknown + 1
+        end
+    end
+    return summary
+end
+
 --[[
 Projection:
   status        "loading" | "error" | "empty" | "ready" (ready may still match no ship)
@@ -324,6 +363,8 @@ Projection:
   search        the active search text
   sort          { column, descending } (a copy)
   filters       { [kind] = value } active filters (a copy)
+  qualification { shown, unqualified, research, unknown } - shown is the effective modifications flag;
+                counts are over the whole snapshot and are 0 while not shown
   roles         role filter options { id, name, count } over the whole snapshot
   selected      row of the selected ship, or nil
   selectedGone  a ship was selected but is not in the accepted snapshot
@@ -339,11 +380,13 @@ function FleetModel.project(state, view)
     end
     local projection = { status = state.status, error = state.error, rows = {}, total = 0, search = view.search,
                          sort = { column = view.sort.column, descending = view.sort.descending },
-                         filters = filters, roles = {}, groupBy = view.groupBy }
+                         filters = filters, roles = {}, groupBy = view.groupBy,
+                         qualification = { shown = false, unqualified = 0, research = 0, unknown = 0 } }
     local snapshot = state.snapshot
     if not snapshot then
         return projection
     end
+    projection.qualification = qualificationSummary(snapshot, state.modifications)
     local needle = string.lower(view.search)
     for _, row in ipairs(snapshot.ships) do
         if matchesSearch(row, needle) and passesFilters(row, view.filters) then

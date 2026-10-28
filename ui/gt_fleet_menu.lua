@@ -76,8 +76,14 @@ end
 
 function host.render(frame, session, ctx)
     local sameList = view.listVersion == renderedListVersion
+    -- Qualification hidden (modifications effectively off): drop an active Unqualified filter first, so
+    -- the list is never left filtered by something that is not shown. Bumps listVersion when it clears.
+    local state = Data.view(session)
+    if Model.syncQualification(view, state) then
+        sameList = false
+    end
     renderedListVersion = view.listVersion
-    View.render(frame, Model.project(Data.view(session), view), {
+    View.render(frame, Model.project(state, view), {
         width = ctx.width,
         height = ctx.height,
         topRow = sameList and ctx.topRow or nil,
