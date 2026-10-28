@@ -122,6 +122,10 @@ local function readRow(raw)
         pilotName = text(field(raw, "PilotName")),
         pilotKnown = flag(field(raw, "PilotKnown")),
         sector = text(field(raw, "Sector")),
+        homeStationId = FleetData.idKey(field(raw, "HomeStation")),
+        homeStationName = text(field(raw, "HomeStationName")),
+        homeSectorId = FleetData.idKey(field(raw, "HomeSector")),
+        homeSectorName = text(field(raw, "HomeSectorName")),
         actions = readActions(raw),
     })
 end

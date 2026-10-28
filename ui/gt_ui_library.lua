@@ -357,7 +357,7 @@ function GT_UI.addHeaderRow(tbl, headers, options)
                 -- Sortable: use button
                 local displayText = text
                 if hdr.currentSort and hdr.currentSort.column == hdr.sortColumn then
-                    displayText = displayText .. (hdr.currentSort.descending and " \xe2\x96\xbc" or " \xe2\x96\xb2")
+                    displayText = displayText .. (hdr.currentSort.descending and " v" or " ^")
                 end
                 local btn = cell:createButton({ height = GT_UI.DEFAULTS.rowHeight })
                 btn:setText(displayText, { halign = halign })

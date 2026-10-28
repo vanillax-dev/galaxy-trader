@@ -65,7 +65,14 @@ AddUITriggeredEvent = function(screen, control, value)
 end
 DebugError = function(message) errors[#errors + 1] = tostring(message) end
 getElapsedTime = function() return elapsed end
-GetTopRow = function(id) return topRows and topRows[id] or 1 end
+-- The player's scroll (topRows[id]) if set, else the top row the table was built with.
+GetTopRow = function(id)
+    if topRows and topRows[id] then return topRows[id] end
+    for _, t in ipairs(menu.infoFrame and menu.infoFrame.tables or {}) do
+        if t.id == id then return t.topRow or 1 end
+    end
+    return 1
+end
 ConvertMoneyString = function(v) return tostring(v) end
 ConvertIntegerString = function(v) return tostring(v) end
 
@@ -88,6 +95,20 @@ local function newCell()
         local cellRef = self
         return { setText = function(btn, text) cellRef.text = text; return btn end,
                  setIcon = function(btn) return btn end }
+    end
+    function cell:createEditBox(props)
+        self.editbox = props or {}
+        local cellRef = self
+        return { setText = function(box, text) cellRef.text = text; return box end,
+                 setHotkey = function(box) return box end }
+    end
+    function cell:createDropDown(options, props)
+        self.dropdown = { options = options, properties = props or {} }
+        return { setTextProperties = function(d) return d end, setText2Properties = function(d) return d end }
+    end
+    function cell:createCheckBox(checked, props)
+        self.checkbox = { checked = checked, properties = props or {} }
+        return self
     end
     return cell
 end
@@ -199,11 +220,13 @@ function mdShip(i, o)
         RoleOrderId = o.role or "GalaxyTraderMK3",
         IsSubordinate = o.sub or false,
         CommanderName = o.commanderName,
-        PilotName = o.pilotName or ("Pilot " .. i),
+        PilotName = (o.pilotName ~= false) and (o.pilotName or ("Pilot " .. i)) or nil,
         PilotKnown = o.known ~= false,
         Sector = o.sector or "Argon Prime",
     }
     if o.commander then row.Commander = luaId(o.commander) end
+    if o.homeStation then row.HomeStation, row.HomeStationName = luaId(o.homeStation), o.homeStationName end
+    if o.homeSector then row.HomeSector, row.HomeSectorName = luaId(o.homeSector), o.homeSectorName end
     if o.pilot ~= false then row.Pilot = luaId(o.pilotId or string.format("922337203685477%04d", i)) end
     return row
 end
@@ -265,6 +288,77 @@ function clickButton(label)
     end
     error("no button " .. label)
 end
+local function findCell(match)
+    for _, t in ipairs(menu.infoFrame and menu.infoFrame.tables or {}) do
+        for _, row in ipairs(t.rows) do
+            for col = 1, t.cols do
+                local cell = rawget(row, col)
+                if cell and match(cell, row) then return cell end
+            end
+        end
+    end
+end
+local function dropdownWith(optionId)
+    local cell = findCell(function(c)
+        if not c.dropdown then return false end
+        for _, o in ipairs(c.dropdown.options) do if o.id == optionId then return true end end
+        return false
+    end)
+    assert(cell, "no dropdown offers " .. tostring(optionId))
+    return cell
+end
+-- Confirms a dropdown option (the dropdown is found by one of its option ids).
+function choose(optionId) return dropdownWith(optionId).handlers.onDropDownConfirmed(nil, optionId) end
+function dropdownOptions(optionId)
+    local cell = dropdownWith(optionId)
+    local list = {}
+    for _, o in ipairs(cell.dropdown.options) do list[#list + 1] = o end
+    return list, cell.dropdown.properties.startOption
+end
+-- Types into the search edit box and confirms (onEditBoxDeactivated).
+function search(text)
+    local cell = findCell(function(c) return c.editbox ~= nil end)
+    assert(cell, "no search box")
+    return cell.handlers.onEditBoxDeactivated(nil, text, true)
+end
+function searchText()
+    return cellText(findCell(function(c) return c.editbox ~= nil end))
+end
+local function checkboxOf(shipId)
+    return findCell(function(c, row)
+        return c.checkbox ~= nil and type(row.rowdata) == "table" and row.rowdata[2] == shipId
+    end)
+end
+-- Ticks or unticks a ship row's selection check box.
+function mark(shipId, checked)
+    local cell = checkboxOf(shipId)
+    assert(cell, "no check box for " .. tostring(shipId))
+    return cell.handlers.onClick(nil, checked)
+end
+function isMarked(shipId) return checkboxOf(shipId).checkbox.checked end
+-- The ship list (first table) below its header: group headers and messages as text, ships as ids.
+function listEntries()
+    local entries = {}
+    local list = menu.infoFrame.tables[1]
+    for i = 2, #list.rows do
+        local row = list.rows[i]
+        if type(row.rowdata) == "table" and row.rowdata[1] == "gt_fleet_ship" then
+            entries[#entries + 1] = { ship = row.rowdata[2], name = cellText(rawget(row, 1)) }
+        else
+            entries[#entries + 1] = { text = cellText(rawget(row, 1)) }
+        end
+    end
+    return entries
+end
+function hasButton(label)
+    return findCell(function(c) return c.button ~= nil and cellText(c) == label end) ~= nil
+end
+-- nil when there is no such button, else whether it is active.
+function buttonActive(label)
+    local cell = findCell(function(c) return c.button ~= nil and cellText(c) == label end)
+    if cell then return cell.button.active ~= false end
+end
+function listTable() return menu.infoFrame.tables[1] end
 function openFleet() menu.buttonToggleObjectList("gt_fleet") end
 function sidebarModes()
     local modes = {}
