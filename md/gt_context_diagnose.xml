@@ -199,6 +199,17 @@
       </actions>
     </cue>
 
+    <!-- Pilot exchange preview input, written before every exchange request: whether ship
+         modifications are effective and the first bonus-tier level per class, so the preview
+         (ui/gt_context_redistribute.lua) can say when a move does not reach the threshold. -->
+    <library name="GT_PE_PublishModThreshold" purpose="run_actions">
+      <actions>
+        <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$modsRead"/>
+        <run_actions ref="md.GT_Ship_Modifications.GT_Mod_FirstBonusLevels" result="$firstBonusLevels"/>
+        <set_value name="player.entity.$GT_PilotExchange_ModThreshold" exact="table[$Effective = $modsRead.$Effective, $Levels = $firstBonusLevels]"/>
+      </actions>
+    </library>
+
     <!-- Handle multi-select pilot exchange from map selection -->
     <cue name="GT_ExchangePilotsSelectionAction" instantiate="true" namespace="this">
       <conditions>
@@ -207,6 +218,7 @@
       <actions>
         <set_value name="$trigger" exact="event.param.$object"/>
         <debug_text text="'[GT PilotExchange Menu] Selection action clicked trigger=' + (if $trigger? and $trigger.exists then $trigger.idcode else 'unknown')" chance="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging"/>
+        <run_actions ref="GT_PE_PublishModThreshold"/>
         <raise_lua_event name="'gt.redistributePilotsSelection'" param="$trigger"/>
       </actions>
     </cue>
@@ -219,6 +231,7 @@
       <actions>
         <set_value name="$hq" exact="event.param.$object"/>
         <debug_text text="'[GT PilotExchange Menu] HQ action clicked hq=' + (if $hq? and $hq.exists then $hq.idcode else 'unknown')" chance="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging"/>
+        <run_actions ref="GT_PE_PublishModThreshold"/>
         <raise_lua_event name="'gt.redistributePilotsFleet'" param="$hq"/>
       </actions>
     </cue>
@@ -231,6 +244,7 @@
       <actions>
         <set_value name="$commander" exact="event.param.$object"/>
         <debug_text text="'[GT PilotExchange Menu] Fleet commander action clicked commander=' + (if $commander? and $commander.exists then $commander.idcode else 'unknown')" chance="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging"/>
+        <run_actions ref="GT_PE_PublishModThreshold"/>
         <raise_lua_event name="'gt.redistributePilotsCommanderFleet'" param="$commander"/>
       </actions>
     </cue>

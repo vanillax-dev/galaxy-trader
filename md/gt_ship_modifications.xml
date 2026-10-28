@@ -361,6 +361,14 @@
       </actions>
     </library>
 
+    <!-- Pilot level of the first bonus tier per ship class: the modification qualification threshold.
+         The only copy - GT_Compute_Desired_Modifications and the pilot exchange preview read it. -->
+    <library name="GT_Mod_FirstBonusLevels" purpose="run_actions">
+      <actions>
+        <return value="table[$s = 2, $m = 4, $l = 7, $xl = 10]"/>
+      </actions>
+    </library>
+
     <!-- Compute desired GT modification state from pilot level, ship class, research, and toggle.
          Side-effect free. Besides the desired wares it returns, for read-only callers (no text parsing):
          $QualificationState ('qualified'|'unqualified'|'unknown_class'; independent of the toggle and of research),
@@ -392,51 +400,52 @@
         <!-- Bonus qualification by pilot level + ship class (penalty mods removed). -->
         <set_value name="$qualifyBonusLevel" exact="0"/>
         <set_value name="$firstBonusLevel" exact="null"/>
+        <run_actions ref="GT_Mod_FirstBonusLevels" result="$firstBonusLevels"/>
         <do_if value="$shipClass == 's'">
-          <set_value name="$firstBonusLevel" exact="2"/>
+          <set_value name="$firstBonusLevel" exact="$firstBonusLevels.$s"/>
           <do_if value="$pilotLevel ge 7">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
           <do_elseif value="$pilotLevel ge 4">
             <set_value name="$qualifyBonusLevel" exact="2"/>
           </do_elseif>
-          <do_elseif value="$pilotLevel ge 2">
+          <do_elseif value="$pilotLevel ge $firstBonusLevel">
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_if>
         <do_elseif value="$shipClass == 'm'">
-          <set_value name="$firstBonusLevel" exact="4"/>
+          <set_value name="$firstBonusLevel" exact="$firstBonusLevels.$m"/>
           <do_if value="$pilotLevel ge 10">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
           <do_elseif value="$pilotLevel ge 7">
             <set_value name="$qualifyBonusLevel" exact="2"/>
           </do_elseif>
-          <do_elseif value="$pilotLevel ge 4">
+          <do_elseif value="$pilotLevel ge $firstBonusLevel">
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_elseif>
         <do_elseif value="$shipClass == 'l'">
-          <set_value name="$firstBonusLevel" exact="7"/>
+          <set_value name="$firstBonusLevel" exact="$firstBonusLevels.$l"/>
           <do_if value="$pilotLevel ge 13">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
           <do_elseif value="$pilotLevel ge 10">
             <set_value name="$qualifyBonusLevel" exact="2"/>
           </do_elseif>
-          <do_elseif value="$pilotLevel ge 7">
+          <do_elseif value="$pilotLevel ge $firstBonusLevel">
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_elseif>
         <do_elseif value="$shipClass == 'xl'">
-          <set_value name="$firstBonusLevel" exact="10"/>
+          <set_value name="$firstBonusLevel" exact="$firstBonusLevels.$xl"/>
           <do_if value="$pilotLevel ge 15">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
           <do_elseif value="$pilotLevel ge 13">
             <set_value name="$qualifyBonusLevel" exact="2"/>
           </do_elseif>
-          <do_elseif value="$pilotLevel ge 10">
+          <do_elseif value="$pilotLevel ge $firstBonusLevel">
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_elseif>

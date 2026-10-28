@@ -25,6 +25,8 @@ def libraries(mod_root):
     for file, prefix in (("gt_ship_modifications.xml", MODS), ("gt_fleet_data.xml", FLEET)):
         tree = etree.parse(str(mod_root / "md" / file))
         found.update({prefix + lib.get("name"): lib for lib in tree.xpath("//library")})
+        if file == "gt_ship_modifications.xml":  # its libraries call each other by short name
+            found.update({lib.get("name"): lib for lib in tree.xpath("//library")})
     return found
 
 

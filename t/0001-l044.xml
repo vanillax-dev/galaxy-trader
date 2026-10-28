@@ -215,6 +215,7 @@
     <t id="31342">Pilot blocked - training required</t>
     <t id="31343">Queued exchanges:</t>
     <t id="31344">Exchange Pilots (fleet)</t>
+    <t id="31345">Below the ship modification threshold: %1 (%2, %3) gets a level %4 pilot, needs level %5</t>
     <t id="31339">Transfer protocol acknowledged. %1 will exchange command seats via transfer pod or direct crew transfer.</t>
 
     <t id="3200">Hello Commander %1,\n\nI have gained enough experience to take my certification exam for the title "%2". The examination will take approximately %3 minutes at %4.\n\nThis is an important milestone in my career development. The exam will test my knowledge of advanced trading protocols, market analysis, and fleet coordination procedures.\n\nI'm confident in my abilities and excited to prove myself worthy of this advancement. Wish me luck!\n\nRespectfully,\n%5\nAboard %6</t>

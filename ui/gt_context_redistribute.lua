@@ -1987,9 +1987,35 @@ local function buildCyclePlanLines(ships, group)
     return lines
 end
 
+-- One note per ship of the group whose pilot changes and whose new pilot is below the ship
+-- class threshold (thresholds by size "S"/"M"/"L"/"XL"). Unknown classes have no threshold.
+local function appendThresholdNotes(lines, ships, group, thresholds)
+    local before = buildLevelMapAfterSwaps(ships, {})
+    local after = buildLevelMapAfterSwaps(ships, group.swaps or {})
+    for _, entry in ipairs(collectGroupShipEntries(ships, group)) do
+        local code = tostring(entry.idcode)
+        local level, need = after[code], thresholds[entry.size]
+        if level and need and level ~= before[code] and level < need then
+            local name = GetComponentData(entry.ship, "name") or code
+            table.insert(lines, "  " .. formatTextId(31345, name, code, tostring(entry.size), tostring(level), tostring(need)))
+        end
+    end
+end
+
 local function buildGroupedSwapPlanLines(ships, swaps, groups)
     local lines = {}
     groups = groups or buildRendezvousGroups(swaps)
+    -- First bonus-tier pilot level per class while ship modifications are effective, as MD publishes
+    -- it with every exchange request (GT_PE_PublishModThreshold in md/gt_context_diagnose.xml, from
+    -- GT_Mod_FirstBonusLevels). No notes while modifications are off.
+    local thresholds = nil
+    local published = GetNPCBlackboard(GT_PlayerBridge.GetPlayerBlackboardId(), "$GT_PilotExchange_ModThreshold")
+    if type(published) ~= "table" or type(published.Levels) ~= "table" then
+        DebugError("[GT Redistribute] modification threshold missing from the exchange request")
+    elseif published.Effective == true or published.Effective == 1 then
+        local levels = published.Levels
+        thresholds = { S = tonumber(levels.s), M = tonumber(levels.m), L = tonumber(levels.l), XL = tonumber(levels.xl) }
+    end
     for _, group in ipairs(groups) do
         if group.kind == "cycle" then
             local cycleLines = buildCyclePlanLines(ships, group)
@@ -2006,6 +2032,9 @@ local function buildGroupedSwapPlanLines(ships, swaps, groups)
             for _, swap in ipairs(group.swaps or {}) do
                 appendSwapPlanLines(lines, ships, swap)
             end
+        end
+        if thresholds then
+            appendThresholdNotes(lines, ships, group, thresholds)
         end
     end
     return lines
