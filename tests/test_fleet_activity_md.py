@@ -7,7 +7,6 @@ a registry, signalled or edited an order fails here. Ships, pilots and registrie
 standing in for the engine; the rules under test are the activity inventory in ticket-05-notes.md:
 evidence per role, precedence, and "no evidence means unknown".
 """
-import copy
 import re
 
 import pytest
@@ -103,7 +102,29 @@ def make_ship(current=None, queue=(), trade_orders=(), pilot=True, default_order
     return ship
 
 
-def read(libraries, ship, registry=None, pilots=None, locks=None, pilot_command=None):
+def freeze(value):
+    """Structural snapshot of the registries (components by identity) to prove nothing was written."""
+    if isinstance(value, Obj):
+        return ("component", id(value))
+    if isinstance(value, dict):
+        return {(id(k) if isinstance(k, Obj) else k): freeze(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [freeze(v) for v in value]
+    return value
+
+
+def freeze(value):
+    """Structural snapshot of the registries (components by identity) to prove nothing was written."""
+    if isinstance(value, Obj):
+        return ("component", id(value))
+    if isinstance(value, dict):
+        return {(id(k) if isinstance(k, Obj) else k): freeze(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [freeze(v) for v in value]
+    return value
+
+
+def read(libraries, ship, registry=None, pilots=None, phase=None, pilot_command=None, other_ship_phase=None):
     """Runs the library exactly as the snapshot loop does and returns (detail, global before, global after)."""
     vm = FleetRuntime(libraries)
     if ship.get("pilot") is not None:
@@ -111,23 +132,32 @@ def read(libraries, ship, registry=None, pilots=None, locks=None, pilot_command=
     vm.cargo_amounts = getattr(ship, "cargo_amounts", {})
     vm.env["global"] = {"GT_Ships": {ship: registry} if registry is not None else {},
                         "GT_Pilots": {ship["pilot"]: pilots} if pilots is not None and ship.get("pilot") else {},
-                        "GT_SearchLocks": {ship: 100} if locks else {}}
-    before = copy.deepcopy(vm.env["global"], {id(k): k for d in vm.env["global"].values() for k in d})
+                        "GT_SearchSemaphore": {"PhaseStateByShip": {
+                            **({ship: phase} if phase else {}),
+                            **({Obj(exists=True): other_ship_phase} if other_ship_phase else {})}}}
+    before = freeze(vm.env["global"])
     vm.env["p_ship"], vm.env["p_pilot"] = ship, ship.get("pilot")
     node = etree.fromstring('<actions><run_actions ref="GT_Fleet_ReadShipDetail" result="$out">'
                             '<param name="ship" value="$p_ship"/><param name="pilot" value="$p_pilot"/>'
                             '</run_actions></actions>')
     vm.run(node)
-    return vm.env["out"], before, vm.env["global"]
+    return vm.env["out"], before, freeze(vm.env["global"])
 
 
 def activity(libraries, ship, **evidence):
     detail, before, after = read(libraries, ship, **evidence)
-    assert before.keys() == after.keys()
-    for name in before:
-        assert len(before[name]) == len(after[name]) and list(before[name].values()) == list(after[name].values()), \
-            f"global.{name} was written"
+    assert before == after, "the library wrote to a global registry"
     return detail["Activity"], detail["ActivitySource"]
+
+
+def test_the_write_guard_detects_a_registry_write(libraries):
+    libraries = dict(libraries)
+    libraries["GT_Fleet_ReadShipDetail"] = etree.fromstring(
+        '<library name="GT_Fleet_ReadShipDetail"><params><param name="ship"/><param name="pilot"/></params><actions>'
+        '<set_value name="global.$GT_Ships.{$ship}" exact="table[]"/>'
+        '<set_value name="$r" exact="table[]"/><return value="$r"/></actions></library>')
+    with pytest.raises(AssertionError, match="wrote to a global registry"):
+        activity(libraries, make_ship(current=order("GalaxyTraderMK3")))
 
 
 # --- activity: one test per authoritative signal ------------------------------------------------
@@ -214,11 +244,21 @@ def test_collecting_for_the_miner_is_working(libraries):
     assert activity(libraries, ship) == ("working", "order_mining_collect")
 
 
-def test_searching_means_the_search_lock_is_held(libraries):
+@pytest.mark.parametrize("phase", ["cache_queued", "cache_active", "live_queued", "live_active",
+                                   "clearance_queued", "clearance_active", "mk4live_queued", "mk4live_active"])
+def test_searching_means_the_scheduler_holds_a_phase_for_the_ship(libraries, phase):
     ship = make_ship(current=order("GalaxyTraderMK3"))
-    assert activity(libraries, ship, locks=True) == ("searching", "search_lock")
-    # The command alone does not prove a search is in flight.
+    assert activity(libraries, ship, phase=phase) == ("searching", "search_phase_" + phase)
+
+
+def test_the_search_command_alone_does_not_prove_a_search_is_in_flight(libraries):
+    ship = make_ship(current=order("GalaxyTraderMK3"))
     assert activity(libraries, ship, pilot_command=command("searchtrades")) == ("unknown", None)
+
+
+def test_another_ships_search_phase_is_not_this_ships(libraries):
+    ship = make_ship(current=order("GalaxyTraderMK3"))
+    assert activity(libraries, ship, phase=None, other_ship_phase="live_active") == ("unknown", None)
 
 
 @pytest.mark.parametrize("current, pilot_command, source", [
@@ -237,23 +277,23 @@ def test_a_pilotless_ship_still_reads_the_order_queue(libraries):
 
 @pytest.mark.parametrize("scenario, expected", [
     # retreat beats everything else
-    (dict(current="DockAndTrain", registry={"Escaping": True}, trade=True, locks=True, cmd="wait"), "retreat"),
+    (dict(current="DockAndTrain", registry={"Escaping": True}, trade=True, phase="live_active", cmd="wait"), "retreat"),
     # training beats repair, working, searching and waiting
-    (dict(current="GalaxyTraderMK3", queue=["DockAndTrain"], registry={"NeedsRepair": True}, trade=True, locks=True), "training"),
-    (dict(current="GalaxyTraderMK3", pilot_state="training_in_progress", trade=True, locks=True, cmd="wait"), "training"),
+    (dict(current="GalaxyTraderMK3", queue=["DockAndTrain"], registry={"NeedsRepair": True}, trade=True, phase="live_active"), "training"),
+    (dict(current="GalaxyTraderMK3", pilot_state="training_in_progress", trade=True, phase="live_active", cmd="wait"), "training"),
     # repair beats resupply, working, searching and waiting
     (dict(current="Equip", registry={"NeedsRepair": True}, trade=True), "repair"),
     (dict(current="Repair", queue=["Resupply"]), "repair"),
     # resupply beats exchange, working, searching and waiting
     (dict(current="DockAndPilotExchange", queue=["Equip"]), "resupply"),
-    (dict(current="Resupply", trade=True, locks=True, cmd="wait"), "resupply"),
+    (dict(current="Resupply", trade=True, phase="live_active", cmd="wait"), "resupply"),
     # exchange beats working, searching and waiting
-    (dict(current="DockAndPilotExchange", trade=True, locks=True, cmd="wait"), "exchange"),
+    (dict(current="DockAndPilotExchange", trade=True, phase="live_active", cmd="wait"), "exchange"),
     # working beats searching and waiting
-    (dict(current="GalaxyTraderMK3", trade=True, locks=True, cmd="wait"), "working"),
-    (dict(current="GalaxyTraderMK3", locks=True, cmd="freemining"), "working"),
+    (dict(current="GalaxyTraderMK3", trade=True, phase="live_active", cmd="wait"), "working"),
+    (dict(current="GalaxyTraderMK3", phase="live_active", cmd="freemining"), "working"),
     # searching beats waiting
-    (dict(current="GalaxyTraderMK3", locks=True, cmd="wait"), "searching"),
+    (dict(current="GalaxyTraderMK3", phase="live_active", cmd="wait"), "searching"),
 ])
 def test_precedence(libraries, scenario, expected):
     hub = station()
@@ -262,7 +302,7 @@ def test_precedence(libraries, scenario, expected):
     pilots = {"TrainingState": scenario["pilot_state"]} if scenario.get("pilot_state") else {}
     cmd = command(scenario["cmd"]) if scenario.get("cmd") else None
     result, _ = activity(libraries, ship, registry=scenario.get("registry", {}), pilots=pilots,
-                         locks=scenario.get("locks", False), pilot_command=cmd)
+                         phase=scenario.get("phase"), pilot_command=cmd)
     assert result == expected
 
 

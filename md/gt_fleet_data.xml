@@ -6,7 +6,7 @@
     <!-- Selected-ship detail for one snapshot row: activity, destination, cargo, home.
          Read-only. Activity is derived only from state that is authoritative for the whole fleet
          (engine order queue and trade orders, the pilot's command, the GT registries
-         $GT_Ships / $GT_Pilots / $GT_SearchLocks); when none of it identifies an activity the
+         $GT_Ships / $GT_Pilots and the search scheduler's per-ship phase); when none of it identifies an activity the
          answer is 'unknown'. The per-role evidence inventory is in the ticket 05 notes.
          Precedence, first match wins: retreat, training, repair, resupply, exchange, working,
          searching, waiting. A MK3/MK4 pilot keeps command.trade after a trade ends, so the command
@@ -21,7 +21,9 @@
         <set_value name="$shipData" exact="@global.$GT_Ships.{$ship}"/>
         <set_value name="$escaping" exact="@$shipData.$Escaping == true"/>
         <set_value name="$needsRepair" exact="@$shipData.$NeedsRepair == true"/>
-        <set_value name="$searchLocked" exact="@global.$GT_SearchLocks.{$ship} != null"/>
+        <!-- Per-ship phase of the MK3/MK4 trade search pipeline, written and cleared by the scheduler:
+             cache|live|clearance|mk4live _ queued|active -->
+        <set_value name="$searchPhase" exact="@global.$GT_SearchSemaphore.$PhaseStateByShip.{$ship}"/>
         <set_value name="$trainingActive" exact="false"/>
         <do_if value="@$pilot.exists">
           <set_value name="$trainingActive" exact="@global.$GT_Pilots.{$pilot}.$TrainingState == 'training_in_progress'"/>
@@ -114,9 +116,9 @@
           <set_value name="$activity" exact="'working'"/>
           <set_value name="$source" exact="'order_mining_collect'"/>
         </do_elseif>
-        <do_elseif value="$searchLocked">
+        <do_elseif value="$searchPhase != null">
           <set_value name="$activity" exact="'searching'"/>
-          <set_value name="$source" exact="'search_lock'"/>
+          <set_value name="$source" exact="'search_phase_' + $searchPhase"/>
         </do_elseif>
         <do_elseif value="$commandWait">
           <set_value name="$activity" exact="'waiting'"/>
