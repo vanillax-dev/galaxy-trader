@@ -871,6 +871,33 @@
     <t id="8751">Only unqualified</t>
     <t id="8752">Show all ships</t>
     <t id="8753">Unqualified: %1 - research needed: %2 - unknown: %3</t>
+    <t id="8760">Edit operating range</t>
+    <t id="8761">Ships in this edit: %1 - hidden by search or filter: %2 - no longer in the fleet: %3</t>
+    <t id="8762">Leave unchanged</t>
+    <t id="8763">Current: %1</t>
+    <t id="8764">mixed, %1 to %2</t>
+    <t id="8765">Will change: %1 - no change: %2 - incompatible: %3 - skipped: %4 - rejected: %5</t>
+    <t id="8766">Apply</t>
+    <t id="8767">Cancel</t>
+    <t id="8768">%1: %2 to %3</t>
+    <t id="8769">takes effect now</t>
+    <t id="8770">takes effect after the queued orders: %1</t>
+    <t id="8771">Will change</t>
+    <t id="8772">No change</t>
+    <t id="8773">Skipped</t>
+    <t id="8774">Applied</t>
+    <t id="8775">Rejected</t>
+    <t id="8776">Incompatible</t>
+    <t id="8777">Uses its commander's settings</t>
+    <t id="8778">This role has no matching setting</t>
+    <t id="8779">Has unconfirmed order changes - confirm or discard them in the ship's order menu first</t>
+    <t id="8780">Above this pilot's limit of %1</t>
+    <t id="8781">Settings check: %1</t>
+    <t id="8782">The ship cannot change its default behaviour right now</t>
+    <t id="8783">The game did not confirm the new values - check the ship's order menu</t>
+    <t id="8784">Applied: %1 - skipped: %2 - rejected: %3 - unknown: %4</t>
+    <t id="8785">Auto jump distance by level is on - a pilot level-up sets the range again</t>
+    <t id="8786">Its order changed after the preview</t>
     
     
     <t id="9001">GT Rename</t>
