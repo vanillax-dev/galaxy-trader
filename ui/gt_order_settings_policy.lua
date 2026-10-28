@@ -14,6 +14,10 @@ local supported = {
 }
 P.supported = supported
 
+-- Orders whose ship reads its settings per field from an immediate commander ship running the
+-- same order; its own values are then dormant.
+P.inheritsFromCommander = { GalaxyTraderMK3 = true, GalaxyTraderMK4Supply = true }
+
 -- Player-visible text lives in t/0001-l*.xml (page 77000).
 -- "%1", "%2"... are substituted positionally. Pure module: a missing ReadText
 -- (no game, tests without a stub) yields an empty string.
