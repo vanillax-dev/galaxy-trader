@@ -30,6 +30,7 @@ REASONS = {
     ("Rename", "notGT"): NOT_GT,
     ("Rename", "vanillaXp"): "Not available while vanilla XP only mode is on.",
     ("Promote", "noGTOrder"): NOT_GT,
+    ("Promote", "vanillaXp"): "Not available while vanilla XP only mode is on.",
     ("Promote", "notSubordinate"): "This ship has no commander.",
     ("Promote", "notGTSubordinate"): "The commander of this ship is not a GalaxyTrader commander.",
     ("Exchange", "noGTOrder"): NOT_GT,

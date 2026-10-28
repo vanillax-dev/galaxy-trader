@@ -364,6 +364,13 @@ end
 function searchText()
     return cellText(findCell(function(c) return c.editbox ~= nil end))
 end
+-- Focuses the search edit box (onEditBoxActivated) without confirming anything.
+function typing()
+    local cell = findCell(function(c) return c.editbox ~= nil end)
+    assert(cell, "no search box")
+    assert(cell.handlers.onEditBoxActivated, "the search box does not report editing")
+    return cell.handlers.onEditBoxActivated(nil)
+end
 local function checkboxOf(shipId)
     return findCell(function(c, row)
         return c.checkbox ~= nil and type(row.rowdata) == "table" and row.rowdata[2] == shipId

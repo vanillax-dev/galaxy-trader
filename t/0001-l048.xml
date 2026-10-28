@@ -193,6 +193,7 @@
     <t id="31342">Pilot zablokowany - wymagane szkolenie</t>
     <t id="31343">Zakolejkowane wymiany:</t>
     <t id="31344">Wymiana pilotów (flota)</t>
+    <t id="31345">Poniżej progu modyfikacji statku: %1 (%2, %3) otrzymuje pilota poziomu %4, wymagany poziom %5</t>
     <t id="31339">Protokół przeniesienia potwierdzony. %1 zamieni się stanowiskami dowodzenia przez kapsułę transportową lub bezpośrednie przeniesienie załogi.</t>
     <t id="3200">Witaj Dowódco %1,\n\nZdobyłem wystarczające doświadczenie, aby przystąpić do egzaminu certyfikacyjnego na tytuł "%2". Egzamin zajmie około %3 minut o godzinie %4.\n\nTo ważny kamień milowy w moim rozwoju kariery. Egzamin sprawdzi moją wiedzę na temat zaawansowanych protokołów handlowych, analizy rynku i procedur koordynacji floty.\n\nJestem pewny swoich umiejętności i podekscytowany możliwością udowodnienia, że ​​jestem godny tego awansu. Życzcie mi powodzenia!\n\nZ poważaniem,\n%5\nNa pokładzie %6</t>
     <t id="3201">Dowódco %1,\n\nWspaniała wiadomość! Pomyślnie ukończyłem egzamin certyfikacyjny i uzyskałem tytuł "%2"!\n\nEgzamin obejmował zaawansowane strategie handlowe, protokoły oceny ryzyka i procedury koordynacji floty. Z przyjemnością ogłaszam, że zdałem egzamin z wyróżnieniem.\n\nMam teraz kwalifikacje do obsługi bardziej złożonych operacji handlowych i nie mogę się doczekać, aby jeszcze bardziej przyczynić się do sukcesu naszej floty. Dziękuję za inwestowanie w mój rozwój zawodowy.\n\nZ nowym zaangażowaniem,\n%3\nCertyfikat %2\nNa pokładzie %4</t>
@@ -839,6 +840,7 @@
     <t id="8821">Edytuj preferencje handlowe</t>
     <t id="8822">mieszane - tak: %1, nie: %2</t>
     <t id="8823">Nieużywane przy pozostałych ustawieniach tego statku</t>
+    <t id="8824">Gra nie zna tej akcji. Upewnij się, że wszystkie pliki GalaxyTrader pochodzą z tej samej wersji.</t>
     <t id="9001">Zmień nazwę GT</t>
     <t id="9903">Trening ręczny w kolejce dla %1. Pilot rozpocznie szkolenie po bieżącym cyklu.</t>
     <t id="9904">Trening w kolejce po bieżącym cyklu</t>

@@ -41,7 +41,7 @@ local TXT = {
     -- ticket 09 (ids 8820-8823; yes/no reuse the native order editor's 1001/2617 and 1001/2618).
     editNotifications = 8820, editTrading = 8821, mixedYesNo = 8822,
 }
--- Bulk edit buttons in the controls band: setting id of GT_FleetActions.SETTINGS, button text, column.
+-- Bulk edit buttons in the controls band: setting id of GT_FleetBulkEdit.SETTINGS, button text, column.
 local EDIT_BUTTONS = {
     { setting = "notifications", text = TXT.editNotifications, col = 2 },
     { setting = "trading", text = TXT.editTrading, col = 3 },
@@ -399,7 +399,11 @@ local function addControlRows(controls, projection, intent, ctx)
     row[3]:createEditBox({ description = T(TXT.searchHint), defaultText = T(TXT.searchHint),
                            height = GT_UI.DEFAULTS.rowHeight })
         :setText(projection.search, { halign = "left" })
-    row[3].handlers.onEditBoxDeactivated = function(_, text) intent("setSearch", text) end
+    row[3].handlers.onEditBoxActivated = function() ctx.onEditing(true) end
+    row[3].handlers.onEditBoxDeactivated = function(_, text)
+        ctx.onEditing(false)
+        intent("setSearch", text)
+    end
     GT_UI.createButton(row[4], "X", { onClick = function() intent("setSearch", "") end })
 
     local page = projection.page
@@ -657,7 +661,7 @@ ctx:
   onIntent(name, ...)  view intent; name is a FleetModel intent (setSearch, ...)
   actions(row)   FleetActions items for the selected ship (see GT_FleetActions.describe)
   onAction(shipId, actionId)  action button handler
-  edit()         the open bulk edit (GT_FleetActions.editView) or nil
+  edit()         the open bulk edit (GT_FleetBulkEdit.editView) or nil
   onEdit(name, ...)  bulk edit intent: open(settingId, marked) | value(param, n|nil) | apply(planId)
                  | close() | page(n)
   topRow         list top row to restore, or nil

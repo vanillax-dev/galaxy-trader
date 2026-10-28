@@ -193,6 +193,7 @@
     <t id="31342">Pilot engelli - eğitim gerekli</t>
     <t id="31343">Kuyruğa alınan değişimler:</t>
     <t id="31344">Pilot Değişimi (filo)</t>
+    <t id="31345">Gemi değişikliği eşiğinin altında: %1 (%2, %3) seviye %4 pilot alıyor, gereken seviye %5</t>
     <t id="31339">Aktarım protokolü onaylandı. %1, aktarım kapsülü veya doğrudan mürettebat transferi yoluyla komuta koltuklarını değiştirecek.</t>
     <t id="3200">Hello Commander %1,\n\nI have gained enough experience to take my certification exam for the title "%2". The examination will take approximately %3 minutes at %4.\n\nThis is an important milestone in my career development. The exam will test my knowledge of advanced trading protocols, market analysis, and fleet coordination procedures.\n\nI'm confident in my abilities and excited to prove myself worthy of this advancement. Wish me luck!\n\nRespectfully,\n%5\nAboard %6</t>
     <t id="3201">Komutan %1,\n\nMükemmel haber! Sertifikasyon sınavımı başarıyla tamamladım ve "%2" unvanını kazandım!\n\nSınav, gelişmiş ticaret stratejilerini, risk değerlendirme protokollerini ve filo koordinasyon prosedürlerini kapsıyordu. Üstün bir başarı ile geçtiğimi bildirmekten memnuniyet duyuyorum.\n\nArtık daha karmaşık ticaret operasyonlarını yönetebilecek yeterliliğe sahibim ve filomuzun başarısına daha da fazla katkıda bulunmayı sabırsızlıkla bekliyorum. Mesleki gelişimime yatırım yaptığınız için teşekkür ederim.\n\nYenilenen özveriyle,\n%3\nSertifikalı %2\nYerde %4</t>
@@ -839,6 +840,7 @@
     <t id="8821">Ticaret tercihlerini düzenle</t>
     <t id="8822">karışık - evet: %1, hayır: %2</t>
     <t id="8823">Bu geminin diğer ayarlarıyla kullanılmıyor</t>
+    <t id="8824">Oyun bu eylemi tanımıyor. Tüm GalaxyTrader dosyalarının aynı sürümden olduğundan emin olun.</t>
     <t id="9001">GT Yeniden adlandır</t>
     <t id="9903">Manuel eğitim %1 için sıraya alındı. Pilot mevcut döngüden sonra eğitime başlayacak.</t>
     <t id="9904">Eğitim mevcut döngüden sonra kuyruğa alındı</t>

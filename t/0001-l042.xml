@@ -193,6 +193,7 @@
     <t id="31342">Pilot zablokován - je nutný výcvik</t>
     <t id="31343">Výměny ve frontě:</t>
     <t id="31344">Vyměnit piloty (flotila)</t>
+    <t id="31345">Pod prahem úprav lodi: %1 (%2, %3) dostane pilota úrovně %4, vyžaduje úroveň %5</t>
     <t id="31339">Protokol přesunu potvrzen. %1 si vymění velitelská místa pomocí přepravní kapsle nebo přímým přesunem posádky.</t>
     <t id="3200">Dobrý den, veliteli %1,\n\nzískal jsem dostatek zkušeností, abych mohl složit certifikační zkoušku pro titul "%2". Zkouška bude trvat přibližně %3 minut v %4.\n\nToto je důležitý milník v mém kariérním rozvoji. Zkouška prověří mé znalosti pokročilých obchodních protokolů, analýzy trhu a postupů koordinace vozového parku.\n\nJsem si jistý svými schopnostmi a jsem nadšený, že dokážu, že si tohoto pokroku zasloužím. Přejte mi štěstí!\n\nS úctou\n%5\nNa palubě %6</t>
     <t id="3201">Veliteli %1,\n\nSkvělé zprávy! Úspěšně jsem dokončil certifikační zkoušku a získal jsem titul "%2"!\n\nZkouška zahrnovala pokročilé obchodní strategie, protokoly hodnocení rizik a postupy koordinace vozového parku. S potěšením oznamuji, že jsem prošel s vyznamenáním.\n\nNyní jsem způsobilý zvládnout složitější obchodní operace a těším se, že ještě více přispěji k úspěchu naší flotily. Děkuji, že investujete do mého profesního rozvoje.\n\nS obnoveným odhodláním,\n%3\nCertifikovaný %2\nNa palubě %4</t>
@@ -839,6 +840,7 @@
     <t id="8821">Upravit obchodní předvolby</t>
     <t id="8822">smíšené - ano: %1, ne: %2</t>
     <t id="8823">Při ostatních nastaveních této lodi se nepoužívá</t>
+    <t id="8824">Hra tuto akci nezná. Ujistěte se, že všechny soubory GalaxyTrader pocházejí ze stejné verze.</t>
     <t id="9001">Přejmenování GT</t>
     <t id="9903">Ruční školení ve frontě pro %1. Pilot zahájí výcvik po aktuálním cyklu.</t>
     <t id="9904">Trénink ve frontě po aktuálním cyklu</t>

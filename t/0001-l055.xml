@@ -193,6 +193,7 @@
     <t id="31342">Piloto bloqueado - treinamento necessário</t>
     <t id="31343">Trocas enfileiradas:</t>
     <t id="31344">Trocar Pilotos (frota)</t>
+    <t id="31345">Abaixo do limite de modificações de navio: %1 (%2, %3) recebe um piloto de nível %4, exige nível %5</t>
     <t id="31339">Protocolo de transferência confirmado. %1 vai trocar de posto de comando via cápsula de transferência ou transferência direta de tripulação.</t>
     <t id="3200">Olá Comandante %1,\n\nGanhei experiência suficiente para fazer meu exame de certificação para o título "%2". O exame levará aproximadamente %3 minutos às %4.\n\nEste é um marco importante no desenvolvimento de minha carreira. O exame testará meu conhecimento de protocolos comerciais avançados, análise de mercado e procedimentos de coordenação de frota.\n\nEstou confiante em minhas habilidades e animado para provar que sou digno desse avanço. Deseje-me sorte!\n\nAtenciosamente,\n%5\nA bordo do %6</t>
     <t id="3201">Comandante %1,\n\nExcelentes notícias! Concluí com êxito meu exame de certificação e ganhei o título "%2"!\n\nO exame abrangeu estratégias comerciais avançadas, protocolos de avaliação de risco e procedimentos de coordenação de frota. Tenho o prazer de informar que fui aprovado com distinção.\n\nAgora estou qualificado para lidar com operações comerciais mais complexas e espero contribuir ainda mais para o sucesso da nossa frota. Obrigado por investir no meu desenvolvimento profissional.\n\nCom dedicação renovada,\n%3\nCertificado %2\nA bordo do %4</t>
@@ -839,6 +840,7 @@
     <t id="8821">Editar preferências de comércio</t>
     <t id="8822">misto - sim: %1, não: %2</t>
     <t id="8823">Não é usada com as outras configurações desta nave</t>
+    <t id="8824">O jogo não conhece esta ação. Verifique se todos os arquivos do GalaxyTrader são da mesma versão.</t>
     <t id="9001">GT Renomear</t>
     <t id="9903">Treinamento manual na fila para %1. O piloto começará o treinamento após o ciclo atual.</t>
     <t id="9904">Treinamento na fila após o ciclo atual</t>

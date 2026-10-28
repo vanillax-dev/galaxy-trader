@@ -1,7 +1,8 @@
 --[[
 GalaxyTrader fleet screen - MapMenu entry
-Composes FleetData (snapshots), FleetModel (projection), FleetView (rendering) and
-FleetMenuAdapter (MapMenu hosting). Holds the per-session view state only.
+Composes FleetData (snapshots), FleetModel (projection), FleetView (rendering), FleetActions (ship
+actions), FleetBulkEdit (bulk edit) and FleetMenuAdapter (MapMenu hosting). Holds the per-session view
+state only.
 ]]
 
 local PAGE = 77000
@@ -25,6 +26,7 @@ if not menu then
 end
 
 local Data, Model, View, Adapter, Actions = GT_FleetData, GT_FleetModel, GT_FleetView, GT_FleetMenuAdapter, GT_FleetActions
+local Bulk = GT_FleetBulkEdit
 local view = Model.newView()
 local renderedListVersion = view.listVersion
 local notices = {}
@@ -62,6 +64,7 @@ end
 
 function host.onClose(session)
     Actions.close(session)
+    Bulk.close(session)
     Data.close(session)
 end
 
@@ -87,19 +90,19 @@ end
 -- Bulk edit intents. Apply is followed by one snapshot request so the list shows the new state.
 local function editIntent(session, name, ...)
     if name == "open" then
-        return Actions.openEdit(session, ...)
+        return Bulk.openEdit(session, ...)
     elseif name == "value" then
-        return Actions.setEditValue(session, ...)
+        return Bulk.setEditValue(session, ...)
     elseif name == "page" then
-        return Actions.setEditPage(session, ...)
+        return Bulk.setEditPage(session, ...)
     elseif name == "apply" then
-        if Actions.applyEdit(session, ...) then
+        if Bulk.applyEdit(session, ...) then
             Data.request(session)
             return true
         end
         return false
     elseif name == "close" then
-        return Actions.closeEdit(session)
+        return Bulk.closeEdit(session)
     end
     error("unknown edit intent " .. tostring(name))
 end
@@ -127,9 +130,10 @@ function host.render(frame, session, ctx)
                 Adapter.invalidate(session)
             end
         end,
+        onEditing = function(editing) Adapter.setEditing(session, editing) end,
         actions = function(row) return Actions.describe(row, Data.view(session).snapshot) end,
         onAction = function(shipId, actionId) launchAction(session, shipId, actionId) end,
-        edit = function() return Actions.editView(session) end,
+        edit = function() return Bulk.editView(session) end,
         onEdit = function(name, ...)
             if editIntent(session, name, ...) then
                 Adapter.invalidate(session)

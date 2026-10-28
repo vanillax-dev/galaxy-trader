@@ -193,6 +193,7 @@
     <t id="31342">Piloto bloqueado - se requiere formación</t>
     <t id="31343">Intercambios en cola:</t>
     <t id="31344">Intercambiar pilotos (flota)</t>
+    <t id="31345">Por debajo del umbral de modificaciones del barco: %1 (%2, %3) recibe un piloto de nivel %4, requiere nivel %5</t>
     <t id="31339">Protocolo de transferencia confirmado. %1 intercambiará su puesto de mando mediante cápsula de transferencia o traslado directo de tripulación.</t>
     <t id="3200">Hola Comandante %1,\n\nHe adquirido suficiente experiencia para realizar mi examen de certificación para el título "%2". El examen tomará aproximadamente %3 minutos en %4.\n\nEste es un hito importante en mi desarrollo profesional. El examen probará mis conocimientos de protocolos comerciales avanzados, análisis de mercado y procedimientos de coordinación de flota.\n\nTengo confianza en mis habilidades y estoy emocionado de demostrar que soy digno de este avance. Deseame suerte!\n\nRespetuosamente,\n%5\nA bordo de %6</t>
     <t id="3201">Comandante %1,\n\nExcelentes noticias! He completado exitosamente mi examen de certificación y obtuve el título "%2"!\n\nEl examen cubrió estrategias comerciales avanzadas, protocolos de evaluación de riesgos y procedimientos de coordinación de flota. Me complace informar que aprobé con distinción.\n\nAhora estoy calificado para manejar operaciones comerciales más complejas y espero contribuir aún más al éxito de nuestra flota. Gracias por invertir en mi desarrollo profesional.\n\nCon dedicación renovada,\n%3\nCertificado %2\nA bordo de %4</t>
@@ -839,6 +840,7 @@
     <t id="8821">Editar preferencias comerciales</t>
     <t id="8822">mixto - sí: %1, no: %2</t>
     <t id="8823">No se usa con los demás ajustes de esta nave</t>
+    <t id="8824">El juego no conoce esta acción. Asegúrate de que todos los archivos de GalaxyTrader sean de la misma versión.</t>
     <t id="9001">Cambiar nombre GT</t>
     <t id="9903">Entrenamiento manual en cola para %1. El piloto comenzará a entrenar después del ciclo actual.</t>
     <t id="9904">Entrenamiento en cola después del ciclo actual</t>

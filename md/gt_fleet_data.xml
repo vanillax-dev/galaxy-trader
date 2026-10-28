@@ -446,6 +446,71 @@
       </actions>
     </cue>
 
+    <!-- Fleet screen refresh triggers (ui/gt_fleet_data.lua). Every GT order reruns its init block on each
+         default-order restart (after every trade) and then signals GT_AI_Started and a GT_Update_Ship
+         'pilot_change' with $oldPilot = null, so neither may trigger a snapshot by itself:
+           - 'gt.fleetShipsChanged': a level up, a training completion, a pilot_change whose $oldPilot is set
+             and differs from $pilot (the pilot really changed), a finished Promote, and a finished Pilot
+             Exchange queue (its post-swap GT_Update_Ship carries $oldPilot = null, so it needs its own trigger).
+           - 'gt.fleetShipStarted' / 'gt.fleetShipStopped' (param = the ship): a GT order started or ended.
+             The screen asks for a snapshot only when that changes membership (an unlisted ship started, a
+             listed ship stopped); a restart of a listed ship's order is ignored there.
+         Event only: no timer, no polling, no gameplay write. -->
+    <cue name="GT_Fleet_ShipUpdated" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_Update_Ship'"/>
+      </conditions>
+      <actions>
+        <set_value name="$update" exact="event.param2"/>
+        <set_value name="$type" exact="@$update.$updateType"/>
+        <do_if value="$type == 'level_up' or $type == 'training_completion' or ($type == 'pilot_change' and @$update.$oldPilot != null and @$update.$oldPilot != @$update.$pilot)">
+          <raise_lua_event name="'gt.fleetShipsChanged'"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_PromoteCompleted" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_Promote'" control="'Completed'"/>
+      </conditions>
+      <actions>
+        <raise_lua_event name="'gt.fleetShipsChanged'"/>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_PilotExchangeFinished" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_Redistribute'" control="'PilotExchangeQueueFinished'"/>
+      </conditions>
+      <actions>
+        <raise_lua_event name="'gt.fleetShipsChanged'"/>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_ShipOrderStarted" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_AI_Started'"/>
+      </conditions>
+      <actions>
+        <set_value name="$ship" exact="@event.param2.$Ship"/>
+        <do_if value="$ship != null">
+          <raise_lua_event name="'gt.fleetShipStarted'" param="$ship"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_ShipOrderStopped" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_Ship_Order_Aborted'"/>
+      </conditions>
+      <actions>
+        <set_value name="$ship" exact="@event.param2.$Ship"/>
+        <do_if value="$ship != null">
+          <raise_lua_event name="'gt.fleetShipStopped'" param="$ship"/>
+        </do_if>
+      </actions>
+    </cue>
+
     <!-- The fleet screen could not install (missing UI Extensions callbacks); tell the player once. -->
     <cue name="GT_Fleet_UiUnavailable" instantiate="true">
       <conditions>

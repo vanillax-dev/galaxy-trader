@@ -24,10 +24,20 @@
       </actions>
     </library>
 
-    <!-- True when GT XP is switched off (vanilla XP only): GT context actions are not offered. -->
-    <library name="GT_Avail_VanillaXpOnly" purpose="run_actions">
+    <!-- The ship's own default order is a GT order: a protected order id, or an Assist whose
+         $baseorder (the commander order it serves) is one. Only the direct order, not the Assist chain
+         (that is GLX_ShipIsInGTService). False for a missing ship or order. -->
+    <library name="GT_Avail_HasGTOrder" purpose="run_actions">
+      <params>
+        <param name="ship" default="null"/>
+      </params>
       <actions>
-        <return value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly"/>
+        <do_if value="@$ship.exists and global.$GT_ProtectedOrderIDs?">
+          <do_if value="$ship.defaultorder?">
+            <return value="global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.id} or (@$ship.defaultorder.id == 'Assist' and $ship.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.$baseorder.id})"/>
+          </do_if>
+        </do_if>
+        <return value="false"/>
       </actions>
     </library>
 
@@ -43,10 +53,16 @@
         <do_if value="not $playerShip">
           <return value="'notPlayerShip'"/>
         </do_if>
-        <do_if value="global.$GT_ProtectedOrderIDs? and $ship.defaultorder? and (global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.id} or (@$ship.defaultorder.id == 'Assist' and $ship.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.$baseorder.id}))">
+        <run_actions ref="GT_Avail_HasGTOrder" result="$ownGTOrder">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="$ownGTOrder">
           <return value="'ok'"/>
         </do_if>
-        <do_if value="$ship.commander? and $ship.commander.defaultorder? and global.$GT_ProtectedOrderIDs? and (global.$GT_ProtectedOrderIDs.indexof.{@$ship.commander.defaultorder.id} or (@$ship.commander.defaultorder.id == 'Assist' and $ship.commander.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$ship.commander.defaultorder.$baseorder.id}))">
+        <run_actions ref="GT_Avail_HasGTOrder" result="$commanderGTOrder">
+          <param name="ship" value="@$ship.commander"/>
+        </run_actions>
+        <do_if value="$commanderGTOrder">
           <return value="'ok'"/>
         </do_if>
         <return value="'noGTOrder'"/>
@@ -65,7 +81,7 @@
         <do_if value="not $playerShip">
           <return value="'notPlayerShip'"/>
         </do_if>
-        <run_actions ref="GT_Avail_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
         <do_if value="$vanillaXpOnly">
           <return value="'vanillaXp'"/>
         </do_if>
@@ -94,7 +110,7 @@
         <do_if value="not $playerShip">
           <return value="'notPlayerShip'"/>
         </do_if>
-        <run_actions ref="GT_Avail_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
         <do_if value="$vanillaXpOnly">
           <return value="'vanillaXp'"/>
         </do_if>
@@ -120,7 +136,8 @@
       </actions>
     </library>
 
-    <!-- Promote: a GT ship (Diagnose rule) that is a subordinate of a GT commander. -->
+    <!-- Promote: a GT ship (Diagnose rule) that is a subordinate of a GT commander, not vanilla-XP-only
+         (promotion is part of the GT XP system). -->
     <library name="GT_Avail_Promote" purpose="run_actions">
       <params>
         <param name="ship" default="null"/>
@@ -132,13 +149,20 @@
         <do_if value="$gtShip != 'ok'">
           <return value="$gtShip"/>
         </do_if>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <do_if value="$vanillaXpOnly">
+          <return value="'vanillaXp'"/>
+        </do_if>
         <do_if value="not ($ship.commander? and $ship.commander.exists and $ship.commander != $ship)">
           <return value="'notSubordinate'"/>
         </do_if>
-        <do_if value="$ship.defaultorder? and @$ship.defaultorder.id == 'Assist' and $ship.commander.defaultorder? and global.$GT_ProtectedOrderIDs? and (global.$GT_ProtectedOrderIDs.indexof.{@$ship.commander.defaultorder.id} or (@$ship.commander.defaultorder.id == 'Assist' and $ship.commander.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$ship.commander.defaultorder.$baseorder.id}))">
+        <run_actions ref="GT_Avail_HasGTOrder" result="$commanderGTOrder">
+          <param name="ship" value="$ship.commander"/>
+        </run_actions>
+        <do_if value="$commanderGTOrder and @$ship.defaultorder.id == 'Assist'">
           <return value="'ok'"/>
         </do_if>
-        <do_if value="global.$GT_Ships? and global.$GT_Ships.{$ship}? and global.$GT_Ships.{$ship.commander}? and $ship.commander.defaultorder? and global.$GT_ProtectedOrderIDs? and (global.$GT_ProtectedOrderIDs.indexof.{@$ship.commander.defaultorder.id} or (@$ship.commander.defaultorder.id == 'Assist' and $ship.commander.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$ship.commander.defaultorder.$baseorder.id}))">
+        <do_if value="$commanderGTOrder and global.$GT_Ships? and global.$GT_Ships.{$ship}? and global.$GT_Ships.{$ship.commander}?">
           <return value="'ok'"/>
         </do_if>
         <return value="'notGTSubordinate'"/>
@@ -159,7 +183,10 @@
         <do_if value="$gtShip != 'ok'">
           <return value="$gtShip"/>
         </do_if>
-        <do_if value="$ship.allsubordinates? and @$ship.allsubordinates.count gt 0 and $ship.defaultorder? and global.$GT_ProtectedOrderIDs? and (global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.id} or (@$ship.defaultorder.id == 'Assist' and $ship.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.$baseorder.id}))">
+        <run_actions ref="GT_Avail_HasGTOrder" result="$ownGTOrder">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="$ownGTOrder and @$ship.allsubordinates.count gt 0">
           <return value="'ok'"/>
         </do_if>
         <return value="'notFleetCommander'"/>

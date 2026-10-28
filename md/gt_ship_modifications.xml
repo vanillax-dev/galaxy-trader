@@ -329,7 +329,9 @@
          Effective = modifications toggle on AND vanilla-XP-only mode off. An unset toggle is off (default is off).
          toggleOverride replaces the stored toggle (settings-changed signal) but never vanilla-XP-only mode.
          Returns table[$Effective, $ReasonCode ('enabled'|'toggle_off'|'toggle_unset'|'vanilla_xp_mode'),
-         $ToggleSource ('override'|'global_setting'|'unset')]. Used by reconciliation and read-only callers. -->
+         $Toggle (resolved toggle, false when unset), $ToggleSource ('override'|'global_setting'|'unset')].
+         The only place that decides "modifications effective": reconciliation, Diagnose, the performance
+         display and the fleet snapshot all call it. -->
     <library name="GT_Read_Modifications_Effective" purpose="run_actions">
       <params>
         <param name="toggleOverride" default="null" comment="Optional override for the stored toggle (e.g. from settings-changed signal)"/>
@@ -347,14 +349,23 @@
         </do_elseif>
 
         <set_value name="$reasonCode" exact="'enabled'"/>
-        <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly">
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <do_if value="$vanillaXpOnly">
           <set_value name="$reasonCode" exact="'vanilla_xp_mode'"/>
         </do_if>
         <do_elseif value="not $toggle">
           <set_value name="$reasonCode" exact="if $toggleSource == 'unset' then 'toggle_unset' else 'toggle_off'"/>
         </do_elseif>
 
-        <return value="table[$Effective = $reasonCode == 'enabled', $ReasonCode = $reasonCode, $ToggleSource = $toggleSource]"/>
+        <return value="table[$Effective = $reasonCode == 'enabled', $ReasonCode = $reasonCode, $Toggle = $toggle, $ToggleSource = $toggleSource]"/>
+      </actions>
+    </library>
+
+    <!-- Pilot level of the first bonus tier per ship class: the modification qualification threshold.
+         The only copy - GT_Compute_Desired_Modifications and the pilot exchange preview read it. -->
+    <library name="GT_Mod_FirstBonusLevels" purpose="run_actions">
+      <actions>
+        <return value="table[$s = 2, $m = 4, $l = 7, $xl = 10]"/>
       </actions>
     </library>
 
@@ -389,51 +400,52 @@
         <!-- Bonus qualification by pilot level + ship class (penalty mods removed). -->
         <set_value name="$qualifyBonusLevel" exact="0"/>
         <set_value name="$firstBonusLevel" exact="null"/>
+        <run_actions ref="GT_Mod_FirstBonusLevels" result="$firstBonusLevels"/>
         <do_if value="$shipClass == 's'">
-          <set_value name="$firstBonusLevel" exact="2"/>
+          <set_value name="$firstBonusLevel" exact="$firstBonusLevels.$s"/>
           <do_if value="$pilotLevel ge 7">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
           <do_elseif value="$pilotLevel ge 4">
             <set_value name="$qualifyBonusLevel" exact="2"/>
           </do_elseif>
-          <do_elseif value="$pilotLevel ge 2">
+          <do_elseif value="$pilotLevel ge $firstBonusLevel">
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_if>
         <do_elseif value="$shipClass == 'm'">
-          <set_value name="$firstBonusLevel" exact="4"/>
+          <set_value name="$firstBonusLevel" exact="$firstBonusLevels.$m"/>
           <do_if value="$pilotLevel ge 10">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
           <do_elseif value="$pilotLevel ge 7">
             <set_value name="$qualifyBonusLevel" exact="2"/>
           </do_elseif>
-          <do_elseif value="$pilotLevel ge 4">
+          <do_elseif value="$pilotLevel ge $firstBonusLevel">
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_elseif>
         <do_elseif value="$shipClass == 'l'">
-          <set_value name="$firstBonusLevel" exact="7"/>
+          <set_value name="$firstBonusLevel" exact="$firstBonusLevels.$l"/>
           <do_if value="$pilotLevel ge 13">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
           <do_elseif value="$pilotLevel ge 10">
             <set_value name="$qualifyBonusLevel" exact="2"/>
           </do_elseif>
-          <do_elseif value="$pilotLevel ge 7">
+          <do_elseif value="$pilotLevel ge $firstBonusLevel">
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_elseif>
         <do_elseif value="$shipClass == 'xl'">
-          <set_value name="$firstBonusLevel" exact="10"/>
+          <set_value name="$firstBonusLevel" exact="$firstBonusLevels.$xl"/>
           <do_if value="$pilotLevel ge 15">
             <set_value name="$qualifyBonusLevel" exact="3"/>
           </do_if>
           <do_elseif value="$pilotLevel ge 13">
             <set_value name="$qualifyBonusLevel" exact="2"/>
           </do_elseif>
-          <do_elseif value="$pilotLevel ge 10">
+          <do_elseif value="$pilotLevel ge $firstBonusLevel">
             <set_value name="$qualifyBonusLevel" exact="1"/>
           </do_elseif>
         </do_elseif>
@@ -768,16 +780,13 @@
     <!-- Reconcile all registered GT ships -->
     <library name="GT_Reconcile_All_GT_Ship_Modifications" purpose="run_actions">
       <params>
-        <param name="modificationsEnabledOverride" default="null" comment="Optional override for global $Modifications.$Enabled (e.g. from settings-changed signal)"/>
+        <param name="modificationsEnabledOverride" default="null" comment="Optional toggle override passed to GT_Read_Modifications_Effective (e.g. from settings-changed signal)"/>
       </params>
       <actions>
-        <set_value name="$shouldEnableMods" exact="true"/>
-        <do_if value="$modificationsEnabledOverride != null">
-          <set_value name="$shouldEnableMods" exact="$modificationsEnabledOverride"/>
-        </do_if>
-        <do_elseif value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$Modifications? and global.$GT_GlobalSettings.$Modifications.$Enabled?">
-          <set_value name="$shouldEnableMods" exact="global.$GT_GlobalSettings.$Modifications.$Enabled"/>
-        </do_elseif>
+        <run_actions ref="GT_Read_Modifications_Effective" result="$modsRead">
+          <param name="toggleOverride" value="$modificationsEnabledOverride"/>
+        </run_actions>
+        <set_value name="$shouldEnableMods" exact="$modsRead.$Effective"/>
         <do_if value="global.$GT_Ships? and global.$GT_Ships.keys.count gt 0">
           <do_all exact="global.$GT_Ships.keys.count" counter="$idx">
             <set_value name="$ship" exact="global.$GT_Ships.keys.{$idx}"/>

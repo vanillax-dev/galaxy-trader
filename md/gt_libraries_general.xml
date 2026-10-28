@@ -3487,6 +3487,14 @@
         <return value="null"/>
       </actions>
     </library>
+
+    <!-- Side-effect-free read: is vanilla-XP-only mode on (GT XP, training and GT context actions inactive)?
+         Shared by GT_Read_Modifications_Effective and the GT action availability rules. -->
+    <library name="GT_Read_VanillaXpOnly" purpose="run_actions">
+      <actions>
+        <return value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly"/>
+      </actions>
+    </library>
     
     <!-- Get Sector Name Safe -->
     <library name="GT_GetSectorNameSafe" purpose="run_actions">
