@@ -84,6 +84,26 @@ local function launchAction(session, shipId, actionId)
     end
 end
 
+-- Bulk edit intents. Apply is followed by one snapshot request so the list shows the new state.
+local function editIntent(session, name, ...)
+    if name == "open" then
+        return Actions.openEdit(session, ...)
+    elseif name == "value" then
+        return Actions.setEditValue(session, ...)
+    elseif name == "page" then
+        return Actions.setEditPage(session, ...)
+    elseif name == "apply" then
+        if Actions.applyEdit(session, ...) then
+            Data.request(session)
+            return true
+        end
+        return false
+    elseif name == "close" then
+        return Actions.closeEdit(session)
+    end
+    error("unknown edit intent " .. tostring(name))
+end
+
 function host.render(frame, session, ctx)
     local sameList = view.listVersion == renderedListVersion
     -- Qualification hidden (modifications effectively off): drop an active Unqualified filter first, so
@@ -109,6 +129,12 @@ function host.render(frame, session, ctx)
         end,
         actions = function(row) return Actions.describe(row, Data.view(session).snapshot) end,
         onAction = function(shipId, actionId) launchAction(session, shipId, actionId) end,
+        edit = function() return Actions.editView(session) end,
+        onEdit = function(name, ...)
+            if editIntent(session, name, ...) then
+                Adapter.invalidate(session)
+            end
+        end,
     })
 end
 

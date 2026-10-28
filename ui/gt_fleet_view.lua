@@ -34,6 +34,21 @@ local TXT = {
     -- ticket 06 attention view and activity filter (ids 8790-8806; "Unqualified" reuses 8745, "Show all ships" 8752).
     attention = 8790, attentionCount = 8791, allActivities = 8792, lasting = 8803, lastingAtLeast = 8804,
     noDuration = 8805, staleReason = 8806,
+    -- ticket 08 bulk edit (ids 8760-8786; "Close" reuses 8205, "Unknown" 8629).
+    editRange = 8760, editScope = 8761, keep = 8762, current = 8763, mixed = 8764, previewSummary = 8765,
+    apply = 8766, cancel = 8767, close = 8205, changeLine = 8768, now = 8769, afterQueued = 8770,
+    appliedSummary = 8784, autoRange = 8785,
+    -- ticket 09 (ids 8820-8823; yes/no reuse the native order editor's 1001/2617 and 1001/2618).
+    editNotifications = 8820, editTrading = 8821, mixedYesNo = 8822,
+}
+-- Bulk edit buttons in the controls band: setting id of GT_FleetActions.SETTINGS, button text, column.
+local EDIT_BUTTONS = {
+    { setting = "notifications", text = TXT.editNotifications, col = 2 },
+    { setting = "trading", text = TXT.editTrading, col = 3 },
+    { setting = "range", text = TXT.editRange, col = 4 },
+}
+local EDIT_STATUS = {
+    change = 8771, same = 8772, skipped = 8773, applied = 8774, rejected = 8775, incompatible = 8776, unknown = 8629,
 }
 local ACTIVITY_TEXT = {
     working = 8621, waiting = 8622, searching = 8623, training = 8302, repair = 8625,
@@ -365,7 +380,7 @@ local function dropdownOption(id, text)
     return { id = id, text = text, icon = "", displayremoveoption = false }
 end
 
-local function addControlRows(controls, projection, intent)
+local function addControlRows(controls, projection, intent, ctx)
     local row = controls:addRow(true, { fixed = true })
     local groupings = {}
     for _, g in ipairs(GROUPINGS) do
@@ -408,6 +423,13 @@ local function addControlRows(controls, projection, intent)
     if marked.gone > 0 then
         row = controls:addRow(nil, { fixed = true })
         row[1]:setColSpan(4):createText(formatN(TXT.markedGone, marked.gone), { color = GT_UI.COLORS.textWarning })
+    end
+    row = controls:addRow(true, { fixed = true })
+    local canEdit = #marked.rows > 0 and ctx.edit() == nil
+    for _, button in ipairs(EDIT_BUTTONS) do
+        local setting = button.setting
+        GT_UI.createButton(row[button.col], T(button.text), { active = canEdit,
+                           onClick = function() ctx.onEdit("open", setting, marked) end })
     end
 
     -- Qualification summary and the Unqualified filter toggle (only while qualification is shown).
@@ -502,6 +524,129 @@ local function addAttentionControls(controls, projection, intent)
         onClick = function() intent("setFilter", "attention", (not active) or nil) end })
 end
 
+-- Bulk edit section (ticket 08): replaces the detail pane while an edit is open. Shows the scope,
+-- one value choice per field with the current values (mixed when they differ), what Apply would do
+-- to each ship, then the per-ship outcome after Apply. Plan facts come from ctx.edit().
+local function valueText(scale, value)
+    if scale.type == "bool" then
+        return GT_UI.safeReadText(1001, value and 2617 or 2618)
+    end
+    return tostring(value)
+end
+
+-- Current values of the compatible ships: one value, or mixed (range for numbers, counts for bool).
+local function currentText(field)
+    local current = field.current
+    if current.count == 0 then
+        return "-"
+    end
+    if field.scale.type == "bool" then
+        if current.yes == 0 or current.yes == current.count then
+            return valueText(field.scale, current.yes > 0)
+        end
+        return formatN(TXT.mixedYesNo, current.yes, current.count - current.yes)
+    end
+    return current.low == current.high and tostring(current.low) or formatN(TXT.mixed, current.low, current.high)
+end
+
+local function valueOptions(field)
+    local options = { dropdownOption("keep", T(TXT.keep)) }
+    if field.scale.type == "bool" then
+        options[2] = dropdownOption("true", valueText(field.scale, true))
+        options[3] = dropdownOption("false", valueText(field.scale, false))
+    elseif field.max then
+        for value = field.scale.min, field.max, field.scale.step do
+            options[#options + 1] = dropdownOption(tostring(value), tostring(value))
+        end
+    end
+    return options
+end
+
+local function chosenValue(field, id)
+    if id == "keep" then
+        return nil
+    end
+    if field.scale.type == "bool" then
+        return id == "true"
+    end
+    return tonumber(id)
+end
+
+local function editShipText(ship)
+    if ship.status == "change" then
+        local parts = {}
+        for i, change in ipairs(ship.changes) do
+            local scale = change.field.scale
+            parts[i] = formatN(TXT.changeLine, GT_UI.safeReadText(change.field.page, change.field.text),
+                               valueText(scale, change.from), valueText(scale, change.to))
+        end
+        local text = table.concat(parts, "; ") .. " - "
+            .. (ship.queued > 0 and format1(TXT.afterQueued, ship.queued) or T(TXT.now))
+        if ship.autoRange then
+            text = text .. " - " .. T(TXT.autoRange)
+        end
+        return text
+    end
+    if not ship.reason then
+        return ""
+    end
+    return format1(ship.reason, ship.arg ~= nil and tostring(ship.arg) or "")
+end
+
+local function addEditRows(detail, edit, ctx)
+    local function text(value, options)
+        options = options or {}
+        local row = detail:addRow(nil, { bgColor = options.bgColor })
+        row[1]:setColSpan(2):createText(value, { wordwrap = true, halign = options.halign,
+                                                 color = options.color })
+    end
+    text(T(edit.setting.label), { halign = "center", bgColor = GT_UI.COLORS.headerBg })
+    text(formatN(TXT.editScope, edit.total, edit.hidden, edit.gone))
+    for _, field in ipairs(edit.fields) do
+        local row = detail:addRow(true, {})
+        row[1]:createText(GT_UI.safeReadText(field.page, field.text) .. " - " .. format1(TXT.current, currentText(field)),
+                          { wordwrap = true })
+        local chosen = field.value ~= nil
+        if edit.state == "preview" then
+            row[2]:createDropDown(valueOptions(field), { startOption = chosen and tostring(field.value) or "keep",
+                                                         height = GT_UI.DEFAULTS.rowHeight })
+            row[2].handlers.onDropDownConfirmed = function(_, id)
+                ctx.onEdit("value", field.param, chosenValue(field, id))
+            end
+        else
+            row[2]:createText(chosen and valueText(field.scale, field.value) or T(TXT.keep))
+        end
+    end
+    local c = edit.counts
+    if edit.state == "preview" then
+        text(formatN(TXT.previewSummary, c.change or 0, c.same or 0, c.incompatible or 0, c.skipped or 0, c.rejected or 0))
+        local row = detail:addRow(true, { fixed = true })
+        local id = edit.id
+        GT_UI.createButton(row[1], T(TXT.apply), { active = edit.canApply, onClick = function() ctx.onEdit("apply", id) end })
+        GT_UI.createButton(row[2], T(TXT.cancel), { onClick = function() ctx.onEdit("close") end })
+    else
+        text(formatN(TXT.appliedSummary, c.applied or 0, c.skipped or 0, c.rejected or 0, c.unknown or 0))
+        GT_UI.createButton(detail:addRow(true, { fixed = true })[1], T(TXT.close),
+                           { onClick = function() ctx.onEdit("close") end })
+    end
+    for _, ship in ipairs(edit.ships) do
+        local row = detail:addRow(nil, {})
+        local warn = ship.status == "rejected" or ship.status == "unknown"
+        row[1]:createText(shipLabel(ship.row.name, ship.row.idcode), { wordwrap = true })
+        local status = T(EDIT_STATUS[ship.status])
+        local detailText = editShipText(ship)
+        row[2]:createText(detailText ~= "" and (status .. ": " .. detailText) or status,
+                          { wordwrap = true, color = warn and GT_UI.COLORS.textWarning or nil })
+    end
+    if edit.pageCount > 1 then
+        local row = detail:addRow(true, { fixed = true })
+        GT_UI.createButton(row[1], T(TXT.previous), { active = edit.page > 1,
+                           onClick = function() ctx.onEdit("page", edit.page - 1) end })
+        GT_UI.createButton(row[2], T(TXT.next), { active = edit.page < edit.pageCount,
+                           onClick = function() ctx.onEdit("page", edit.page + 1) end })
+    end
+end
+
 --[[
 ctx:
   width, height  info frame size
@@ -512,6 +657,9 @@ ctx:
   onIntent(name, ...)  view intent; name is a FleetModel intent (setSearch, ...)
   actions(row)   FleetActions items for the selected ship (see GT_FleetActions.describe)
   onAction(shipId, actionId)  action button handler
+  edit()         the open bulk edit (GT_FleetActions.editView) or nil
+  onEdit(name, ...)  bulk edit intent: open(settingId, marked) | value(param, n|nil) | apply(planId)
+                 | close() | page(n)
   topRow         list top row to restore, or nil
 ]]
 function FleetView.render(frame, projection, ctx)
@@ -534,18 +682,27 @@ function FleetView.render(frame, projection, ctx)
     if projection.status == "ready" then
         controls = frame:addTable(4, { tabOrder = 4, x = border, y = listTop, width = innerWidth, reserveScrollBar = false })
         GT_UI.setColPercents(controls, { 30, 30, 30 })
-        addControlRows(controls, projection, ctx.onIntent)
+        addControlRows(controls, projection, ctx.onIntent, ctx)
         addAttentionControls(controls, projection, ctx.onIntent)
         listTop = listTop + controls:getFullHeight() + border
     end
 
     local detail = GT_UI.createScrollTable(frame, 2, { tabOrder = 3, x = border, width = innerWidth })
-    GT_UI.setColPercents(detail, { 30 })
-    addDetailRows(detail, projection, ctx)
-    addQualificationRows(detail, projection)
-    addAttentionRows(detail, projection, ctx)
-    addActionRows(detail, projection, ctx)
-    detail.properties.y = ctx.height - detail:getFullHeight() - border
+    local edit = ctx.edit()
+    GT_UI.setColPercents(detail, { edit and 45 or 30 })
+    local detailHeight
+    if edit then
+        addEditRows(detail, edit, ctx)
+        detail.properties.maxVisibleHeight = math.floor(ctx.height / 2)
+        detailHeight = math.min(detail:getFullHeight(), detail.properties.maxVisibleHeight)
+    else
+        addDetailRows(detail, projection, ctx)
+        addQualificationRows(detail, projection)
+        addAttentionRows(detail, projection, ctx)
+        addActionRows(detail, projection, ctx)
+        detailHeight = detail:getFullHeight()
+    end
+    detail.properties.y = ctx.height - detailHeight - border
 
     list.properties.y = listTop
     local budget = detail.properties.y - list.properties.y - border
