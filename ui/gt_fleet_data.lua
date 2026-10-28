@@ -90,11 +90,13 @@ local function text(v)
 end
 
 --- Canonical decimal string of a blackboard component/entity reference (64-bit safe).
+--- MD components reach Lua as LuaIDs (blackboard values, raise_lua_event params); only ConvertIDTo64Bit
+--- converts those, tostring() of a LuaID is not a numeric string.
 function FleetData.idKey(value)
     if value == nil then
         return nil
     end
-    local key = string.gsub(tostring(ConvertStringTo64Bit(tostring(value))), "[Uu]?[Ll][Ll]$", "")
+    local key = string.gsub(tostring(ConvertIDTo64Bit(value)), "[Uu]?[Ll][Ll]$", "")
     if not string.match(key, "^%d+$") or key == "0" then
         return nil
     end
@@ -239,17 +241,21 @@ local function readReasons(raw)
              opCargoDisposal = flag(field(raw, "OpCargoDisposal")) }
 end
 
+-- Returns the row, or nil and the name of the first invalid field.
 local function readRow(raw)
     if type(raw) ~= "table" then
-        return nil
+        return nil, "row"
     end
     local id = FleetData.idKey(field(raw, "Ship"))
     local idcode, name, roleOrderId = text(field(raw, "IdCode")), text(field(raw, "Name")), text(field(raw, "RoleOrderId"))
     local detail = readDetail(raw)
     local qualification = readQualification(raw)
     local reasons = readReasons(raw)
-    if not id or not idcode or not name or not roleOrderId or not detail or not qualification or not reasons then
-        return nil
+    local invalid = (not id and "Ship") or (not idcode and "IdCode") or (not name and "Name")
+        or (not roleOrderId and "RoleOrderId") or (not detail and "detail") or (not qualification and "qualification")
+        or (not reasons and "reasons")
+    if invalid then
+        return nil, invalid
     end
     for key, value in pairs(reasons) do
         detail[key] = value
@@ -275,32 +281,36 @@ local function readRow(raw)
     return readOnly(detail)
 end
 
--- Returns snapshot or nil, error ("malformed" | "unsupported").
+-- Returns snapshot or nil, error ("malformed" | "unsupported"), and what failed (for the log).
 local function readSnapshot(header, rawShips, session, request)
     if type(header) ~= "table" then
-        return nil, "malformed"
+        return nil, "malformed", "no header"
     end
     if field(header, "Schema") ~= FleetData.SCHEMA then
-        return nil, "unsupported"
+        return nil, "unsupported", "schema " .. tostring(field(header, "Schema"))
     end
     local count, observedAt = field(header, "ShipCount"), field(header, "ObservedAt")
     if field(header, "Session") ~= session or field(header, "Request") ~= request
         or not flag(field(header, "Complete")) or type(count) ~= "number" or type(observedAt) ~= "number" then
-        return nil, "malformed"
+        return nil, "malformed", "header"
     end
     -- An empty MD list may arrive as nil; only a zero count makes that valid.
     if rawShips == nil and count == 0 then
         rawShips = {}
     end
     if type(rawShips) ~= "table" or #rawShips ~= count then
-        return nil, "malformed"
+        return nil, "malformed", string.format("%s rows for ShipCount %d", type(rawShips) == "table" and #rawShips or type(rawShips), count)
     end
     local ships, byId = {}, {}
     for i = 1, count do
-        local row = readRow(rawShips[i])
+        local row, invalid = readRow(rawShips[i])
+        if not row then
+            local idcode = type(rawShips[i]) == "table" and text(field(rawShips[i], "IdCode")) or "?"
+            return nil, "malformed", string.format("row %d (%s): %s", i, idcode or "?", invalid)
+        end
         -- A reason cannot have started after MD observed the ship (same player.age clock).
-        if not row or byId[row.id] or (row.noTrade and row.noTrade.since > observedAt) then
-            return nil, "malformed"
+        if byId[row.id] or (row.noTrade and row.noTrade.since > observedAt) then
+            return nil, "malformed", string.format("row %d (%s): %s", i, row.idcode, byId[row.id] and "duplicate ship" or "NoTradeSince")
         end
         ships[i], byId[row.id] = row, row
     end
@@ -324,12 +334,12 @@ local function onSnapshotReady(_, param)
     end
     s.request = nil
     local player = GT_PlayerBridge.GetPlayerBlackboardId()
-    local snapshot, err = readSnapshot(GetNPCBlackboard(player, HEADER_KEY), GetNPCBlackboard(player, SHIPS_KEY), session, request)
+    local snapshot, err, invalid = readSnapshot(GetNPCBlackboard(player, HEADER_KEY), GetNPCBlackboard(player, SHIPS_KEY), session, request)
     if snapshot then
         s.snapshot, s.error = snapshot, nil
     else
         s.error = err
-        DebugError(string.format("[GT Fleet] snapshot %d rejected: %s", request, err))
+        DebugError(string.format("[GT Fleet] snapshot %d rejected: %s - %s", request, err, invalid))
     end
     if listener then
         listener(session)
@@ -359,14 +369,15 @@ end
 
 -- 'gt.fleetShipStarted' / 'gt.fleetShipStopped' (param = ship): a GT order started or ended. Every GT order
 -- also restarts after each trade, so only a membership change refreshes: a ship that is not in the
--- session's snapshot started (joined), or a ship that is in it stopped (left).
+-- session's snapshot started (joined), or a ship that is in it stopped (left). Without an accepted snapshot
+-- there is no membership to compare; the open request or Refresh supplies the first one.
 local function onShipStarted(_, ship)
     local key = FleetData.idKey(ship)
     if not key then
         return
     end
     for id, s in pairs(sessions) do
-        if not (s.snapshot and s.snapshot.byId[key]) then
+        if s.snapshot and not s.snapshot.byId[key] then
             refresh(id, s)
         end
     end

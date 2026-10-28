@@ -11,18 +11,24 @@ refreshCalls, frameBuilds = 0, 0
 local function u64(decimal)
     return setmetatable({ decimal = decimal }, { __tostring = function(v) return v.decimal .. "ULL" end })
 end
--- A LuaID as delivered by the blackboard; tostring() yields the form ConvertStringTo64Bit accepts.
+-- A LuaID as delivered by the blackboard and raise_lua_event. Its tostring() is not a numeric id string:
+-- only ConvertIDTo64Bit converts it, ConvertStringTo64Bit parses numeric strings only.
 function luaId(decimal)
-    return setmetatable({ decimal = decimal }, { __tostring = function(v) return "ID: " .. v.decimal end })
+    return setmetatable({ decimal = decimal, isLuaId = true }, { __tostring = function(v) return "ID: " .. v.decimal end })
 end
 ConvertStringTo64Bit = function(s)
     local text = tostring(s)
-    local decimal = text:match("^ID: (%d+)$") or text:match("^(%d+)ULL$") or text:match("^(%d+)$")
-    assert(decimal, "unexpected id string " .. text)
+    local decimal = text:match("^(%d+)ULL$") or text:match("^(%d+)$")
+    assert(decimal, "ConvertStringTo64Bit got a non-numeric id string " .. text)
     return u64(decimal)
 end
 ConvertStringToLuaID = function(s) return luaId((tostring(s):gsub("ULL$", ""))) end
-ConvertIDTo64Bit = function(v) return ConvertStringTo64Bit(tostring(v)) end
+ConvertIDTo64Bit = function(v)
+    if type(v) == "table" and v.decimal then
+        return u64(v.decimal)
+    end
+    return ConvertStringTo64Bit(tostring(v))
+end
 
 local C = {}
 C.GetPlayerID = function() return u64("100") end

@@ -691,25 +691,32 @@ function FleetView.render(frame, projection, ctx)
         listTop = listTop + controls:getFullHeight() + border
     end
 
-    local detail = GT_UI.createScrollTable(frame, 2, { tabOrder = 3, x = border, width = innerWidth })
+    -- The detail table is created only when it gets rows: an empty table pinned to the frame bottom has no
+    -- vertical space and the widget system skips it with an error.
     local edit = ctx.edit()
-    GT_UI.setColPercents(detail, { edit and 45 or 30 })
-    local detailHeight
-    if edit then
-        addEditRows(detail, edit, ctx)
-        detail.properties.maxVisibleHeight = math.floor(ctx.height / 2)
-        detailHeight = math.min(detail:getFullHeight(), detail.properties.maxVisibleHeight)
-    else
-        addDetailRows(detail, projection, ctx)
-        addQualificationRows(detail, projection)
-        addAttentionRows(detail, projection, ctx)
-        addActionRows(detail, projection, ctx)
-        detailHeight = detail:getFullHeight()
+    local detail
+    local listBottom = ctx.height
+    if edit or projection.selected or projection.selectedGone or projection.status == "ready" then
+        detail = GT_UI.createScrollTable(frame, 2, { tabOrder = 3, x = border, width = innerWidth })
+        GT_UI.setColPercents(detail, { edit and 45 or 30 })
+        local detailHeight
+        if edit then
+            addEditRows(detail, edit, ctx)
+            detail.properties.maxVisibleHeight = math.floor(ctx.height / 2)
+            detailHeight = math.min(detail:getFullHeight(), detail.properties.maxVisibleHeight)
+        else
+            addDetailRows(detail, projection, ctx)
+            addQualificationRows(detail, projection)
+            addAttentionRows(detail, projection, ctx)
+            addActionRows(detail, projection, ctx)
+            detailHeight = detail:getFullHeight()
+        end
+        detail.properties.y = ctx.height - detailHeight - border
+        listBottom = detail.properties.y
     end
-    detail.properties.y = ctx.height - detailHeight - border
 
     list.properties.y = listTop
-    local budget = detail.properties.y - list.properties.y - border
+    local budget = listBottom - list.properties.y - border
     list.properties.maxVisibleHeight = math.max(budget, 4 * Helper.standardTextHeight)
     local selectedIndex = addListRows(list, projection, ctx.onIntent)
     if ctx.topRow then
@@ -724,7 +731,9 @@ function FleetView.render(frame, projection, ctx)
         controls:addConnection(2, 2)
     end
     list:addConnection(3, 2)
-    detail:addConnection(4, 2)
+    if detail then
+        detail:addConnection(4, 2)
+    end
 end
 
 _G.GT_FleetView = FleetView
