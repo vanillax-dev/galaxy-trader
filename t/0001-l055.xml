@@ -818,6 +818,10 @@
     <t id="8784">Aplicadas: %1 - ignoradas: %2 - rejeitadas: %3 - desconhecidas: %4</t>
     <t id="8785">A distância de salto automática por nível está ativa - uma subida de nível do piloto redefine o raio</t>
     <t id="8786">A ordem mudou depois da prévia</t>
+    <t id="8820">Editar notificações</t>
+    <t id="8821">Editar preferências de comércio</t>
+    <t id="8822">misto - sim: %1, não: %2</t>
+    <t id="8823">Não é usada com as outras configurações desta nave</t>
     <t id="9001">GT Renomear</t>
     <t id="9903">Treinamento manual na fila para %1. O piloto começará o treinamento após o ciclo atual.</t>
     <t id="9904">Treinamento na fila após o ciclo atual</t>

@@ -818,6 +818,10 @@
     <t id="8784">Použito: %1 - přeskočeno: %2 - odmítnuto: %3 - neznámé: %4</t>
     <t id="8785">Automatická vzdálenost skoků podle úrovně je zapnutá - postup pilota rádius znovu nastaví</t>
     <t id="8786">Jeho rozkaz se po náhledu změnil</t>
+    <t id="8820">Upravit oznámení</t>
+    <t id="8821">Upravit obchodní předvolby</t>
+    <t id="8822">smíšené - ano: %1, ne: %2</t>
+    <t id="8823">Při ostatních nastaveních této lodi se nepoužívá</t>
     <t id="9001">Přejmenování GT</t>
     <t id="9903">Ruční školení ve frontě pro %1. Pilot zahájí výcvik po aktuálním cyklu.</t>
     <t id="9904">Trénink ve frontě po aktuálním cyklu</t>

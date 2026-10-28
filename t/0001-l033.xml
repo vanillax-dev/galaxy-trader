@@ -818,6 +818,10 @@
     <t id="8784">Appliqués : %1 - ignorés : %2 - refusés : %3 - inconnus : %4</t>
     <t id="8785">La distance de saut auto par niveau est active - une montée de niveau du pilote redéfinit le rayon</t>
     <t id="8786">Son ordre a changé après l'aperçu</t>
+    <t id="8820">Modifier les notifications</t>
+    <t id="8821">Modifier les préférences commerciales</t>
+    <t id="8822">mixte - oui : %1, non : %2</t>
+    <t id="8823">Inutilisé avec les autres réglages de ce vaisseau</t>
     <t id="9001">GT Renommer</t>
     <t id="9903">Formation manuelle en file d'attente pour %1. Le pilote commencera sa formation après le cycle en cours.</t>
     <t id="9904">Formation mise en file d'attente après le cycle en cours</t>

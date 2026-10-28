@@ -19,28 +19,35 @@ local function copy(params)
 end
 local function log(fn, id, ...) writes[#writes + 1] = { fn = fn, ship = dec(id), args = { ... } } end
 
-local function number(name, value, min, max)
+local function number(name, value, min, max, step)
     return { name = name, type = "number", value = value, editable = true,
-             inputparams = { min = min, max = max, step = 1, startvalue = min } }
+             inputparams = { min = min, max = max, step = step or 1, startvalue = min } }
 end
 local function flag(name, value) return { name = name, type = "bool", value = value and 1 or 0, editable = true } end
 local function object(name) return { name = name, type = "object", value = "station" } end
+local function default(value, fallback) if value == nil then return fallback end return value end
 
 -- Parameter lists as each order declares them (only the parts the edit reads; order matters for indices).
+-- Notification and trade preference parameters follow the range ones with each order's declared scale.
 function orderParams(role, o)
     o = o or {}
     local cap, buy, sell = o.cap or 5, o.buy or 1, o.sell or 1
+    local notify, logbook = number("notifications", o.notify or 1, 0, 2), flag("logbookentries", default(o.logbook, true))
+    local penalty, backtrack = number("distancepenalty", o.penalty or 50, 0, 100, 5), number("backtrackTolerance", o.backtrack or 1, 0, 5)
     if role == "GalaxyTraderMK1" then
-        return { object("homeStation"), number("maxsell", sell, 1, cap), flag("autoJumpDistanceByLevel", o.auto) }
+        return { object("homeStation"), number("maxsell", sell, 1, cap), flag("autoJumpDistanceByLevel", o.auto),
+                 notify, logbook, flag("allowmultitrade", default(o.multitrade, true)), backtrack }
     elseif role == "GalaxyTraderMK3" then
         return { object("home"), number("maxbuy", buy, 1, cap), number("maxsell", sell, 1, cap),
-                 flag("autoJumpDistanceByLevel", o.auto) }
+                 flag("autoJumpDistanceByLevel", o.auto), notify, logbook, penalty }
     elseif role == "GalaxyTraderMK2" then
-        return { object("homeStation"), number("maxDistance", sell, 1, cap) }
+        return { object("homeStation"), number("maxDistance", sell, 1, cap), notify, logbook }
     elseif role == "GalaxyTraderMK4Supply" then
-        return { object("home"), number("jumpDistanceCoverage", sell, 1, cap), number("jumpDistanceBuy", buy, 1, cap) }
+        return { object("home"), number("jumpDistanceCoverage", sell, 1, cap), number("jumpDistanceBuy", buy, 1, cap),
+                 logbook, number("maxTrades", o.maxTrades or 3, 1, 3), backtrack, penalty }
     elseif role == "GalaxyMiner" then
-        return { object("homeStation"), number("maxGatherDistance", buy, 0, cap), number("maxSellDistance", sell, 0, cap) }
+        return { object("homeStation"), number("maxGatherDistance", buy, 0, cap), number("maxSellDistance", sell, 0, cap),
+                 notify, logbook }
     end
     return {}
 end
@@ -116,7 +123,13 @@ end
 SetOrderParam = function(id, slot, index, listIndex, value)
     log("SetOrderParam", id, slot, index, listIndex, value)
     assert(slot == "planneddefault", "settings are edited on the planned default only")
-    ship(id).planned.params[index].value = value
+    local entry = ship(id).planned.params[index]
+    if entry.type == "bool" then
+        -- menu_map.lua writes a Lua boolean; GetOrderParams reports bool values as 0/1.
+        assert(type(value) == "boolean", "bool parameter written as " .. type(value))
+        value = value and 1 or 0
+    end
+    entry.value = value
 end
 C.EnablePlannedDefaultOrder = function(id, checkonly)
     local s = ship(id)
@@ -159,7 +172,7 @@ function chooseValue(label, value)
         local first, second = rawget(row, 1), rawget(row, 2)
         local text = cellText(first)
         if second and second.dropdown and text and text:sub(1, #label) == label then
-            return second.handlers.onDropDownConfirmed(nil, value and tostring(value) or "keep")
+            return second.handlers.onDropDownConfirmed(nil, value ~= nil and tostring(value) or "keep")
         end
     end
     error("no value choice for " .. label)

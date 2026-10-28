@@ -35,6 +35,14 @@ local TXT = {
     editRange = 8760, editScope = 8761, keep = 8762, current = 8763, mixed = 8764, previewSummary = 8765,
     apply = 8766, cancel = 8767, close = 8205, changeLine = 8768, now = 8769, afterQueued = 8770,
     appliedSummary = 8784, autoRange = 8785,
+    -- ticket 09 (ids 8820-8823; yes/no reuse the native order editor's 1001/2617 and 1001/2618).
+    editNotifications = 8820, editTrading = 8821, mixedYesNo = 8822,
+}
+-- Bulk edit buttons in the controls band: setting id of GT_FleetActions.SETTINGS, button text, column.
+local EDIT_BUTTONS = {
+    { setting = "notifications", text = TXT.editNotifications, col = 2 },
+    { setting = "trading", text = TXT.editTrading, col = 3 },
+    { setting = "range", text = TXT.editRange, col = 4 },
 }
 local EDIT_STATUS = {
     change = 8771, same = 8772, skipped = 8773, applied = 8774, rejected = 8775, incompatible = 8776, unknown = 8629,
@@ -364,8 +372,12 @@ local function addControlRows(controls, projection, intent, ctx)
         row[1]:setColSpan(4):createText(formatN(TXT.markedGone, marked.gone), { color = GT_UI.COLORS.textWarning })
     end
     row = controls:addRow(true, { fixed = true })
-    GT_UI.createButton(row[4], T(TXT.editRange), { active = #marked.rows > 0 and ctx.edit() == nil,
-                       onClick = function() ctx.onEdit("open", "range", marked) end })
+    local canEdit = #marked.rows > 0 and ctx.edit() == nil
+    for _, button in ipairs(EDIT_BUTTONS) do
+        local setting = button.setting
+        GT_UI.createButton(row[button.col], T(button.text), { active = canEdit,
+                           onClick = function() ctx.onEdit("open", setting, marked) end })
+    end
 
     -- Qualification summary and the Unqualified filter toggle (only while qualification is shown).
     local qualification = projection.qualification
@@ -414,12 +426,58 @@ end
 -- Bulk edit section (ticket 08): replaces the detail pane while an edit is open. Shows the scope,
 -- one value choice per field with the current values (mixed when they differ), what Apply would do
 -- to each ship, then the per-ship outcome after Apply. Plan facts come from ctx.edit().
+local function valueText(scale, value)
+    if scale.type == "bool" then
+        return GT_UI.safeReadText(1001, value and 2617 or 2618)
+    end
+    return tostring(value)
+end
+
+-- Current values of the compatible ships: one value, or mixed (range for numbers, counts for bool).
+local function currentText(field)
+    local current = field.current
+    if current.count == 0 then
+        return "-"
+    end
+    if field.scale.type == "bool" then
+        if current.yes == 0 or current.yes == current.count then
+            return valueText(field.scale, current.yes > 0)
+        end
+        return formatN(TXT.mixedYesNo, current.yes, current.count - current.yes)
+    end
+    return current.low == current.high and tostring(current.low) or formatN(TXT.mixed, current.low, current.high)
+end
+
+local function valueOptions(field)
+    local options = { dropdownOption("keep", T(TXT.keep)) }
+    if field.scale.type == "bool" then
+        options[2] = dropdownOption("true", valueText(field.scale, true))
+        options[3] = dropdownOption("false", valueText(field.scale, false))
+    elseif field.max then
+        for value = field.scale.min, field.max, field.scale.step do
+            options[#options + 1] = dropdownOption(tostring(value), tostring(value))
+        end
+    end
+    return options
+end
+
+local function chosenValue(field, id)
+    if id == "keep" then
+        return nil
+    end
+    if field.scale.type == "bool" then
+        return id == "true"
+    end
+    return tonumber(id)
+end
+
 local function editShipText(ship)
     if ship.status == "change" then
         local parts = {}
         for i, change in ipairs(ship.changes) do
+            local scale = change.field.scale
             parts[i] = formatN(TXT.changeLine, GT_UI.safeReadText(change.field.page, change.field.text),
-                               change.from, change.to)
+                               valueText(scale, change.from), valueText(scale, change.to))
         end
         local text = table.concat(parts, "; ") .. " - "
             .. (ship.queued > 0 and format1(TXT.afterQueued, ship.queued) or T(TXT.now))
@@ -444,28 +502,18 @@ local function addEditRows(detail, edit, ctx)
     text(T(edit.setting.label), { halign = "center", bgColor = GT_UI.COLORS.headerBg })
     text(formatN(TXT.editScope, edit.total, edit.hidden, edit.gone))
     for _, field in ipairs(edit.fields) do
-        local current = field.current
-        local now = "-"
-        if current.count > 0 then
-            now = current.low == current.high and tostring(current.low)
-                or formatN(TXT.mixed, current.low, current.high)
-        end
         local row = detail:addRow(true, {})
-        row[1]:createText(GT_UI.safeReadText(field.page, field.text) .. " - " .. format1(TXT.current, now),
+        row[1]:createText(GT_UI.safeReadText(field.page, field.text) .. " - " .. format1(TXT.current, currentText(field)),
                           { wordwrap = true })
+        local chosen = field.value ~= nil
         if edit.state == "preview" then
-            local options = { dropdownOption("keep", T(TXT.keep)) }
-            for value = edit.setting.scale.min, field.max or 0 do
-                options[#options + 1] = dropdownOption(tostring(value), tostring(value))
-            end
-            row[2]:createDropDown(options, { startOption = field.value and tostring(field.value) or "keep",
-                                             height = GT_UI.DEFAULTS.rowHeight })
-            local param = field.param
+            row[2]:createDropDown(valueOptions(field), { startOption = chosen and tostring(field.value) or "keep",
+                                                         height = GT_UI.DEFAULTS.rowHeight })
             row[2].handlers.onDropDownConfirmed = function(_, id)
-                ctx.onEdit("value", param, id ~= "keep" and tonumber(id) or nil)
+                ctx.onEdit("value", field.param, chosenValue(field, id))
             end
         else
-            row[2]:createText(field.value and tostring(field.value) or T(TXT.keep))
+            row[2]:createText(chosen and valueText(field.scale, field.value) or T(TXT.keep))
         end
     end
     local c = edit.counts

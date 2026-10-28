@@ -818,6 +818,10 @@
     <t id="8784">Zastosowano: %1 - pominięto: %2 - odrzucono: %3 - nieznane: %4</t>
     <t id="8785">Automatyczny zasięg skoków wg poziomu jest włączony - awans pilota ponownie ustawi zasięg</t>
     <t id="8786">Jego rozkaz zmienił się po podglądzie</t>
+    <t id="8820">Edytuj powiadomienia</t>
+    <t id="8821">Edytuj preferencje handlowe</t>
+    <t id="8822">mieszane - tak: %1, nie: %2</t>
+    <t id="8823">Nieużywane przy pozostałych ustawieniach tego statku</t>
     <t id="9001">Zmień nazwę GT</t>
     <t id="9903">Trening ręczny w kolejce dla %1. Pilot rozpocznie szkolenie po bieżącym cyklu.</t>
     <t id="9904">Trening w kolejce po bieżącym cyklu</t>

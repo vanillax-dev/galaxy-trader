@@ -818,6 +818,10 @@
     <t id="8784">Übernommen: %1 - übersprungen: %2 - abgelehnt: %3 - unbekannt: %4</t>
     <t id="8785">Automatische Sprungdistanz nach Stufe ist an - ein Stufenaufstieg des Piloten setzt den Radius neu</t>
     <t id="8786">Sein Befehl hat sich nach der Vorschau geändert</t>
+    <t id="8820">Benachrichtigungen bearbeiten</t>
+    <t id="8821">Handelseinstellungen bearbeiten</t>
+    <t id="8822">gemischt - ja: %1, nein: %2</t>
+    <t id="8823">Wird mit den übrigen Einstellungen dieses Schiffs nicht verwendet</t>
     <t id="9001">GT umbenennen</t>
     <t id="9903">Manuelle Schulung für %1 in der Warteschlange. Der Pilot wird nach dem aktuellen Zyklus mit der Ausbildung beginnen.</t>
     <t id="9904">Das Training steht nach dem aktuellen Zyklus in der Warteschlange</t>
