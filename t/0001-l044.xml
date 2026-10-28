@@ -858,6 +858,19 @@
     <t id="8721">Request sent.</t>
     <t id="8722">Requested. Press Refresh to see the result.</t>
     <t id="8723">The game refused this action: %1</t>
+    <t id="8740">Qualification</t>
+    <t id="8741">Ship class</t>
+    <t id="8742">Pilot level</t>
+    <t id="8743">Required level</t>
+    <t id="8744">Qualified</t>
+    <t id="8745">Unqualified</t>
+    <t id="8747">Research needed</t>
+    <t id="8748">Tier %1 bonus needs Consortium research.</t>
+    <t id="8749">Unknown: the pilot is not registered with GalaxyTrader.</t>
+    <t id="8750">Unknown: the ship class is not recognised.</t>
+    <t id="8751">Only unqualified</t>
+    <t id="8752">Show all ships</t>
+    <t id="8753">Unqualified: %1 - research needed: %2 - unknown: %3</t>
     
     
     <t id="9001">GT Rename</t>

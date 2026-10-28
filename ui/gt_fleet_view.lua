@@ -23,6 +23,10 @@ local TXT = {
     groupRole = 8684, independent = 8685, noHomeStation = 8686, noHomeSector = 8687,
     groupTotal = 8688, allRoles = 8689, searchHint = 8690, matching = 8691, previous = 8692, next = 8693,
     noMatch = 8694, markedCount = 8695, markedGone = 8696, markAll = 8697, clearMarked = 8698, markColumn = 8699,
+    -- ticket 04 qualification (ids 8740-8753; "Status" and "Unknown" reuse the existing 8103 and 8629).
+    qualification = 8740, shipClass = 8741, pilotLevel = 8742, requiredLevel = 8743, qualified = 8744,
+    unqualified = 8745, status = 8103, researchNeeded = 8747, researchTier = 8748, unknownPilot = 8749,
+    unknownClass = 8750, onlyUnqualified = 8751, showAll = 8752, qualSummary = 8753,
     -- ticket 05 detail section. Training and the home labels reuse existing texts (30010 Home Station,
     -- 31011 Home Sector); the home values are the ticket 03 row fields.
     activity = 8617, destination = 8618, cargo = 8619, home = 31011, homeStation = 30010, buy = 8630, sell = 8631,
@@ -33,7 +37,7 @@ local ACTIVITY_TEXT = {
     resupply = 8626, retreat = 8627, exchange = 8628, unknown = 8629,
 }
 local ALL = "all"
-local LIST_COLS = 4
+local LIST_COLS = 4 -- Ship, Role, Pilot, selection check box (last); a badge column precedes the check box while qualification is shown
 local GROUPINGS = {
     { id = "none", text = TXT.groupNone }, { id = "commander", text = TXT.groupCommander },
     { id = "homeStation", text = TXT.groupHomeStation }, { id = "homeSector", text = TXT.groupHomeSector },
@@ -71,8 +75,25 @@ local function shipLabel(name, idcode)
     return idcode and (name .. " (" .. idcode .. ")") or name
 end
 
+-- Qualification badge of a list row (only while qualification is shown). Qualified ships carry none.
+-- Facts come from the snapshot row; the view holds no thresholds.
+local function badgeCell(row)
+    local q = row.qualification
+    if q.state == "unqualified" then
+        return { text = T(TXT.unqualified), color = GT_UI.COLORS.textWarning }
+    elseif q.state == "qualified" then
+        return q.researchTier > 0 and T(TXT.researchNeeded) or ""
+    end
+    return "?"
+end
+
+-- Number of list columns: the badge column exists only while qualification is shown.
+local function listColumns(projection)
+    return projection.qualification.shown and LIST_COLS + 1 or LIST_COLS
+end
+
 -- Non-selectable group header inside the scroll list (not fixed: fixed rows pin to the top).
-local function addGroupRow(list, group, groupBy)
+local function addGroupRow(list, group, groupBy, cols)
     local name
     if group.key == nil then
         name = T(NONE_GROUP[groupBy])
@@ -80,21 +101,28 @@ local function addGroupRow(list, group, groupBy)
         name = shipLabel(group.name or "?", group.idcode)
     end
     local row = list:addRow(nil, { bgColor = GT_UI.COLORS.headerBg })
-    row[1]:setColSpan(LIST_COLS):createText(formatN(TXT.groupTotal, name, group.count),
-                                            { font = Helper.standardFontBold })
+    row[1]:setColSpan(cols):createText(formatN(TXT.groupTotal, name, group.count),
+                                       { font = Helper.standardFontBold })
 end
 
 local function addListRows(list, projection, intent)
+    local cols = listColumns(projection)
+    local badge = projection.qualification.shown
     local function sortable(textId, column)
         return { text = T(textId), sortColumn = column, currentSort = projection.sort,
                  onSort = function() intent("setSort", column) end }
     end
+    local headers
     if projection.status == "ready" then
-        GT_UI.addHeaderRow(list, { sortable(TXT.ship, "name"), sortable(TXT.role, "role"), sortable(TXT.pilot, "pilot"),
-                                   T(TXT.markColumn) })
+        headers = { sortable(TXT.ship, "name"), sortable(TXT.role, "role"), sortable(TXT.pilot, "pilot") }
     else
-        GT_UI.addHeaderRow(list, { T(TXT.ship), T(TXT.role), T(TXT.pilot), T(TXT.markColumn) })
+        headers = { T(TXT.ship), T(TXT.role), T(TXT.pilot) }
     end
+    if badge then
+        headers[#headers + 1] = T(TXT.qualification)
+    end
+    headers[#headers + 1] = T(TXT.markColumn)
+    GT_UI.addHeaderRow(list, headers)
     local message
     if projection.status == "loading" then
         message = T(TXT.loading)
@@ -106,7 +134,7 @@ local function addListRows(list, projection, intent)
         message = T(TXT.noMatch)
     end
     if message then
-        GT_UI.addEmptyRow(list, message, LIST_COLS)
+        GT_UI.addEmptyRow(list, message, cols)
         return nil
     end
     local page = projection.page
@@ -121,17 +149,17 @@ local function addListRows(list, projection, intent)
     for i = page.first, page.last do
         local row = projection.rows[i]
         if groupAt[i] then
-            addGroupRow(list, groupAt[i], projection.groupBy)
+            addGroupRow(list, groupAt[i], projection.groupBy, cols)
         end
-        local added = GT_UI.addDataRow(list, {
-            shipLabel(row.name, row.idcode),
-            roleText(row),
-            pilotText(row),
-        }, { rowData = { FleetView.ROW_TAG, row.id } })
+        local cells = { shipLabel(row.name, row.idcode), roleText(row), pilotText(row) }
+        if badge then
+            cells[#cells + 1] = badgeCell(row)
+        end
+        local added = GT_UI.addDataRow(list, cells, { rowData = { FleetView.ROW_TAG, row.id } })
         local shipId = row.id
-        added[LIST_COLS]:createCheckBox(projection.marked.ids[shipId] == true,
-                                        { width = GT_UI.DEFAULTS.rowHeight, height = GT_UI.DEFAULTS.rowHeight })
-        added[LIST_COLS].handlers.onClick = function(_, checked) intent("setMarked", shipId, checked) end
+        added[cols]:createCheckBox(projection.marked.ids[shipId] == true,
+                                   { width = GT_UI.DEFAULTS.rowHeight, height = GT_UI.DEFAULTS.rowHeight })
+        added[cols].handlers.onClick = function(_, checked) intent("setMarked", shipId, checked) end
         if projection.selected == row then
             selectedIndex = added.index
         end
@@ -235,6 +263,50 @@ local function addDetailRows(detail, projection, ctx)
     addNavigationRows(detail, row, ctx)
 end
 
+-- Qualification section of the detail pane (its own section, only while qualification is shown).
+-- Every fact is the snapshot's: state, class and levels come from the shared MD read, so unknown
+-- pilot / unknown class are reported as unknown and never as qualified or unqualified. No penalty
+-- or installed-effect line exists: the snapshot carries no authoritative data for them.
+local function addQualificationRows(detail, projection)
+    local row = projection.selected
+    if not row or not projection.qualification.shown then
+        return
+    end
+    local q = row.qualification
+    GT_UI.addDataRow(detail, { { text = T(TXT.qualification), colSpan = 2, halign = "center" } },
+        { selectable = false, bgColor = GT_UI.COLORS.headerBg })
+    local function line(labelId, value)
+        GT_UI.addDataRow(detail, { T(labelId), value }, { selectable = false })
+    end
+    local function note(text)
+        GT_UI.addDataRow(detail, { { text = text, colSpan = 2, wordwrap = true, color = Color["text_inactive"] } },
+            { selectable = false })
+    end
+    local status = T(TXT.unknown)
+    if q.state == "unqualified" then
+        status = T(TXT.unqualified)
+    elseif q.state == "qualified" then
+        status = q.researchTier > 0 and T(TXT.researchNeeded) or T(TXT.qualified)
+    end
+    line(TXT.status, status)
+    if q.class then
+        line(TXT.shipClass, string.upper(q.class))
+    end
+    if q.pilotLevel then
+        line(TXT.pilotLevel, tostring(q.pilotLevel))
+    end
+    if q.requiredLevel then
+        line(TXT.requiredLevel, tostring(q.requiredLevel))
+    end
+    if q.state == "unknown_pilot" then
+        note(T(TXT.unknownPilot))
+    elseif q.state == "unknown_class" then
+        note(T(TXT.unknownClass))
+    elseif q.state == "qualified" and q.researchTier > 0 then
+        note(format1(TXT.researchTier, tostring(q.researchTier)))
+    end
+end
+
 -- Search, grouping, filter, paging and multi-selection controls (only with an accepted snapshot).
 local function dropdownOption(id, text)
     return { id = id, text = text, icon = "", displayremoveoption = false }
@@ -283,6 +355,17 @@ local function addControlRows(controls, projection, intent)
     if marked.gone > 0 then
         row = controls:addRow(nil, { fixed = true })
         row[1]:setColSpan(4):createText(formatN(TXT.markedGone, marked.gone), { color = GT_UI.COLORS.textWarning })
+    end
+
+    -- Qualification summary and the Unqualified filter toggle (only while qualification is shown).
+    local qualification = projection.qualification
+    if qualification.shown then
+        row = controls:addRow(true, { fixed = true })
+        row[1]:setColSpan(3):createText(formatN(TXT.qualSummary, qualification.unqualified, qualification.research,
+                                                qualification.unknown), { wordwrap = true })
+        local active = projection.filters.unqualified == true
+        GT_UI.createButton(row[4], T(active and TXT.showAll or TXT.onlyUnqualified), {
+            onClick = function() intent("setFilter", "unqualified", (not active) or nil) end })
     end
 end
 
@@ -334,8 +417,8 @@ function FleetView.render(frame, projection, ctx)
     local border = Helper.borderSize
     local innerWidth = ctx.width - 2 * border
 
-    local list = GT_UI.createScrollTable(frame, LIST_COLS, { tabOrder = 2, x = border, width = innerWidth })
-    GT_UI.setColPercents(list, { 40, 26, 24 })
+    local list = GT_UI.createScrollTable(frame, listColumns(projection), { tabOrder = 2, x = border, width = innerWidth })
+    GT_UI.setColPercents(list, projection.qualification.shown and { 34, 22, 20, 14 } or { 40, 26, 24 })
 
     local title = frame:addTable(1, { tabOrder = 1, x = border, y = border, width = innerWidth, reserveScrollBar = false })
     title:addRow(nil, { fixed = true })[1]:createText(T(TXT.title), Helper.headerRowCenteredProperties)
@@ -357,6 +440,7 @@ function FleetView.render(frame, projection, ctx)
     local detail = GT_UI.createScrollTable(frame, 2, { tabOrder = 3, x = border, width = innerWidth })
     GT_UI.setColPercents(detail, { 30 })
     addDetailRows(detail, projection, ctx)
+    addQualificationRows(detail, projection)
     addActionRows(detail, projection, ctx)
     detail.properties.y = ctx.height - detail:getFullHeight() - border
 
