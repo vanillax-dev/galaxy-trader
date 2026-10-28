@@ -818,6 +818,10 @@
     <t id="8784">Uygulandı: %1 - atlandı: %2 - reddedildi: %3 - bilinmiyor: %4</t>
     <t id="8785">Seviyeye göre otomatik atlama mesafesi açık - pilot seviye atlayınca menzil yeniden ayarlanır</t>
     <t id="8786">Önizlemeden sonra emri değişti</t>
+    <t id="8820">Bildirimleri düzenle</t>
+    <t id="8821">Ticaret tercihlerini düzenle</t>
+    <t id="8822">karışık - evet: %1, hayır: %2</t>
+    <t id="8823">Bu geminin diğer ayarlarıyla kullanılmıyor</t>
     <t id="9001">GT Yeniden adlandır</t>
     <t id="9903">Manuel eğitim %1 için sıraya alındı. Pilot mevcut döngüden sonra eğitime başlayacak.</t>
     <t id="9904">Eğitim mevcut döngüden sonra kuyruğa alındı</t>

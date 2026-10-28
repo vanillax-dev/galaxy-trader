@@ -818,6 +818,10 @@
     <t id="8784">Applicate: %1 - saltate: %2 - rifiutate: %3 - sconosciute: %4</t>
     <t id="8785">La distanza di salto automatica per livello è attiva - un aumento di livello del pilota reimposta il raggio</t>
     <t id="8786">Il suo ordine è cambiato dopo l'anteprima</t>
+    <t id="8820">Modifica notifiche</t>
+    <t id="8821">Modifica preferenze commerciali</t>
+    <t id="8822">misto - sì: %1, no: %2</t>
+    <t id="8823">Non usata con le altre impostazioni di questa nave</t>
     <t id="9001">Rinomina GT</t>
     <t id="9903">Addestramento manuale in coda per %1. Il pilota inizierà l'addestramento dopo il ciclo corrente.</t>
     <t id="9904">Allenamento in coda dopo il ciclo corrente</t>

@@ -898,6 +898,10 @@
     <t id="8784">Applied: %1 - skipped: %2 - rejected: %3 - unknown: %4</t>
     <t id="8785">Auto jump distance by level is on - a pilot level-up sets the range again</t>
     <t id="8786">Its order changed after the preview</t>
+    <t id="8820">Edit notifications</t>
+    <t id="8821">Edit trade preferences</t>
+    <t id="8822">mixed - yes: %1, no: %2</t>
+    <t id="8823">Not used with this ship's other settings</t>
     
     
     <t id="9001">GT Rename</t>

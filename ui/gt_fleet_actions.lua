@@ -196,7 +196,7 @@ default (an unconfirmed edit in its order menu or another editor) is skipped and
 alone. Targets are independent: a failed ship does not undo another one.
 
 A field applies to a role only when the role's order declares a parameter of exactly that name
-and scale; a role that names or scales its range differently is incompatible, never converted.
+and scale; a role that names or scales it differently is incompatible, never converted.
 Plan ids come from the request counter above; an Apply for any other id (a second click, a
 handler from an older frame) does nothing.
 ]]
@@ -216,18 +216,36 @@ for _, declaration in ipairs({
 local EDIT_TEXT = {
     assist = 8777, inherited = 8777, noSetting = 8778, draft = 8779, limit = 8780, check = 8781,
     refused = 8782, unconfirmed = 8783, orderChanged = 8786, same = 8772, notGT = 8710, gone = 8720,
+    unused = 8823,
 }
 FleetActions.EDIT_TEXT = EDIT_TEXT
 FleetActions.EDIT_PAGE_SIZE = 10
 
+-- Each field names the order parameter and the scale every role must declare for it (type, and for
+-- numbers min and step; the upper limit is the engine's per-ship inputparams.max). autoRange: the
+-- order's autoJumpDistanceByLevel flag rewrites these fields on a pilot level-up.
+local RANGE = { type = "number", min = 1, step = 1 }
 FleetActions.SETTINGS = {
     range = {
-        label = 8760,
+        label = 8760, autoRange = true,
         fields = {
-            { param = "maxbuy", page = 1041, text = 10054 },
-            { param = "maxsell", page = 1041, text = 10057 },
+            { param = "maxbuy", page = 1041, text = 10054, scale = RANGE },
+            { param = "maxsell", page = 1041, text = 10057, scale = RANGE },
         },
-        scale = { type = "number", min = 1, step = 1 },
+    },
+    notifications = {
+        label = 8820,
+        fields = {
+            { param = "notifications", page = 77000, text = 1017, scale = { type = "number", min = 0, step = 1 } },
+            { param = "logbookentries", page = 77000, text = 1012, scale = { type = "bool" } },
+        },
+    },
+    trading = {
+        label = 8821,
+        fields = {
+            { param = "distancepenalty", page = 77000, text = 1016, scale = { type = "number", min = 0, step = 5 } },
+            { param = "backtrackTolerance", page = 77000, text = 1081, scale = { type = "number", min = 0, step = 1 } },
+        },
     },
 }
 
@@ -242,11 +260,25 @@ local function defaultOrderdef(id)
     end
 end
 
+-- Value of an engine order parameter on the field's scale: a number, or for bool parameters
+-- true/false (GetOrderParams reports them as 0/1); nil when the engine value does not fit.
+local function scaleValue(scale, value)
+    if scale.type == "bool" then
+        return policy().boolean(value)
+    end
+    return tonumber(value)
+end
+
 local function matchesScale(entry, scale)
+    if entry.type ~= scale.type or entry.editable == false or scaleValue(scale, entry.value) == nil then
+        return false
+    end
+    if scale.type == "bool" then
+        return true
+    end
     local input = entry.inputparams
-    return entry.type == scale.type and entry.editable ~= false and type(input) == "table"
-        and tonumber(input.min) == scale.min and tonumber(input.step) == scale.step
-        and tonumber(input.max) ~= nil and tonumber(entry.value) ~= nil
+    return type(input) == "table" and tonumber(input.min) == scale.min and tonumber(input.step) == scale.step
+        and tonumber(input.max) ~= nil
 end
 
 -- Engine facts of one target, read without writing anything.
@@ -286,17 +318,25 @@ local function readFacts(row, setting)
     for index, entry in ipairs(list) do
         byName[entry.name] = { index = index, entry = entry }
     end
-    local fields = {}
+    -- A field the order-settings policy hides for this ship's other values is dormant: not edited.
+    -- No component context: the policy then hides only what the order's own values decide.
+    local hidden = P.evaluate({ orderdef = orderdef, params = list }, {}).hidden
+    local fields, unused = {}, {}
     for _, field in ipairs(setting.fields) do
         local found = byName[field.param]
-        if found and matchesScale(found.entry, setting.scale) then
-            fields[field.param] = { index = found.index, value = tonumber(found.entry.value),
-                                    max = tonumber(found.entry.inputparams.max) }
+        if found and matchesScale(found.entry, field.scale) then
+            if hidden[field.param] then
+                unused[field.param] = true
+            else
+                local input = found.entry.inputparams
+                fields[field.param] = { index = found.index, value = scaleValue(field.scale, found.entry.value),
+                                        max = input and tonumber(input.max) }
+            end
         end
     end
-    local auto = byName.autoJumpDistanceByLevel
-    return { orderdef = orderdef, list = list, fields = fields, queued = tonumber(C.GetNumOrders(id)) or 0,
-             autoRange = auto ~= nil and P.boolean(auto.entry.value) == true }
+    local auto = setting.autoRange and byName.autoJumpDistanceByLevel
+    return { orderdef = orderdef, list = list, fields = fields, unused = unused, queued = tonumber(C.GetNumOrders(id)) or 0,
+             autoRange = auto and P.boolean(auto.entry.value) == true }
 end
 
 -- First validator error the edit introduces (errors the order already had do not block it).
@@ -330,14 +370,14 @@ local function previewTarget(facts, values, setting)
     end
     for _, field in ipairs(setting.fields) do
         if values[field.param] ~= nil and not facts.fields[field.param] then
-            return { status = "incompatible", reason = EDIT_TEXT.noSetting }
+            return { status = "incompatible", reason = facts.unused[field.param] and EDIT_TEXT.unused or EDIT_TEXT.noSetting }
         end
     end
     local changes = {}
     for _, field in ipairs(setting.fields) do
         local want, have = values[field.param], facts.fields[field.param]
         if want ~= nil then
-            if want > have.max then
+            if have.max and want > have.max then
                 return { status = "rejected", reason = EDIT_TEXT.limit, arg = have.max }
             end
             if want ~= have.value then
@@ -382,7 +422,7 @@ local function write(row, facts, changes)
         local confirmed = true
         for _, change in ipairs(changes) do
             local entry = params[change.index]
-            if not entry or entry.name ~= change.field.param or tonumber(entry.value) ~= change.to then
+            if not entry or entry.name ~= change.field.param or scaleValue(change.field.scale, entry.value) ~= change.to then
                 confirmed = false
             end
         end
@@ -469,7 +509,8 @@ end
 The open edit of a session, or nil:
   id (plan id for applyEdit), setting (SETTINGS entry), state "preview" | "applied",
   total, hidden, gone       selection scope (hidden by search/filter, no longer in the fleet)
-  fields  { param, page, text, value (chosen or nil), current { count, low, high }, max }
+  fields  { param, page, text, scale, value (chosen or nil), current { count, low, high, yes }, max }
+          numbers: low/high/max over the compatible ships; bool: yes = ships with the value on
   counts  preview: change, same, incompatible, skipped, rejected; applied: applied, skipped,
           rejected, unknown
   ships   this page: { row, status, reason, arg, changes, queued, autoRange }
@@ -484,17 +525,21 @@ function FleetActions.editView(session)
     local view = { id = edit.id, setting = setting, state = edit.state, total = #edit.targets,
                    hidden = edit.hidden, gone = edit.gone, fields = {}, counts = {}, ships = {} }
     for i, field in ipairs(setting.fields) do
-        local current, max = { count = 0 }, nil
+        local current, max = { count = 0, yes = 0 }, nil
         for _, target in ipairs(edit.targets) do
             local have = not target.facts.blocked and target.facts.fields[field.param]
             if have then
                 current.count = current.count + 1
-                current.low = math.min(current.low or have.value, have.value)
-                current.high = math.max(current.high or have.value, have.value)
-                max = math.max(max or have.max, have.max)
+                if field.scale.type == "bool" then
+                    current.yes = current.yes + (have.value and 1 or 0)
+                else
+                    current.low = math.min(current.low or have.value, have.value)
+                    current.high = math.max(current.high or have.value, have.value)
+                    max = math.max(max or have.max, have.max)
+                end
             end
         end
-        view.fields[i] = { param = field.param, page = field.page, text = field.text,
+        view.fields[i] = { param = field.param, page = field.page, text = field.text, scale = field.scale,
                            value = edit.values[field.param], current = current, max = max }
     end
     local all = {}
