@@ -3,6 +3,193 @@
   <cues>
     <!-- Fleet screen snapshot (ui/gt_fleet_data.lua). Observational only: no pilot registration,
          equipment change, registry repair or order edit. Membership is GLX_ShipIsInGTService. -->
+    <!-- Selected-ship detail for one snapshot row: activity, destination, cargo, home.
+         Read-only. Activity is derived only from state that is authoritative for the whole fleet
+         (engine order queue and trade orders, the pilot's command, the GT registries
+         $GT_Ships / $GT_Pilots / $GT_SearchLocks); when none of it identifies an activity the
+         answer is 'unknown'. The per-role evidence inventory is in the ticket 05 notes.
+         Precedence, first match wins: retreat, training, repair, resupply, exchange, working,
+         searching, waiting. A MK3/MK4 pilot keeps command.trade after a trade ends, so the command
+         alone never means working; only trade orders (or mining) do. -->
+    <library name="GT_Fleet_ReadShipDetail" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+        <param name="pilot"/>
+      </params>
+      <actions>
+        <!-- Registry and pilot facts (lookups miss to null, nothing is created) -->
+        <set_value name="$shipData" exact="@global.$GT_Ships.{$ship}"/>
+        <set_value name="$escaping" exact="@$shipData.$Escaping == true"/>
+        <set_value name="$needsRepair" exact="@$shipData.$NeedsRepair == true"/>
+        <set_value name="$searchLocked" exact="@global.$GT_SearchLocks.{$ship} != null"/>
+        <set_value name="$trainingActive" exact="false"/>
+        <do_if value="@$pilot.exists">
+          <set_value name="$trainingActive" exact="@global.$GT_Pilots.{$pilot}.$TrainingState == 'training_in_progress'"/>
+        </do_if>
+        <set_value name="$withdrawing" exact="@$pilot.command.value == command.withdrawbattle"/>
+        <set_value name="$commandWait" exact="@$pilot.command.value == command.wait"/>
+        <set_value name="$commandMining" exact="@$pilot.command.value == command.freemining or @$pilot.command.value == command.mining"/>
+
+        <!-- Engine order facts: the current order and the whole queue -->
+        <create_list name="$orderIds"/>
+        <do_if value="@$ship.order.id != null">
+          <append_to_list name="$orderIds" exact="$ship.order.id"/>
+        </do_if>
+        <do_all exact="$ship.orders.count" counter="$oi">
+          <append_to_list name="$orderIds" exact="@$ship.orders.{$oi}.id"/>
+        </do_all>
+        <set_value name="$hasTrain" exact="false"/>
+        <set_value name="$hasRepair" exact="false"/>
+        <set_value name="$hasResupply" exact="false"/>
+        <set_value name="$hasExchange" exact="false"/>
+        <set_value name="$hasIdlePark" exact="false"/>
+        <set_value name="$hasMiningCollect" exact="false"/>
+        <do_all exact="$orderIds.count" counter="$oi">
+          <set_value name="$orderId" exact="$orderIds.{$oi}"/>
+          <do_if value="$orderId == 'DockAndTrain'">
+            <set_value name="$hasTrain" exact="true"/>
+          </do_if>
+          <do_elseif value="$orderId == 'Repair'">
+            <set_value name="$hasRepair" exact="true"/>
+          </do_elseif>
+          <do_elseif value="$orderId == 'Equip' or $orderId == 'Resupply'">
+            <set_value name="$hasResupply" exact="true"/>
+          </do_elseif>
+          <do_elseif value="$orderId == 'DockAndPilotExchange'">
+            <set_value name="$hasExchange" exact="true"/>
+          </do_elseif>
+          <do_elseif value="$orderId == 'GTIdlePark'">
+            <set_value name="$hasIdlePark" exact="true"/>
+          </do_elseif>
+          <do_elseif value="$orderId == 'MiningCollect'">
+            <set_value name="$hasMiningCollect" exact="true"/>
+          </do_elseif>
+        </do_all>
+        <set_value name="$tradeOrderCount" exact="$ship.tradeorders.count"/>
+
+        <!-- Activity -->
+        <set_value name="$activity" exact="'unknown'"/>
+        <set_value name="$source" exact="null"/>
+        <do_if value="$escaping">
+          <set_value name="$activity" exact="'retreat'"/>
+          <set_value name="$source" exact="'gt_ships_escaping'"/>
+        </do_if>
+        <do_elseif value="$withdrawing">
+          <set_value name="$activity" exact="'retreat'"/>
+          <set_value name="$source" exact="'command_withdrawbattle'"/>
+        </do_elseif>
+        <do_elseif value="$trainingActive">
+          <set_value name="$activity" exact="'training'"/>
+          <set_value name="$source" exact="'pilot_training_in_progress'"/>
+        </do_elseif>
+        <do_elseif value="$hasTrain">
+          <set_value name="$activity" exact="'training'"/>
+          <set_value name="$source" exact="'order_dockandtrain'"/>
+        </do_elseif>
+        <do_elseif value="$hasRepair">
+          <set_value name="$activity" exact="'repair'"/>
+          <set_value name="$source" exact="'order_repair'"/>
+        </do_elseif>
+        <do_elseif value="$needsRepair">
+          <set_value name="$activity" exact="'repair'"/>
+          <set_value name="$source" exact="'gt_ships_needsrepair'"/>
+        </do_elseif>
+        <do_elseif value="$hasResupply">
+          <set_value name="$activity" exact="'resupply'"/>
+          <set_value name="$source" exact="'order_equip_resupply'"/>
+        </do_elseif>
+        <do_elseif value="$hasExchange">
+          <set_value name="$activity" exact="'exchange'"/>
+          <set_value name="$source" exact="'order_pilot_exchange'"/>
+        </do_elseif>
+        <do_elseif value="$tradeOrderCount gt 0">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'trade_orders'"/>
+        </do_elseif>
+        <do_elseif value="$commandMining">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'command_mining'"/>
+        </do_elseif>
+        <do_elseif value="$hasMiningCollect">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'order_mining_collect'"/>
+        </do_elseif>
+        <do_elseif value="$searchLocked">
+          <set_value name="$activity" exact="'searching'"/>
+          <set_value name="$source" exact="'search_lock'"/>
+        </do_elseif>
+        <do_elseif value="$commandWait">
+          <set_value name="$activity" exact="'waiting'"/>
+          <set_value name="$source" exact="'command_wait'"/>
+        </do_elseif>
+        <do_elseif value="$hasIdlePark">
+          <set_value name="$activity" exact="'waiting'"/>
+          <set_value name="$source" exact="'order_idlepark'"/>
+        </do_elseif>
+
+        <!-- Destination: the partner of the running trade order, else of the first queued one.
+             As in vanilla order.trade.perform the partner is the deal's owner and a deal with a
+             seller means the ship is buying. Other destinations (training, repair, mining) are not
+             observable from authoritative state and stay null. -->
+        <set_value name="$deal" exact="null"/>
+        <do_if value="@$ship.order.trade != null">
+          <set_value name="$deal" exact="$ship.order.trade"/>
+        </do_if>
+        <do_elseif value="$ship.tradeorders.count gt 0">
+          <set_value name="$deal" exact="@$ship.tradeorders.{1}.trade"/>
+        </do_elseif>
+        <set_value name="$partner" exact="null"/>
+        <set_value name="$leg" exact="null"/>
+        <do_if value="@$deal.owner.exists">
+          <set_value name="$partner" exact="$deal.owner"/>
+          <do_if value="@$deal.seller.exists">
+            <set_value name="$leg" exact="'buy'"/>
+          </do_if>
+          <do_elseif value="@$deal.buyer.exists">
+            <set_value name="$leg" exact="'sell'"/>
+          </do_elseif>
+        </do_if>
+
+        <!-- Cargo: volume used and capacity are published together or not at all -->
+        <set_value name="$cargoCapacity" exact="@$ship.cargo.capacity.all"/>
+        <set_value name="$cargoFree" exact="@$ship.cargo.free.all"/>
+        <set_value name="$cargoUsed" exact="null"/>
+        <do_if value="$cargoCapacity != null and $cargoFree != null">
+          <set_value name="$cargoUsed" exact="$cargoCapacity - $cargoFree"/>
+        </do_if>
+        <do_else>
+          <set_value name="$cargoCapacity" exact="null"/>
+        </do_else>
+        <set_value name="$cargoWares" exact="[]"/>
+        <do_all exact="$ship.cargo.list.count" counter="$ci">
+          <set_value name="$ware" exact="$ship.cargo.list.{$ci}"/>
+          <set_value name="$amount" exact="$ship.cargo.{$ware}.count"/>
+          <do_if value="$amount gt 0">
+            <append_to_list name="$cargoWares" exact="table[$Name = $ware.name, $Count = $amount]"/>
+          </do_if>
+        </do_all>
+
+        <!-- Home: the shared resolver (commander's home for subordinates, null when unresolvable) -->
+        <run_actions ref="md.GT_Libraries_General.GT_GetHomeSector" result="$homeSector">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+
+        <set_value name="$result" exact="table[]"/>
+        <set_value name="$result.$Activity" exact="$activity"/>
+        <set_value name="$result.$ActivitySource" exact="$source"/>
+        <set_value name="$result.$DestinationStation" exact="$partner"/>
+        <set_value name="$result.$DestinationName" exact="@$partner.knownname"/>
+        <set_value name="$result.$DestinationSector" exact="@$partner.sector.knownname"/>
+        <set_value name="$result.$DestinationLeg" exact="$leg"/>
+        <set_value name="$result.$CargoCapacity" exact="$cargoCapacity"/>
+        <set_value name="$result.$CargoUsed" exact="$cargoUsed"/>
+        <set_value name="$result.$CargoWares" exact="$cargoWares"/>
+        <set_value name="$result.$HomeSector" exact="$homeSector"/>
+        <set_value name="$result.$HomeSectorName" exact="@$homeSector.knownname"/>
+        <return value="$result"/>
+      </actions>
+    </library>
+
     <library name="GT_Fleet_CollectSnapshot" purpose="run_actions">
       <params>
         <param name="session"/>
@@ -42,7 +229,7 @@
                 <set_value name="$pilotKnown" exact="true"/>
               </do_if>
             </do_if>
-            <append_to_list name="$rows" exact="table[
+            <set_value name="$row" exact="table[
               $Ship = $ship,
               $IdCode = $ship.idcode,
               $Name = $ship.knownname,
@@ -55,6 +242,22 @@
               $PilotKnown = $pilotKnown,
               $Sector = @$ship.sector.knownname
             ]"/>
+            <run_actions ref="GT_Fleet_ReadShipDetail" result="$detail">
+              <param name="ship" value="$ship"/>
+              <param name="pilot" value="$pilot"/>
+            </run_actions>
+            <set_value name="$row.$Activity" exact="$detail.$Activity"/>
+            <set_value name="$row.$ActivitySource" exact="$detail.$ActivitySource"/>
+            <set_value name="$row.$DestinationStation" exact="$detail.$DestinationStation"/>
+            <set_value name="$row.$DestinationName" exact="$detail.$DestinationName"/>
+            <set_value name="$row.$DestinationSector" exact="$detail.$DestinationSector"/>
+            <set_value name="$row.$DestinationLeg" exact="$detail.$DestinationLeg"/>
+            <set_value name="$row.$CargoCapacity" exact="$detail.$CargoCapacity"/>
+            <set_value name="$row.$CargoUsed" exact="$detail.$CargoUsed"/>
+            <set_value name="$row.$CargoWares" exact="$detail.$CargoWares"/>
+            <set_value name="$row.$HomeSector" exact="$detail.$HomeSector"/>
+            <set_value name="$row.$HomeSectorName" exact="$detail.$HomeSectorName"/>
+            <append_to_list name="$rows" exact="$row"/>
           </do_if>
         </do_all>
         <return value="table[
