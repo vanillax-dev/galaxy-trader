@@ -113,7 +113,8 @@
       </actions>
     </library>
 
-    <!-- Promote: a GT ship (Diagnose rule) that is a subordinate of a GT commander. -->
+    <!-- Promote: a GT ship (Diagnose rule) that is a subordinate of a GT commander, not vanilla-XP-only
+         (promotion is part of the GT XP system). -->
     <library name="GT_Avail_Promote" purpose="run_actions">
       <params>
         <param name="ship" default="null"/>
@@ -124,6 +125,10 @@
         </run_actions>
         <do_if value="$gtShip != 'ok'">
           <return value="$gtShip"/>
+        </do_if>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <do_if value="$vanillaXpOnly">
+          <return value="'vanillaXp'"/>
         </do_if>
         <do_if value="not ($ship.commander? and $ship.commander.exists and $ship.commander != $ship)">
           <return value="'notSubordinate'"/>
