@@ -3,7 +3,7 @@
   <cues>
     <!-- Fleet screen snapshot (ui/gt_fleet_data.lua). Observational only: no pilot registration,
          equipment change, registry repair or order edit. Membership is GLX_ShipIsInGTService. -->
-    <!-- Selected-ship detail for one snapshot row: activity, destination, cargo, home.
+    <!-- Selected-ship detail for one snapshot row: activity, destination, cargo.
          Read-only. Activity is derived only from state that is authoritative for the whole fleet
          (engine order queue and trade orders, the pilot's command, the GT registries
          $GT_Ships / $GT_Pilots and the search scheduler's per-ship phase); when none of it identifies an activity the
@@ -171,11 +171,8 @@
           </do_if>
         </do_all>
 
-        <!-- Home: the shared resolver (commander's home for subordinates, null when unresolvable) -->
-        <run_actions ref="md.GT_Libraries_General.GT_GetHomeSector" result="$homeSector">
-          <param name="ship" value="$ship"/>
-        </run_actions>
-
+        <!-- Home is not read here: the snapshot row carries $HomeStation/$HomeSector from the shared
+             home resolvers of the role ship (ticket 03). -->
         <set_value name="$result" exact="table[]"/>
         <set_value name="$result.$Activity" exact="$activity"/>
         <set_value name="$result.$ActivitySource" exact="$source"/>
@@ -186,8 +183,6 @@
         <set_value name="$result.$CargoCapacity" exact="$cargoCapacity"/>
         <set_value name="$result.$CargoUsed" exact="$cargoUsed"/>
         <set_value name="$result.$CargoWares" exact="$cargoWares"/>
-        <set_value name="$result.$HomeSector" exact="$homeSector"/>
-        <set_value name="$result.$HomeSectorName" exact="@$homeSector.knownname"/>
         <return value="$result"/>
       </actions>
     </library>
@@ -241,6 +236,13 @@
             <do_if value="$roleOrderId == 'GalaxyTraderMK4Supply2'">
               <set_value name="$roleOrderId" exact="'GalaxyTraderMK4Supply'"/>
             </do_if>
+            <!-- Home of the role ship: an Assist member is listed under its GT commander's home. -->
+            <run_actions ref="md.GT_Libraries_General.GT_GetHomeStation" result="$homeStation">
+              <param name="ship" value="$roleShip"/>
+            </run_actions>
+            <run_actions ref="md.GT_Libraries_General.GT_GetHomeSector" result="$homeSector">
+              <param name="ship" value="$roleShip"/>
+            </run_actions>
             <set_value name="$pilot" exact="@$ship.pilot"/>
             <set_value name="$pilotKnown" exact="false"/>
             <do_if value="@$pilot.exists and global.$GT_Pilots?">
@@ -264,7 +266,11 @@
               $Pilot = $pilot,
               $PilotName = @$pilot.name,
               $PilotKnown = $pilotKnown,
-              $Sector = @$ship.sector.knownname
+              $Sector = @$ship.sector.knownname,
+              $HomeStation = $homeStation,
+              $HomeStationName = @$homeStation.knownname,
+              $HomeSector = $homeSector,
+              $HomeSectorName = @$homeSector.knownname
             ]"/>
             <run_actions ref="GT_Fleet_ReadShipDetail" result="$detail">
               <param name="ship" value="$ship"/>
@@ -279,8 +285,6 @@
             <set_value name="$row.$CargoCapacity" exact="$detail.$CargoCapacity"/>
             <set_value name="$row.$CargoUsed" exact="$detail.$CargoUsed"/>
             <set_value name="$row.$CargoWares" exact="$detail.$CargoWares"/>
-            <set_value name="$row.$HomeSector" exact="$detail.$HomeSector"/>
-            <set_value name="$row.$HomeSectorName" exact="$detail.$HomeSectorName"/>
             <append_to_list name="$rows" exact="$row"/>
           </do_if>
         </do_all>

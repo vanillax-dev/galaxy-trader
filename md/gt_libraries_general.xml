@@ -3470,6 +3470,23 @@
         <return value="$homeSector"/>
       </actions>
     </library>
+
+    <!-- Home station of a ship's own default order: $homeStation (MK1, MK2, GalaxyMiner) or a
+         station-valued $home (MK3, MK4). Null when the order has none. Read-only. -->
+    <library name="GT_GetHomeStation" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+      </params>
+      <actions>
+        <do_if value="$ship.defaultorder? and $ship.defaultorder.$homeStation? and @$ship.defaultorder.$homeStation.exists">
+          <return value="$ship.defaultorder.$homeStation"/>
+        </do_if>
+        <do_if value="$ship.defaultorder? and $ship.defaultorder.$home? and @$ship.defaultorder.$home.exists and $ship.defaultorder.$home.isclass.station">
+          <return value="$ship.defaultorder.$home"/>
+        </do_if>
+        <return value="null"/>
+      </actions>
+    </library>
     
     <!-- Get Sector Name Safe -->
     <library name="GT_GetSectorNameSafe" purpose="run_actions">

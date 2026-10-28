@@ -63,19 +63,29 @@ def test_destination_cargo_pilot_and_home_come_from_the_snapshot(ui):
                     destination = "555", destinationName = "Hub Station", destinationSector = "Argon Prime",
                     cargoCapacity = 500, cargoUsed = 120,
                     cargoWares = { { Name = "Ore", Count = 100 }, { Name = "Hydrogen", Count = 20 } },
-                    home = "999", homeName = "Hatikvah's Choice" }) })
+                    homeSector = "999", homeSectorName = "Hatikvah's Choice",
+                    homeStation = "888", homeStationName = "Home Dock" }) })
         tick(2)
         rowChanged({ "gt_fleet_ship", shipRows()[1].id }); tick(2)''')
     lines = ui.eval('frameText()').split("\n")
     t = ui.globals().T
 
     def value_of(label):
-        return lines[lines.index(t(TXT[label])) + 1]
+        return lines[lines.index(t(TXT[label] if isinstance(label, str) else label)) + 1]
 
     assert value_of("destination") == t(TXT["sell"]).replace("%1", "Hub Station, Argon Prime")
     assert value_of("cargo") == "120 / 500 - Ore x100, Hydrogen x20"
     assert value_of("home") == "Hatikvah's Choice"
+    assert value_of(30010) == "Home Dock"  # existing "Home Station" label, value from the ticket 03 row field
     assert "Ada Vale" in lines
+
+
+def test_home_station_is_only_listed_when_the_snapshot_has_one(ui):
+    run(ui, '''openFleet(); respond({ mdShip(1, { homeSector = "9", homeSectorName = "Hatikvah" }) }); tick(2)
+        rowChanged({ "gt_fleet_ship", shipRows()[1].id }); tick(2)''')
+    lines = ui.eval("frameText()").split("\n")
+    assert ui.globals().T(30010) not in lines
+    assert lines[lines.index(ui.globals().T(TXT["home"])) + 1] == "Hatikvah"
 
 
 def test_buy_leg_and_destination_without_a_known_leg_or_sector(ui):
@@ -115,7 +125,6 @@ def test_an_overfull_hold_is_shown_as_reported_and_does_not_reject_the_snapshot(
     'cargoCapacity = 10, cargoUsed = 1, cargoWares = { { Name = "Ore" } }',
     'cargoUsed = 4',
     'destinationName = 12',
-    'homeName = {}',
 ])
 def test_a_present_but_invalid_detail_field_rejects_the_snapshot(ui, fields):
     run(ui, f'''openFleet(); respond({{ mdShip(1, {{ {fields} }}) }}); tick(2)
@@ -242,7 +251,7 @@ def test_no_jump_buttons_without_a_selected_ship_or_for_a_removed_one(ui):
 def test_detail_and_jumps_perform_no_writes_and_no_extra_collection(ui):
     run(ui, '''openFleet()
         respond({ mdShip(1, { activity = "working", leg = "sell", destination = "5", destinationName = "X",
-                    cargoCapacity = 10, cargoUsed = 3, cargoWares = { { Name = "Ore", Count = 3 } }, home = "9", homeName = "H" }) })
+                    cargoCapacity = 10, cargoUsed = 3, cargoWares = { { Name = "Ore", Count = 3 } }, homeSector = "9", homeSectorName = "H" }) })
         tick(2)
         rowChanged({ "gt_fleet_ship", shipRows()[1].id }); tick(2)
         clickButton(T(8632)); clickButton(T(8633))

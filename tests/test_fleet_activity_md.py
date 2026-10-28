@@ -58,13 +58,8 @@ def command_keyword(monkeypatch):
 
 @pytest.fixture
 def libraries(mod_root):
-    found = {}
-    for name in ("gt_fleet_data.xml", "gt_libraries_general.xml"):
-        tree = etree.parse(str(mod_root / "md" / name))
-        prefix = "md.GT_Libraries_General." if name == "gt_libraries_general.xml" else ""
-        for lib in tree.xpath("//library"):
-            found[prefix + lib.get("name")] = lib
-    return found
+    tree = etree.parse(str(mod_root / "md" / "gt_fleet_data.xml"))
+    return {lib.get("name"): lib for lib in tree.xpath("//library")}
 
 
 def command(name):
@@ -92,10 +87,10 @@ def deal(partner, buying):
 
 
 def make_ship(current=None, queue=(), trade_orders=(), pilot=True, default_order="GalaxyTraderMK3",
-              cargo=(500, 380, ()), home=None):
+              cargo=(500, 380, ())):
     capacity, free, wares = cargo
     ship = Obj(exists=True, idcode="GT-001", knownname="Trader", order=current, orders=list(queue),
-               tradeorders=list(trade_orders), defaultorder=Obj(id=default_order, home=home or sector("Home Sector")),
+               tradeorders=list(trade_orders), defaultorder=Obj(id=default_order),
                cargo=Obj(capacity=Obj(all=capacity), free=Obj(all=free), list=[w for w, _ in wares]),
                pilot=Obj(exists=True, name="Ada Vale", command=None) if pilot else None)
     ship.cargo_amounts = {w: n for w, n in wares}
@@ -323,7 +318,7 @@ def test_roles_that_publish_no_search_or_wait_state_between_actions_stay_unknown
     assert activity(libraries, ship) == ("unknown", None)
 
 
-# --- destination, cargo, home -------------------------------------------------------------------
+# --- destination and cargo ----------------------------------------------------------------------
 
 def test_destination_is_the_partner_of_the_current_trade_order(libraries):
     hub = station("Hub Station", "Argon Prime")
@@ -378,16 +373,3 @@ def test_cargo_that_the_engine_does_not_report_is_null_not_zero(libraries):
     ship["cargo"] = Obj(list=[])  # no capacity / free volume
     detail, _, _ = read(libraries, ship)
     assert detail["CargoCapacity"] is None and detail["CargoUsed"] is None
-
-
-def test_home_sector_comes_from_the_shared_home_resolver(libraries):
-    home = sector("Hatikvah")
-    detail, _, _ = read(libraries, make_ship(home=home))
-    assert detail["HomeSector"] is home and detail["HomeSectorName"] == "Hatikvah"
-
-
-def test_no_resolvable_home_is_null(libraries):
-    ship = make_ship()
-    ship["defaultorder"] = Obj(id="GalaxyTraderMK3")
-    detail, _, _ = read(libraries, ship)
-    assert detail["HomeSector"] is None and detail["HomeSectorName"] is None

@@ -1,11 +1,14 @@
 --[[
 GalaxyTrader fleet screen - FleetView
 Renders a FleetModel projection into a MapMenu info frame with the shared GT_UI helpers:
-title band (title, live status line, notices, Refresh) on top, selected-ship detail pinned
-at the bottom, ship list as the scroll viewport between them. The list is the frame's first
-table so MapMenu binds it as menu.infoTable. No data access, eligibility or mutation here.
+title band (title, live status line, notices, Refresh) on top, then the controls band
+(grouping, role filter, search, pager, multi-selection), selected-ship detail pinned at the
+bottom, ship list as the scroll viewport between them. The list is the frame's first table so
+MapMenu binds it as menu.infoTable. No data access, eligibility or mutation here; controls only
+report FleetModel intents through ctx.onIntent.
 
-List rows carry rowdata { ROW_TAG, shipId }.
+List rows carry rowdata { ROW_TAG, shipId }; column LIST_COLS is the multi-selection check box.
+Group header rows carry no rowdata and are not selectable.
 ]]
 
 local FleetView = { ROW_TAG = "gt_fleet_ship" }
@@ -16,14 +19,27 @@ local TXT = {
     role = 8602, subordinate = 8603, loading = 8604, empty = 8605, malformed = 8606,
     unsupported = 8607, selectHint = 8610, noPilot = 8613, notRegistered = 8614,
     commander = 8615, shipGone = 8616, actions = 8704,
-    -- ticket 05 detail section. home and training reuse existing texts (Home sector, Training).
-    activity = 8617, destination = 8618, cargo = 8619, home = 31011, buy = 8630, sell = 8631,
+    groupNone = 8680, groupCommander = 8681, groupHomeStation = 8682, groupHomeSector = 8683,
+    groupRole = 8684, independent = 8685, noHomeStation = 8686, noHomeSector = 8687,
+    groupTotal = 8688, allRoles = 8689, searchHint = 8690, matching = 8691, previous = 8692, next = 8693,
+    noMatch = 8694, markedCount = 8695, markedGone = 8696, markAll = 8697, clearMarked = 8698, markColumn = 8699,
+    -- ticket 05 detail section. Training and the home labels reuse existing texts (30010 Home Station,
+    -- 31011 Home Sector); the home values are the ticket 03 row fields.
+    activity = 8617, destination = 8618, cargo = 8619, home = 31011, homeStation = 30010, buy = 8630, sell = 8631,
     showOnMap = 8632, openOrders = 8633, unknown = 8629,
 }
 local ACTIVITY_TEXT = {
     working = 8621, waiting = 8622, searching = 8623, training = 8302, repair = 8625,
     resupply = 8626, retreat = 8627, exchange = 8628, unknown = 8629,
 }
+local ALL = "all"
+local LIST_COLS = 4
+local GROUPINGS = {
+    { id = "none", text = TXT.groupNone }, { id = "commander", text = TXT.groupCommander },
+    { id = "homeStation", text = TXT.groupHomeStation }, { id = "homeSector", text = TXT.groupHomeSector },
+    { id = "role", text = TXT.groupRole },
+}
+local NONE_GROUP = { commander = TXT.independent, homeStation = TXT.noHomeStation, homeSector = TXT.noHomeSector }
 
 local function T(id)
     return GT_UI.safeReadText(PAGE, id)
@@ -31,6 +47,12 @@ end
 
 local function format1(id, value)
     return (string.gsub(T(id), "%%1", function() return value end))
+end
+
+--- Replaces %1..%9 in one pass, so values may contain "%" themselves.
+local function formatN(id, ...)
+    local values = { ... }
+    return (string.gsub(T(id), "%%(%d)", function(n) return tostring(values[tonumber(n)]) end))
 end
 
 local function roleText(row)
@@ -45,8 +67,34 @@ local function pilotText(row)
     return row.pilotId and "?" or T(TXT.noPilot)
 end
 
-local function addListRows(list, projection)
-    GT_UI.addHeaderRow(list, { T(TXT.ship), T(TXT.role), T(TXT.pilot) })
+local function shipLabel(name, idcode)
+    return idcode and (name .. " (" .. idcode .. ")") or name
+end
+
+-- Non-selectable group header inside the scroll list (not fixed: fixed rows pin to the top).
+local function addGroupRow(list, group, groupBy)
+    local name
+    if group.key == nil then
+        name = T(NONE_GROUP[groupBy])
+    else
+        name = shipLabel(group.name or "?", group.idcode)
+    end
+    local row = list:addRow(nil, { bgColor = GT_UI.COLORS.headerBg })
+    row[1]:setColSpan(LIST_COLS):createText(formatN(TXT.groupTotal, name, group.count),
+                                            { font = Helper.standardFontBold })
+end
+
+local function addListRows(list, projection, intent)
+    local function sortable(textId, column)
+        return { text = T(textId), sortColumn = column, currentSort = projection.sort,
+                 onSort = function() intent("setSort", column) end }
+    end
+    if projection.status == "ready" then
+        GT_UI.addHeaderRow(list, { sortable(TXT.ship, "name"), sortable(TXT.role, "role"), sortable(TXT.pilot, "pilot"),
+                                   T(TXT.markColumn) })
+    else
+        GT_UI.addHeaderRow(list, { T(TXT.ship), T(TXT.role), T(TXT.pilot), T(TXT.markColumn) })
+    end
     local message
     if projection.status == "loading" then
         message = T(TXT.loading)
@@ -54,18 +102,36 @@ local function addListRows(list, projection)
         message = T(projection.error == "unsupported" and TXT.unsupported or TXT.malformed)
     elseif projection.status == "empty" then
         message = T(TXT.empty)
+    elseif #projection.rows == 0 then
+        message = T(TXT.noMatch)
     end
     if message then
-        GT_UI.addEmptyRow(list, message, 3)
+        GT_UI.addEmptyRow(list, message, LIST_COLS)
         return nil
     end
+    local page = projection.page
+    local groupAt = {}
+    for _, group in ipairs(projection.groups or {}) do
+        groupAt[group.first] = group
+        if group.first < page.first and group.first + group.count > page.first then
+            groupAt[page.first] = group
+        end
+    end
     local selectedIndex
-    for _, row in ipairs(projection.rows) do
+    for i = page.first, page.last do
+        local row = projection.rows[i]
+        if groupAt[i] then
+            addGroupRow(list, groupAt[i], projection.groupBy)
+        end
         local added = GT_UI.addDataRow(list, {
-            row.name .. " (" .. row.idcode .. ")",
+            shipLabel(row.name, row.idcode),
             roleText(row),
             pilotText(row),
         }, { rowData = { FleetView.ROW_TAG, row.id } })
+        local shipId = row.id
+        added[LIST_COLS]:createCheckBox(projection.marked.ids[shipId] == true,
+                                        { width = GT_UI.DEFAULTS.rowHeight, height = GT_UI.DEFAULTS.rowHeight })
+        added[LIST_COLS].handlers.onClick = function(_, checked) intent("setMarked", shipId, checked) end
         if projection.selected == row then
             selectedIndex = added.index
         end
@@ -135,6 +201,9 @@ local function addInfoRows(detail, row)
     else
         line(TXT.pilot, pilot)
     end
+    if row.homeStationName then
+        line(TXT.homeStation, row.homeStationName)
+    end
     line(TXT.home, row.homeSectorName or unknownText())
     line(TXT.location, row.sector or unknownText())
 end
@@ -164,6 +233,57 @@ local function addDetailRows(detail, projection, ctx)
     end
     addInfoRows(detail, row)
     addNavigationRows(detail, row, ctx)
+end
+
+-- Search, grouping, filter, paging and multi-selection controls (only with an accepted snapshot).
+local function dropdownOption(id, text)
+    return { id = id, text = text, icon = "", displayremoveoption = false }
+end
+
+local function addControlRows(controls, projection, intent)
+    local row = controls:addRow(true, { fixed = true })
+    local groupings = {}
+    for _, g in ipairs(GROUPINGS) do
+        groupings[#groupings + 1] = dropdownOption(g.id, T(g.text))
+    end
+    row[1]:createDropDown(groupings, { startOption = projection.groupBy, height = GT_UI.DEFAULTS.rowHeight })
+    row[1].handlers.onDropDownConfirmed = function(_, id) intent("setGroup", id) end
+    local roles = { dropdownOption(ALL, T(TXT.allRoles)) }
+    for _, role in ipairs(projection.roles) do
+        roles[#roles + 1] = dropdownOption(role.id, formatN(TXT.groupTotal, role.name, role.count))
+    end
+    row[2]:createDropDown(roles, { startOption = projection.filters.role or ALL, height = GT_UI.DEFAULTS.rowHeight })
+    row[2].handlers.onDropDownConfirmed = function(_, id)
+        intent("setFilter", "role", id ~= ALL and id or nil)
+    end
+    row[3]:createEditBox({ description = T(TXT.searchHint), defaultText = T(TXT.searchHint),
+                           height = GT_UI.DEFAULTS.rowHeight })
+        :setText(projection.search, { halign = "left" })
+    row[3].handlers.onEditBoxDeactivated = function(_, text) intent("setSearch", text) end
+    GT_UI.createButton(row[4], "X", { onClick = function() intent("setSearch", "") end })
+
+    local page = projection.page
+    row = controls:addRow(true, { fixed = true })
+    row[1]:setColSpan(2):createText(formatN(TXT.matching, #projection.rows, projection.total, page.number, page.count))
+    GT_UI.createButton(row[3], T(TXT.previous), { active = page.number > 1,
+                       onClick = function() intent("setPage", page.number - 1) end })
+    GT_UI.createButton(row[4], T(TXT.next), { active = page.number < page.count,
+                       onClick = function() intent("setPage", page.number + 1) end })
+
+    local marked = projection.marked
+    row = controls:addRow(true, { fixed = true })
+    row[1]:setColSpan(2):createText(formatN(TXT.markedCount, marked.shown + marked.hidden, marked.hidden))
+    local matching = {}
+    for i, r in ipairs(projection.rows) do
+        matching[i] = r.id
+    end
+    GT_UI.createButton(row[3], T(TXT.markAll), { onClick = function() intent("markAll", matching) end })
+    GT_UI.createButton(row[4], T(TXT.clearMarked), { active = next(marked.ids) ~= nil or marked.gone > 0,
+                       onClick = function() intent("clearMarked") end })
+    if marked.gone > 0 then
+        row = controls:addRow(nil, { fixed = true })
+        row[1]:setColSpan(4):createText(formatN(TXT.markedGone, marked.gone), { color = GT_UI.COLORS.textWarning })
+    end
 end
 
 -- Actions section: below the information rows. One button per action; the reason an action is not
@@ -205,6 +325,7 @@ ctx:
   notices        player-visible capability notices (strings)
   onRefresh()    Refresh button handler
   onShowMap(shipId), onOpenOrders(shipId)  native navigation for the selected ship (ticket 05)
+  onIntent(name, ...)  view intent; name is a FleetModel intent (setSearch, ...)
   actions(row)   FleetActions items for the selected ship (see GT_FleetActions.describe)
   onAction(shipId, actionId)  action button handler
   topRow         list top row to restore, or nil
@@ -213,8 +334,8 @@ function FleetView.render(frame, projection, ctx)
     local border = Helper.borderSize
     local innerWidth = ctx.width - 2 * border
 
-    local list = GT_UI.createScrollTable(frame, 3, { tabOrder = 2, x = border, width = innerWidth })
-    GT_UI.setColPercents(list, { 45, 30 })
+    local list = GT_UI.createScrollTable(frame, LIST_COLS, { tabOrder = 2, x = border, width = innerWidth })
+    GT_UI.setColPercents(list, { 40, 26, 24 })
 
     local title = frame:addTable(1, { tabOrder = 1, x = border, y = border, width = innerWidth, reserveScrollBar = false })
     title:addRow(nil, { fixed = true })[1]:createText(T(TXT.title), Helper.headerRowCenteredProperties)
@@ -224,16 +345,25 @@ function FleetView.render(frame, projection, ctx)
     end
     GT_UI.createButton(title:addRow(true, { fixed = true })[1], T(TXT.refresh), { onClick = ctx.onRefresh })
 
+    local listTop = title.properties.y + title:getFullHeight() + border
+    local controls
+    if projection.status == "ready" then
+        controls = frame:addTable(4, { tabOrder = 4, x = border, y = listTop, width = innerWidth, reserveScrollBar = false })
+        GT_UI.setColPercents(controls, { 30, 30, 30 })
+        addControlRows(controls, projection, ctx.onIntent)
+        listTop = listTop + controls:getFullHeight() + border
+    end
+
     local detail = GT_UI.createScrollTable(frame, 2, { tabOrder = 3, x = border, width = innerWidth })
     GT_UI.setColPercents(detail, { 30 })
     addDetailRows(detail, projection, ctx)
     addActionRows(detail, projection, ctx)
     detail.properties.y = ctx.height - detail:getFullHeight() - border
 
-    list.properties.y = title.properties.y + title:getFullHeight() + border
+    list.properties.y = listTop
     local budget = detail.properties.y - list.properties.y - border
     list.properties.maxVisibleHeight = math.max(budget, 4 * Helper.standardTextHeight)
-    local selectedIndex = addListRows(list, projection)
+    local selectedIndex = addListRows(list, projection, ctx.onIntent)
     if ctx.topRow then
         list:setTopRow(ctx.topRow)
     end
@@ -242,8 +372,11 @@ function FleetView.render(frame, projection, ctx)
     end
 
     title:addConnection(1, 2, true)
-    list:addConnection(2, 2)
-    detail:addConnection(3, 2)
+    if controls then
+        controls:addConnection(2, 2)
+    end
+    list:addConnection(3, 2)
+    detail:addConnection(4, 2)
 end
 
 _G.GT_FleetView = FleetView

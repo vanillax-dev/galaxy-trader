@@ -9,8 +9,7 @@ Wire (MD -> Lua), written by md.GT_Fleet_Data before 'gt.fleetSnapshotReady' (pa
   player.entity.$GT_FleetSnapshot       header table: Schema, Session, Request, ObservedAt,
                                         Complete, ShipCount
 Row detail keys (all optional, see readDetail): Activity, ActivitySource, DestinationStation,
-DestinationName, DestinationSector, DestinationLeg, CargoCapacity, CargoUsed, CargoWares,
-HomeSector, HomeSectorName.
+DestinationName, DestinationSector, DestinationLeg, CargoCapacity, CargoUsed, CargoWares.
 ]]
 
 local ffi = require("ffi")
@@ -138,7 +137,7 @@ local function readDetail(raw)
     if (activity ~= nil and not FleetData.ACTIVITIES[activity]) or (leg ~= nil and leg ~= "buy" and leg ~= "sell") then
         return nil
     end
-    for _, key in ipairs({ "ActivitySource", "DestinationName", "DestinationSector", "HomeSectorName" }) do
+    for _, key in ipairs({ "ActivitySource", "DestinationName", "DestinationSector" }) do
         if not optionalText(raw, key) then
             return nil
         end
@@ -157,8 +156,6 @@ local function readDetail(raw)
         cargoCapacity = cargo.cargoCapacity,
         cargoUsed = cargo.cargoUsed,
         cargoWares = cargo.cargoWares,
-        homeSectorId = FleetData.idKey(field(raw, "HomeSector")),
-        homeSectorName = field(raw, "HomeSectorName"),
     }
 end
 
@@ -192,6 +189,10 @@ local function readRow(raw)
     detail.pilotName = text(field(raw, "PilotName"))
     detail.pilotKnown = flag(field(raw, "PilotKnown"))
     detail.sector = text(field(raw, "Sector"))
+    detail.homeStationId = FleetData.idKey(field(raw, "HomeStation"))
+    detail.homeStationName = text(field(raw, "HomeStationName"))
+    detail.homeSectorId = FleetData.idKey(field(raw, "HomeSector"))
+    detail.homeSectorName = text(field(raw, "HomeSectorName"))
     detail.actions = readActions(raw)
     return readOnly(detail)
 end

@@ -26,6 +26,7 @@ end
 
 local Data, Model, View, Adapter, Actions = GT_FleetData, GT_FleetModel, GT_FleetView, GT_FleetMenuAdapter, GT_FleetActions
 local view = Model.newView()
+local renderedListVersion = view.listVersion
 local notices = {}
 
 local function statusLine(session)
@@ -54,6 +55,7 @@ end
 
 function host.onOpen(session)
     view = Model.newView()
+    renderedListVersion = view.listVersion
     Data.open(session)
     Data.request(session)
 end
@@ -83,15 +85,22 @@ local function launchAction(session, shipId, actionId)
 end
 
 function host.render(frame, session, ctx)
+    local sameList = view.listVersion == renderedListVersion
+    renderedListVersion = view.listVersion
     View.render(frame, Model.project(Data.view(session), view), {
         width = ctx.width,
         height = ctx.height,
-        topRow = ctx.topRow,
+        topRow = sameList and ctx.topRow or nil,
         notices = notices,
         status = function() return statusLine(session) end,
         onRefresh = function() Data.request(session) end,
         onShowMap = jump(session, Adapter.showOnMap),
         onOpenOrders = jump(session, function(shipId) return Adapter.openOrders(shipId) end),
+        onIntent = function(name, ...)
+            if Model[name](view, ...) then
+                Adapter.invalidate(session)
+            end
+        end,
         actions = function(row) return Actions.describe(row, Data.view(session).snapshot) end,
         onAction = function(shipId, actionId) launchAction(session, shipId, actionId) end,
     })
