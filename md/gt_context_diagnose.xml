@@ -1024,7 +1024,7 @@
           <param name="modificationsEnabled" value="$diagModsEffectiveEnabled"/>
         </run_actions>
         <append_to_list name="$sec1b.$Rows" exact="table[$Check = 'Bonus Thresholds', $Status = 'INFO', $Detail = $diagMods.$BonusThresholdDetail]"/>
-        <append_to_list name="$sec1b.$Rows" exact="table[$Check = 'Qualify Bonus Tier', $Status = if $diagMods.$QualifyBonusLevel gt 0 then 'PASS' else 'INFO', $Detail = '' + $diagMods.$QualifyBonusLevel]"/>
+        <append_to_list name="$sec1b.$Rows" exact="table[$Check = 'Qualify Bonus Tier', $Status = if $diagMods.$QualificationState == 'qualified' then 'PASS' else 'INFO', $Detail = if $diagMods.$QualificationState == 'unknown_class' then 'unknown ship class' else ('' + $diagMods.$QualifyBonusLevel)]"/>
         <append_to_list name="$sec1b.$Rows" exact="table[$Check = 'Research mk1', $Status = if $diagMods.$ResearchMk1Done then 'PASS' else 'WARN', $Detail = if $diagMods.$ResearchMk1Done then 'Consortium Standard Refinement complete' else 'Incomplete (required for tier 1 bonus)']"/>
         <append_to_list name="$sec1b.$Rows" exact="table[$Check = 'Research mk2', $Status = if $diagMods.$ResearchMk2Done then 'PASS' else 'WARN', $Detail = if $diagMods.$ResearchMk2Done then 'Consortium Rare Enhancement complete' else 'Incomplete (required for tier 2 bonus)']"/>
         <append_to_list name="$sec1b.$Rows" exact="table[$Check = 'Research mk3', $Status = if $diagMods.$ResearchMk3Done then 'PASS' else 'WARN', $Detail = if $diagMods.$ResearchMk3Done then 'Consortium Lost Technology complete' else 'Incomplete (required for tier 3 bonus)']"/>
