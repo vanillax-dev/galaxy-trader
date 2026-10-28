@@ -95,3 +95,53 @@ def test_vanilla_xp_only_actions_follow_the_shared_read(libraries, name):
 
 def test_diagnose_stays_available_in_vanilla_xp_only_mode(libraries):
     assert avail(libraries, "GT_Avail_Diagnose", gt_subordinate(), vanilla_xp=True) == "ok"
+
+
+# --- one GT-order rule (GT_Avail_HasGTOrder) behind Diagnose, Promote and Pilot Exchange -------
+
+@pytest.mark.parametrize("target, expected", [
+    (ship(order("GalaxyTraderMK3")), True),
+    (ship(order("GalaxyTraderMK4Supply")), True),
+    (ship(order("Assist", base="GalaxyTraderMK3")), True),
+    (ship(order("Assist", base="TradeRoutine")), False),
+    (ship(order("Assist")), False),
+    (ship(order("TradeRoutine")), False),
+    (ship(), False),
+    (None, False),
+])
+def test_has_gt_order(libraries, target, expected):
+    assert bool(avail(libraries, "GT_Avail_HasGTOrder", target)) is expected
+
+
+def non_gt_commander():
+    return ship(order("TradeRoutine"), subordinates=1)
+
+
+@pytest.mark.parametrize("name, target, gt_ships, expected", [
+    ("GT_Avail_Diagnose", ship(order("GalaxyTraderMK3")), (), "ok"),
+    ("GT_Avail_Diagnose", ship(order("TradeRoutine"), commander=ship(order("GalaxyTraderMK3"))), (), "ok"),
+    ("GT_Avail_Diagnose", ship(order("TradeRoutine"), commander=non_gt_commander()), (), "noGTOrder"),
+    ("GT_Avail_Diagnose", ship(order("TradeRoutine")), (), "noGTOrder"),
+    ("GT_Avail_Promote", ship(order("Assist", base="TradeRoutine"), commander=non_gt_commander()), (), "noGTOrder"),
+    ("GT_Avail_Promote", ship(order("GalaxyTraderMK3")), (), "notSubordinate"),
+    ("GT_Avail_ExchangeFleet", ship(order("GalaxyTraderMK3"), subordinates=2), (), "ok"),
+    ("GT_Avail_ExchangeFleet", ship(order("GalaxyTraderMK3")), (), "notFleetCommander"),
+    ("GT_Avail_ExchangeFleet", ship(order("TradeRoutine"), commander=ship(order("GalaxyTraderMK3")), subordinates=2),
+     (), "notFleetCommander"),
+])
+def test_callers_keep_their_rules(libraries, name, target, gt_ships, expected):
+    assert avail(libraries, name, target, gt_ships=gt_ships) == expected
+
+
+def test_promote_of_a_registered_non_assist_subordinate(libraries):
+    commander = ship(order("GalaxyTraderMK3"), subordinates=1)
+    sub = ship(order("GalaxyTraderMK3"), commander=commander)
+    assert avail(libraries, "GT_Avail_Promote", sub) == "notGTSubordinate"
+    assert avail(libraries, "GT_Avail_Promote", sub, gt_ships=(sub, commander)) == "ok"
+
+
+def test_the_protected_order_rule_is_written_once(mod_root):
+    tree = etree.parse(str(mod_root / "md" / "gt_action_availability.xml"))
+    owners = {lib.get("name") for lib in tree.xpath("//library")
+              if "GT_ProtectedOrderIDs.indexof" in etree.tostring(lib, encoding="unicode")}
+    assert owners == {"GT_Avail_HasGTOrder"}
