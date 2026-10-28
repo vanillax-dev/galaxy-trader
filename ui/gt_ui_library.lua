@@ -388,7 +388,8 @@ end
                        string -> left-aligned text
                        table  -> { text=, halign=, color=, cellBGColor=, wordwrap=,
                                    fontsize=, colSpan=, onClick= }
-        options      : { selectable=bool (default true), bgColor=, interactive= }
+        options      : { selectable=bool (default true), bgColor=, interactive=,
+                         rowData= (selectable row carrying this rowdata, e.g. an identity) }
 
     Returns: row object
 ]]
@@ -400,7 +401,7 @@ function GT_UI.addDataRow(tbl, cells, options)
     if options.bgColor then rowOpts.bgColor = options.bgColor end
     if options.interactive then rowOpts.interactive = true end
 
-    local row = tbl:addRow(selectable, rowOpts)
+    local row = tbl:addRow(options.rowData or selectable, rowOpts)
 
     for i, cellCfg in ipairs(cells) do
         local cell = row[i]

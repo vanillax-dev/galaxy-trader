@@ -6,7 +6,8 @@
     <!-- ========================================= -->
     
     <!-- Check Commander Status -->
-    <!-- Returns table with HasCommander, CommanderHasGT, Commander -->
+    <!-- Returns table with HasCommander, CommanderHasGT, Commander, GTCommander (the GT-ordered
+         ship found up the Assist chain, null unless CommanderHasGT) -->
     <library name="GT_CheckCommanderStatus" purpose="run_actions">
       <params>
         <param name="ship" comment="Ship to check commander for"/>
@@ -17,6 +18,7 @@
         <set_value name="$result.$CommanderHasGT" exact="false"/>
         <set_value name="$result.$CommanderPromotionPending" exact="false"/>
         <set_value name="$result.$Commander" exact="null"/>
+        <set_value name="$result.$GTCommander" exact="null"/>
         
         <do_if value="$ship.commander? and $ship.commander.exists and $ship.commander != $ship">
           <set_value name="$result.$HasCommander" exact="true"/>
@@ -42,6 +44,7 @@
             </do_if>
             <do_if value="$cursorOrderId == 'GalaxyTraderMK4Supply' or $cursorOrderId == 'GalaxyTraderMK3' or (global.$GT_ProtectedOrderIDs? and global.$GT_ProtectedOrderIDs.indexof.{$cursorOrderId})">
               <set_value name="$result.$CommanderHasGT" exact="true"/>
+              <set_value name="$result.$GTCommander" exact="$commanderCursor"/>
             </do_if>
             <do_elseif value="$cursorOrderId == 'Assist' and $commanderCursor.commander? and $commanderCursor.commander.exists and $commanderCursor.commander != $commanderCursor">
               <set_value name="$commanderCursor" exact="$commanderCursor.commander"/>
