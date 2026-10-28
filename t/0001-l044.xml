@@ -920,6 +920,7 @@
     <t id="8821">Edit trade preferences</t>
     <t id="8822">mixed - yes: %1, no: %2</t>
     <t id="8823">Not used with this ship's other settings</t>
+    <t id="8824">The game does not know this action. Make sure all GalaxyTrader files are from the same version.</t>
     
     
     <t id="9001">GT Rename</t>

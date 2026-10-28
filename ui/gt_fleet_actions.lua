@@ -32,20 +32,26 @@ local PAGE_TEXT = {
     unknown = 8719, requesting = 8721, requested = 8722, refused = 8723,
 }
 
--- kind "opens": the callback opens a dialog; "submits": it changes the fleet when called.
-FleetActions.LIST = {
-    { id = "diagnose", label = 8701, kind = "opens" },
-    { id = "academy", label = 9910, kind = "opens" },
-    { id = "rename", label = 9001, kind = "opens" },
-    { id = "promote", label = 8702, kind = "submits" },
-    { id = "exchange", label = 8703, kind = "opens" },
+-- Label and kind of each action id in GT_FleetData.ACTIONS. kind "opens": the callback opens a
+-- dialog; "submits": it changes the fleet when called.
+local ACTION_UI = {
+    diagnose = { label = 8701, kind = "opens" },
+    academy = { label = 9910, kind = "opens" },
+    rename = { label = 9001, kind = "opens" },
+    promote = { label = 8702, kind = "submits" },
+    exchange = { label = 8703, kind = "opens" },
 }
+FleetActions.LIST = {}
+for i, id in ipairs(GT_FleetData.ACTIONS) do
+    local ui = assert(ACTION_UI[id], "[GT Fleet] no label for action " .. id)
+    FleetActions.LIST[i] = { id = id, label = ui.label, kind = ui.kind }
+end
 FleetActions.TEXT = PAGE_TEXT
 
 local REASON_TEXT = {
     noGTOrder = 8710, notGT = 8710, notPlayerShip = 8710, vanillaXp = 8711, academyOff = 8712,
     noCourses = 8713, noPilot = 8714, pilotMaxLevel = 8715, notSubordinate = 8716,
-    notGTSubordinate = 8717, notFleetCommander = 8718, noShip = 8720,
+    notGTSubordinate = 8717, notFleetCommander = 8718, noShip = 8720, unknownAction = 8824,
 }
 
 local entries = {}   -- "<shipId>|<action>" -> { session, request, kind, status, reason, at }
@@ -149,13 +155,7 @@ function FleetActions.setListener(fn)
     listener = fn
 end
 
-local function field(t, key)
-    local v = t[key]
-    if v == nil then
-        v = t["$" .. key]
-    end
-    return v
-end
+local field = GT_FleetData.field
 
 local function onResult(_, param)
     local request = tonumber(param)
@@ -313,7 +313,12 @@ local function readFacts(row, setting)
     if C.GetPlannedDefaultOrder(ffi.new("Order"), id) then
         return { blocked = "skipped", reason = EDIT_TEXT.draft, orderdef = orderdef }
     end
-    local list = GetOrderParams(lid, "default") or {}
+    local list, queued = GetOrderParams(lid, "default"), tonumber(C.GetNumOrders(id))
+    if type(list) ~= "table" or not queued then
+        DebugError(string.format("[GT Fleet] bulk edit skipped %s: the engine did not report its default order (params %s, queue %s)",
+            tostring(row.id), type(list), tostring(queued)))
+        return { blocked = "skipped", reason = EDIT_TEXT.refused, orderdef = orderdef }
+    end
     local byName = {}
     for index, entry in ipairs(list) do
         byName[entry.name] = { index = index, entry = entry }
@@ -335,7 +340,7 @@ local function readFacts(row, setting)
         end
     end
     local auto = setting.autoRange and byName.autoJumpDistanceByLevel
-    return { orderdef = orderdef, list = list, fields = fields, unused = unused, queued = tonumber(C.GetNumOrders(id)) or 0,
+    return { orderdef = orderdef, list = list, fields = fields, unused = unused, queued = queued,
              autoRange = auto and P.boolean(auto.entry.value) == true }
 end
 
@@ -418,7 +423,11 @@ local function write(row, facts, changes)
     end
     C.EnablePlannedDefaultOrder(id, false)
     if defaultOrderdef(id) == facts.orderdef then
-        local params = GetOrderParams(lid, "default") or {}
+        local params = GetOrderParams(lid, "default")
+        if type(params) ~= "table" then
+            DebugError(string.format("[GT Fleet] bulk edit of %s not confirmed: the engine did not report the new default order", tostring(row.id)))
+            return { status = "unknown", reason = EDIT_TEXT.unconfirmed }
+        end
         local confirmed = true
         for _, change in ipairs(changes) do
             local entry = params[change.index]

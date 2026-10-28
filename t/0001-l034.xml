@@ -840,6 +840,7 @@
     <t id="8821">Editar preferencias comerciales</t>
     <t id="8822">mixto - sí: %1, no: %2</t>
     <t id="8823">No se usa con los demás ajustes de esta nave</t>
+    <t id="8824">El juego no conoce esta acción. Asegúrate de que todos los archivos de GalaxyTrader sean de la misma versión.</t>
     <t id="9001">Cambiar nombre GT</t>
     <t id="9903">Entrenamiento manual en cola para %1. El piloto comenzará a entrenar después del ciclo actual.</t>
     <t id="9904">Entrenamiento en cola después del ciclo actual</t>

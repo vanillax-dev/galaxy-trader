@@ -840,6 +840,7 @@
     <t id="8821">Handelseinstellungen bearbeiten</t>
     <t id="8822">gemischt - ja: %1, nein: %2</t>
     <t id="8823">Wird mit den übrigen Einstellungen dieses Schiffs nicht verwendet</t>
+    <t id="8824">Das Spiel kennt diese Aktion nicht. Stelle sicher, dass alle GalaxyTrader-Dateien aus derselben Version stammen.</t>
     <t id="9001">GT umbenennen</t>
     <t id="9903">Manuelle Schulung für %1 in der Warteschlange. Der Pilot wird nach dem aktuellen Zyklus mit der Ausbildung beginnen.</t>
     <t id="9904">Das Training steht nach dem aktuellen Zyklus in der Warteschlange</t>

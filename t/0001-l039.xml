@@ -840,6 +840,7 @@
     <t id="8821">Modifica preferenze commerciali</t>
     <t id="8822">misto - sì: %1, no: %2</t>
     <t id="8823">Non usata con le altre impostazioni di questa nave</t>
+    <t id="8824">Il gioco non conosce questa azione. Assicurati che tutti i file di GalaxyTrader siano della stessa versione.</t>
     <t id="9001">Rinomina GT</t>
     <t id="9903">Addestramento manuale in coda per %1. Il pilota inizierà l'addestramento dopo il ciclo corrente.</t>
     <t id="9904">Allenamento in coda dopo il ciclo corrente</t>

@@ -47,12 +47,15 @@ local FleetData = {
     },
 }
 
--- Row key carrying the availability code of each ship action (md/gt_action_availability.xml): "ok"
--- or a reason code. A missing key means the availability is unknown.
-FleetData.ACTIONS = {
-    diagnose = "ActDiagnose", academy = "ActAcademy", rename = "ActRename",
-    promote = "ActPromote", exchange = "ActExchange",
-}
+-- The GT ship actions of the fleet screen, in display order: the only list of their ids in Lua (FleetActions
+-- builds its entries from it). The id is the wire id of md/gt_action_availability.xml GT_Avail_ForAction.
+FleetData.ACTIONS = { "diagnose", "academy", "rename", "promote", "exchange" }
+
+-- Row key carrying the availability code of an action ("ok" or a reason code): "Act" + the id with a
+-- capital first letter, as md.GT_Fleet_Data writes it. A missing key means the availability is unknown.
+function FleetData.actionRowKey(id)
+    return "Act" .. string.upper(string.sub(id, 1, 1)) .. string.sub(id, 2)
+end
 
 local HEADER_KEY = "$GT_FleetSnapshot"
 local SHIPS_KEY = "$GT_FleetSnapshotShips"
@@ -63,13 +66,15 @@ local lastRequest = 0
 local listener = nil
 local orderNames = {}
 
-local function field(t, key)
+--- Value of an MD table key from the blackboard: MD `$Key` arrives as `Key`, or as `$Key` in some shapes.
+function FleetData.field(t, key)
     local v = t[key]
     if v == nil then
         v = t["$" .. key]
     end
     return v
 end
+local field = FleetData.field
 
 local function flag(v)
     return v == true or v == 1
@@ -169,8 +174,8 @@ end
 
 local function readActions(raw)
     local actions = {}
-    for id, key in pairs(FleetData.ACTIONS) do
-        actions[id] = text(field(raw, key))
+    for _, id in ipairs(FleetData.ACTIONS) do
+        actions[id] = text(field(raw, FleetData.actionRowKey(id)))
     end
     return readOnly(actions)
 end

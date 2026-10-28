@@ -840,6 +840,7 @@
     <t id="8821">Modifier les préférences commerciales</t>
     <t id="8822">mixte - oui : %1, non : %2</t>
     <t id="8823">Inutilisé avec les autres réglages de ce vaisseau</t>
+    <t id="8824">Cette action est inconnue du jeu. Vérifiez que tous les fichiers GalaxyTrader proviennent de la même version.</t>
     <t id="9001">GT Renommer</t>
     <t id="9903">Formation manuelle en file d'attente pour %1. Le pilote commencera sa formation après le cycle en cours.</t>
     <t id="9904">Formation mise en file d'attente après le cycle en cours</t>

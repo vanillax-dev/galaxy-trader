@@ -840,6 +840,7 @@
     <t id="8821">Editar preferências de comércio</t>
     <t id="8822">misto - sim: %1, não: %2</t>
     <t id="8823">Não é usada com as outras configurações desta nave</t>
+    <t id="8824">O jogo não conhece esta ação. Verifique se todos os arquivos do GalaxyTrader são da mesma versão.</t>
     <t id="9001">GT Renomear</t>
     <t id="9903">Treinamento manual na fila para %1. O piloto começará o treinamento após o ciclo atual.</t>
     <t id="9904">Treinamento na fila após o ciclo atual</t>
