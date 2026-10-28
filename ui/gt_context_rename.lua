@@ -115,10 +115,11 @@ function menu.buttonGTRenameConfirm(isconfirmed)
 
                 -- Multi-rename support: apply same name to all selected ships.
                 -- Non-GT ships are filtered on MD side (GT service guard).
+                -- singleTarget (opened for one named ship, e.g. from the fleet screen): never the map selection.
                 local targets = {}
                 local seen = {}
 
-                if menu.selectedcomponents then
+                if menu.selectedcomponents and not menu.contextMenuData.singleTarget then
                     for id, _ in pairs(menu.selectedcomponents) do
                         local selectedComponent = ConvertStringTo64Bit(tostring(id))
                         if selectedComponent and selectedComponent ~= 0 and C.IsComponentClass(selectedComponent, "ship") then
@@ -181,7 +182,7 @@ else
 end
 
 -- Function to open GT Rename context menu (can be called from anywhere)
-function menu.openGTRenameContext(component, originalName)
+function menu.openGTRenameContext(component, originalName, singleTarget)
     DebugError("[GT Context Rename] openGTRenameContext called")
     
     if not component then
@@ -198,6 +199,7 @@ function menu.openGTRenameContext(component, originalName)
     menu.contextMenuData = { 
         component = component,
         originalName = originalName,  -- Store original name for display
+        singleTarget = singleTarget,  -- rename only `component`, ignore the map selection
         xoffset = mousepos.x + Helper.viewWidth / 2, 
         yoffset = mousepos.y + Helper.viewHeight / 2 
     }
@@ -240,7 +242,8 @@ RegisterEvent("gt.openRenameContext", function(_, component)
             
             DebugError(string.format("[GT Context Rename] Lua: Original name from blackboard: %s", tostring(originalName)))
             
-            menu.openGTRenameContext(component64, originalName)
+            local singleTarget = GetNPCBlackboard(playerBbId, "$GT_ContextRename_SingleTarget") == 1
+            menu.openGTRenameContext(component64, originalName, singleTarget)
         end
     end
 end)

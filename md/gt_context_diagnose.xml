@@ -69,14 +69,11 @@
         </do_if>
         <!-- Only for player-owned ships with GT order -->
         <do_elseif value="$target.isclass.{class.ship} and $target.isplayerowned">
-          <!-- Check if this ship has GT order -->
-          <set_value name="$hasGTOrder" exact="false"/>
-          <do_if value="global.$GT_ProtectedOrderIDs? and $target.defaultorder? and (global.$GT_ProtectedOrderIDs.indexof.{@$target.defaultorder.id} or (@$target.defaultorder.id == 'Assist' and $target.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$target.defaultorder.$baseorder.id}))">
-            <set_value name="$hasGTOrder" exact="true"/>
-          </do_if>
-          <do_elseif value="$target.commander? and $target.commander.defaultorder? and global.$GT_ProtectedOrderIDs? and (global.$GT_ProtectedOrderIDs.indexof.{@$target.commander.defaultorder.id} or (@$target.commander.defaultorder.id == 'Assist' and $target.commander.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$target.commander.defaultorder.$baseorder.id}))">
-            <set_value name="$hasGTOrder" exact="true"/>
-          </do_elseif>
+          <!-- Check if this ship has GT order (rule shared with the fleet screen: md/gt_action_availability.xml) -->
+          <run_actions ref="md.GT_Action_Availability.GT_Avail_Diagnose" result="$diagnoseAvail">
+            <param name="ship" value="$target"/>
+          </run_actions>
+          <set_value name="$hasGTOrder" exact="$diagnoseAvail == 'ok'"/>
           <set_value name="$peMenuDefaultOrder" exact="''"/>
           <do_if value="$target.defaultorder?">
             <set_value name="$peMenuDefaultOrder" exact="@$target.defaultorder.id"/>
@@ -124,10 +121,10 @@
             <do_if value="event.param.$showPlayerInteractions?">
               <set_value name="$peMenuShowPlayerInteractions" exact="event.param.$showPlayerInteractions"/>
             </do_if>
-            <set_value name="$isFleetCommander" exact="false"/>
-            <do_if value="$target.allsubordinates? and @$target.allsubordinates.count gt 0 and $target.defaultorder? and global.$GT_ProtectedOrderIDs? and (global.$GT_ProtectedOrderIDs.indexof.{@$target.defaultorder.id} or (@$target.defaultorder.id == 'Assist' and $target.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$target.defaultorder.$baseorder.id}))">
-              <set_value name="$isFleetCommander" exact="true"/>
-            </do_if>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_ExchangeFleet" result="$exchangeFleetAvail">
+              <param name="ship" value="$target"/>
+            </run_actions>
+            <set_value name="$isFleetCommander" exact="$exchangeFleetAvail == 'ok'"/>
             <debug_text text="'[GT PilotExchange Menu] target=' + $peMenuTargetId + ' selectionCount=' + $selectionShipCount + ' source=' + $selectionCountSource + ' blackboardCount=' + $peMenuBlackboardCount + ' blackboardExactPair=' + $peMenuExactPair + ' selectedplayerships.exists=' + $peMenuSelectedplayershipsExists + ' selectedplayerships.iter=' + $selectedPlayerShipsListCount + ' texts.selectedNameAll=' + $peMenuSelectionDisplayText + ' showPlayerInteractions=' + $peMenuShowPlayerInteractions + ' isFleetCommander=' + $isFleetCommander" chance="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging"/>
             <!-- The interact list is often only the clicked ship the first time the menu opens.
                  The map poll already wrote the real selection count before this click. -->
@@ -158,25 +155,18 @@
             </do_else>
 
             <!-- Add Promote action for GT subordinates -->
-            <do_if value="$target.commander? and $target.commander.exists and $target.commander != $target">
-              <set_value name="$isGTSubordinate" exact="false"/>
-              <do_if value="$target.defaultorder? and @$target.defaultorder.id == 'Assist' and $target.commander.defaultorder? and global.$GT_ProtectedOrderIDs? and (global.$GT_ProtectedOrderIDs.indexof.{@$target.commander.defaultorder.id} or (@$target.commander.defaultorder.id == 'Assist' and $target.commander.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$target.commander.defaultorder.$baseorder.id}))">
-                <set_value name="$isGTSubordinate" exact="true"/>
-              </do_if>
-              <do_elseif value="global.$GT_Ships? and global.$GT_Ships.{$target}? and global.$GT_Ships.{$target.commander}? and $target.commander.defaultorder? and global.$GT_ProtectedOrderIDs? and (global.$GT_ProtectedOrderIDs.indexof.{@$target.commander.defaultorder.id} or (@$target.commander.defaultorder.id == 'Assist' and $target.commander.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$target.commander.defaultorder.$baseorder.id}))">
-                <set_value name="$isGTSubordinate" exact="true"/>
-              </do_elseif>
-
-              <do_if value="$isGTSubordinate">
-                <signal_cue_instantly
-                  cue="md.Interact_Menu_API.Add_Action"
-                  param="table[
-                    $id         = 'gt_mk3_promote_subordinate',
-                    $text       = 'Promote',
-                    $section    = 'gt_actions',
-                    $callback   = md.GT_Context_Promote.GT_PromoteSubordinateAction,
-                  ]"/>
-              </do_if>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Promote" result="$promoteAvail">
+              <param name="ship" value="$target"/>
+            </run_actions>
+            <do_if value="$promoteAvail == 'ok'">
+              <signal_cue_instantly
+                cue="md.Interact_Menu_API.Add_Action"
+                param="table[
+                  $id         = 'gt_mk3_promote_subordinate',
+                  $text       = 'Promote',
+                  $section    = 'gt_actions',
+                  $callback   = md.GT_Context_Promote.GT_PromoteSubordinateAction,
+                ]"/>
             </do_if>
           </do_if>
           <do_else>

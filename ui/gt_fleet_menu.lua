@@ -24,7 +24,7 @@ if not menu then
     return
 end
 
-local Data, Model, View, Adapter = GT_FleetData, GT_FleetModel, GT_FleetView, GT_FleetMenuAdapter
+local Data, Model, View, Adapter, Actions = GT_FleetData, GT_FleetModel, GT_FleetView, GT_FleetMenuAdapter, GT_FleetActions
 local view = Model.newView()
 local notices = {}
 
@@ -59,7 +59,17 @@ function host.onOpen(session)
 end
 
 function host.onClose(session)
+    Actions.close(session)
     Data.close(session)
+end
+
+-- The snapshot an action is judged against: the latest accepted one of the session.
+local function launchAction(session, shipId, actionId)
+    local snapshot = Data.view(session).snapshot
+    local row = snapshot and snapshot.byId[shipId]
+    if row and Actions.launch(session, row, actionId, snapshot) then
+        Adapter.invalidate(session)
+    end
 end
 
 function host.render(frame, session, ctx)
@@ -70,6 +80,8 @@ function host.render(frame, session, ctx)
         notices = notices,
         status = function() return statusLine(session) end,
         onRefresh = function() Data.request(session) end,
+        actions = function(row) return Actions.describe(row, Data.view(session).snapshot) end,
+        onAction = function(shipId, actionId) launchAction(session, shipId, actionId) end,
     })
 end
 
@@ -91,4 +103,5 @@ if caps then
         notices[#notices + 1] = format1(TXT.selectionUnavailable, "ic_onRowChanged")
     end
     Data.setListener(Adapter.invalidate)
+    Actions.setListener(Adapter.invalidate)
 end
