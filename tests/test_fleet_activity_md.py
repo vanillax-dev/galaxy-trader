@@ -368,8 +368,10 @@ def test_wares_with_a_zero_count_are_not_listed(libraries):
     assert detail["CargoWares"] == []
 
 
-def test_cargo_that_the_engine_does_not_report_is_null_not_zero(libraries):
-    ship = make_ship()
-    ship["cargo"] = Obj(list=[])  # no capacity / free volume
-    detail, _, _ = read(libraries, ship)
-    assert detail["CargoCapacity"] is None and detail["CargoUsed"] is None
+def test_cargo_volumes_are_published_as_integers(libraries):
+    # capacity.all / free.all are largeint; the blackboard drops largeint values, so the in-game row
+    # arrived with CargoWares but without CargoCapacity/CargoUsed and Lua rejected the snapshot.
+    # A non-integer engine value stands in for "not an integer"; the published values must be integers.
+    detail, _, _ = read(libraries, make_ship(cargo=(500.0, 380.0, ())))
+    assert (detail["CargoCapacity"], detail["CargoUsed"]) == (500, 120)
+    assert type(detail["CargoCapacity"]) is int and type(detail["CargoUsed"]) is int

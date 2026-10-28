@@ -187,16 +187,10 @@
           </do_elseif>
         </do_if>
 
-        <!-- Cargo: volume used and capacity are published together or not at all -->
-        <set_value name="$cargoCapacity" exact="@$ship.cargo.capacity.all"/>
-        <set_value name="$cargoFree" exact="@$ship.cargo.free.all"/>
-        <set_value name="$cargoUsed" exact="null"/>
-        <do_if value="$cargoCapacity != null and $cargoFree != null">
-          <set_value name="$cargoUsed" exact="$cargoCapacity - $cargoFree"/>
-        </do_if>
-        <do_else>
-          <set_value name="$cargoCapacity" exact="null"/>
-        </do_else>
+        <!-- Cargo: volume used and capacity are published together. capacity.all / free.all are largeint, which
+             the blackboard does not hand to Lua (the key arrives absent), so both are published as integers. -->
+        <set_value name="$cargoCapacity" exact="($ship.cargo.capacity.all)i"/>
+        <set_value name="$cargoUsed" exact="($ship.cargo.capacity.all - $ship.cargo.free.all)i"/>
         <set_value name="$cargoWares" exact="[]"/>
         <do_all exact="$ship.cargo.list.count" counter="$ci">
           <set_value name="$ware" exact="$ship.cargo.list.{$ci}"/>
