@@ -21,6 +21,10 @@ Host contract (install(menu, host)):
   host.onRowSelected(session, rowdata) a row of the GT list became current
   host.onUnavailable(missing)          required capabilities are missing; nothing was installed
 
+Editing guard: while a text input of the frame has focus (Adapter.setEditing), invalidations only mark
+the view dirty. That one pending rebuild runs when editing ends. A render ends editing, because the
+rebuilt input is not focused.
+
 Native navigation (ticket 05), both through code the native MapMenu already runs:
   Adapter.showOnMap(shipId)   C.SetFocusMapComponent on the map holomap (the call every native Show on
                               map button makes); the fleet screen stays open
@@ -61,6 +65,7 @@ local state = {
     generation = 0,
     dirty = false,
     rendering = false,
+    editing = false,
     topRow = nil,
 }
 
@@ -73,7 +78,7 @@ local function closeSession()
     if not session then
         return
     end
-    state.session, state.dirty, state.topRow = nil, false, nil
+    state.session, state.dirty, state.editing, state.topRow = nil, false, false, nil
     state.host.onClose(session)
 end
 
@@ -107,7 +112,7 @@ local function onInfoFrame(frame)
         state.session = state.generation
         state.host.onOpen(state.session)
     end
-    state.dirty = false
+    state.dirty, state.editing = false, false
     state.rendering = true
     local ctx = {
         width = m.infoTableWidth,
@@ -128,7 +133,7 @@ local function onToggle()
 end
 
 local function onUpdateEnd()
-    if not state.dirty or not state.session then
+    if not state.dirty or not state.session or state.editing then
         return
     end
     local m = state.menu
@@ -239,16 +244,32 @@ function Adapter.openOrders(shipId, confirmed)
     end)
 end
 
+-- Without onUpdate_on_end the native menu.refreshIF is the refresh point; with it, onUpdateEnd is.
+local function scheduleRebuild()
+    if state.rendering or state.editing or state.caps.onUpdate_on_end or not isOurMode() then
+        return
+    end
+    state.menu.refreshIF = getElapsedTime()
+end
+
 --- Marks the session's view dirty. The rebuild happens later at the safe point, never here.
 function Adapter.invalidate(session)
     if not state.session or session ~= state.session then
         return
     end
     state.dirty = true
-    if state.rendering or state.caps.onUpdate_on_end or not isOurMode() then
+    scheduleRebuild()
+end
+
+--- A text input of the frame gained (true) or lost (false) focus. Losing it releases the pending rebuild.
+function Adapter.setEditing(session, editing)
+    if not state.session or session ~= state.session then
         return
     end
-    state.menu.refreshIF = getElapsedTime()
+    state.editing = editing
+    if not editing and state.dirty then
+        scheduleRebuild()
+    end
 end
 
 _G.GT_FleetMenuAdapter = Adapter

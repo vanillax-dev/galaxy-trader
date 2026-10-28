@@ -399,7 +399,11 @@ local function addControlRows(controls, projection, intent, ctx)
     row[3]:createEditBox({ description = T(TXT.searchHint), defaultText = T(TXT.searchHint),
                            height = GT_UI.DEFAULTS.rowHeight })
         :setText(projection.search, { halign = "left" })
-    row[3].handlers.onEditBoxDeactivated = function(_, text) intent("setSearch", text) end
+    row[3].handlers.onEditBoxActivated = function() ctx.onEditing(true) end
+    row[3].handlers.onEditBoxDeactivated = function(_, text)
+        ctx.onEditing(false)
+        intent("setSearch", text)
+    end
     GT_UI.createButton(row[4], "X", { onClick = function() intent("setSearch", "") end })
 
     local page = projection.page

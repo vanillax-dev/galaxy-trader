@@ -127,6 +127,7 @@ function host.render(frame, session, ctx)
                 Adapter.invalidate(session)
             end
         end,
+        onEditing = function(editing) Adapter.setEditing(session, editing) end,
         actions = function(row) return Actions.describe(row, Data.view(session).snapshot) end,
         onAction = function(shipId, actionId) launchAction(session, shipId, actionId) end,
         edit = function() return Actions.editView(session) end,
