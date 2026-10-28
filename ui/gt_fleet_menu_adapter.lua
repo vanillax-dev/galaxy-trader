@@ -40,7 +40,19 @@ local C = ffi.C
 pcall(ffi.cdef, "typedef uint64_t UniverseID;")
 ffi.cdef[[
     void SetFocusMapComponent(UniverseID holomapid, UniverseID componentid, bool resetplayerpan);
+    void SetMapStationInfoBoxMargin(UniverseID holomapid, const char* margin, uint32_t width);
 ]]
+
+local CONTEXT_BORDER = 5 -- menu_map config.contextBorder
+
+-- The native info panel is as wide as the player-info column, too narrow for the fleet table. The fleet
+-- frame doubles it, leaving room for the right-hand info panel. menu.infoTableWidth itself is not changed:
+-- other info modes and native context menus read it.
+local function frameWidth(m)
+    local available = Helper.viewWidth - m.infoTableOffsetX - Helper.playerInfoConfig.width
+        - Helper.minorPanelSpacing - 2 * m.borderOffset
+    return math.max(m.infoTableWidth, math.min(2 * m.infoTableWidth, math.floor(available)))
+end
 
 local Adapter = {
     MODE = "gt_fleet", -- must not contain "objectlist" or "propertyowned" (UIX matches those by substring)
@@ -114,12 +126,18 @@ local function onInfoFrame(frame)
     end
     state.dirty, state.editing = false, false
     state.rendering = true
+    frame = frame or m.infoFrame
+    local width = frameWidth(m)
+    frame.properties.width = width
+    if m.holomap and m.holomap ~= 0 then
+        C.SetMapStationInfoBoxMargin(m.holomap, "left", m.infoTableOffsetX + width + CONTEXT_BORDER)
+    end
     local ctx = {
-        width = m.infoTableWidth,
+        width = width,
         height = Helper.viewHeight - m.infoTableOffsetY - m.borderOffset,
         topRow = state.topRow,
     }
-    local ok, err = pcall(state.host.render, frame or m.infoFrame, state.session, ctx)
+    local ok, err = pcall(state.host.render, frame, state.session, ctx)
     state.rendering, state.topRow = false, nil
     if not ok then
         DebugError("[GT Fleet] render failed: " .. tostring(err))

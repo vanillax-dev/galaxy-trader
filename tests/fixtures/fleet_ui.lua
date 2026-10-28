@@ -146,7 +146,8 @@ local function newFrame()
 end
 
 Helper = {
-    viewHeight = 1080, borderSize = 3, standardTextHeight = 20, standardFontSize = 10,
+    viewHeight = 1080, viewWidth = 1920, borderSize = 3, standardTextHeight = 20, standardFontSize = 10,
+    playerInfoConfig = { width = 450 }, minorPanelSpacing = 4,
     headerRow1Font = "header", headerRowCenteredProperties = {},
     scaleY = function(v) return v end,
     debugText_forced = function(text) errors[#errors + 1] = tostring(text) end,
@@ -154,7 +155,9 @@ Helper = {
 
 -- Native MapMenu lifecycle (menu_map.xpl createSideBar / buttonToggleObjectList / createInfoFrame /
 -- refreshInfoFrame / viewCreated / onUpdate / cleanup), reduced to the parts the fleet mode touches.
-menu = { name = "MapMenu", uix_callbacks = {}, infoTableWidth = 800, infoTableOffsetY = 40, borderOffset = 10 }
+-- Geometry as menu_map onShowMenu derives it from playerInfoConfig.width (450) and the sidebar (40).
+menu = { name = "MapMenu", uix_callbacks = {}, infoTableWidth = 406, infoTableOffsetX = 54, infoTableOffsetY = 40,
+         borderOffset = 10 }
 Helper.getMenu = function(name) assert(name == "MapMenu"); return menu end
 
 -- Native navigation as menu_map.lua defines it (openDetails 5611, isInfoModeValidFor 28846,
@@ -167,6 +170,10 @@ focusCalls, openedDetails, guardCalls, deadShips, notShips = {}, {}, {}, {}, {}
 guardBlocks, guardCallback = false, nil
 C.SetFocusMapComponent = function(holomap, component, reset)
     focusCalls[#focusCalls + 1] = { holomap = holomap, id = tostring(component), reset = reset }
+end
+marginCalls = {}
+C.SetMapStationInfoBoxMargin = function(holomap, side, width)
+    marginCalls[#marginCalls + 1] = { holomap = holomap, side = side, width = width }
 end
 IsComponentOperational = function(component) return not deadShips[(tostring(component):gsub("ULL$", ""))] end
 function menu.isInfoModeValidFor(component, mode)
