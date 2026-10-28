@@ -23,9 +23,18 @@ local TXT = {
     groupRole = 8684, independent = 8685, noHomeStation = 8686, noHomeSector = 8687,
     groupTotal = 8688, allRoles = 8689, searchHint = 8690, matching = 8691, previous = 8692, next = 8693,
     noMatch = 8694, markedCount = 8695, markedGone = 8696, markAll = 8697, clearMarked = 8698, markColumn = 8699,
+    -- ticket 04 qualification (ids 8740-8753; "Status" and "Unknown" reuse the existing 8103 and 8629).
     qualification = 8740, shipClass = 8741, pilotLevel = 8742, requiredLevel = 8743, qualified = 8744,
     unqualified = 8745, status = 8103, researchNeeded = 8747, researchTier = 8748, unknownPilot = 8749,
-    unknownClass = 8750, onlyUnqualified = 8751, showAll = 8752, qualSummary = 8753, unknown = 8754,
+    unknownClass = 8750, onlyUnqualified = 8751, showAll = 8752, qualSummary = 8753,
+    -- ticket 05 detail section. Training and the home labels reuse existing texts (30010 Home Station,
+    -- 31011 Home Sector); the home values are the ticket 03 row fields.
+    activity = 8617, destination = 8618, cargo = 8619, home = 31011, homeStation = 30010, buy = 8630, sell = 8631,
+    showOnMap = 8632, openOrders = 8633, unknown = 8629,
+}
+local ACTIVITY_TEXT = {
+    working = 8621, waiting = 8622, searching = 8623, training = 8302, repair = 8625,
+    resupply = 8626, retreat = 8627, exchange = 8628, unknown = 8629,
 }
 local ALL = "all"
 local LIST_COLS = 4 -- Ship, Role, Pilot, selection check box (last); a badge column precedes the check box while qualification is shown
@@ -158,7 +167,89 @@ local function addListRows(list, projection, intent)
     return selectedIndex
 end
 
-local function addDetailRows(detail, projection)
+-- Detail value texts. A field the snapshot did not observe reads as unknown, never as idle,
+-- empty or healthy.
+local function unknownText()
+    return T(TXT.unknown)
+end
+
+local function activityText(row)
+    return T(ACTIVITY_TEXT[row.activity])
+end
+
+local function destinationText(row)
+    if not row.destinationName then
+        return unknownText()
+    end
+    local where = row.destinationSector and (row.destinationName .. ", " .. row.destinationSector) or row.destinationName
+    if row.destinationLeg == "buy" then
+        return format1(TXT.buy, where)
+    elseif row.destinationLeg == "sell" then
+        return format1(TXT.sell, where)
+    end
+    return where
+end
+
+local function number(n)
+    return ConvertIntegerString(math.floor(n + 0.5), true, 0, true)
+end
+
+local function cargoText(row)
+    if not row.cargoCapacity then
+        return unknownText()
+    end
+    local text = number(row.cargoUsed) .. " / " .. number(row.cargoCapacity)
+    local wares = {}
+    for i, ware in ipairs(row.cargoWares) do
+        wares[i] = ware.name .. " x" .. number(ware.count)
+    end
+    if #wares > 0 then
+        text = text .. " - " .. table.concat(wares, ", ")
+    end
+    return text
+end
+
+-- Information section of the detail pane (ticket 05).
+local function addInfoRows(detail, row)
+    local function line(labelId, value)
+        GT_UI.addDataRow(detail, { T(labelId), { text = value, wordwrap = true } }, { selectable = false })
+    end
+    line(TXT.ship, row.name)
+    line(TXT.shipId, row.idcode)
+    line(TXT.role, roleText(row))
+    if row.isSubordinate then
+        line(TXT.commander, row.commanderName or unknownText())
+    end
+    line(TXT.activity, activityText(row))
+    line(TXT.destination, destinationText(row))
+    line(TXT.cargo, cargoText(row))
+    local pilot = row.pilotName or (row.pilotId and unknownText() or T(TXT.noPilot))
+    if row.pilotId and not row.pilotKnown then
+        line(TXT.pilot, pilot .. " (" .. T(TXT.notRegistered) .. ")")
+    else
+        line(TXT.pilot, pilot)
+    end
+    if row.homeStationName then
+        line(TXT.homeStation, row.homeStationName)
+    end
+    line(TXT.home, row.homeSectorName or unknownText())
+    line(TXT.location, row.sector or unknownText())
+end
+
+-- Native navigation (ticket 05). Both buttons only ask the host to jump; the view never calls the engine.
+local function addNavigationRows(detail, row, ctx)
+    local function button(label, handler)
+        GT_UI.createButton(detail:addRow(true, { fixed = true })[2], label, {
+            onClick = function() handler(row.id) end,
+        })
+    end
+    button(T(TXT.showOnMap), ctx.onShowMap)
+    button(T(TXT.openOrders), ctx.onOpenOrders)
+end
+
+-- Information and navigation sections of the detail pane. The gameplay action buttons (ticket 07)
+-- are a separate section, addActionRows below, so the two do not share code.
+local function addDetailRows(detail, projection, ctx)
     local row = projection.selected
     if not row then
         if projection.selectedGone then
@@ -168,21 +259,8 @@ local function addDetailRows(detail, projection)
         end
         return
     end
-    local function line(labelId, value)
-        GT_UI.addDataRow(detail, { T(labelId), value }, { selectable = false })
-    end
-    line(TXT.ship, row.name)
-    line(TXT.shipId, row.idcode)
-    line(TXT.role, roleText(row))
-    if row.isSubordinate then
-        line(TXT.commander, row.commanderName or "?")
-    end
-    if row.pilotId and not row.pilotKnown then
-        line(TXT.pilot, pilotText(row) .. " (" .. T(TXT.notRegistered) .. ")")
-    else
-        line(TXT.pilot, pilotText(row))
-    end
-    line(TXT.location, row.sector or "?")
+    addInfoRows(detail, row)
+    addNavigationRows(detail, row, ctx)
 end
 
 -- Qualification section of the detail pane (its own section, only while qualification is shown).
@@ -329,6 +407,7 @@ ctx:
   status()       live status line text ("" when nothing to report); drawn every frame
   notices        player-visible capability notices (strings)
   onRefresh()    Refresh button handler
+  onShowMap(shipId), onOpenOrders(shipId)  native navigation for the selected ship (ticket 05)
   onIntent(name, ...)  view intent; name is a FleetModel intent (setSearch, ...)
   actions(row)   FleetActions items for the selected ship (see GT_FleetActions.describe)
   onAction(shipId, actionId)  action button handler
@@ -360,7 +439,7 @@ function FleetView.render(frame, projection, ctx)
 
     local detail = GT_UI.createScrollTable(frame, 2, { tabOrder = 3, x = border, width = innerWidth })
     GT_UI.setColPercents(detail, { 30 })
-    addDetailRows(detail, projection)
+    addDetailRows(detail, projection, ctx)
     addQualificationRows(detail, projection)
     addActionRows(detail, projection, ctx)
     detail.properties.y = ctx.height - detail:getFullHeight() - border

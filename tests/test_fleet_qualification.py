@@ -11,8 +11,8 @@ import pytest
 
 from test_fleet_ui import make_ui, run  # noqa: F401  (make_ui is the shared fixture)
 
-# English texts, see page 77000 ids 8740-8754 (8746 was dropped: "Status" is 8103).
-QUALIFICATION, UNQUALIFIED, QUALIFIED, RESEARCH, UNKNOWN = 8740, 8745, 8744, 8747, 8754
+# English texts, see page 77000 ids 8740-8753; "Status" is the existing 8103 and "Unknown" the existing 8629.
+QUALIFICATION, UNQUALIFIED, QUALIFIED, RESEARCH, UNKNOWN = 8740, 8745, 8744, 8747, 8629
 FIRST_LEVEL = {"s": 2, "m": 4, "l": 7, "xl": 10}
 
 

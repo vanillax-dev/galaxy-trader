@@ -8,6 +8,10 @@ Wire (MD -> Lua), written by md.GT_Fleet_Data before 'gt.fleetSnapshotReady' (pa
   player.entity.$GT_FleetSnapshotShips  list of flat row tables (see readRow)
   player.entity.$GT_FleetSnapshot       header table: Schema, Session, Request, ObservedAt,
                                         Complete, ShipCount, ModificationsEffective, ModificationsReason
+Row detail keys (all optional, see readDetail): Activity, ActivitySource, DestinationStation,
+DestinationName, DestinationSector, DestinationLeg, CargoCapacity, CargoUsed, CargoWares.
+Row qualification keys (see readQualification): QualState, QualClass, QualPilotLevel, QualRequiredLevel,
+QualResearchTier.
 Wire (MD -> Lua), written by md.GT_Fleet_Data.GT_Fleet_ModificationsChanged before 'gt.fleetModificationsChanged':
   player.entity.$GT_FleetModifications  table: Effective (bool), ReasonCode
 ]]
@@ -32,6 +36,12 @@ ffi.cdef[[
 local FleetData = {
     SCHEMA = 1,
     STALE_AFTER = 60, -- game seconds
+    -- Activity codes md.GT_Fleet_Data may publish (md GT_Fleet_ReadShipDetail). "unknown" means no
+    -- authoritative state identified an activity; it is never "idle" or "healthy".
+    ACTIVITIES = {
+        working = true, waiting = true, searching = true, training = true, repair = true,
+        resupply = true, retreat = true, exchange = true, unknown = true,
+    },
 }
 
 -- Row key carrying the availability code of each ship action (md/gt_action_availability.xml): "ok"
@@ -95,6 +105,65 @@ local function readOnly(row)
     })
 end
 
+-- Detail fields (ticket 05) are all optional: an absent key means "not observed" and reads as
+-- unknown. A key that is present but invalid is a protocol error and rejects the reply, like a
+-- malformed required field; it is never coerced into a plausible value.
+local function amount(v)
+    return type(v) == "number" and v == v and v >= 0 and v < math.huge
+end
+
+-- Returns the cargo fields, or false when the cargo block is invalid.
+local function readCargo(raw)
+    local capacity, used, wares = field(raw, "CargoCapacity"), field(raw, "CargoUsed"), field(raw, "CargoWares")
+    if capacity == nil and used == nil and wares == nil then
+        return {}
+    end
+    if not amount(capacity) or not amount(used) or (wares ~= nil and type(wares) ~= "table") then
+        return false
+    end
+    local list = {}
+    for i, entry in ipairs(wares or {}) do
+        local wareName, count = type(entry) == "table" and text(field(entry, "Name")), type(entry) == "table" and field(entry, "Count")
+        if not wareName or not amount(count) then
+            return false
+        end
+        list[i] = readOnly({ name = wareName, count = count })
+    end
+    return { cargoCapacity = capacity, cargoUsed = used, cargoWares = list }
+end
+
+local function optionalText(raw, key)
+    local v = field(raw, key)
+    return v == nil or type(v) == "string"
+end
+
+local function readDetail(raw)
+    local activity, leg = field(raw, "Activity"), field(raw, "DestinationLeg")
+    if (activity ~= nil and not FleetData.ACTIVITIES[activity]) or (leg ~= nil and leg ~= "buy" and leg ~= "sell") then
+        return nil
+    end
+    for _, key in ipairs({ "ActivitySource", "DestinationName", "DestinationSector" }) do
+        if not optionalText(raw, key) then
+            return nil
+        end
+    end
+    local cargo = readCargo(raw)
+    if not cargo then
+        return nil
+    end
+    return {
+        activity = activity or "unknown",
+        activitySource = field(raw, "ActivitySource"),
+        destinationId = FleetData.idKey(field(raw, "DestinationStation")),
+        destinationName = field(raw, "DestinationName"),
+        destinationSector = field(raw, "DestinationSector"),
+        destinationLeg = leg,
+        cargoCapacity = cargo.cargoCapacity,
+        cargoUsed = cargo.cargoUsed,
+        cargoWares = cargo.cargoWares,
+    }
+end
+
 local function readActions(raw)
     local actions = {}
     for id, key in pairs(FleetData.ACTIONS) do
@@ -143,30 +212,30 @@ local function readRow(raw)
     end
     local id = FleetData.idKey(field(raw, "Ship"))
     local idcode, name, roleOrderId = text(field(raw, "IdCode")), text(field(raw, "Name")), text(field(raw, "RoleOrderId"))
+    local detail = readDetail(raw)
     local qualification = readQualification(raw)
-    if not id or not idcode or not name or not roleOrderId or not qualification then
+    if not id or not idcode or not name or not roleOrderId or not detail or not qualification then
         return nil
     end
-    return readOnly({
-        id = id,
-        idcode = idcode,
-        name = name,
-        roleOrderId = roleOrderId,
-        roleName = orderName(roleOrderId),
-        isSubordinate = flag(field(raw, "IsSubordinate")),
-        commanderId = FleetData.idKey(field(raw, "Commander")),
-        commanderName = text(field(raw, "CommanderName")),
-        pilotId = FleetData.idKey(field(raw, "Pilot")),
-        pilotName = text(field(raw, "PilotName")),
-        pilotKnown = flag(field(raw, "PilotKnown")),
-        sector = text(field(raw, "Sector")),
-        homeStationId = FleetData.idKey(field(raw, "HomeStation")),
-        homeStationName = text(field(raw, "HomeStationName")),
-        homeSectorId = FleetData.idKey(field(raw, "HomeSector")),
-        homeSectorName = text(field(raw, "HomeSectorName")),
-        actions = readActions(raw),
-        qualification = qualification,
-    })
+    detail.id = id
+    detail.idcode = idcode
+    detail.name = name
+    detail.roleOrderId = roleOrderId
+    detail.roleName = orderName(roleOrderId)
+    detail.isSubordinate = flag(field(raw, "IsSubordinate"))
+    detail.commanderId = FleetData.idKey(field(raw, "Commander"))
+    detail.commanderName = text(field(raw, "CommanderName"))
+    detail.pilotId = FleetData.idKey(field(raw, "Pilot"))
+    detail.pilotName = text(field(raw, "PilotName"))
+    detail.pilotKnown = flag(field(raw, "PilotKnown"))
+    detail.sector = text(field(raw, "Sector"))
+    detail.homeStationId = FleetData.idKey(field(raw, "HomeStation"))
+    detail.homeStationName = text(field(raw, "HomeStationName"))
+    detail.homeSectorId = FleetData.idKey(field(raw, "HomeSector"))
+    detail.homeSectorName = text(field(raw, "HomeSectorName"))
+    detail.actions = readActions(raw)
+    detail.qualification = qualification
+    return readOnly(detail)
 end
 
 -- Returns snapshot or nil, error ("malformed" | "unsupported").

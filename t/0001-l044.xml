@@ -805,6 +805,21 @@
     <t id="8614">Not registered with GalaxyTrader</t>
     <t id="8615">Commander</t>
     <t id="8616">This ship is no longer in GalaxyTrader service.</t>
+    <t id="8617">Activity</t>
+    <t id="8618">Destination</t>
+    <t id="8619">Cargo</t>
+    <t id="8621">Working</t>
+    <t id="8622">Waiting</t>
+    <t id="8623">Searching for trades</t>
+    <t id="8625">Repair</t>
+    <t id="8626">Resupply</t>
+    <t id="8627">Retreating</t>
+    <t id="8628">Pilot exchange</t>
+    <t id="8629">Unknown</t>
+    <t id="8630">Buy at %1</t>
+    <t id="8631">Sell at %1</t>
+    <t id="8632">Show on map</t>
+    <t id="8633">Open orders</t>
     <t id="8680">No grouping</t>
     <t id="8681">Group by commander</t>
     <t id="8682">Group by home station</t>
@@ -856,7 +871,6 @@
     <t id="8751">Only unqualified</t>
     <t id="8752">Show all ships</t>
     <t id="8753">Unqualified: %1 - research needed: %2 - unknown: %3</t>
-    <t id="8754">Unknown</t>
     
     
     <t id="9001">GT Rename</t>
