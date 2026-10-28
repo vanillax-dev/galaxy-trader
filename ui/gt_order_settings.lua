@@ -146,7 +146,7 @@ local function readOrder(ship,kind)
     return {orderdef=ffi.string(buf.orderdef),params=GetOrderParams(luaId(ship),kind)}
 end
 local function inheritedOrder(ship,order)
-    if order.orderdef~="GalaxyTraderMK3" and order.orderdef~="GalaxyTraderMK4Supply" then return nil end
+    if not P.inheritsFromCommander[order.orderdef] then return nil end
     local ok,parent=pcall(GetCommander,luaId(ship))
     if not ok then warn("commander lookup failed",parent) end
     if not ok or not parent or id64(parent)==0 or not C.IsComponentClass(id64(parent),"ship") then return nil end

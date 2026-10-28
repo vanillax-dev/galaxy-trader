@@ -1322,11 +1322,8 @@
         <set_value name="$usedModTierDisplay" exact="false"/>
 
         <!-- When GT ship modifications are enabled, align display with mod reconcile tiers. -->
-        <set_value name="$modsFeatureEnabled" exact="false"/>
-        <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$Modifications? and global.$GT_GlobalSettings.$Modifications.$Enabled?">
-          <set_value name="$modsFeatureEnabled" exact="global.$GT_GlobalSettings.$Modifications.$Enabled"/>
-        </do_if>
-        <do_if value="$modsFeatureEnabled and not (global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly) and md.GT_Ship_Modifications.GT_Compute_Desired_Modifications?">
+        <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$modsRead"/>
+        <do_if value="$modsRead.$Effective">
           <run_actions ref="md.GT_Ship_Modifications.GT_Compute_Desired_Modifications" result="$modState">
             <param name="ship" value="$ship"/>
             <param name="pilotLevel" value="$pilot_level"/>

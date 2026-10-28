@@ -9,3 +9,4 @@ reports/validation_report.txt
 .idea/.gitignore
 /galaxy_trader.iml
 /tools/
+__pycache__/

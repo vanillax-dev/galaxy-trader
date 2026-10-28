@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="GT_Fleet_Data" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
+  <cues>
+    <!-- Qualification facts of one ship for the fleet screen. Read-only: the pilot is looked up in the GT
+         registry, never registered, and a pilot without a registry level is 'unknown_pilot' (the shared
+         library is not called for it, a missing level would otherwise read as level 0 = unqualified).
+         The thresholds live only in md.GT_Ship_Modifications.GT_Compute_Desired_Modifications.
+         Returns table[$State ('qualified'|'unqualified'|'unknown_class'|'unknown_pilot'), $Class ('s'|'m'|'l'|'xl'|null),
+         $PilotLevel, $RequiredLevel (first bonus tier level of the class), $ResearchBlockedTier].
+         Independent of the modifications toggle: the screen decides visibility from the effective flag. -->
+    <library name="GT_Fleet_ReadQualification" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+        <param name="pilot" default="null"/>
+      </params>
+      <actions>
+        <set_value name="$level" exact="null"/>
+        <do_if value="@$pilot.exists and global.$GT_Pilots?">
+          <do_if value="global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$Level?">
+            <set_value name="$level" exact="global.$GT_Pilots.{$pilot}.$Level"/>
+          </do_if>
+        </do_if>
+        <do_if value="$level == null">
+          <return value="table[$State = 'unknown_pilot', $Class = null, $PilotLevel = null, $RequiredLevel = null, $ResearchBlockedTier = 0]"/>
+        </do_if>
+        <run_actions ref="md.GT_Ship_Modifications.GT_Compute_Desired_Modifications" result="$desired">
+          <param name="ship" value="$ship"/>
+          <param name="pilotLevel" value="$level"/>
+          <param name="modificationsEnabled" value="false"/>
+        </run_actions>
+        <set_value name="$class" exact="$desired.$ShipClass"/>
+        <do_if value="$class == 'unknown'">
+          <set_value name="$class" exact="null"/>
+        </do_if>
+        <return value="table[$State = $desired.$QualificationState, $Class = $class, $PilotLevel = $level, $RequiredLevel = $desired.$FirstBonusLevel, $ResearchBlockedTier = $desired.$ResearchBlockedTier]"/>
+      </actions>
+    </library>
+
+    <!-- Fleet screen snapshot (ui/gt_fleet_data.lua). Observational only: no pilot registration,
+         equipment change, registry repair or order edit. Membership is GLX_ShipIsInGTService. -->
+    <!-- Selected-ship detail for one snapshot row: activity, destination, cargo.
+         Read-only. Activity is derived only from state that is authoritative for the whole fleet
+         (engine order queue and trade orders, the pilot's command, the GT registries
+         $GT_Ships / $GT_Pilots and the search scheduler's per-ship phase); when none of it identifies an activity the
+         answer is 'unknown'. The per-role evidence inventory is in the ticket 05 notes.
+         Precedence, first match wins: retreat, training, repair, resupply, exchange, working,
+         searching, waiting. A MK3/MK4 pilot keeps command.trade after a trade ends, so the command
+         alone never means working; only trade orders (or mining) do. -->
+    <library name="GT_Fleet_ReadShipDetail" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+        <param name="pilot"/>
+      </params>
+      <actions>
+        <!-- Registry and pilot facts (lookups miss to null, nothing is created) -->
+        <set_value name="$shipData" exact="@global.$GT_Ships.{$ship}"/>
+        <set_value name="$escaping" exact="@$shipData.$Escaping == true"/>
+        <set_value name="$needsRepair" exact="@$shipData.$NeedsRepair == true"/>
+        <!-- Per-ship phase of the MK3/MK4 trade search pipeline, written and cleared by the scheduler:
+             cache|live|clearance|mk4live _ queued|active -->
+        <set_value name="$searchPhase" exact="@global.$GT_SearchSemaphore.$PhaseStateByShip.{$ship}"/>
+        <set_value name="$trainingActive" exact="false"/>
+        <do_if value="@$pilot.exists">
+          <set_value name="$trainingActive" exact="@global.$GT_Pilots.{$pilot}.$TrainingState == 'training_in_progress'"/>
+        </do_if>
+        <set_value name="$withdrawing" exact="@$pilot.command.value == command.withdrawbattle"/>
+        <set_value name="$commandWait" exact="@$pilot.command.value == command.wait"/>
+        <set_value name="$commandMining" exact="@$pilot.command.value == command.freemining or @$pilot.command.value == command.mining"/>
+
+        <!-- Engine order facts: the current order and the whole queue -->
+        <create_list name="$orderIds"/>
+        <do_if value="@$ship.order.id != null">
+          <append_to_list name="$orderIds" exact="$ship.order.id"/>
+        </do_if>
+        <do_all exact="$ship.orders.count" counter="$oi">
+          <append_to_list name="$orderIds" exact="@$ship.orders.{$oi}.id"/>
+        </do_all>
+        <set_value name="$hasTrain" exact="false"/>
+        <set_value name="$hasRepair" exact="false"/>
+        <set_value name="$hasResupply" exact="false"/>
+        <set_value name="$hasExchange" exact="false"/>
+        <set_value name="$hasIdlePark" exact="false"/>
+        <set_value name="$hasMiningCollect" exact="false"/>
+        <do_all exact="$orderIds.count" counter="$oi">
+          <set_value name="$orderId" exact="$orderIds.{$oi}"/>
+          <do_if value="$orderId == 'DockAndTrain'">
+            <set_value name="$hasTrain" exact="true"/>
+          </do_if>
+          <do_elseif value="$orderId == 'Repair'">
+            <set_value name="$hasRepair" exact="true"/>
+          </do_elseif>
+          <do_elseif value="$orderId == 'Equip' or $orderId == 'Resupply'">
+            <set_value name="$hasResupply" exact="true"/>
+          </do_elseif>
+          <do_elseif value="$orderId == 'DockAndPilotExchange'">
+            <set_value name="$hasExchange" exact="true"/>
+          </do_elseif>
+          <do_elseif value="$orderId == 'GTIdlePark'">
+            <set_value name="$hasIdlePark" exact="true"/>
+          </do_elseif>
+          <do_elseif value="$orderId == 'MiningCollect'">
+            <set_value name="$hasMiningCollect" exact="true"/>
+          </do_elseif>
+        </do_all>
+        <set_value name="$tradeOrderCount" exact="$ship.tradeorders.count"/>
+
+        <!-- Activity -->
+        <set_value name="$activity" exact="'unknown'"/>
+        <set_value name="$source" exact="null"/>
+        <do_if value="$escaping">
+          <set_value name="$activity" exact="'retreat'"/>
+          <set_value name="$source" exact="'gt_ships_escaping'"/>
+        </do_if>
+        <do_elseif value="$withdrawing">
+          <set_value name="$activity" exact="'retreat'"/>
+          <set_value name="$source" exact="'command_withdrawbattle'"/>
+        </do_elseif>
+        <do_elseif value="$trainingActive">
+          <set_value name="$activity" exact="'training'"/>
+          <set_value name="$source" exact="'pilot_training_in_progress'"/>
+        </do_elseif>
+        <do_elseif value="$hasTrain">
+          <set_value name="$activity" exact="'training'"/>
+          <set_value name="$source" exact="'order_dockandtrain'"/>
+        </do_elseif>
+        <do_elseif value="$hasRepair">
+          <set_value name="$activity" exact="'repair'"/>
+          <set_value name="$source" exact="'order_repair'"/>
+        </do_elseif>
+        <do_elseif value="$needsRepair">
+          <set_value name="$activity" exact="'repair'"/>
+          <set_value name="$source" exact="'gt_ships_needsrepair'"/>
+        </do_elseif>
+        <do_elseif value="$hasResupply">
+          <set_value name="$activity" exact="'resupply'"/>
+          <set_value name="$source" exact="'order_equip_resupply'"/>
+        </do_elseif>
+        <do_elseif value="$hasExchange">
+          <set_value name="$activity" exact="'exchange'"/>
+          <set_value name="$source" exact="'order_pilot_exchange'"/>
+        </do_elseif>
+        <do_elseif value="$tradeOrderCount gt 0">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'trade_orders'"/>
+        </do_elseif>
+        <do_elseif value="$commandMining">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'command_mining'"/>
+        </do_elseif>
+        <do_elseif value="$hasMiningCollect">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'order_mining_collect'"/>
+        </do_elseif>
+        <do_elseif value="$searchPhase != null">
+          <set_value name="$activity" exact="'searching'"/>
+          <set_value name="$source" exact="'search_phase_' + $searchPhase"/>
+        </do_elseif>
+        <do_elseif value="$commandWait">
+          <set_value name="$activity" exact="'waiting'"/>
+          <set_value name="$source" exact="'command_wait'"/>
+        </do_elseif>
+        <do_elseif value="$hasIdlePark">
+          <set_value name="$activity" exact="'waiting'"/>
+          <set_value name="$source" exact="'order_idlepark'"/>
+        </do_elseif>
+
+        <!-- Destination: the partner of the running trade order, else of the first queued one.
+             As in vanilla order.trade.perform the partner is the deal's owner and a deal with a
+             seller means the ship is buying. Other destinations (training, repair, mining) are not
+             observable from authoritative state and stay null. -->
+        <set_value name="$deal" exact="null"/>
+        <do_if value="@$ship.order.trade != null">
+          <set_value name="$deal" exact="$ship.order.trade"/>
+        </do_if>
+        <do_elseif value="$ship.tradeorders.count gt 0">
+          <set_value name="$deal" exact="@$ship.tradeorders.{1}.trade"/>
+        </do_elseif>
+        <set_value name="$partner" exact="null"/>
+        <set_value name="$leg" exact="null"/>
+        <do_if value="@$deal.owner.exists">
+          <set_value name="$partner" exact="$deal.owner"/>
+          <do_if value="@$deal.seller.exists">
+            <set_value name="$leg" exact="'buy'"/>
+          </do_if>
+          <do_elseif value="@$deal.buyer.exists">
+            <set_value name="$leg" exact="'sell'"/>
+          </do_elseif>
+        </do_if>
+
+        <!-- Cargo: volume used and capacity are published together or not at all -->
+        <set_value name="$cargoCapacity" exact="@$ship.cargo.capacity.all"/>
+        <set_value name="$cargoFree" exact="@$ship.cargo.free.all"/>
+        <set_value name="$cargoUsed" exact="null"/>
+        <do_if value="$cargoCapacity != null and $cargoFree != null">
+          <set_value name="$cargoUsed" exact="$cargoCapacity - $cargoFree"/>
+        </do_if>
+        <do_else>
+          <set_value name="$cargoCapacity" exact="null"/>
+        </do_else>
+        <set_value name="$cargoWares" exact="[]"/>
+        <do_all exact="$ship.cargo.list.count" counter="$ci">
+          <set_value name="$ware" exact="$ship.cargo.list.{$ci}"/>
+          <set_value name="$amount" exact="$ship.cargo.{$ware}.count"/>
+          <do_if value="$amount gt 0">
+            <append_to_list name="$cargoWares" exact="table[$Name = $ware.name, $Count = $amount]"/>
+          </do_if>
+        </do_all>
+
+        <!-- Home is not read here: the snapshot row carries $HomeStation/$HomeSector from the shared
+             home resolvers of the role ship (ticket 03). -->
+        <set_value name="$result" exact="table[]"/>
+        <set_value name="$result.$Activity" exact="$activity"/>
+        <set_value name="$result.$ActivitySource" exact="$source"/>
+        <set_value name="$result.$DestinationStation" exact="$partner"/>
+        <set_value name="$result.$DestinationName" exact="@$partner.knownname"/>
+        <set_value name="$result.$DestinationSector" exact="@$partner.sector.knownname"/>
+        <set_value name="$result.$DestinationLeg" exact="$leg"/>
+        <set_value name="$result.$CargoCapacity" exact="$cargoCapacity"/>
+        <set_value name="$result.$CargoUsed" exact="$cargoUsed"/>
+        <set_value name="$result.$CargoWares" exact="$cargoWares"/>
+        <return value="$result"/>
+      </actions>
+    </library>
+
+    <!-- Attention facts of one ship, exactly as the owners recorded them (the fleet model in
+         ui/gt_fleet_model.lua decides which are actionable). Read-only; nothing is inferred from idle time.
+         - $NoTradeReason/$NoTradeSince/$NoTradeSinceExact: latest entry of $GT_NoTradeHistory (MK3/MK4
+           no_trade_retry; cleared when a trade is found) and the time of the first entry of the run of
+           that same reason. The order scripts keep only the last 12 entries, so a run reaching the
+           start of a full list is a lower bound (SinceExact false).
+         - $OpUnreachable/$OpCargoDisposal: GT_ShipOpState set/clear flags (no start time recorded).
+         - $TrainingState: the pilot's $GT_Pilots state, null without a pilot. -->
+    <library name="GT_Fleet_ReadReasons" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+        <param name="pilot"/>
+      </params>
+      <actions>
+        <set_value name="$shipData" exact="@global.$GT_Ships.{$ship}"/>
+        <set_value name="$result" exact="table[]"/>
+        <set_value name="$result.$OpUnreachable" exact="@$shipData.$Unreachable == true"/>
+        <set_value name="$result.$OpCargoDisposal" exact="@$shipData.$CargoDisposal == true"/>
+        <set_value name="$result.$TrainingState" exact="null"/>
+        <do_if value="@$pilot.exists">
+          <set_value name="$result.$TrainingState" exact="@global.$GT_Pilots.{$pilot}.$TrainingState"/>
+        </do_if>
+        <set_value name="$result.$NoTradeReason" exact="null"/>
+        <set_value name="$result.$NoTradeSince" exact="null"/>
+        <set_value name="$result.$NoTradeSinceExact" exact="null"/>
+        <set_value name="$history" exact="@global.$GT_NoTradeHistory.{$ship}"/>
+        <do_if value="typeof $history == datatype.list and @$history.count gt 0">
+          <set_value name="$reason" exact="@$history.{$history.count}.$Reason"/>
+          <set_value name="$since" exact="@$history.{$history.count}.$Time"/>
+          <do_if value="typeof $reason == datatype.string and $since != null">
+            <set_value name="$exact" exact="$history.count lt 12"/>
+            <do_all exact="$history.count - 1" counter="$k" reverse="true">
+              <do_if value="@$history.{$k}.$Reason == $reason and @$history.{$k}.$Time != null">
+                <set_value name="$since" exact="$history.{$k}.$Time"/>
+              </do_if>
+              <do_else>
+                <set_value name="$exact" exact="true"/>
+                <break/>
+              </do_else>
+            </do_all>
+            <set_value name="$result.$NoTradeReason" exact="$reason"/>
+            <set_value name="$result.$NoTradeSince" exact="$since"/>
+            <set_value name="$result.$NoTradeSinceExact" exact="$exact"/>
+          </do_if>
+        </do_if>
+        <return value="$result"/>
+      </actions>
+    </library>
+
+    <library name="GT_Fleet_CollectSnapshot" purpose="run_actions">
+      <params>
+        <param name="session"/>
+        <param name="request"/>
+      </params>
+      <actions>
+        <find_ship_by_true_owner name="$candidates" faction="faction.player" space="player.galaxy" class="[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]" multiple="true" checkoperational="true"/>
+        <sort_list list="$candidates" sortbyvalue="loop.element.idcode"/>
+        <create_list name="$rows"/>
+        <do_all exact="$candidates.count" counter="$i">
+          <set_value name="$ship" exact="$candidates.{$i}"/>
+          <run_actions ref="md.GLX_Lib_Orders.GLX_ShipIsInGTService" result="$inService">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <do_if value="$inService">
+            <!-- Action availability: the same libraries the ship context menu offers its actions by
+                 (md/gt_action_availability.xml). 'ok' or a reason code; side-effect free. -->
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Diagnose" result="$actDiagnose">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Academy" result="$actAcademy">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Rename" result="$actRename">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_Promote" result="$actPromote">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_ExchangeFleet" result="$actExchange">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <!-- An Assist member serves the GT commander at the top of its Assist chain. -->
+            <set_value name="$roleShip" exact="$ship"/>
+            <set_value name="$isSubordinate" exact="false"/>
+            <set_value name="$commander" exact="null"/>
+            <do_if value="@$ship.defaultorder.id == 'Assist'">
+              <run_actions ref="md.GT_Ship_State_Utilities.GT_CheckCommanderStatus" result="$commanderStatus">
+                <param name="ship" value="$ship"/>
+              </run_actions>
+              <set_value name="$roleShip" exact="$commanderStatus.$GTCommander"/>
+              <set_value name="$isSubordinate" exact="true"/>
+              <set_value name="$commander" exact="$commanderStatus.$Commander"/>
+            </do_if>
+            <set_value name="$roleOrderId" exact="@$roleShip.defaultorder.id"/>
+            <!-- Internal MK4 stub id is MK4 supply (TODO MK4-2 migrate: drop with the stub). -->
+            <do_if value="$roleOrderId == 'GalaxyTraderMK4Supply2'">
+              <set_value name="$roleOrderId" exact="'GalaxyTraderMK4Supply'"/>
+            </do_if>
+            <!-- Home of the role ship: an Assist member is listed under its GT commander's home. -->
+            <run_actions ref="md.GT_Libraries_General.GT_GetHomeStation" result="$homeStation">
+              <param name="ship" value="$roleShip"/>
+            </run_actions>
+            <run_actions ref="md.GT_Libraries_General.GT_GetHomeSector" result="$homeSector">
+              <param name="ship" value="$roleShip"/>
+            </run_actions>
+            <set_value name="$pilot" exact="@$ship.pilot"/>
+            <run_actions ref="md.GT_Fleet_Data.GT_Fleet_ReadQualification" result="$qual">
+              <param name="ship" value="$ship"/>
+              <param name="pilot" value="$pilot"/>
+            </run_actions>
+            <set_value name="$pilotKnown" exact="false"/>
+            <do_if value="@$pilot.exists and global.$GT_Pilots?">
+              <do_if value="global.$GT_Pilots.{$pilot}?">
+                <set_value name="$pilotKnown" exact="true"/>
+              </do_if>
+            </do_if>
+            <set_value name="$row" exact="table[
+              $Ship = $ship,
+              $ActDiagnose = $actDiagnose,
+              $ActAcademy = $actAcademy,
+              $ActRename = $actRename,
+              $ActPromote = $actPromote,
+              $ActExchange = $actExchange,
+              $IdCode = $ship.idcode,
+              $Name = $ship.knownname,
+              $RoleOrderId = $roleOrderId,
+              $IsSubordinate = $isSubordinate,
+              $Commander = $commander,
+              $CommanderName = @$commander.knownname,
+              $Pilot = $pilot,
+              $PilotName = @$pilot.name,
+              $PilotKnown = $pilotKnown,
+              $Sector = @$ship.sector.knownname,
+              $HomeStation = $homeStation,
+              $HomeStationName = @$homeStation.knownname,
+              $HomeSector = $homeSector,
+              $HomeSectorName = @$homeSector.knownname,
+              $QualState = $qual.$State,
+              $QualClass = $qual.$Class,
+              $QualPilotLevel = $qual.$PilotLevel,
+              $QualRequiredLevel = $qual.$RequiredLevel,
+              $QualResearchTier = $qual.$ResearchBlockedTier
+            ]"/>
+            <run_actions ref="GT_Fleet_ReadShipDetail" result="$detail">
+              <param name="ship" value="$ship"/>
+              <param name="pilot" value="$pilot"/>
+            </run_actions>
+            <set_value name="$row.$Activity" exact="$detail.$Activity"/>
+            <set_value name="$row.$ActivitySource" exact="$detail.$ActivitySource"/>
+            <set_value name="$row.$DestinationStation" exact="$detail.$DestinationStation"/>
+            <set_value name="$row.$DestinationName" exact="$detail.$DestinationName"/>
+            <set_value name="$row.$DestinationSector" exact="$detail.$DestinationSector"/>
+            <set_value name="$row.$DestinationLeg" exact="$detail.$DestinationLeg"/>
+            <set_value name="$row.$CargoCapacity" exact="$detail.$CargoCapacity"/>
+            <set_value name="$row.$CargoUsed" exact="$detail.$CargoUsed"/>
+            <set_value name="$row.$CargoWares" exact="$detail.$CargoWares"/>
+            <run_actions ref="GT_Fleet_ReadReasons" result="$reasons">
+              <param name="ship" value="$ship"/>
+              <param name="pilot" value="$pilot"/>
+            </run_actions>
+            <set_value name="$row.$NoTradeReason" exact="$reasons.$NoTradeReason"/>
+            <set_value name="$row.$NoTradeSince" exact="$reasons.$NoTradeSince"/>
+            <set_value name="$row.$NoTradeSinceExact" exact="$reasons.$NoTradeSinceExact"/>
+            <set_value name="$row.$OpUnreachable" exact="$reasons.$OpUnreachable"/>
+            <set_value name="$row.$OpCargoDisposal" exact="$reasons.$OpCargoDisposal"/>
+            <set_value name="$row.$TrainingState" exact="$reasons.$TrainingState"/>
+            <append_to_list name="$rows" exact="$row"/>
+          </do_if>
+        </do_all>
+        <!-- Effective = modifications toggle on and vanilla-XP-only off; the screen shows no qualification otherwise. -->
+        <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$mods"/>
+        <return value="table[
+          $Rows = $rows,
+          $Header = table[
+            $Schema = 1,
+            $Session = $session,
+            $Request = $request,
+            $ObservedAt = player.age,
+            $Complete = true,
+            $ShipCount = $rows.count,
+            $ModificationsEffective = $mods.$Effective,
+            $ModificationsReason = $mods.$ReasonCode
+          ]
+        ]"/>
+      </actions>
+    </library>
+
+    <!-- Lua -> MD request; rows are published before the header, then Lua is notified. -->
+    <cue name="GT_Fleet_SnapshotRequest" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'gt_fleet_data'" control="'RequestSnapshot'"/>
+      </conditions>
+      <actions>
+        <set_value name="$session" exact="@event.param3.$session"/>
+        <set_value name="$request" exact="@event.param3.$request"/>
+        <do_if value="$session != null and $request != null">
+          <run_actions ref="GT_Fleet_CollectSnapshot" result="$snapshot">
+            <param name="session" value="$session"/>
+            <param name="request" value="$request"/>
+          </run_actions>
+          <set_value name="player.entity.$GT_FleetSnapshotShips" exact="$snapshot.$Rows"/>
+          <set_value name="player.entity.$GT_FleetSnapshot" exact="$snapshot.$Header"/>
+          <raise_lua_event name="'gt.fleetSnapshotReady'" param="$request"/>
+        </do_if>
+        <do_else>
+          <debug_text text="'[GT Fleet] ignored snapshot request without session/request: ' + event.param3" chance="100"/>
+        </do_else>
+      </actions>
+    </cue>
+
+    <!-- The settings menu signals this when the modifications toggle or the vanilla-XP-only mode changes
+         (also on reset to defaults). The new effective state goes to the open screen, which hides or shows
+         every qualification element at once. Event only: no timer, no polling, no gameplay write. -->
+    <cue name="GT_Fleet_ModificationsChanged" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_Modifications_Settings_Changed'"/>
+      </conditions>
+      <actions>
+        <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$mods"/>
+        <set_value name="player.entity.$GT_FleetModifications" exact="table[$Effective = $mods.$Effective, $ReasonCode = $mods.$ReasonCode]"/>
+        <raise_lua_event name="'gt.fleetModificationsChanged'"/>
+      </actions>
+    </cue>
+
+    <!-- Fleet screen refresh triggers (ui/gt_fleet_data.lua). Every GT order reruns its init block on each
+         default-order restart (after every trade) and then signals GT_AI_Started and a GT_Update_Ship
+         'pilot_change' with $oldPilot = null, so neither may trigger a snapshot by itself:
+           - 'gt.fleetShipsChanged': a level up, a training completion, a pilot_change whose $oldPilot is set
+             and differs from $pilot (the pilot really changed), a finished Promote, and a finished Pilot
+             Exchange queue (its post-swap GT_Update_Ship carries $oldPilot = null, so it needs its own trigger).
+           - 'gt.fleetShipStarted' / 'gt.fleetShipStopped' (param = the ship): a GT order started or ended.
+             The screen asks for a snapshot only when that changes membership (an unlisted ship started, a
+             listed ship stopped); a restart of a listed ship's order is ignored there.
+         Event only: no timer, no polling, no gameplay write. -->
+    <cue name="GT_Fleet_ShipUpdated" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_Update_Ship'"/>
+      </conditions>
+      <actions>
+        <set_value name="$update" exact="event.param2"/>
+        <set_value name="$type" exact="@$update.$updateType"/>
+        <do_if value="$type == 'level_up' or $type == 'training_completion' or ($type == 'pilot_change' and @$update.$oldPilot != null and @$update.$oldPilot != @$update.$pilot)">
+          <raise_lua_event name="'gt.fleetShipsChanged'"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_PromoteCompleted" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_Promote'" control="'Completed'"/>
+      </conditions>
+      <actions>
+        <raise_lua_event name="'gt.fleetShipsChanged'"/>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_PilotExchangeFinished" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_Redistribute'" control="'PilotExchangeQueueFinished'"/>
+      </conditions>
+      <actions>
+        <raise_lua_event name="'gt.fleetShipsChanged'"/>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_ShipOrderStarted" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_AI_Started'"/>
+      </conditions>
+      <actions>
+        <set_value name="$ship" exact="@event.param2.$Ship"/>
+        <do_if value="$ship != null">
+          <raise_lua_event name="'gt.fleetShipStarted'" param="$ship"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_ShipOrderStopped" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_Ship_Order_Aborted'"/>
+      </conditions>
+      <actions>
+        <set_value name="$ship" exact="@event.param2.$Ship"/>
+        <do_if value="$ship != null">
+          <raise_lua_event name="'gt.fleetShipStopped'" param="$ship"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <!-- The fleet screen could not install (missing UI Extensions callbacks); tell the player once. -->
+    <cue name="GT_Fleet_UiUnavailable" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'gt_fleet_ui'" control="'Unavailable'"/>
+      </conditions>
+      <actions>
+        <show_notification text="{77000, 8612}.[event.param3]" timeout="10s"/>
+        <debug_text text="'[GT Fleet] fleet screen unavailable, missing UI Extensions callbacks: ' + event.param3" chance="100"/>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

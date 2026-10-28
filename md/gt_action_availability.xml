@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="GT_Action_Availability" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
+  <cues>
+    <!-- Single source of the eligibility rules of the GT ship actions: Diagnose, Rename, Trading
+         Academy, Promote and Pilot Exchange (fleet). Every library is side-effect free and returns
+         'ok' or a reason code. Two kinds of caller use them, so the rules cannot diverge:
+           - the ship context menu (Get_Actions in gt_context_*.xml) offers an action only on 'ok';
+           - the fleet screen reads them in GT_Fleet_CollectSnapshot (md/gt_fleet_data.xml) and
+             GT_Fleet_ActionRequest (md/gt_fleet_actions.xml) re-checks them before it opens the
+             action.
+         Reason codes are mapped to texts in ui/gt_fleet_actions.lua. -->
+
+    <!-- A ship component that exists and belongs to the player. X4 does not short-circuit and/or,
+         so the class and owner are only read once the component is known to exist. -->
+    <library name="GT_Avail_PlayerShip" purpose="run_actions">
+      <params>
+        <param name="ship" default="null"/>
+      </params>
+      <actions>
+        <do_if value="@$ship.exists">
+          <return value="$ship.isclass.{class.ship} and $ship.isplayerowned"/>
+        </do_if>
+        <return value="false"/>
+      </actions>
+    </library>
+
+    <!-- The ship's own default order is a GT order: a protected order id, or an Assist whose
+         $baseorder (the commander order it serves) is one. Only the direct order, not the Assist chain
+         (that is GLX_ShipIsInGTService). False for a missing ship or order. -->
+    <library name="GT_Avail_HasGTOrder" purpose="run_actions">
+      <params>
+        <param name="ship" default="null"/>
+      </params>
+      <actions>
+        <do_if value="@$ship.exists and global.$GT_ProtectedOrderIDs?">
+          <do_if value="$ship.defaultorder?">
+            <return value="global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.id} or (@$ship.defaultorder.id == 'Assist' and $ship.defaultorder.$baseorder? and global.$GT_ProtectedOrderIDs.indexof.{@$ship.defaultorder.$baseorder.id})"/>
+          </do_if>
+        </do_if>
+        <return value="false"/>
+      </actions>
+    </library>
+
+    <!-- Diagnose: GT order on the ship (or Assist under a GT base order) or on its direct commander. -->
+    <library name="GT_Avail_Diagnose" purpose="run_actions">
+      <params>
+        <param name="ship" default="null"/>
+      </params>
+      <actions>
+        <run_actions ref="GT_Avail_PlayerShip" result="$playerShip">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="not $playerShip">
+          <return value="'notPlayerShip'"/>
+        </do_if>
+        <run_actions ref="GT_Avail_HasGTOrder" result="$ownGTOrder">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="$ownGTOrder">
+          <return value="'ok'"/>
+        </do_if>
+        <run_actions ref="GT_Avail_HasGTOrder" result="$commanderGTOrder">
+          <param name="ship" value="@$ship.commander"/>
+        </run_actions>
+        <do_if value="$commanderGTOrder">
+          <return value="'ok'"/>
+        </do_if>
+        <return value="'noGTOrder'"/>
+      </actions>
+    </library>
+
+    <!-- GT Rename: GT service at any Assist depth, not vanilla-XP-only. -->
+    <library name="GT_Avail_Rename" purpose="run_actions">
+      <params>
+        <param name="ship" default="null"/>
+      </params>
+      <actions>
+        <run_actions ref="GT_Avail_PlayerShip" result="$playerShip">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="not $playerShip">
+          <return value="'notPlayerShip'"/>
+        </do_if>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <do_if value="$vanillaXpOnly">
+          <return value="'vanillaXp'"/>
+        </do_if>
+        <run_actions ref="md.GLX_Lib_Orders.GLX_ShipIsInGTService" result="$inService">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="not $inService">
+          <return value="'notGT'"/>
+        </do_if>
+        <return value="'ok'"/>
+      </actions>
+    </library>
+
+    <!-- Trading Academy: academy enabled with courses, and the ship (with the rest of the
+         selection when the context menu passes one in eventParam) has a pilot below the highest
+         course level. GT-service and non-GT player ships both qualify. -->
+    <library name="GT_Avail_Academy" purpose="run_actions">
+      <params>
+        <param name="ship" default="null"/>
+        <param name="eventParam" default="null"/>
+      </params>
+      <actions>
+        <run_actions ref="GT_Avail_PlayerShip" result="$playerShip">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="not $playerShip">
+          <return value="'notPlayerShip'"/>
+        </do_if>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <do_if value="$vanillaXpOnly">
+          <return value="'vanillaXp'"/>
+        </do_if>
+        <do_if value="not (global.$GT_Config? and global.$GT_Config.$Academy? and global.$GT_Config.$Academy.$Enabled)">
+          <return value="'academyOff'"/>
+        </do_if>
+        <run_actions ref="md.GT_Context_Academy.GT_Academy_GetMaxCourseLevel" result="$maxCourseLevel"/>
+        <do_if value="$maxCourseLevel le 0">
+          <return value="'noCourses'"/>
+        </do_if>
+        <run_actions ref="md.GT_Context_Academy.GT_CollectAcademyEligibleShips" result="$academySelection">
+          <param name="target" value="$ship"/>
+          <param name="eventParam" value="$eventParam"/>
+          <param name="maxCourseLevel" value="$maxCourseLevel"/>
+        </run_actions>
+        <do_if value="$academySelection.$Count ge 1">
+          <return value="'ok'"/>
+        </do_if>
+        <do_if value="not $ship.pilot?">
+          <return value="'noPilot'"/>
+        </do_if>
+        <return value="'pilotMaxLevel'"/>
+      </actions>
+    </library>
+
+    <!-- Promote: a GT ship (Diagnose rule) that is a subordinate of a GT commander, not vanilla-XP-only
+         (promotion is part of the GT XP system). -->
+    <library name="GT_Avail_Promote" purpose="run_actions">
+      <params>
+        <param name="ship" default="null"/>
+      </params>
+      <actions>
+        <run_actions ref="GT_Avail_Diagnose" result="$gtShip">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="$gtShip != 'ok'">
+          <return value="$gtShip"/>
+        </do_if>
+        <run_actions ref="md.GT_Libraries_General.GT_Read_VanillaXpOnly" result="$vanillaXpOnly"/>
+        <do_if value="$vanillaXpOnly">
+          <return value="'vanillaXp'"/>
+        </do_if>
+        <do_if value="not ($ship.commander? and $ship.commander.exists and $ship.commander != $ship)">
+          <return value="'notSubordinate'"/>
+        </do_if>
+        <run_actions ref="GT_Avail_HasGTOrder" result="$commanderGTOrder">
+          <param name="ship" value="$ship.commander"/>
+        </run_actions>
+        <do_if value="$commanderGTOrder and @$ship.defaultorder.id == 'Assist'">
+          <return value="'ok'"/>
+        </do_if>
+        <do_if value="$commanderGTOrder and global.$GT_Ships? and global.$GT_Ships.{$ship}? and global.$GT_Ships.{$ship.commander}?">
+          <return value="'ok'"/>
+        </do_if>
+        <return value="'notGTSubordinate'"/>
+      </actions>
+    </library>
+
+    <!-- Pilot Exchange for the fleet of one commander (gt.redistributePilotsCommanderFleet): a GT
+         ship with subordinates. The two-ship selection variant depends on the live map
+         selection and is not covered here. -->
+    <library name="GT_Avail_ExchangeFleet" purpose="run_actions">
+      <params>
+        <param name="ship" default="null"/>
+      </params>
+      <actions>
+        <run_actions ref="GT_Avail_Diagnose" result="$gtShip">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="$gtShip != 'ok'">
+          <return value="$gtShip"/>
+        </do_if>
+        <run_actions ref="GT_Avail_HasGTOrder" result="$ownGTOrder">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <do_if value="$ownGTOrder and @$ship.allsubordinates.count gt 0">
+          <return value="'ok'"/>
+        </do_if>
+        <return value="'notFleetCommander'"/>
+      </actions>
+    </library>
+
+    <!-- Fleet screen action id -> rule above. Unknown ids are refused, never allowed. -->
+    <library name="GT_Avail_ForAction" purpose="run_actions">
+      <params>
+        <param name="action" default="null"/>
+        <param name="ship" default="null"/>
+      </params>
+      <actions>
+        <do_if value="$action == 'diagnose'">
+          <run_actions ref="GT_Avail_Diagnose" result="$code">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <return value="$code"/>
+        </do_if>
+        <do_if value="$action == 'academy'">
+          <run_actions ref="GT_Avail_Academy" result="$code">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <return value="$code"/>
+        </do_if>
+        <do_if value="$action == 'rename'">
+          <run_actions ref="GT_Avail_Rename" result="$code">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <return value="$code"/>
+        </do_if>
+        <do_if value="$action == 'promote'">
+          <run_actions ref="GT_Avail_Promote" result="$code">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <return value="$code"/>
+        </do_if>
+        <do_if value="$action == 'exchange'">
+          <run_actions ref="GT_Avail_ExchangeFleet" result="$code">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <return value="$code"/>
+        </do_if>
+        <return value="'unknownAction'"/>
+      </actions>
+    </library>
+  </cues>
+</mdscript>

@@ -663,13 +663,9 @@
           </run_actions>
         </do_if>
 
-        <set_value name="$homeStationObj" exact="null"/>
-        <do_if value="$ship.defaultorder? and $ship.defaultorder.$homeStation? and @$ship.defaultorder.$homeStation.exists">
-          <set_value name="$homeStationObj" exact="$ship.defaultorder.$homeStation"/>
-        </do_if>
-        <do_elseif value="$ship.defaultorder? and $ship.defaultorder.$home? and @$ship.defaultorder.$home.exists and $ship.defaultorder.$home.isclass.station">
-          <set_value name="$homeStationObj" exact="$ship.defaultorder.$home"/>
-        </do_elseif>
+        <run_actions ref="md.GT_Libraries_General.GT_GetHomeStation" result="$homeStationObj">
+          <param name="ship" value="$ship"/>
+        </run_actions>
         <set_value name="$vHOMESTATION" exact="''"/>
         <set_value name="$vHOMESTATIONID" exact="''"/>
         <do_if value="$homeStationObj? and $homeStationObj.exists">
