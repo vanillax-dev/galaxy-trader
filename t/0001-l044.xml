@@ -805,6 +805,26 @@
     <t id="8614">Not registered with GalaxyTrader</t>
     <t id="8615">Commander</t>
     <t id="8616">This ship is no longer in GalaxyTrader service.</t>
+    <t id="8680">No grouping</t>
+    <t id="8681">Group by commander</t>
+    <t id="8682">Group by home station</t>
+    <t id="8683">Group by home sector</t>
+    <t id="8684">Group by role</t>
+    <t id="8685">Independent ships</t>
+    <t id="8686">No home station</t>
+    <t id="8687">No home sector</t>
+    <t id="8688">%1 - ships: %2</t>
+    <t id="8689">All roles</t>
+    <t id="8690">Search ship name, ID or pilot</t>
+    <t id="8691">Matching ships: %1 of %2 - page %3/%4</t>
+    <t id="8692">Previous</t>
+    <t id="8693">Next</t>
+    <t id="8694">No ships match the search and filters.</t>
+    <t id="8695">Selected: %1 - hidden by search or filter: %2</t>
+    <t id="8696">Selected ships no longer in the fleet: %1</t>
+    <t id="8697">Select all matching</t>
+    <t id="8698">Clear selection</t>
+    <t id="8699">Select</t>
     
     
     <t id="9001">GT Rename</t>

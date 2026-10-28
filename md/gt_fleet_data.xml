@@ -35,6 +35,13 @@
             <do_if value="$roleOrderId == 'GalaxyTraderMK4Supply2'">
               <set_value name="$roleOrderId" exact="'GalaxyTraderMK4Supply'"/>
             </do_if>
+            <!-- Home of the role ship: an Assist member is listed under its GT commander's home. -->
+            <run_actions ref="md.GT_Libraries_General.GT_GetHomeStation" result="$homeStation">
+              <param name="ship" value="$roleShip"/>
+            </run_actions>
+            <run_actions ref="md.GT_Libraries_General.GT_GetHomeSector" result="$homeSector">
+              <param name="ship" value="$roleShip"/>
+            </run_actions>
             <set_value name="$pilot" exact="@$ship.pilot"/>
             <set_value name="$pilotKnown" exact="false"/>
             <do_if value="@$pilot.exists and global.$GT_Pilots?">
@@ -53,7 +60,11 @@
               $Pilot = $pilot,
               $PilotName = @$pilot.name,
               $PilotKnown = $pilotKnown,
-              $Sector = @$ship.sector.knownname
+              $Sector = @$ship.sector.knownname,
+              $HomeStation = $homeStation,
+              $HomeStationName = @$homeStation.knownname,
+              $HomeSector = $homeSector,
+              $HomeSectorName = @$homeSector.knownname
             ]"/>
           </do_if>
         </do_all>

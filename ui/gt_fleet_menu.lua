@@ -26,6 +26,7 @@ end
 
 local Data, Model, View, Adapter = GT_FleetData, GT_FleetModel, GT_FleetView, GT_FleetMenuAdapter
 local view = Model.newView()
+local renderedListVersion = view.listVersion
 local notices = {}
 
 local function statusLine(session)
@@ -54,6 +55,7 @@ end
 
 function host.onOpen(session)
     view = Model.newView()
+    renderedListVersion = view.listVersion
     Data.open(session)
     Data.request(session)
 end
@@ -63,13 +65,20 @@ function host.onClose(session)
 end
 
 function host.render(frame, session, ctx)
+    local sameList = view.listVersion == renderedListVersion
+    renderedListVersion = view.listVersion
     View.render(frame, Model.project(Data.view(session), view), {
         width = ctx.width,
         height = ctx.height,
-        topRow = ctx.topRow,
+        topRow = sameList and ctx.topRow or nil,
         notices = notices,
         status = function() return statusLine(session) end,
         onRefresh = function() Data.request(session) end,
+        onIntent = function(name, ...)
+            if Model[name](view, ...) then
+                Adapter.invalidate(session)
+            end
+        end,
     })
 end
 
