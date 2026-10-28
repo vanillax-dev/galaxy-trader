@@ -450,7 +450,8 @@
          default-order restart (after every trade) and then signals GT_AI_Started and a GT_Update_Ship
          'pilot_change' with $oldPilot = null, so neither may trigger a snapshot by itself:
            - 'gt.fleetShipsChanged': a level up, a training completion, a pilot_change whose $oldPilot is set
-             and differs from $pilot (the pilot really changed), and a finished Promote.
+             and differs from $pilot (the pilot really changed), a finished Promote, and a finished Pilot
+             Exchange queue (its post-swap GT_Update_Ship carries $oldPilot = null, so it needs its own trigger).
            - 'gt.fleetShipStarted' / 'gt.fleetShipStopped' (param = the ship): a GT order started or ended.
              The screen asks for a snapshot only when that changes membership (an unlisted ship started, a
              listed ship stopped); a restart of a listed ship's order is ignored there.
@@ -471,6 +472,15 @@
     <cue name="GT_Fleet_PromoteCompleted" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'GT_Promote'" control="'Completed'"/>
+      </conditions>
+      <actions>
+        <raise_lua_event name="'gt.fleetShipsChanged'"/>
+      </actions>
+    </cue>
+
+    <cue name="GT_Fleet_PilotExchangeFinished" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_Redistribute'" control="'PilotExchangeQueueFinished'"/>
       </conditions>
       <actions>
         <raise_lua_event name="'gt.fleetShipsChanged'"/>

@@ -150,7 +150,8 @@ def test_order_start_and_stop_pass_the_ship(mod_root, name, event):
 SIGNALS = {"GT_Fleet_ShipUpdated": ("signal", "'GT_Update_Ship'"),
            "GT_Fleet_ShipOrderStarted": ("signal", "'GT_AI_Started'"),
            "GT_Fleet_ShipOrderStopped": ("signal", "'GT_Ship_Order_Aborted'"),
-           "GT_Fleet_PromoteCompleted": ("ui", ("'GT_Promote'", "'Completed'"))}
+           "GT_Fleet_PromoteCompleted": ("ui", ("'GT_Promote'", "'Completed'")),
+           "GT_Fleet_PilotExchangeFinished": ("ui", ("'GT_Redistribute'", "'PilotExchangeQueueFinished'"))}
 
 
 @pytest.mark.parametrize("name", sorted(SIGNALS))
@@ -163,7 +164,7 @@ def test_trigger_cues_listen_once_without_timers(mod_root, name):
     else:
         assert [(e.get("screen"), e.get("control")) for e in c.iter("event_ui_triggered")] == [expected]
     assert not c.xpath(".//delay|.//check_interval|.//*[@timeout]")
-    if name == "GT_Fleet_PromoteCompleted":
+    if kind == "ui":
         assert [e.get("name") for e in c.iter("raise_lua_event")] == ["'gt.fleetShipsChanged'"]
 
 
@@ -195,6 +196,11 @@ def test_forwarded_update_types_are_emitted(mod_root):
     assert "gt_xp_training.xml" in emitted(mod_root, "GT_Update_Ship", r"\$updateType = 'level_up'")
     real = emitted(mod_root, "GT_Update_Ship", r"\$oldPilot = this\.\$trackedPilot")
     assert {"order.trade.galaxytrader.xml", "order.trade.galaxytradermk4.xml"} <= real
+
+
+def test_both_pilot_exchange_queue_paths_report_finished(mod_root):
+    source = (mod_root / "ui" / "gt_context_redistribute.lua").read_text(encoding="utf-8")
+    assert source.count('AddUITriggeredEvent("GT_Redistribute", "PilotExchangeQueueFinished", {})') == 2
 
 
 def test_promote_completion_raises_the_event_once(mod_root):
