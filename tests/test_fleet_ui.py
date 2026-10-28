@@ -72,7 +72,8 @@ def run(lua, code):
 def test_ui_xml_loads_fleet_modules_after_their_dependencies(mod_root):
     names = [n.split("/")[-1] for n in ui_files(mod_root)]
     assert names[:3] == ["gt_ui_library.lua", "gt_lua_player_bridge.lua", "gt_pilot_data_bridge.lua"]
-    assert names[3:] == ["gt_fleet_data.lua", "gt_fleet_model.lua", "gt_fleet_actions.lua", "gt_fleet_view.lua",
+    assert names[3:] == ["gt_fleet_data.lua", "gt_fleet_model.lua", "gt_fleet_actions.lua", "gt_fleet_bulk_edit.lua",
+                         "gt_fleet_view.lua",
                          "gt_fleet_menu_adapter.lua", "gt_fleet_menu.lua"]
     loaded = [f.get("name") for f in ET.parse(mod_root / "ui.xml").getroot().iter("file")]
     assert "ui/gt_info_menu.lua" not in loaded and "ui/gt_pilot_control_bridge.lua" not in loaded
