@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="GT_Fleet_Actions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
+  <cues>
+    <!-- Fleet screen -> existing GT ship actions (ui/gt_fleet_actions.lua).
+         The screen does not run any workflow: this cue re-checks the action with the same
+         availability library the ship context menu uses (md/gt_action_availability.xml) and then
+         signals the very callback cue the context menu registers with Interact_Menu_API.Add_Action.
+         The callbacks only read event.param.$object, so the same table shape is passed.
+
+           action     callback cue signalled (as registered in the context menu)
+           diagnose   md.GT_Context_Diagnose.GT_DiagnoseAction
+           academy    md.GT_Context_Academy.GT_AcademyAction
+           rename     md.GT_Context_Rename.GT_RenameAction
+           promote    md.GT_Context_Promote.GT_PromoteSubordinateAction
+           exchange   md.GT_Context_Diagnose.GT_ExchangePilotsFleetCommanderAction
+
+         $singleTarget marks that exactly this ship is meant (GT_RenameAction forwards it to Lua so
+         a rename never reaches the live map selection).
+         Reply (one per request): player.entity.$GT_FleetActionResult = table[$Request, $Outcome,
+         $Reason], then Lua event 'gt.fleetActionResult' (param = request). $Outcome is 'launched'
+         (the callback was signalled; what the workflow does next is its own) or 'refused' with the
+         availability reason code. -->
+    <cue name="GT_Fleet_ActionRequest" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'gt_fleet_action'" control="'Launch'"/>
+      </conditions>
+      <actions>
+        <set_value name="$request" exact="@event.param3.$request"/>
+        <set_value name="$action" exact="@event.param3.$action"/>
+        <set_value name="$ship" exact="@event.param3.$ship"/>
+        <do_if value="$request == null or $action == null">
+          <debug_text text="'[GT Fleet] ignored action request without request/action: ' + event.param3" chance="100"/>
+        </do_if>
+        <do_else>
+          <set_value name="$reason" exact="'noShip'"/>
+          <do_if value="@$ship.exists">
+            <run_actions ref="md.GT_Action_Availability.GT_Avail_ForAction" result="$reason">
+              <param name="action" value="$action"/>
+              <param name="ship" value="$ship"/>
+            </run_actions>
+          </do_if>
+          <set_value name="$outcome" exact="'refused'"/>
+          <do_if value="$reason == 'ok'">
+            <set_value name="$outcome" exact="'launched'"/>
+            <set_value name="$callbackParam" exact="table[$object = $ship, $singleTarget = true]"/>
+            <do_if value="$action == 'diagnose'">
+              <signal_cue_instantly cue="md.GT_Context_Diagnose.GT_DiagnoseAction" param="$callbackParam"/>
+            </do_if>
+            <do_elseif value="$action == 'academy'">
+              <signal_cue_instantly cue="md.GT_Context_Academy.GT_AcademyAction" param="$callbackParam"/>
+            </do_elseif>
+            <do_elseif value="$action == 'rename'">
+              <signal_cue_instantly cue="md.GT_Context_Rename.GT_RenameAction" param="$callbackParam"/>
+            </do_elseif>
+            <do_elseif value="$action == 'promote'">
+              <signal_cue_instantly cue="md.GT_Context_Promote.GT_PromoteSubordinateAction" param="$callbackParam"/>
+            </do_elseif>
+            <do_elseif value="$action == 'exchange'">
+              <!-- The context menu refreshes the busy-ship list before it offers the entry. -->
+              <run_actions ref="md.GT_Context_Redistribute.GT_RefreshPilotExchangeBusyShipIds"/>
+              <signal_cue_instantly cue="md.GT_Context_Diagnose.GT_ExchangePilotsFleetCommanderAction" param="$callbackParam"/>
+            </do_elseif>
+          </do_if>
+          <set_value name="player.entity.$GT_FleetActionResult" exact="table[$Request = $request, $Outcome = $outcome, $Reason = $reason]"/>
+          <raise_lua_event name="'gt.fleetActionResult'" param="$request"/>
+          <debug_text text="'[GT Fleet] action ' + $action + ' request ' + $request + ' ' + $outcome + ': ' + $reason" chance="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging"/>
+        </do_else>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

@@ -15,7 +15,7 @@ local TXT = {
     title = 8000, shipId = 8100, pilot = 8101, ship = 8102, location = 8108, refresh = 8200,
     role = 8602, subordinate = 8603, loading = 8604, empty = 8605, malformed = 8606,
     unsupported = 8607, selectHint = 8610, noPilot = 8613, notRegistered = 8614,
-    commander = 8615, shipGone = 8616,
+    commander = 8615, shipGone = 8616, actions = 8704,
 }
 
 local function T(id)
@@ -93,12 +93,46 @@ local function addDetailRows(detail, projection)
     line(TXT.location, row.sector or "?")
 end
 
+-- Actions section: below the information rows. One button per action; the reason an action is not
+-- available (or the state of its request) is the text next to it. Availability comes from ctx.actions.
+local function actionNote(item)
+    if not item.note then
+        return ""
+    end
+    if item.noteArg then
+        return format1(item.note, T(item.noteArg))
+    end
+    return T(item.note)
+end
+
+local function addActionRows(detail, projection, ctx)
+    local row = projection.selected
+    if not row then
+        return
+    end
+    GT_UI.addDataRow(detail, { { text = T(TXT.actions), colSpan = 2, halign = "center" } },
+        { selectable = false, bgColor = GT_UI.COLORS.headerBg })
+    for _, item in ipairs(ctx.actions(row)) do
+        local line = detail:addRow(true, {})
+        GT_UI.createButton(line[1], T(item.label), {
+            active = item.state == "available",
+            onClick = function() ctx.onAction(row.id, item.id) end,
+        })
+        local note = actionNote(item)
+        if note ~= "" then
+            line[2]:createText(note, { wordwrap = true, color = Color["text_inactive"] })
+        end
+    end
+end
+
 --[[
 ctx:
   width, height  info frame size
   status()       live status line text ("" when nothing to report); drawn every frame
   notices        player-visible capability notices (strings)
   onRefresh()    Refresh button handler
+  actions(row)   FleetActions items for the selected ship (see GT_FleetActions.describe)
+  onAction(shipId, actionId)  action button handler
   topRow         list top row to restore, or nil
 ]]
 function FleetView.render(frame, projection, ctx)
@@ -119,6 +153,7 @@ function FleetView.render(frame, projection, ctx)
     local detail = GT_UI.createScrollTable(frame, 2, { tabOrder = 3, x = border, width = innerWidth })
     GT_UI.setColPercents(detail, { 30 })
     addDetailRows(detail, projection)
+    addActionRows(detail, projection, ctx)
     detail.properties.y = ctx.height - detail:getFullHeight() - border
 
     list.properties.y = title.properties.y + title:getFullHeight() + border

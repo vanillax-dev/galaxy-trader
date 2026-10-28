@@ -32,6 +32,13 @@ local FleetData = {
     STALE_AFTER = 60, -- game seconds
 }
 
+-- Row key carrying the availability code of each ship action (md/gt_action_availability.xml): "ok"
+-- or a reason code. A missing key means the availability is unknown.
+FleetData.ACTIONS = {
+    diagnose = "ActDiagnose", academy = "ActAcademy", rename = "ActRename",
+    promote = "ActPromote", exchange = "ActExchange",
+}
+
 local HEADER_KEY = "$GT_FleetSnapshot"
 local SHIPS_KEY = "$GT_FleetSnapshotShips"
 
@@ -85,6 +92,14 @@ local function readOnly(row)
     })
 end
 
+local function readActions(raw)
+    local actions = {}
+    for id, key in pairs(FleetData.ACTIONS) do
+        actions[id] = text(field(raw, key))
+    end
+    return readOnly(actions)
+end
+
 local function readRow(raw)
     if type(raw) ~= "table" then
         return nil
@@ -107,6 +122,7 @@ local function readRow(raw)
         pilotName = text(field(raw, "PilotName")),
         pilotKnown = flag(field(raw, "PilotKnown")),
         sector = text(field(raw, "Sector")),
+        actions = readActions(raw),
     })
 end
 
@@ -201,6 +217,11 @@ end
 --- Game seconds since the snapshot was observed by MD (player.age clock).
 function FleetData.age(snapshot)
     return C.GetCurrentGameTime() - snapshot.observedAt
+end
+
+--- Current game time on the same clock as snapshot.observedAt.
+function FleetData.now()
+    return C.GetCurrentGameTime()
 end
 
 function FleetData.setListener(fn)
