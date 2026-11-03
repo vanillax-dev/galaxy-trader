@@ -2,12 +2,11 @@
 ==============================================================================
 GalaxyTrader MK3 - Pilot Data Bridge
 ==============================================================================
-Bridges MD pilot/ship data with Lua UI for the Info Menu
+Bridges MD pilot/ship data with the Lua UI (context redistribution level logic, crew name highlighting)
 
 Features:
 - Receives pilot data from MD via events
 - Stores data in Lua-accessible format
-- Provides data to gt_info_menu.lua for display
 
 Dependencies: 
 - sn_mod_support_apis (Lua Loader API)
@@ -392,11 +391,6 @@ local function onReceivePilotData(_, param)
     GT_PilotData.initialized = true
     
     debugLog(string.format("Stored %d pilots in Lua", #pilots))
-    
-    -- Trigger UI refresh if menu is open
-    if Mods and Mods.GalaxyTrader and Mods.GalaxyTrader.InfoMenu and Mods.GalaxyTrader.InfoMenu.onDataUpdate then
-        Mods.GalaxyTrader.InfoMenu.onDataUpdate()
-    end
 end
 
 
@@ -490,7 +484,7 @@ local function onReceivePilotIdMap(_, param)
 end
 
 -- =============================================================================
--- PUBLIC API (for gt_info_menu.lua)
+-- PUBLIC API
 -- =============================================================================
 
 -- Crew highlight: resolve tagged name using same alias keys as PilotIdMap (NPCSeed cdata-safe).
@@ -633,7 +627,7 @@ end
 -- MODULE EXPORT
 -- =============================================================================
 
--- Export to global scope so gt_info_menu.lua can access it
+-- Export to global scope for the other GT UI files
 if not Mods then Mods = {} end
 if not Mods.GalaxyTrader then Mods.GalaxyTrader = {} end
 Mods.GalaxyTrader.PilotData = GT_PilotData

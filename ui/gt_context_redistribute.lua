@@ -305,6 +305,10 @@ local pendingRedistributeSelection = false
 local pendingSelectionForcedPair = false
 local pendingRedistributeFleet = false
 local pendingPilotExchangeCommanderFleet = nil
+-- Fleet screen Pilots tab exchange. A request is { ships = list of ship ids } or { ships = nil } (every eligible
+-- GT ship); .request waits for MD to publish the preview threshold, .pending for fresh pilot data. One table:
+-- this chunk is at Lua's limit of 200 locals.
+local fleetScreen = { request = nil, pending = nil }
 local pendingSelectionDispatch = nil
 local pilotDataRefreshRequestedAt = 0
 local PILOT_DATA_REFRESH_TIMEOUT = 5.0
@@ -3659,6 +3663,32 @@ local function redistributeAllGtShips()
     })
 end
 
+-- The ships of the pilots marked on the fleet screen: the selection planner without the map selection.
+-- Two ships are a forced pair, as two selected map ships are.
+function fleetScreen.redistributeShipList(shipIds)
+    requestPilotExchangeBusyShipRefresh()
+    getPilotExchangeBusyShipIdSet()
+    local ships, seen = {}, {}
+    local pilotIndex = getGTPilotIndexByShipId()
+    local exactPair = #shipIds == 2 and not gtAnyShipIsPlayerOccupied(shipIds)
+    local collectOpts = { forPlanDisplay = true, quietReject = true, quietUnavailable = true, allowAnyPilot = exactPair }
+    for _, ship in ipairs(shipIds) do
+        tryAddEligibleGTShip(ship, ships, seen, pilotIndex, collectOpts)
+    end
+    logPilotExchangeMenu("redistributeShipList requested=" .. tostring(#shipIds) .. " eligibleShipCount=" .. tostring(#ships))
+    runPilotExchangePlanForShips(ships, "Fleet screen setup for pilot exchange", "Fleet screen pilot exchange dispatch", {
+        planMode = exactPair and PLAN_MODE.FORCED_PAIR or PLAN_MODE.FLEET_RULES,
+    })
+end
+
+function fleetScreen.run(request)
+    if request.ships then
+        fleetScreen.redistributeShipList(request.ships)
+    else
+        redistributeAllGtShips()
+    end
+end
+
 local function dispatchPendingSelectionExchange()
     local pending = pendingSelectionDispatch
     pendingSelectionDispatch = nil
@@ -3698,6 +3728,7 @@ local function requestFreshPilotDataAndRedistributeSelection(triggerComponent)
     pendingSelectionForcedPair = gtPendingSelectionShipIds and #gtPendingSelectionShipIds == 2
     pendingRedistributeFleet = false
     pendingPilotExchangeCommanderFleet = nil
+    fleetScreen.pending = nil
     pilotDataRefreshRequestedAt = getElapsedTime()
     logPilotExchangeMenu("requestFreshPilotDataAndRedistributeSelection forcedPair="
         .. tostring(pendingSelectionForcedPair)
@@ -3733,6 +3764,7 @@ local function requestFreshPilotDataAndRedistributeFleet(hqComponent)
     pendingRedistributeSelection = false
     pendingSelectionForcedPair = false
     pendingPilotExchangeCommanderFleet = nil
+    fleetScreen.pending = nil
     pilotDataRefreshRequestedAt = getElapsedTime()
     invalidatePilotIndexCache()
     Mods.GalaxyTrader.PilotData.requestRefresh()
@@ -3765,14 +3797,36 @@ local function requestFreshPilotDataAndCommanderFleetExchange(commanderComponent
     pendingRedistributeSelection = false
     pendingSelectionForcedPair = false
     pendingRedistributeFleet = false
+    fleetScreen.pending = nil
     pilotDataRefreshRequestedAt = getElapsedTime()
     invalidatePilotIndexCache()
     Mods.GalaxyTrader.PilotData.requestRefresh()
     debugLog("Requested fresh GT pilot data for commander fleet exchange " .. tostring(GetComponentData(commander, "idcode") or "UNKNOWN"))
 end
 
+function fleetScreen.requestFreshPilotData(request)
+    if not Mods or not Mods.GalaxyTrader or not Mods.GalaxyTrader.PilotData or type(Mods.GalaxyTrader.PilotData.requestRefresh) ~= "function" then
+        notify("Pilot exchange unavailable: GT pilot data bridge missing.")
+        debugLog("Cannot refresh GT pilot data for fleet screen exchange: Mods.GalaxyTrader.PilotData.requestRefresh unavailable")
+        return
+    end
+    if pilotDataCacheIsFresh() then
+        fleetScreen.run(request)
+        return
+    end
+    fleetScreen.pending = request
+    pendingPilotExchangeCommanderFleet = nil
+    pendingRedistributeSelection = false
+    pendingSelectionForcedPair = false
+    pendingRedistributeFleet = false
+    pilotDataRefreshRequestedAt = getElapsedTime()
+    invalidatePilotIndexCache()
+    Mods.GalaxyTrader.PilotData.requestRefresh()
+    debugLog("Requested fresh GT pilot data for fleet screen exchange")
+end
+
 local function processPendingPilotDataRefreshTimeout()
-    if not (pendingRedistributeSelection or pendingRedistributeFleet or pendingPilotExchangeCommanderFleet) then
+    if not (pendingRedistributeSelection or pendingRedistributeFleet or pendingPilotExchangeCommanderFleet or fleetScreen.pending) then
         return
     end
     local now = getElapsedTime()
@@ -3783,6 +3837,7 @@ local function processPendingPilotDataRefreshTimeout()
         gtPendingSelectionShipIds = nil
         pendingRedistributeFleet = false
         pendingPilotExchangeCommanderFleet = nil
+        fleetScreen.pending = nil
         pilotDataRefreshRequestedAt = 0
     end
 end
@@ -3876,7 +3931,25 @@ RegisterEvent("gt.redistributePilotsCommanderFleet", function(_, commanderCompon
     requestFreshPilotDataAndCommanderFleetExchange(commanderComponent)
 end)
 
+-- Fleet screen Pilots tab entry point. shipIds: ship ids (64-bit) of the marked pilots, or nil for every
+-- eligible GT ship. MD publishes the preview threshold first (GT_ExchangePilotsFleetScreen), as for the
+-- context menu entries, then 'gt.redistributePilotsFleetScreen' runs the planner. A newer request replaces
+-- an unanswered one.
 GT_PilotExchangePlan = GT_PilotExchangePlan or {}
+function GT_PilotExchangePlan.requestForShips(shipIds)
+    fleetScreen.request = { ships = shipIds }
+    AddUITriggeredEvent("GT_Redistribute", "FleetScreenExchange")
+end
+
+RegisterEvent("gt.redistributePilotsFleetScreen", function()
+    local request = fleetScreen.request
+    fleetScreen.request = nil
+    logPilotExchangeMenu("gt.redistributePilotsFleetScreen event received pending=" .. tostring(request ~= nil))
+    if request then
+        fleetScreen.requestFreshPilotData(request)
+    end
+end)
+
 GT_PilotExchangePlan.onAccept = dispatchPendingSelectionExchange
 GT_PilotExchangePlan.onCancel = cancelPendingSelectionExchange
 GT_PilotExchangePlan.hasPending = function()
@@ -4005,6 +4078,13 @@ RegisterEvent("GT_PilotData.Update", function()
         pendingPilotExchangeCommanderFleet = nil
         pilotDataRefreshRequestedAt = 0
         redistributeCommanderFleetExchange(commander)
+        return
+    end
+    if fleetScreen.pending then
+        local request = fleetScreen.pending
+        fleetScreen.pending = nil
+        pilotDataRefreshRequestedAt = 0
+        fleetScreen.run(request)
     end
 end)
 

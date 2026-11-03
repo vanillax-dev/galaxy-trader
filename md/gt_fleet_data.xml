@@ -6,7 +6,8 @@
          library is not called for it, a missing level would otherwise read as level 0 = unqualified).
          The thresholds live only in md.GT_Ship_Modifications.GT_Compute_Desired_Modifications.
          Returns table[$State ('qualified'|'unqualified'|'unknown_class'|'unknown_pilot'), $Class ('s'|'m'|'l'|'xl'|null),
-         $PilotLevel, $RequiredLevel (first bonus tier level of the class), $ResearchBlockedTier].
+         $PilotLevel, $RequiredLevel (first bonus tier level of the class), $NextLevel (first bonus tier level
+         of the next larger class, null for XL), $ResearchBlockedTier].
          Independent of the modifications toggle: the screen decides visibility from the effective flag. -->
     <library name="GT_Fleet_ReadQualification" purpose="run_actions">
       <params>
@@ -21,7 +22,7 @@
           </do_if>
         </do_if>
         <do_if value="$level == null">
-          <return value="table[$State = 'unknown_pilot', $Class = null, $PilotLevel = null, $RequiredLevel = null, $ResearchBlockedTier = 0]"/>
+          <return value="table[$State = 'unknown_pilot', $Class = null, $PilotLevel = null, $RequiredLevel = null, $NextLevel = null, $ResearchBlockedTier = 0]"/>
         </do_if>
         <run_actions ref="md.GT_Ship_Modifications.GT_Compute_Desired_Modifications" result="$desired">
           <param name="ship" value="$ship"/>
@@ -32,7 +33,20 @@
         <do_if value="$class == 'unknown'">
           <set_value name="$class" exact="null"/>
         </do_if>
-        <return value="table[$State = $desired.$QualificationState, $Class = $class, $PilotLevel = $level, $RequiredLevel = $desired.$FirstBonusLevel, $ResearchBlockedTier = $desired.$ResearchBlockedTier]"/>
+        <!-- First bonus tier of the next larger class (Pilots tab: a pilot at or above it is overqualified for
+             this ship); null for XL and unknown classes. -->
+        <run_actions ref="md.GT_Ship_Modifications.GT_Mod_FirstBonusLevels" result="$tiers"/>
+        <set_value name="$nextLevel" exact="null"/>
+        <do_if value="$class == 's'">
+          <set_value name="$nextLevel" exact="$tiers.$m"/>
+        </do_if>
+        <do_elseif value="$class == 'm'">
+          <set_value name="$nextLevel" exact="$tiers.$l"/>
+        </do_elseif>
+        <do_elseif value="$class == 'l'">
+          <set_value name="$nextLevel" exact="$tiers.$xl"/>
+        </do_elseif>
+        <return value="table[$State = $desired.$QualificationState, $Class = $class, $PilotLevel = $level, $RequiredLevel = $desired.$FirstBonusLevel, $NextLevel = $nextLevel, $ResearchBlockedTier = $desired.$ResearchBlockedTier]"/>
       </actions>
     </library>
 
@@ -294,9 +308,6 @@
             <run_actions ref="md.GT_Action_Availability.GT_Avail_Promote" result="$actPromote">
               <param name="ship" value="$ship"/>
             </run_actions>
-            <run_actions ref="md.GT_Action_Availability.GT_Avail_ExchangeFleet" result="$actExchange">
-              <param name="ship" value="$ship"/>
-            </run_actions>
             <!-- An Assist member serves the GT commander at the top of its Assist chain. -->
             <set_value name="$roleShip" exact="$ship"/>
             <set_value name="$isSubordinate" exact="false"/>
@@ -338,7 +349,6 @@
               $ActAcademy = $actAcademy,
               $ActRename = $actRename,
               $ActPromote = $actPromote,
-              $ActExchange = $actExchange,
               $IdCode = $ship.idcode,
               $Name = $ship.knownname,
               $RoleOrderId = $roleOrderId,
@@ -357,6 +367,7 @@
               $QualClass = $qual.$Class,
               $QualPilotLevel = $qual.$PilotLevel,
               $QualRequiredLevel = $qual.$RequiredLevel,
+              $QualNextLevel = $qual.$NextLevel,
               $QualResearchTier = $qual.$ResearchBlockedTier
             ]"/>
             <run_actions ref="GT_Fleet_ReadShipDetail" result="$detail">
@@ -382,13 +393,24 @@
             <set_value name="$row.$OpUnreachable" exact="$reasons.$OpUnreachable"/>
             <set_value name="$row.$OpCargoDisposal" exact="$reasons.$OpCargoDisposal"/>
             <set_value name="$row.$TrainingState" exact="$reasons.$TrainingState"/>
+            <!-- Lifetime ship statistics (md.GT_Fleet_Coordination.UpdateShipStats); absent = no trade recorded.
+                 Profit in whole Cr as integer: money and largeint values do not survive the blackboard. -->
+            <set_value name="$shipProfit" exact="@global.$GT_Ships.{$ship}.$TotalProfit"/>
+            <do_if value="$shipProfit != null">
+              <set_value name="$row.$Profit" exact="($shipProfit / 100)i"/>
+              <set_value name="$row.$Trades" exact="global.$GT_Ships.{$ship}.$TradesCompleted"/>
+            </do_if>
             <append_to_list name="$rows" exact="$row"/>
           </do_if>
         </do_all>
         <!-- Effective = modifications toggle on and vanilla-XP-only off; the screen shows no qualification otherwise. -->
         <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$mods"/>
+        <run_actions ref="GT_Fleet_CollectPilots" result="$pilots"/>
+        <run_actions ref="GT_Fleet_CollectWares" result="$wares"/>
         <return value="table[
           $Rows = $rows,
+          $Pilots = $pilots,
+          $Wares = $wares,
           $Header = table[
             $Schema = 1,
             $Session = $session,
@@ -396,10 +418,95 @@
             $ObservedAt = player.age,
             $Complete = true,
             $ShipCount = $rows.count,
+            $PilotCount = $pilots.count,
+            $WareCount = $wares.count,
             $ModificationsEffective = $mods.$Effective,
             $ModificationsReason = $mods.$ReasonCode
           ]
         ]"/>
+      </actions>
+    </library>
+
+    <!-- Pilots tab: every registered GT pilot (global.$GT_Pilots), also paused, ejected and demoted-to-crew ones.
+         The registry keeps entries whose pilot entity no longer exists (demoted to crew, ejected), so $Pilot is
+         only sent for a live entity and the name falls back to the registry's original name.
+         Optional keys are absent when the registry does not hold them. Rank is the index into
+         global.$GT_Config.$XP.$TraderTitles (text 77000/6000 + index); profit in whole Cr. -->
+    <library name="GT_Fleet_CollectPilots" purpose="run_actions">
+      <actions>
+        <create_list name="$rows"/>
+        <do_if value="global.$GT_Pilots?">
+          <set_value name="$pilots" exact="global.$GT_Pilots.keys.list"/>
+          <set_value name="$titleCount" exact="global.$GT_Config.$XP.$TraderTitles.keys.count"/>
+          <do_all exact="$pilots.count" counter="$i">
+            <set_value name="$pilot" exact="$pilots.{$i}"/>
+            <set_value name="$entry" exact="global.$GT_Pilots.{$pilot}"/>
+            <set_value name="$live" exact="@$pilot.exists == true"/>
+            <set_value name="$name" exact="if $live then $pilot.name else @$entry.$OriginalPilotName"/>
+            <do_if value="typeof $name == datatype.string and $name != ''">
+              <run_actions ref="md.GT_Ship_Management.Normalize_GT_Pilot_Base_Name" result="$name">
+                <param name="displayName" value="$name"/>
+              </run_actions>
+            </do_if>
+            <do_else>
+              <set_value name="$name" exact="null"/>
+            </do_else>
+            <set_value name="$level" exact="@$entry.$Level"/>
+            <set_value name="$rank" exact="null"/>
+            <set_value name="$xpNext" exact="null"/>
+            <do_if value="$level != null">
+              <set_value name="$rank" exact="($level / 3)i + 1"/>
+              <do_if value="$rank gt $titleCount">
+                <set_value name="$rank" exact="$titleCount"/>
+              </do_if>
+              <set_value name="$xpNext" exact="@global.$GT_Config.$XP.$SkillThresholds.{$level + 1}"/>
+            </do_if>
+            <set_value name="$ship" exact="null"/>
+            <do_if value="@$entry.$Ship.exists">
+              <set_value name="$ship" exact="$entry.$Ship"/>
+            </do_if>
+            <set_value name="$row" exact="table[
+              $Pilot = if $live then $pilot else null,
+              $Name = $name,
+              $Level = $level,
+              $XP = @$entry.$XP,
+              $XPNext = $xpNext,
+              $RankIndex = $rank,
+              $Status = @$entry.$Status,
+              $TrainingState = @$entry.$TrainingState,
+              $Ship = $ship,
+              $ShipName = @$ship.knownname,
+              $ShipIdCode = @$ship.idcode,
+              $Trades = @$entry.$TotalTrades
+            ]"/>
+            <do_if value="$entry.$TotalProfit?">
+              <set_value name="$row.$Profit" exact="($entry.$TotalProfit / 100)i"/>
+            </do_if>
+            <append_to_list name="$rows" exact="$row"/>
+          </do_all>
+        </do_if>
+        <return value="$rows"/>
+      </actions>
+    </library>
+
+    <!-- Profit tab: lifetime profit per ware (global.$GT_WareProfit, written by UpdateShipStats); whole Cr. -->
+    <library name="GT_Fleet_CollectWares" purpose="run_actions">
+      <actions>
+        <create_list name="$rows"/>
+        <do_if value="global.$GT_WareProfit?">
+          <set_value name="$wares" exact="global.$GT_WareProfit.keys.list"/>
+          <do_all exact="$wares.count" counter="$i">
+            <set_value name="$ware" exact="$wares.{$i}"/>
+            <set_value name="$entry" exact="global.$GT_WareProfit.{$ware}"/>
+            <append_to_list name="$rows" exact="table[
+              $Ware = $ware.id,
+              $Name = $ware.name,
+              $Profit = ($entry.$Profit / 100)i,
+              $Trades = $entry.$Trades
+            ]"/>
+          </do_all>
+        </do_if>
+        <return value="$rows"/>
       </actions>
     </library>
 
@@ -417,6 +524,8 @@
             <param name="request" value="$request"/>
           </run_actions>
           <set_value name="player.entity.$GT_FleetSnapshotShips" exact="$snapshot.$Rows"/>
+          <set_value name="player.entity.$GT_FleetSnapshotPilots" exact="$snapshot.$Pilots"/>
+          <set_value name="player.entity.$GT_FleetSnapshotWares" exact="$snapshot.$Wares"/>
           <set_value name="player.entity.$GT_FleetSnapshot" exact="$snapshot.$Header"/>
           <raise_lua_event name="'gt.fleetSnapshotReady'" param="$request"/>
         </do_if>
@@ -437,71 +546,6 @@
         <run_actions ref="md.GT_Ship_Modifications.GT_Read_Modifications_Effective" result="$mods"/>
         <set_value name="player.entity.$GT_FleetModifications" exact="table[$Effective = $mods.$Effective, $ReasonCode = $mods.$ReasonCode]"/>
         <raise_lua_event name="'gt.fleetModificationsChanged'"/>
-      </actions>
-    </cue>
-
-    <!-- Fleet screen refresh triggers (ui/gt_fleet_data.lua). Every GT order reruns its init block on each
-         default-order restart (after every trade) and then signals GT_AI_Started and a GT_Update_Ship
-         'pilot_change' with $oldPilot = null, so neither may trigger a snapshot by itself:
-           - 'gt.fleetShipsChanged': a level up, a training completion, a pilot_change whose $oldPilot is set
-             and differs from $pilot (the pilot really changed), a finished Promote, and a finished Pilot
-             Exchange queue (its post-swap GT_Update_Ship carries $oldPilot = null, so it needs its own trigger).
-           - 'gt.fleetShipStarted' / 'gt.fleetShipStopped' (param = the ship): a GT order started or ended.
-             The screen asks for a snapshot only when that changes membership (an unlisted ship started, a
-             listed ship stopped); a restart of a listed ship's order is ignored there.
-         Event only: no timer, no polling, no gameplay write. -->
-    <cue name="GT_Fleet_ShipUpdated" instantiate="true">
-      <conditions>
-        <event_object_signalled object="player.galaxy" param="'GT_Update_Ship'"/>
-      </conditions>
-      <actions>
-        <set_value name="$update" exact="event.param2"/>
-        <set_value name="$type" exact="@$update.$updateType"/>
-        <do_if value="$type == 'level_up' or $type == 'training_completion' or ($type == 'pilot_change' and @$update.$oldPilot != null and @$update.$oldPilot != @$update.$pilot)">
-          <raise_lua_event name="'gt.fleetShipsChanged'"/>
-        </do_if>
-      </actions>
-    </cue>
-
-    <cue name="GT_Fleet_PromoteCompleted" instantiate="true">
-      <conditions>
-        <event_ui_triggered screen="'GT_Promote'" control="'Completed'"/>
-      </conditions>
-      <actions>
-        <raise_lua_event name="'gt.fleetShipsChanged'"/>
-      </actions>
-    </cue>
-
-    <cue name="GT_Fleet_PilotExchangeFinished" instantiate="true">
-      <conditions>
-        <event_ui_triggered screen="'GT_Redistribute'" control="'PilotExchangeQueueFinished'"/>
-      </conditions>
-      <actions>
-        <raise_lua_event name="'gt.fleetShipsChanged'"/>
-      </actions>
-    </cue>
-
-    <cue name="GT_Fleet_ShipOrderStarted" instantiate="true">
-      <conditions>
-        <event_object_signalled object="player.galaxy" param="'GT_AI_Started'"/>
-      </conditions>
-      <actions>
-        <set_value name="$ship" exact="@event.param2.$Ship"/>
-        <do_if value="$ship != null">
-          <raise_lua_event name="'gt.fleetShipStarted'" param="$ship"/>
-        </do_if>
-      </actions>
-    </cue>
-
-    <cue name="GT_Fleet_ShipOrderStopped" instantiate="true">
-      <conditions>
-        <event_object_signalled object="player.galaxy" param="'GT_Ship_Order_Aborted'"/>
-      </conditions>
-      <actions>
-        <set_value name="$ship" exact="@event.param2.$Ship"/>
-        <do_if value="$ship != null">
-          <raise_lua_event name="'gt.fleetShipStopped'" param="$ship"/>
-        </do_if>
       </actions>
     </cue>
 

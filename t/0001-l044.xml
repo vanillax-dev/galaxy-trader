@@ -843,7 +843,6 @@
     <t id="8699">Select</t>
     <t id="8701">Run diagnosis</t>
     <t id="8702">Promote</t>
-    <t id="8703">Exchange Pilots in fleet</t>
     <t id="8704">Ship actions</t>
     <t id="8710">This ship is not under GalaxyTrader control.</t>
     <t id="8711">Not available while vanilla XP only mode is on.</t>
@@ -853,7 +852,6 @@
     <t id="8715">The pilot is already at the highest course level.</t>
     <t id="8716">This ship has no commander.</t>
     <t id="8717">The commander of this ship is not a GalaxyTrader commander.</t>
-    <t id="8718">This ship has no subordinates. To exchange two ships, select both on the map and use the ship menu.</t>
     <t id="8719">Availability is not known. Press Refresh.</t>
     <t id="8720">This ship no longer exists.</t>
     <t id="8721">Request sent.</t>
@@ -921,6 +919,27 @@
     <t id="8822">mixed - yes: %1, no: %2</t>
     <t id="8823">Not used with this ship's other settings</t>
     <t id="8824">The game does not know this action. Make sure all GalaxyTrader files are from the same version.</t>
+    <t id="8825">Fleet</t>
+    <t id="8826">Pilots</t>
+    <t id="8827">On duty</t>
+    <t id="8828">Paused</t>
+    <t id="8829">Ejected</t>
+    <t id="8830">Crew</t>
+    <t id="8831">Fleet summary</t>
+    <t id="8832">Profit by ship</t>
+    <t id="8833">Profit by ware</t>
+    <t id="8834">Average profit per trade</t>
+    <t id="8835">Ware</t>
+    <t id="8836">No profit recorded yet</t>
+    <t id="8837">GalaxyTrader ships</t>
+    <t id="8838">Counts trades completed since this overview was added.</t>
+    <t id="8839">Marked for exchange: %1</t>
+    <t id="8840">Exchange marked pilots</t>
+    <t id="8841">Optimize all GT pilots</t>
+    <t id="8842">Plan a pilot exchange between the ships of the marked pilots. Two marked pilots swap seats.</t>
+    <t id="8843">Plan a pilot exchange across all GalaxyTrader ships. Marks are ignored.</t>
+    <t id="8844">Overqualified</t>
+    <t id="8845">Unqualified: pilot level below the requirement of their ship's class. Overqualified: level already reaches the requirement of the next larger class. Good candidates for a pilot exchange.</t>
     
     
     <t id="9001">GT Rename</t>

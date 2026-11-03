@@ -1,7 +1,7 @@
 --[[
 GalaxyTrader fleet screen - FleetActions
-Launches the existing GT ship actions (Diagnose, Trading Academy, Rename, Promote, Pilot Exchange)
-for one ship. Nothing is reimplemented here: a launch sends one request to
+Launches the existing GT ship actions (Diagnose, Trading Academy, Rename, Promote) for one ship.
+Pilot Exchange is started from the Pilots tab (GT_PilotExchangePlan.requestForShips). Nothing is reimplemented here: a launch sends one request to
 md/gt_fleet_actions.xml, which re-checks the action with the availability library the ship context
 menu uses (md/gt_action_availability.xml) and signals the same callback cue the menu registers.
 The workflow then opens or runs exactly as it does from the context menu.
@@ -12,7 +12,7 @@ an action is allowed: a missing code is "unknown", never "ok".
 
 Wire (Lua -> MD): AddUITriggeredEvent("gt_fleet_action", "Launch", { request, action, ship })
   request  number, unique per UI load
-  action   "diagnose" | "academy" | "rename" | "promote" | "exchange"
+  action   "diagnose" | "academy" | "rename" | "promote"
   ship     LuaID of the ship
 Wire (MD -> Lua): player.entity.$GT_FleetActionResult = table[$Request, $Outcome, $Reason], then
   Lua event 'gt.fleetActionResult' (param = request). Outcome "launched" (callback signalled) or
@@ -38,7 +38,6 @@ local ACTION_UI = {
     academy = { label = 9910, kind = "opens" },
     rename = { label = 9001, kind = "opens" },
     promote = { label = 8702, kind = "submits" },
-    exchange = { label = 8703, kind = "opens" },
 }
 FleetActions.LIST = {}
 for i, id in ipairs(GT_FleetData.ACTIONS) do
@@ -50,7 +49,7 @@ FleetActions.TEXT = PAGE_TEXT
 local REASON_TEXT = {
     noGTOrder = 8710, notGT = 8710, notPlayerShip = 8710, vanillaXp = 8711, academyOff = 8712,
     noCourses = 8713, noPilot = 8714, pilotMaxLevel = 8715, notSubordinate = 8716,
-    notGTSubordinate = 8717, notFleetCommander = 8718, noShip = 8720, unknownAction = 8824,
+    notGTSubordinate = 8717, noShip = 8720, unknownAction = 8824,
 }
 
 local entries = {}   -- "<shipId>|<action>" -> { session, request, kind, status, reason, at }

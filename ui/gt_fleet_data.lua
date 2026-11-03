@@ -11,17 +11,16 @@ Wire (MD -> Lua), written by md.GT_Fleet_Data before 'gt.fleetSnapshotReady' (pa
 Row detail keys (all optional, see readDetail): Activity, ActivitySource, DestinationStation,
 DestinationName, DestinationSector, DestinationLeg, CargoCapacity, CargoUsed, CargoWares.
 Row qualification keys (see readQualification): QualState, QualClass, QualPilotLevel, QualRequiredLevel,
-QualResearchTier.
+QualNextLevel (optional), QualResearchTier.
 Row reason keys (all optional, see readReasons): NoTradeReason, NoTradeSince, NoTradeSinceExact, OpUnreachable,
 OpCargoDisposal, TrainingState.
+Row statistics keys (together or neither, see readStatistics): Profit (whole Cr), Trades.
+  player.entity.$GT_FleetSnapshotPilots  every registered GT pilot (see readPilot), header PilotCount
+  player.entity.$GT_FleetSnapshotWares   lifetime profit per ware (see readWare), header WareCount
 Wire (MD -> Lua), written by md.GT_Fleet_Data.GT_Fleet_ModificationsChanged before 'gt.fleetModificationsChanged':
   player.entity.$GT_FleetModifications  table: Effective (bool), ReasonCode
-Refresh events (MD -> Lua) from md.GT_Fleet_Data; each asks open sessions for a newer snapshot, at most one
-request outstanding plus one follow-up. Nothing runs while the screen is closed.
-  'gt.fleetShipsChanged'  no payload: level up, training completion, a pilot change with a known previous
-                          pilot (not the init re-registration every GT order sends after each trade), Promote
-  'gt.fleetShipStarted'   param = ship: a GT order started; refreshes only for a ship not in the snapshot
-  'gt.fleetShipStopped'   param = ship: a GT order ended; refreshes only for a ship in the snapshot
+Snapshots are only requested by the screen (open, Refresh, after a bulk apply or a jump to a ship that is gone);
+nothing refreshes in the background, so the list never changes under the player.
 ]]
 
 local ffi = require("ffi")
@@ -54,7 +53,7 @@ local FleetData = {
 
 -- The GT ship actions of the fleet screen, in display order: the only list of their ids in Lua (FleetActions
 -- builds its entries from it). The id is the wire id of md/gt_action_availability.xml GT_Avail_ForAction.
-FleetData.ACTIONS = { "diagnose", "academy", "rename", "promote", "exchange" }
+FleetData.ACTIONS = { "diagnose", "academy", "rename", "promote" }
 
 -- Row key carrying the availability code of an action ("ok" or a reason code): "Act" + the id with a
 -- capital first letter, as md.GT_Fleet_Data writes it. A missing key means the availability is unknown.
@@ -64,6 +63,8 @@ end
 
 local HEADER_KEY = "$GT_FleetSnapshot"
 local SHIPS_KEY = "$GT_FleetSnapshotShips"
+local PILOTS_KEY = "$GT_FleetSnapshotPilots"
+local WARES_KEY = "$GT_FleetSnapshotWares"
 local MODIFICATIONS_KEY = "$GT_FleetModifications"
 
 local sessions = {}
@@ -203,11 +204,12 @@ local function readQualification(raw)
     end
     local class, pilotLevel = field(raw, "QualClass"), field(raw, "QualPilotLevel")
     local requiredLevel, researchTier = field(raw, "QualRequiredLevel"), field(raw, "QualResearchTier")
+    local nextLevel = field(raw, "QualNextLevel")
     if not QUALIFICATION_STATES[state] or level(researchTier) == nil or researchTier > 3 then
         return nil
     end
     if (class ~= nil and type(class) ~= "string") or (pilotLevel ~= nil and level(pilotLevel) == nil)
-        or (requiredLevel ~= nil and level(requiredLevel) == nil) then
+        or (requiredLevel ~= nil and level(requiredLevel) == nil) or (nextLevel ~= nil and level(nextLevel) == nil) then
         return nil
     end
     local needsLevels = state == "qualified" or state == "unqualified"
@@ -218,7 +220,7 @@ local function readQualification(raw)
         return nil
     end
     return readOnly({ state = state, class = class, pilotLevel = pilotLevel, requiredLevel = requiredLevel,
-                      researchTier = researchTier })
+                      nextLevel = nextLevel, researchTier = researchTier })
 end
 
 -- Recorded attention facts (md.GT_Fleet_Data.GT_Fleet_ReadReasons), all optional. The no-trade record
@@ -241,6 +243,23 @@ local function readReasons(raw)
              opCargoDisposal = flag(field(raw, "OpCargoDisposal")) }
 end
 
+local function integer(v)
+    return type(v) == "number" and v == math.floor(v) and v > -math.huge and v < math.huge
+end
+
+-- Lifetime profit (whole Cr, may be negative) and trade count. Returns the pair (both nil when not
+-- recorded), or false when invalid.
+local function readStatistics(raw)
+    local profit, trades = field(raw, "Profit"), field(raw, "Trades")
+    if profit == nil and trades == nil then
+        return nil, nil
+    end
+    if not integer(profit) or not (integer(trades) and trades >= 0) then
+        return false
+    end
+    return profit, trades
+end
+
 -- Returns the row, or nil and the name of the first invalid field.
 local function readRow(raw)
     if type(raw) ~= "table" then
@@ -251,12 +270,14 @@ local function readRow(raw)
     local detail = readDetail(raw)
     local qualification = readQualification(raw)
     local reasons = readReasons(raw)
+    local profit, trades = readStatistics(raw)
     local invalid = (not id and "Ship") or (not idcode and "IdCode") or (not name and "Name")
         or (not roleOrderId and "RoleOrderId") or (not detail and "detail") or (not qualification and "qualification")
-        or (not reasons and "reasons")
+        or (not reasons and "reasons") or (profit == false and "Profit")
     if invalid then
         return nil, invalid
     end
+    detail.profit, detail.trades = profit, trades
     for key, value in pairs(reasons) do
         detail[key] = value
     end
@@ -281,8 +302,83 @@ local function readRow(raw)
     return readOnly(detail)
 end
 
+-- Pilots tab row (md GT_Fleet_CollectPilots): every field optional. The registry keeps pilots whose entity is
+-- gone (demoted to crew, ejected): they carry no Pilot id, and a name only when the registry recorded one.
+local function readPilot(raw)
+    if type(raw) ~= "table" then
+        return nil, "row"
+    end
+    local rawId = field(raw, "Pilot")
+    local id = FleetData.idKey(rawId)
+    local lvl, xp, xpNext, rank = field(raw, "Level"), field(raw, "XP"), field(raw, "XPNext"), field(raw, "RankIndex")
+    local profit, trades = field(raw, "Profit"), field(raw, "Trades")
+    local invalid = (rawId ~= nil and not id and "Pilot") or (not optionalText(raw, "Name") and "Name")
+        or (lvl ~= nil and level(lvl) == nil and "Level") or (xp ~= nil and not amount(xp) and "XP")
+        or (xpNext ~= nil and not amount(xpNext) and "XPNext")
+        or (rank ~= nil and not (level(rank) and rank >= 1) and "RankIndex")
+        or (profit ~= nil and not integer(profit) and "Profit")
+        or (trades ~= nil and not (integer(trades) and trades >= 0) and "Trades")
+    if invalid then
+        return nil, invalid
+    end
+    for _, key in ipairs({ "Status", "TrainingState", "ShipName", "ShipIdCode" }) do
+        if not optionalText(raw, key) then
+            return nil, key
+        end
+    end
+    return readOnly({
+        id = id, name = field(raw, "Name"), level = lvl, xp = xp, xpNext = xpNext, rankIndex = rank,
+        status = field(raw, "Status"), trainingState = field(raw, "TrainingState"),
+        shipId = FleetData.idKey(field(raw, "Ship")), shipName = field(raw, "ShipName"),
+        shipIdcode = field(raw, "ShipIdCode"), profit = profit, trades = trades,
+    })
+end
+
+-- Profit tab ware row (md GT_Fleet_CollectWares): every field required.
+local function readWare(raw)
+    if type(raw) ~= "table" then
+        return nil, "row"
+    end
+    local id, name, profit, trades = text(field(raw, "Ware")), text(field(raw, "Name")), field(raw, "Profit"), field(raw, "Trades")
+    local invalid = (not id and "Ware") or (not name and "Name") or (not integer(profit) and "Profit")
+        or (not (integer(trades) and trades >= 0) and "Trades")
+    if invalid then
+        return nil, invalid
+    end
+    return readOnly({ id = id, name = name, profit = profit, trades = trades })
+end
+
+-- A secondary snapshot list: count from the header, rows by reader, ids unique where present. Returns the list,
+-- or nil and what failed.
+local function readList(rawList, count, reader, label)
+    if type(count) ~= "number" then
+        return nil, label
+    end
+    if rawList == nil and count == 0 then
+        rawList = {}
+    end
+    if type(rawList) ~= "table" or #rawList ~= count then
+        return nil, string.format("%s rows for %s %d", type(rawList) == "table" and #rawList or type(rawList), label, count)
+    end
+    local list, seen = {}, {}
+    for i = 1, count do
+        local row, invalid = reader(rawList[i])
+        if not row then
+            return nil, string.format("%s row %d: %s", label, i, invalid)
+        end
+        if row.id ~= nil then
+            if seen[row.id] then
+                return nil, string.format("%s row %d: duplicate %s", label, i, row.id)
+            end
+            seen[row.id] = true
+        end
+        list[i] = row
+    end
+    return list
+end
+
 -- Returns snapshot or nil, error ("malformed" | "unsupported"), and what failed (for the log).
-local function readSnapshot(header, rawShips, session, request)
+local function readSnapshot(header, rawShips, rawPilots, rawWares, session, request)
     if type(header) ~= "table" then
         return nil, "malformed", "no header"
     end
@@ -329,11 +425,19 @@ local function readSnapshot(header, rawShips, session, request)
         end
         ships[i], byId[row.id] = row, row
     end
+    local pilots, pilotsInvalid = readList(rawPilots, field(header, "PilotCount"), readPilot, "PilotCount")
+    if not pilots then
+        return nil, "malformed", pilotsInvalid
+    end
+    local wares, waresInvalid = readList(rawWares, field(header, "WareCount"), readWare, "WareCount")
+    if not wares then
+        return nil, "malformed", waresInvalid
+    end
     -- Effective modifications state when MD collected the snapshot (optional key: absent = not shown).
     local modifications = { effective = flag(field(header, "ModificationsEffective")),
                             reason = text(field(header, "ModificationsReason")) }
     return { schema = FleetData.SCHEMA, session = session, request = request, observedAt = observedAt,
-             ships = ships, byId = byId, modifications = modifications }
+             ships = ships, byId = byId, pilots = pilots, wares = wares, modifications = modifications }
 end
 
 local function onSnapshotReady(_, param)
@@ -349,7 +453,8 @@ local function onSnapshotReady(_, param)
     end
     s.request = nil
     local player = GT_PlayerBridge.GetPlayerBlackboardId()
-    local snapshot, err, invalid = readSnapshot(GetNPCBlackboard(player, HEADER_KEY), GetNPCBlackboard(player, SHIPS_KEY), session, request)
+    local snapshot, err, invalid = readSnapshot(GetNPCBlackboard(player, HEADER_KEY), GetNPCBlackboard(player, SHIPS_KEY),
+        GetNPCBlackboard(player, PILOTS_KEY), GetNPCBlackboard(player, WARES_KEY), session, request)
     if snapshot then
         s.snapshot, s.error = snapshot, nil
     else
@@ -358,55 +463,6 @@ local function onSnapshotReady(_, param)
     end
     if listener then
         listener(session)
-    end
-    if s.again then
-        s.again = nil
-        FleetData.request(session)
-    end
-end
-
--- Asks for a newer snapshot. While a request is outstanding its reply may predate the change, so one more
--- request follows that reply; further changes add nothing.
-local function refresh(id, s)
-    if s.request then
-        s.again = true
-    else
-        FleetData.request(id)
-    end
-end
-
--- 'gt.fleetShipsChanged': a level up, a training completion, a real pilot change or a finished Promote.
-local function onShipsChanged()
-    for id, s in pairs(sessions) do
-        refresh(id, s)
-    end
-end
-
--- 'gt.fleetShipStarted' / 'gt.fleetShipStopped' (param = ship): a GT order started or ended. Every GT order
--- also restarts after each trade, so only a membership change refreshes: a ship that is not in the
--- session's snapshot started (joined), or a ship that is in it stopped (left). Without an accepted snapshot
--- there is no membership to compare; the open request or Refresh supplies the first one.
-local function onShipStarted(_, ship)
-    local key = FleetData.idKey(ship)
-    if not key then
-        return
-    end
-    for id, s in pairs(sessions) do
-        if s.snapshot and not s.snapshot.byId[key] then
-            refresh(id, s)
-        end
-    end
-end
-
-local function onShipStopped(_, ship)
-    local key = FleetData.idKey(ship)
-    if not key then
-        return
-    end
-    for id, s in pairs(sessions) do
-        if s.snapshot and s.snapshot.byId[key] then
-            refresh(id, s)
-        end
     end
 end
 
@@ -457,24 +513,9 @@ function FleetData.request(session)
         return false
     end
     lastRequest = lastRequest + 1
-    s.request, s.requestedAt = lastRequest, C.GetCurrentGameTime()
+    s.request = lastRequest
     AddUITriggeredEvent("gt_fleet_data", "RequestSnapshot", { session = session, request = lastRequest })
     return true
-end
-
---- Bounded refresh while the screen is open: one request once the accepted snapshot is STALE_AFTER old,
---- and never sooner than STALE_AFTER after the previous request, so a rejected reply is not retried at once.
---- Without an accepted snapshot nothing is requested here (the open request or Refresh supplies one).
-function FleetData.refreshIfStale(session)
-    local s = sessions[session]
-    if not s or s.request or not s.snapshot then
-        return false
-    end
-    local now = C.GetCurrentGameTime()
-    if now - s.snapshot.observedAt < FleetData.STALE_AFTER or now - s.requestedAt < FleetData.STALE_AFTER then
-        return false
-    end
-    return FleetData.request(session)
 end
 
 --- Session state: status "closed" | "loading" | "error" | "ready".
@@ -505,9 +546,6 @@ end
 
 RegisterEvent("gt.fleetSnapshotReady", onSnapshotReady)
 RegisterEvent("gt.fleetModificationsChanged", onModificationsChanged)
-RegisterEvent("gt.fleetShipsChanged", onShipsChanged)
-RegisterEvent("gt.fleetShipStarted", onShipStarted)
-RegisterEvent("gt.fleetShipStopped", onShipStopped)
 
 _G.GT_FleetData = FleetData
 return FleetData

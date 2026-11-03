@@ -111,6 +111,7 @@
                 <param name="ship" value="$ship"/>
                 <param name="profit" value="$data.$tradeValue"/>
                 <param name="tradesCompleted" value="1"/>
+                <param name="ware" value="@$data.$ware"/>
               </run_actions>
               <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
                 <debug_text text="'[GT-Signals] Updated ship statistics for ' + $ship.idcode + ': +' + ($data.$tradeValue / 100) + ' Cr'" chance="100"/>

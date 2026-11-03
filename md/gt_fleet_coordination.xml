@@ -7,6 +7,7 @@
         <param name="ship" comment="Ship to update"/>
         <param name="profit" default="0" comment="Profit to add"/>
         <param name="tradesCompleted" default="0" comment="Trades to add"/>
+        <param name="ware" default="null" comment="Traded ware: its lifetime profit goes to global.$GT_WareProfit (fleet screen Profit tab)"/>
       </params>
       <actions>
         <!-- Ensure ship is registered -->
@@ -34,6 +35,18 @@
         <set_value name="global.$GT_Ships.{$ship}.$TotalProfit" exact="global.$GT_Ships.{$ship}.$TotalProfit + $profit"/>
         <set_value name="global.$GT_Ships.{$ship}.$TradesCompleted" exact="global.$GT_Ships.{$ship}.$TradesCompleted + $tradesCompleted"/>
         <set_value name="global.$GT_Ships.{$ship}.$LastUpdate" exact="player.age"/>
+
+        <!-- Lifetime profit per ware, counted from the version that introduced it. -->
+        <do_if value="$ware">
+          <do_if value="not global.$GT_WareProfit?">
+            <set_value name="global.$GT_WareProfit" exact="table[]"/>
+          </do_if>
+          <do_if value="not global.$GT_WareProfit.{$ware}?">
+            <set_value name="global.$GT_WareProfit.{$ware}" exact="table[$Profit = 0, $Trades = 0]"/>
+          </do_if>
+          <set_value name="global.$GT_WareProfit.{$ware}.$Profit" exact="global.$GT_WareProfit.{$ware}.$Profit + $profit"/>
+          <set_value name="global.$GT_WareProfit.{$ware}.$Trades" exact="global.$GT_WareProfit.{$ware}.$Trades + $tradesCompleted"/>
+        </do_if>
         
         <!-- Also update pilot statistics (so profit follows pilot across ships) -->
         <do_if value="@$ship.pilot and global.$GT_Pilots.{$ship.pilot}?">

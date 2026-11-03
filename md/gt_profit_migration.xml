@@ -71,6 +71,14 @@
             </do_if>
           </do_if>
           
+          <!-- Reset per-ware profit (fleet screen Profit tab); trade counts are preserved like the others -->
+          <do_if value="global.$GT_WareProfit?">
+            <do_all exact="global.$GT_WareProfit.keys.count" counter="$i">
+              <set_value name="$ware" exact="global.$GT_WareProfit.keys.{$i}"/>
+              <set_value name="global.$GT_WareProfit.{$ware}.$Profit" exact="0"/>
+            </do_all>
+          </do_if>
+
           <!-- Reset lifetime profit tracking in logging system -->
           <do_if value="global.$GT_TradeLogging? and global.$GT_TradeLogging.$LifetimeProfit?">
             <set_value name="$lifetimeCount" exact="global.$GT_TradeLogging.$LifetimeProfit.keys.count"/>

@@ -112,7 +112,7 @@
         <param name="displayName" default="''"/>
       </params>
       <actions>
-        <set_value name="$result" exact="if $displayName? then $displayName else ''"/>
+        <set_value name="$result" exact="if @$displayName != null then $displayName else ''"/>
         <do_if value="$result != ''">
           <do_all exact="2" counter="$stripPass">
             <do_all exact="15" counter="$stripLevel">

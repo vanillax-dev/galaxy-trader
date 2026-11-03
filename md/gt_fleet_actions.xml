@@ -12,7 +12,7 @@
            academy    md.GT_Context_Academy.GT_AcademyAction
            rename     md.GT_Context_Rename.GT_RenameAction
            promote    md.GT_Context_Promote.GT_PromoteSubordinateAction
-           exchange   md.GT_Context_Diagnose.GT_ExchangePilotsFleetCommanderAction
+         Pilot Exchange is started from the Pilots tab (GT_Context_Diagnose.GT_ExchangePilotsFleetScreen).
 
          $singleTarget marks that exactly this ship is meant (GT_RenameAction forwards it to Lua so
          a rename never reaches the live map selection).
@@ -54,11 +54,6 @@
             </do_elseif>
             <do_elseif value="$action == 'promote'">
               <signal_cue_instantly cue="md.GT_Context_Promote.GT_PromoteSubordinateAction" param="$callbackParam"/>
-            </do_elseif>
-            <do_elseif value="$action == 'exchange'">
-              <!-- The context menu refreshes the busy-ship list before it offers the entry. -->
-              <run_actions ref="md.GT_Context_Redistribute.GT_RefreshPilotExchangeBusyShipIds"/>
-              <signal_cue_instantly cue="md.GT_Context_Diagnose.GT_ExchangePilotsFleetCommanderAction" param="$callbackParam"/>
             </do_elseif>
           </do_if>
           <set_value name="player.entity.$GT_FleetActionResult" exact="table[$Request = $request, $Outcome = $outcome, $Reason = $reason]"/>

@@ -144,7 +144,7 @@ Sources (row fields from md GT_Fleet_ReadReasons):
   opUnreachable, opCargoDisposal     op-state flags; not shown while the ship is working (resolving them)
 ]]
 FleetModel.ATTENTION = {
-    { code = "unqualified", actions = { academy = true, exchange = true } },
+    { code = "unqualified", actions = { academy = true } },
     { code = "training_funds", actions = { academy = true } },
     { code = "training_station", actions = { academy = true } },
     { code = "funds", actions = { diagnose = true } },

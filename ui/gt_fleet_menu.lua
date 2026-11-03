@@ -1,8 +1,8 @@
 --[[
 GalaxyTrader fleet screen - MapMenu entry
-Composes FleetData (snapshots), FleetModel (projection), FleetView (rendering), FleetActions (ship
-actions), FleetBulkEdit (bulk edit) and FleetMenuAdapter (MapMenu hosting). Holds the per-session view
-state only.
+Composes FleetData (snapshots), FleetModel (fleet tab projection), FleetOverview (tabs, Pilots and Profit
+projections), FleetView (rendering), FleetActions (ship actions), FleetBulkEdit (bulk edit) and
+FleetMenuAdapter (MapMenu hosting). Holds the per-session view state only.
 ]]
 
 local PAGE = 77000
@@ -26,9 +26,11 @@ if not menu then
 end
 
 local Data, Model, View, Adapter, Actions = GT_FleetData, GT_FleetModel, GT_FleetView, GT_FleetMenuAdapter, GT_FleetActions
-local Bulk = GT_FleetBulkEdit
+local Bulk, Overview = GT_FleetBulkEdit, GT_FleetOverview
 local view = Model.newView()
+local overview = Overview.newView()
 local renderedListVersion = view.listVersion
+local renderedTab = overview.tab
 local notices = {}
 
 local function statusLine(session)
@@ -55,32 +57,18 @@ function host.entry()
              helpOverlayText = T(TXT.sidebarHelp) }
 end
 
--- Per-frame handler, attached only while a session is open: bounded refresh of stale data
--- (FleetData.refreshIfStale requests at most once per STALE_AFTER).
-local openSession
-local function onUpdate()
-    Data.refreshIfStale(openSession)
-end
-
 function host.onOpen(session)
     view = Model.newView()
-    renderedListVersion = view.listVersion
+    overview = Overview.newView()
+    renderedListVersion, renderedTab = view.listVersion, overview.tab
     Data.open(session)
     Data.request(session)
-    if not openSession then
-        SetScript("onUpdate", onUpdate)
-    end
-    openSession = session
 end
 
 function host.onClose(session)
     Actions.close(session)
     Bulk.close(session)
     Data.close(session)
-    if openSession == session then
-        RemoveScript("onUpdate", onUpdate)
-        openSession = nil
-    end
 end
 
 -- A jump that did nothing means the ship is no longer there: collect a fresh snapshot (bounded to one
@@ -123,7 +111,7 @@ local function editIntent(session, name, ...)
 end
 
 function host.render(frame, session, ctx)
-    local sameList = view.listVersion == renderedListVersion
+    local sameList = view.listVersion == renderedListVersion and overview.tab == renderedTab
     -- Qualification hidden (modifications effectively off): drop an active Unqualified filter first, so
     -- the list is never left filtered by something that is not shown. Bumps listVersion when it clears.
     local state = Data.view(session)
@@ -131,11 +119,60 @@ function host.render(frame, session, ctx)
         sameList = false
     end
     Model.syncOrder(view, state)
-    renderedListVersion = view.listVersion
+    renderedListVersion, renderedTab = view.listVersion, overview.tab
     View.render(frame, Model.project(state, view), {
         width = ctx.width,
         height = ctx.height,
         topRow = sameList and ctx.topRow or nil,
+        frameborder = ctx.frameborder,
+        iconSize = ctx.iconSize,
+        tab = overview.tab,
+        onTab = function(tab)
+            if Overview.setTab(overview, tab) then
+                Adapter.invalidate(session)
+            end
+        end,
+        pilots = Overview.projectPilots(state, overview),
+        profit = Overview.projectProfit(state, overview),
+        onPilotSort = function(column)
+            if Overview.setPilotSort(overview, column) then
+                renderedTab = nil
+                Adapter.invalidate(session)
+            end
+        end,
+        onProfitSort = function(ranking, column)
+            if Overview.setProfitSort(overview, ranking, column) then
+                renderedTab = nil
+                Adapter.invalidate(session)
+            end
+        end,
+        onPilotMark = function(pilotId, on)
+            if Overview.setPilotMarked(overview, pilotId, on) then
+                Adapter.invalidate(session)
+            end
+        end,
+        onPilotFilter = function(fit)
+            if Overview.setPilotFilter(overview, fit) then
+                renderedTab = nil
+                Adapter.invalidate(session)
+            end
+        end,
+        onPilotClear = function()
+            if Overview.clearPilotMarks(overview) then
+                Adapter.invalidate(session)
+            end
+        end,
+        -- The existing pilot exchange planner (ui/gt_context_redistribute.lua) opens its own plan overlay.
+        onPilotExchange = function(shipIds)
+            local ships
+            if shipIds then
+                ships = {}
+                for i, id in ipairs(shipIds) do
+                    ships[i] = ConvertStringTo64Bit(id)
+                end
+            end
+            GT_PilotExchangePlan.requestForShips(ships)
+        end,
         notices = notices,
         status = function() return statusLine(session) end,
         onRefresh = function()

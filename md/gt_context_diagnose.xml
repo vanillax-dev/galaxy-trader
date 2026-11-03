@@ -249,6 +249,20 @@
       </actions>
     </cue>
 
+    <!-- Pilot exchange from the fleet screen Pilots tab (GT_PilotExchangePlan.requestForShips in
+         ui/gt_context_redistribute.lua): Lua holds the marked ships; this publishes the busy ships and the
+         preview threshold like the context menu entries, then hands back to Lua. -->
+    <cue name="GT_ExchangePilotsFleetScreen" instantiate="true" namespace="this">
+      <conditions>
+        <event_ui_triggered screen="'GT_Redistribute'" control="'FleetScreenExchange'"/>
+      </conditions>
+      <actions>
+        <run_actions ref="md.GT_Context_Redistribute.GT_RefreshPilotExchangeBusyShipIds"/>
+        <run_actions ref="GT_PE_PublishModThreshold"/>
+        <raise_lua_event name="'gt.redistributePilotsFleetScreen'"/>
+      </actions>
+    </cue>
+
     <!-- Receive lightweight miner diagnostics snapshots from GalaxyMiner AI -->
     <cue name="HandleMinerDiagUpdate" instantiate="true">
       <conditions>

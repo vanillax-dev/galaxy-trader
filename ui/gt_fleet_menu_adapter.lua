@@ -17,7 +17,7 @@ Host contract (install(menu, host)):
   host.entry()                         sidebar entry fields (name, icon, helpOverlayID, helpOverlayText)
   host.onOpen(session)                 a new view session starts (first render of the mode)
   host.onClose(session)                the session ended; later data for it must be ignored
-  host.render(frame, session, ctx)     build the info frame; ctx = { width, height, topRow }
+  host.render(frame, session, ctx)     build the info frame; ctx = { width, height, topRow, frameborder, iconSize }
   host.onRowSelected(session, rowdata) a row of the GT list became current
   host.onUnavailable(missing)          required capabilities are missing; nothing was installed
 
@@ -78,7 +78,6 @@ local state = {
     dirty = false,
     rendering = false,
     editing = false,
-    topRow = nil,
 }
 
 local function isOurMode()
@@ -90,7 +89,7 @@ local function closeSession()
     if not session then
         return
     end
-    state.session, state.dirty, state.editing, state.topRow = nil, false, false, nil
+    state.session, state.dirty, state.editing = nil, false, false
     state.host.onClose(session)
 end
 
@@ -119,10 +118,16 @@ local function onInfoFrame(frame)
         return
     end
     local m = state.menu
+    -- Native menu.refreshInfoFrame stores the list's top row in menu.settoprow before every rebuild, whoever
+    -- asked for it (this adapter, the order queue watch of the right panel, other menus); every native info
+    -- mode consumes and clears it. On the first render of a session it belongs to the previous mode.
+    local topRow = m.settoprow
+    m.settoprow = nil
     if not state.session then
         state.generation = state.generation + 1
         state.session = state.generation
         state.host.onOpen(state.session)
+        topRow = nil
     end
     state.dirty, state.editing = false, false
     state.rendering = true
@@ -132,13 +137,23 @@ local function onInfoFrame(frame)
     if m.holomap and m.holomap ~= 0 then
         C.SetMapStationInfoBoxMargin(m.holomap, "left", m.infoTableOffsetX + width + CONTEXT_BORDER)
     end
+    -- The panel border every native left-panel mode draws (menu_map createObjectList / createInfoSubmenu).
+    local border = frame:addFrameBorder(Adapter.MODE, {
+        offset = 0,
+        active = m.panelState.leftmenu,
+        color = Helper.getFrameBorderColor(m, m.panelState.leftmenu, m.panelPins.leftmenu),
+        linewidth = Helper.getFrameBorderLineWidth(m, m.panelState.leftmenu),
+    })
+    Helper.setFrameBorderIcon(m, border, "left", m.sideBarWidth / 2)
     local ctx = {
         width = width,
         height = Helper.viewHeight - m.infoTableOffsetY - m.borderOffset,
-        topRow = state.topRow,
+        topRow = topRow,
+        frameborder = border.id,
+        iconSize = m.sideBarWidth,
     }
     local ok, err = pcall(state.host.render, frame, state.session, ctx)
-    state.rendering, state.topRow = false, nil
+    state.rendering = false
     if not ok then
         DebugError("[GT Fleet] render failed: " .. tostring(err))
     end
@@ -160,7 +175,6 @@ local function onUpdateEnd()
     end
     -- One attempt per invalidation: if native code declines to rebuild, the next one renders.
     state.dirty = false
-    state.topRow = m.infoTable and GetTopRow(m.infoTable) or nil
     m.refreshInfoFrame()
 end
 

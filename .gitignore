@@ -4,9 +4,16 @@
 /.idea/vcs.xml
 /.idea/workspace.xml
 .idea/misc.xml
-reports/summary.json
-reports/validation_report.txt
 .idea/.gitignore
 /galaxy_trader.iml
-/tools/
 __pycache__/
+*.py
+
+# Not shipped by Create-Release.ps1 - only mod files are committed
+/tools/
+/tests/
+/docs/
+/HowTo/
+/reports/
+/.scratch/
+/AGENTS.md

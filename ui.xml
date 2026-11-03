@@ -13,11 +13,10 @@
     <file name="ui/gt_fleet_model.lua" />
     <file name="ui/gt_fleet_actions.lua" />
     <file name="ui/gt_fleet_bulk_edit.lua" />
+    <file name="ui/gt_fleet_overview.lua" />
     <file name="ui/gt_fleet_view.lua" />
     <file name="ui/gt_fleet_menu_adapter.lua" />
     <file name="ui/gt_fleet_menu.lua" />
-    <!-- <file name="ui/gt_pilot_control_bridge.lua" /> -->
-    <!-- <file name="ui/gt_info_menu.lua" /> -->
     <file name="ui/gt_context_rename.lua" />
     <file name="ui/gt_context_academy.lua" />
     <file name="ui/gt_context_diagnose.lua" />

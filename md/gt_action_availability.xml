@@ -224,12 +224,6 @@
           </run_actions>
           <return value="$code"/>
         </do_if>
-        <do_if value="$action == 'exchange'">
-          <run_actions ref="GT_Avail_ExchangeFleet" result="$code">
-            <param name="ship" value="$ship"/>
-          </run_actions>
-          <return value="$code"/>
-        </do_if>
         <return value="'unknownAction'"/>
       </actions>
     </library>
