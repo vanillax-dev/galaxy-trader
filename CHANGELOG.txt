@@ -1,6 +1,30 @@
 GalaxyTrader - Changelog
 ========================================
 
+Version 1.0.4 (unreleased)
+
+GalaxyTrader Fleet screen:
+NEW: **GalaxyTrader Fleet screen in the map sidebar** - lists every ship in GalaxyTrader service with its role, pilot, commander, home and current activity. Ships can be grouped by commander, home station, home sector or role, searched by ship name, ID or pilot, filtered by role and sorted by column; long lists are paged. The selection stays stable across refreshes and sorting, and the screen reports selected ships that are hidden by the search or have left the fleet. Data refreshes on GT ship events while the screen is open and shows when it is out of date. Requires kuertee UI Extensions and HUD (`ui/gt_fleet_menu.lua`, `ui/gt_fleet_menu_adapter.lua`, `ui/gt_fleet_model.lua`, `ui/gt_fleet_view.lua`, `ui/gt_fleet_data.lua`, `md/gt_fleet_data.xml`, `ui.xml`).
+NEW: **Ship detail with activity and native jumps** - the selected ship shows what it is doing (searching for trades, buying, selling, repair, resupply, retreating, pilot exchange or waiting), its destination and cargo. Show on map and Open orders jump to the game's own screens. The activity comes from the trade-search scheduler, so it matches what the ship is actually doing (`ui/gt_fleet_view.lua`, `md/gt_fleet_data.xml`).
+NEW: **Qualification visibility** - each ship shows its class, pilot level, the level its class needs for the first ship-modification bonus, and whether it is qualified, unqualified, overqualified or waiting for Consortium research. Only unqualified filters the list down to ships that would benefit from a pilot exchange (`ui/gt_fleet_view.lua`, `md/gt_ship_modifications.xml`, `md/gt_fleet_data.xml`).
+NEW: **Attention needed view** - lists ships that cannot trade and why: no profitable trade, not enough funds, blocked by trade rules or sector restrictions, no home sector, trade partners out of reach, unsellable cargo, or training blocked by funds or a missing training station. Each entry shows how long the condition has lasted, and marks reasons that were only last recorded and may no longer apply (`ui/gt_fleet_view.lua`, `md/gt_fleet_data.xml`).
+NEW: **Ship actions from the fleet screen** - Run diagnosis, Rename, Trading Academy and Promote open the existing GT actions for the selected ship. Unavailable actions say why, for example no pilot, no GT commander, academy switched off or vanilla XP only mode. Rename started here renames only that ship, never the current map selection (`ui/gt_fleet_actions.lua`, `md/gt_fleet_actions.xml`, `ui/gt_context_rename.lua`, `md/gt_context_rename.xml`).
+NEW: **Bulk edit of order settings** - Edit operating range, Edit notifications and Edit trade preferences change the selected ships' default orders together. A preview lists per ship what will change, what stays the same and what is skipped, including ships that use their commander's settings, roles without a matching setting, ships with unconfirmed order changes, ranges above the pilot's limit and orders that changed after the preview. Values are applied through the native default-order workflow and verified afterwards; Leave unchanged keeps a field as it is (`ui/gt_fleet_bulk_edit.lua`, `md/gt_fleet_actions.xml`).
+NEW: **Pilots tab** - lists GT pilots on duty, paused or ejected. Pilots can be marked and Exchange marked pilots plans an exchange between their ships (two marked pilots swap seats); Optimize all GT pilots plans an exchange across all GT ships (`ui/gt_fleet_overview.lua`, `ui/gt_context_redistribute.lua`).
+NEW: **Profit tab** - fleet summary, profit by ship, profit by ware and average profit per trade. Per-ware profit counts trades completed from this version on, and Reset Profit clears it with the other profit statistics (`ui/gt_fleet_overview.lua`, `md/gt_fleet_coordination.xml`, `md/gt_trading_signals.xml`, `md/gt_profit_migration.xml`).
+
+GT ship actions:
+CHANGE: **Context menu and fleet screen use the same action rules** - Diagnose, Rename, Trading Academy, Promote and fleet Pilot Exchange are offered by one shared set of eligibility checks, so the ship context menu and the fleet screen cannot disagree (`md/gt_action_availability.xml`, `md/gt_context_diagnose.xml`, `md/gt_context_rename.xml`, `md/gt_context_academy.xml`).
+CHANGE: **Promote is not offered in vanilla XP only mode** - promotion is part of the GT XP system, like Rename and the Trading Academy, which were already hidden in that mode (`md/gt_action_availability.xml`).
+
+Pilot Exchange:
+NEW: **The exchange preview flags moves below the ship-modification threshold** - when a pilot would land on a ship whose class needs a higher level for the first modification bonus, the preview names the ship, the pilot level it gets and the level it needs. Shown only while ship modifications are effective (`ui/gt_context_redistribute.lua`, `md/gt_context_diagnose.xml`, `md/gt_ship_modifications.xml`).
+
+GT ship modifications:
+CHANGE: **One rule decides whether ship modifications are effective** - reconciliation, Diagnose, the performance display and the fleet screen all read the same check (modifications switched on and vanilla XP only mode off), and the first-bonus pilot levels per class are defined once (`md/gt_ship_modifications.xml`, `md/gt_libraries_general.xml`).
+
+The new texts are translated in all 16 supported languages (`t/0001-l*.xml`).
+
 Version 1.0.3 (2026-10-24)
 
 GalaxyTrader (default-order settings):
