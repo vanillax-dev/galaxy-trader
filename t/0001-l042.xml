@@ -756,7 +756,7 @@
     <t id="8692">Předchozí</t>
     <t id="8693">Další</t>
     <t id="8694">Hledání a filtrům neodpovídá žádná loď.</t>
-    <t id="8695">Vybráno: %1 - skryto hledáním nebo filtrem: %2</t>
+    <t id="8695">Vybráno: %1 - z toho mimo seznam: %2</t>
     <t id="8696">Vybrané lodě, které již nejsou ve flotile: %1</t>
     <t id="8697">Vybrat všechny odpovídající</t>
     <t id="8698">Zrušit výběr</t>
@@ -787,7 +787,7 @@
     <t id="8748">Bonus úrovně %1 vyžaduje výzkum Konsorcia.</t>
     <t id="8749">Neznámé: pilot není registrován v GalaxyTrader.</t>
     <t id="8750">Neznámé: třída lodi nebyla rozpoznána.</t>
-    <t id="8751">Jen nekvalifikovaní</t>
+    <t id="8751">Jen nekvalifikovaní, nutný výzkum nebo neznámí</t>
     <t id="8752">Zobrazit všechny lodě</t>
     <t id="8753">Nekvalifikovaní: %1 - nutný výzkum: %2 - neznámí: %3</t>
     <t id="8760">Upravit akční rádius</t>
@@ -860,6 +860,11 @@
     <t id="8843">Naplánuje výměnu pilotů mezi všemi loděmi GalaxyTrader. Označení se nebere v úvahu.</t>
     <t id="8844">Překvalifikovaný</t>
     <t id="8845">Nekvalifikovaný: úroveň pilota je pod požadavkem třídy jeho lodi. Překvalifikovaný: úroveň už dosahuje požadavku další, větší třídy. Vhodní kandidáti pro výměnu pilotů.</t>
+    <t id="8846">Všechny stavy</t>
+    <t id="8847">%1 - pilotů: %2</t>
+    <t id="8848">Velitelé flotil: %1</t>
+    <t id="8849">Jen velitelé flotil</t>
+    <t id="8850">Seskupit podle flotily</t>
     <t id="9001">Přejmenování GT</t>
     <t id="9903">Ruční školení ve frontě pro %1. Pilot zahájí výcvik po aktuálním cyklu.</t>
     <t id="9904">Trénink ve frontě po aktuálním cyklu</t>

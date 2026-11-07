@@ -756,7 +756,7 @@
     <t id="8692">Précédent</t>
     <t id="8693">Suivant</t>
     <t id="8694">Aucun vaisseau ne correspond à la recherche et aux filtres.</t>
-    <t id="8695">Sélectionnés : %1 - masqués par la recherche ou un filtre : %2</t>
+    <t id="8695">Sélectionnés : %1 - dont absents de la liste : %2</t>
     <t id="8696">Vaisseaux sélectionnés qui ne sont plus dans la flotte : %1</t>
     <t id="8697">Sélectionner tous les résultats</t>
     <t id="8698">Effacer la sélection</t>
@@ -787,7 +787,7 @@
     <t id="8748">Le bonus du palier %1 nécessite une recherche du Consortium.</t>
     <t id="8749">Inconnu : le pilote n'est pas enregistré dans GalaxyTrader.</t>
     <t id="8750">Inconnu : la classe du vaisseau n'est pas reconnue.</t>
-    <t id="8751">Seulement non qualifiés</t>
+    <t id="8751">Seulement non qualifiés, recherche requise ou inconnus</t>
     <t id="8752">Afficher tous les vaisseaux</t>
     <t id="8753">Non qualifiés : %1 - recherche requise : %2 - inconnus : %3</t>
     <t id="8760">Modifier le rayon d'action</t>
@@ -860,6 +860,11 @@
     <t id="8843">Planifie un échange de pilotes entre tous les vaisseaux GalaxyTrader. Les marques sont ignorées.</t>
     <t id="8844">Surqualifié</t>
     <t id="8845">Sous-qualifié : niveau du pilote inférieur à l'exigence de la classe de son vaisseau. Surqualifié : le niveau atteint déjà celle de la classe supérieure. De bons candidats pour un échange de pilotes.</t>
+    <t id="8846">Tous les statuts</t>
+    <t id="8847">%1 - pilotes : %2</t>
+    <t id="8848">Commandants de flotte : %1</t>
+    <t id="8849">Seulement les commandants de flotte</t>
+    <t id="8850">Grouper par flotte</t>
     <t id="9001">GT Renommer</t>
     <t id="9903">Formation manuelle en file d'attente pour %1. Le pilote commencera sa formation après le cycle en cours.</t>
     <t id="9904">Formation mise en file d'attente après le cycle en cours</t>

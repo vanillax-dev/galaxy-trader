@@ -5,19 +5,12 @@ projections), FleetView (rendering), FleetActions (ship actions), FleetBulkEdit 
 FleetMenuAdapter (MapMenu hosting). Holds the per-session view state only.
 ]]
 
-local PAGE = 77000
 local TXT = {
     sidebar = 8000, sidebarHelp = 8001, refreshFailed = 8609, stale = 8608, loading = 8604,
     selectionUnavailable = 8611, unavailable = 8612,
 }
 
-local function T(id)
-    return GT_UI.safeReadText(PAGE, id)
-end
-
-local function format1(id, value)
-    return (string.gsub(T(id), "%%1", function() return value end))
-end
+local T = GT_UI.text
 
 local menu = Helper.getMenu("MapMenu")
 if not menu then
@@ -53,7 +46,7 @@ end
 local host = {}
 
 function host.entry()
-    return { name = T(TXT.sidebar), icon = "mapst_ol_fleets", helpOverlayID = "gt_fleet_sidebar",
+    return { name = T(TXT.sidebar), icon = "gt_sidebar_fleet", helpOverlayID = "gt_fleet_sidebar",
              helpOverlayText = T(TXT.sidebarHelp) }
 end
 
@@ -157,6 +150,12 @@ function host.render(frame, session, ctx)
                 Adapter.invalidate(session)
             end
         end,
+        onPilotStatus = function(status)
+            if Overview.setPilotStatus(overview, status) then
+                renderedTab = nil
+                Adapter.invalidate(session)
+            end
+        end,
         onPilotClear = function()
             if Overview.clearPilotMarks(overview) then
                 Adapter.invalidate(session)
@@ -173,6 +172,14 @@ function host.render(frame, session, ctx)
             end
             GT_PilotExchangePlan.requestForShips(ships)
         end,
+        -- The GT rename dialog (ui/gt_context_rename.lua) with an explicit ship list, never the map selection.
+        onBulkRename = function(shipIds)
+            local ships = {}
+            for i, id in ipairs(shipIds) do
+                ships[i] = ConvertStringTo64Bit(id)
+            end
+            menu.openGTRenameContext(ships[1], nil, false, ships)
+        end,
         notices = notices,
         status = function() return statusLine(session) end,
         onRefresh = function()
@@ -180,6 +187,11 @@ function host.render(frame, session, ctx)
             Data.request(session)
         end,
         onShowMap = jump(session, Adapter.showOnMap),
+        -- One snapshot request after the rename shows the new name on every ship of the fleet.
+        onRenameFleet = function(commanderId, name)
+            Adapter.renameFleet(commanderId, name)
+            Data.request(session)
+        end,
         onOpenOrders = jump(session, function(shipId) return Adapter.openOrders(shipId) end),
         onIntent = function(name, ...)
             if Model[name](view, ...) then
@@ -201,6 +213,8 @@ end
 function host.onRowSelected(session, rowdata)
     if rowdata[1] == View.ROW_TAG and Model.select(view, rowdata[2]) then
         Adapter.invalidate(session)
+    elseif rowdata[1] == View.PILOT_TAG and Overview.setPilotSelected(overview, rowdata[2]) then
+        Adapter.invalidate(session)
     end
 end
 
@@ -213,8 +227,7 @@ end
 local caps = Adapter.install(menu, host)
 if caps then
     if not caps.ic_onRowChanged then
-        notices[#notices + 1] = format1(TXT.selectionUnavailable, "ic_onRowChanged")
+        notices[#notices + 1] = T(TXT.selectionUnavailable, "ic_onRowChanged")
     end
     Data.setListener(Adapter.invalidate)
-    Actions.setListener(Adapter.invalidate)
 end

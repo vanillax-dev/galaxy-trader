@@ -21,9 +21,11 @@ Host contract (install(menu, host)):
   host.onRowSelected(session, rowdata) a row of the GT list became current
   host.onUnavailable(missing)          required capabilities are missing; nothing was installed
 
-Editing guard: while a text input of the frame has focus (Adapter.setEditing), invalidations only mark
-the view dirty. That one pending rebuild runs when editing ends. A render ends editing, because the
-rebuilt input is not focused.
+No automatic rebuilds: while the fleet screen is shown the adapter holds menu.noupdate, so the native
+update never rebuilds it (only the player's own actions do); leaving the mode releases it.
+Editing guard: while a text input of the frame has focus or a dropdown is open (Adapter.setEditing),
+invalidations only mark the view dirty. That one pending rebuild runs when editing ends. A render ends
+editing, because the rebuilt input is not focused.
 
 Native navigation (ticket 05), both through code the native MapMenu already runs:
   Adapter.showOnMap(shipId)   C.SetFocusMapComponent on the map holomap (the call every native Show on
@@ -32,13 +34,17 @@ Native navigation (ticket 05), both through code the native MapMenu already runs
                               planned default order), then menu.openDetails on the order queue tab.
                               The fleet session stays alive, so returning through the sidebar restores
                               selection and rows without a new collection.
-Both return false when nothing was done (ship gone or not orderable), so the caller can refresh.
+  Adapter.renameFleet(commanderId, name)  C.SetFleetName on the top-level fleet commander, the call the
+                              native Rename Fleet menu makes; it also works for a fleet attached to a
+                              station, which the native menu does not offer.
+All return false when nothing was done (ship gone or not orderable), so the caller can refresh.
 ]]
 
 local ffi = require("ffi")
 local C = ffi.C
 pcall(ffi.cdef, "typedef uint64_t UniverseID;")
 ffi.cdef[[
+    void SetFleetName(UniverseID controllableid, const char* fleetname);
     void SetFocusMapComponent(UniverseID holomapid, UniverseID componentid, bool resetplayerpan);
     void SetMapStationInfoBoxMargin(UniverseID holomapid, const char* margin, uint32_t width);
 ]]
@@ -78,10 +84,27 @@ local state = {
     dirty = false,
     rendering = false,
     editing = false,
+    holdsNoUpdate = false,
 }
 
 local function isOurMode()
     return state.menu.infoTableMode == Adapter.MODE
+end
+
+-- The fleet screen never rebuilds on its own: while it is shown, menu.noupdate stops every automatic native
+-- rebuild (the right panel's order queue watch, input mode changes). Each render sets it again, since native
+-- code clears it after sliders and context menus. Only a flag this adapter set is cleared again.
+local function holdNativeRefresh(hold)
+    local m = state.menu
+    if hold and not m.noupdate then
+        m.noupdate, state.holdsNoUpdate = true, true
+    elseif not hold and state.holdsNoUpdate then
+        m.noupdate, state.holdsNoUpdate = false, false
+    end
+end
+
+local function setInputActive(active)
+    state.editing = active
 end
 
 local function closeSession()
@@ -89,7 +112,9 @@ local function closeSession()
     if not session then
         return
     end
-    state.session, state.dirty, state.editing = nil, false, false
+    setInputActive(false)
+    holdNativeRefresh(false)
+    state.session, state.dirty = nil, false
     state.host.onClose(session)
 end
 
@@ -115,6 +140,7 @@ end
 
 local function onInfoFrame(frame)
     if not isOurMode() then
+        holdNativeRefresh(false)
         return
     end
     local m = state.menu
@@ -129,7 +155,8 @@ local function onInfoFrame(frame)
         state.host.onOpen(state.session)
         topRow = nil
     end
-    state.dirty, state.editing = false, false
+    state.dirty = false
+    setInputActive(false)
     state.rendering = true
     frame = frame or m.infoFrame
     local width = frameWidth(m)
@@ -154,6 +181,7 @@ local function onInfoFrame(frame)
     }
     local ok, err = pcall(state.host.render, frame, state.session, ctx)
     state.rendering = false
+    holdNativeRefresh(true)
     if not ok then
         DebugError("[GT Fleet] render failed: " .. tostring(err))
     end
@@ -166,11 +194,15 @@ local function onToggle()
 end
 
 local function onUpdateEnd()
+    if state.holdsNoUpdate and not isOurMode() then
+        holdNativeRefresh(false) -- left the fleet screen without closing the session (Open orders, map details)
+    end
     if not state.dirty or not state.session or state.editing then
         return
     end
     local m = state.menu
-    if not isOurMode() or m.createInfoFrameRunning or m.noupdate then
+    -- A noupdate this adapter holds stops native rebuilds, not the player's own.
+    if not isOurMode() or m.createInfoFrameRunning or (m.noupdate and not state.holdsNoUpdate) then
         return
     end
     -- One attempt per invalidation: if native code declines to rebuild, the next one renders.
@@ -256,6 +288,17 @@ function Adapter.showOnMap(shipId)
     end)
 end
 
+function Adapter.renameFleet(commanderId, name)
+    local id = liveShip(commanderId)
+    if not id then
+        return false
+    end
+    return guarded("rename fleet", function()
+        C.SetFleetName(id, name)
+        return true
+    end)
+end
+
 function Adapter.openOrders(shipId, confirmed)
     local m = state.menu
     local id = liveShip(shipId)
@@ -270,6 +313,7 @@ function Adapter.openOrders(shipId, confirmed)
         if not m.isInfoModeValidFor(id, "orderqueue") then
             return false
         end
+        holdNativeRefresh(false) -- the native order queue updates itself again
         m.infoMode.left = "orderqueue"
         m.openDetails(id)
         return true
@@ -281,6 +325,8 @@ local function scheduleRebuild()
     if state.rendering or state.editing or state.caps.onUpdate_on_end or not isOurMode() then
         return
     end
+    -- The native refresh point honours noupdate: release the hold for this one rebuild (the render sets it again).
+    holdNativeRefresh(false)
     state.menu.refreshIF = getElapsedTime()
 end
 
@@ -293,12 +339,13 @@ function Adapter.invalidate(session)
     scheduleRebuild()
 end
 
---- A text input of the frame gained (true) or lost (false) focus. Losing it releases the pending rebuild.
+--- A text input of the frame gained focus or a dropdown opened (true); focus lost or the dropdown closed
+--- (false). Ending it releases the pending rebuild.
 function Adapter.setEditing(session, editing)
     if not state.session or session ~= state.session then
         return
     end
-    state.editing = editing
+    setInputActive(editing)
     if not editing and state.dirty then
         scheduleRebuild()
     end

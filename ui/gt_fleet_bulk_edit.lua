@@ -42,29 +42,48 @@ FleetBulkEdit.EDIT_TEXT = EDIT_TEXT
 FleetBulkEdit.EDIT_PAGE_SIZE = 10
 
 -- Each field names the order parameter and the scale every role must declare for it (type, and for
--- numbers min and step; the upper limit is the engine's per-ship inputparams.max). autoRange: the
+-- numbers min and step; the upper limit is the engine's per-ship inputparams.max). names: the
+-- parameter's name in an order that calls it differently (param stays the plan key). autoRange: the
 -- order's autoJumpDistanceByLevel flag rewrites these fields on a pilot level-up.
 local RANGE = { type = "number", min = 1, step = 1 }
+local BOOL = { type = "bool" }
 FleetBulkEdit.SETTINGS = {
     range = {
         label = 8760, autoRange = true,
         fields = {
-            { param = "maxbuy", page = 1041, text = 10054, scale = RANGE },
-            { param = "maxsell", page = 1041, text = 10057, scale = RANGE },
+            { param = "maxbuy", page = 1041, text = 10054, scale = RANGE,
+              names = { GalaxyTraderMK4Supply = "jumpDistanceBuy" } },
+            { param = "maxsell", page = 1041, text = 10057, scale = RANGE,
+              names = { GalaxyTraderMK4Supply = "jumpDistanceCoverage" } },
+            -- MK2 has one range for buying and selling.
+            { param = "maxDistance", page = 77000, text = 20018, scale = RANGE },
         },
     },
     notifications = {
         label = 8820,
         fields = {
             { param = "notifications", page = 77000, text = 1017, scale = { type = "number", min = 0, step = 1 } },
-            { param = "logbookentries", page = 77000, text = 1012, scale = { type = "bool" } },
+            { param = "logbookentries", page = 77000, text = 1012, scale = BOOL },
         },
     },
+    -- Labels are the order scripts' own param texts; priorityscoremultiplier is the MK3 scale (MK4 differs).
     trading = {
         label = 8821,
         fields = {
             { param = "distancepenalty", page = 77000, text = 1016, scale = { type = "number", min = 0, step = 5 } },
             { param = "backtrackTolerance", page = 77000, text = 1081, scale = { type = "number", min = 0, step = 1 } },
+            { param = "allowillegal", page = 77000, text = 1011, scale = BOOL },
+            { param = "enforceRouteIllegalLegality", page = 77000, text = 1070, scale = BOOL },
+            { param = "ignoretraderules", page = 77000, text = 1058, scale = BOOL },
+            { param = "autowares", page = 77000, text = 1015, scale = BOOL },
+            { param = "ignoremk1supply", page = 77000, text = 1060, scale = BOOL },
+            { param = "ignorecarrieraux", page = 77000, text = 1054, scale = BOOL },
+            { param = "ignorebuildstorage", page = 77000, text = 1056, scale = BOOL },
+            { param = "ignoreplayerpricing", page = 77000, text = 1092, scale = BOOL },
+            { param = "factionpriority", page = 77000, text = 1014, scale = BOOL },
+            { param = "idleParking", page = 77000, text = 1096, scale = BOOL },
+            { param = "cargotarget", page = 77000, text = 1019, scale = { type = "number", min = 0, step = 5 } },
+            { param = "priorityscoremultiplier", page = 77000, text = 1065, scale = { type = "number", min = 125, step = 25 } },
         },
     },
 }
@@ -103,9 +122,6 @@ end
 
 -- Engine facts of one target, read without writing anything.
 local function readFacts(row, setting)
-    if row.isSubordinate then
-        return { blocked = "incompatible", reason = EDIT_TEXT.assist }
-    end
     local P = policy()
     local id, lid = ConvertStringTo64Bit(row.id), ConvertStringToLuaID(row.id)
     if not IsValidComponent(id) then
@@ -148,13 +164,14 @@ local function readFacts(row, setting)
     local hidden = P.evaluate({ orderdef = orderdef, params = list }, {}).hidden
     local fields, unused = {}, {}
     for _, field in ipairs(setting.fields) do
-        local found = byName[field.param]
+        local name = field.names and field.names[orderdef] or field.param
+        local found = byName[name]
         if found and matchesScale(found.entry, field.scale) then
-            if hidden[field.param] then
+            if hidden[name] then
                 unused[field.param] = true
             else
                 local input = found.entry.inputparams
-                fields[field.param] = { index = found.index, value = scaleValue(field.scale, found.entry.value),
+                fields[field.param] = { index = found.index, name = name, value = scaleValue(field.scale, found.entry.value),
                                         max = input and tonumber(input.max) }
             end
         end
@@ -169,7 +186,7 @@ local function newError(facts, changes)
     local _, V = policy()
     local edited = {}
     for _, change in ipairs(changes) do
-        edited[change.field.param] = change.to
+        edited[change.name] = change.to
     end
     local before, after = {}, {}
     for _, entry in ipairs(facts.list) do
@@ -206,7 +223,7 @@ local function previewTarget(facts, values, setting)
                 return { status = "rejected", reason = EDIT_TEXT.limit, arg = have.max }
             end
             if want ~= have.value then
-                changes[#changes + 1] = { field = field, index = have.index, from = have.value, to = want }
+                changes[#changes + 1] = { field = field, index = have.index, name = have.name, from = have.value, to = want }
             end
         end
     end
@@ -251,7 +268,7 @@ local function write(row, facts, changes)
         local confirmed = true
         for _, change in ipairs(changes) do
             local entry = params[change.index]
-            if not entry or entry.name ~= change.field.param or scaleValue(change.field.scale, entry.value) ~= change.to then
+            if not entry or entry.name ~= change.name or scaleValue(change.field.scale, entry.value) ~= change.to then
                 confirmed = false
             end
         end
@@ -275,14 +292,28 @@ function FleetBulkEdit.close(session)
     edits[session] = nil
 end
 
---- Opens the edit of a setting for the selected ships (projection.marked of GT_FleetModel).
+--- The selected ships with their own setup. A ship whose settings come from its commander (snapshot
+--- FollowsCommander: an Assist member, or an inheriting order under a commander running the same order) is
+--- never edited here; Apply re-checks the live state per ship (readFacts).
+function FleetBulkEdit.commanders(marked)
+    local rows = {}
+    for _, row in ipairs(marked.rows) do
+        if not row.followsCommander then
+            rows[#rows + 1] = row
+        end
+    end
+    return rows
+end
+
+--- Opens the edit of a setting for the selected fleet commanders (projection.marked of GT_FleetModel).
 function FleetBulkEdit.openEdit(session, settingId, marked)
     local setting = FleetBulkEdit.SETTINGS[settingId]
-    if not setting or edits[session] or #marked.rows == 0 then
+    local commanders = FleetBulkEdit.commanders(marked)
+    if not setting or edits[session] or #commanders == 0 then
         return false
     end
     local targets = {}
-    for i, row in ipairs(marked.rows) do
+    for i, row in ipairs(commanders) do
         targets[i] = { row = row, facts = readFacts(row, setting) }
     end
     edits[session] = { id = nextPlanId(), setting = settingId, state = "preview", values = {}, page = 1,

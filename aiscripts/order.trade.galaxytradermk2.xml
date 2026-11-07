@@ -1660,6 +1660,7 @@
       <set_value name="$bestScore" exact="-1"/>
       <create_list name="this.$mk2TradeList"/>
       <set_value name="this.$gt_dockMemo" exact="table[]"/>
+      <set_value name="this.$mk2LastSkipReason" exact="''"/>
       <set_value name="$evalPairs" exact="0"/>
       <set_value name="$skipIllegalOrNoCargo" exact="0"/>
       <set_value name="$skipNoSourceOffer" exact="0"/>
@@ -2541,7 +2542,6 @@
 
       <!-- Auto-source: dest-outer market buy → pinned destinations. -->
       <do_if value="this.$mk2AutoSourceMode">
-        <set_value name="this.$mk2LastSkipReason" exact="''"/>
         <set_value name="this.$mk2HomeSector" exact="this.ship.sector"/>
         <do_if value="this.$homeStation? and this.$homeStation.exists and this.$homeStation.sector?">
           <set_value name="this.$mk2HomeSector" exact="this.$homeStation.sector"/>
@@ -3078,6 +3078,9 @@
       </do_if>
 
       <do_if value="this.$mk2BestTrade == null">
+        <do_if value="this.$mk2LastSkipReason == ''">
+          <set_value name="this.$mk2LastSkipReason" exact="'no_trade_selected: candidates=' + this.$mk2TradeList.count + ', minTrade=' + $skipMinTrade + ', reserved=' + $skipReserved + ', pingPong=' + $skipPingPong + ', docking=' + $skipDocking + ', blacklist=' + $skipBlacklist + ', npcPriceCap=' + $skipNpcPriceCap + ', distance=' + $skipDistance"/>
+        </do_if>
         <do_if value="this.$debuglevel ge 1">
           <debug_text text="'[GT-MK2] ' + this.ship.idcode + ': no trade selected. autoSource=' + this.$mk2AutoSourceMode + ', src=' + this.$activeSources.count + ', dst=' + this.$activeDestinations.count + ', eval=' + $evalPairs + ', candidates=' + this.$mk2TradeList.count + ', skips: illegal/cargo=' + $skipIllegalOrNoCargo + ', noSrcOffer=' + $skipNoSourceOffer + ', srcNoTarget=' + $skipSourceNoTarget + ', srcBelowStatic=' + $skipSourceBelowStatic + ', npcPriceCap=' + $skipNpcPriceCap + ', self=' + $skipSelfTarget + ', peerRole=' + $skipPeerRole + ', blacklist=' + $skipBlacklist + ', distance=' + $skipDistance + ', noDstOffer=' + $skipNoDestOffer + ', noNeed=' + $skipNoNeed + ', minTrade=' + $skipMinTrade + ', reserved=' + $skipReserved + ', pingPong=' + $skipPingPong + ', docking=' + $skipDocking + (if this.$mk2LastSkipReason? and this.$mk2LastSkipReason != '' then ', lastSkip=' + this.$mk2LastSkipReason else '')" chance="this.$debugchance"/>
           <do_if value="$noSourceOfferDetailCount gt 0">

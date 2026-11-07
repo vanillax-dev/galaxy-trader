@@ -756,7 +756,7 @@
     <t id="8692">Poprzednia</t>
     <t id="8693">Następna</t>
     <t id="8694">Żaden statek nie pasuje do wyszukiwania i filtrów.</t>
-    <t id="8695">Zaznaczone: %1 - ukryte przez wyszukiwanie lub filtr: %2</t>
+    <t id="8695">Zaznaczone: %1 - w tym poza listą: %2</t>
     <t id="8696">Zaznaczone statki, których nie ma już we flocie: %1</t>
     <t id="8697">Zaznacz wszystkie pasujące</t>
     <t id="8698">Wyczyść zaznaczenie</t>
@@ -787,7 +787,7 @@
     <t id="8748">Premia poziomu %1 wymaga badań Konsorcjum.</t>
     <t id="8749">Nieznane: pilot nie jest zarejestrowany w GalaxyTrader.</t>
     <t id="8750">Nieznane: klasa statku nie została rozpoznana.</t>
-    <t id="8751">Tylko niewykwalifikowani</t>
+    <t id="8751">Tylko niewykwalifikowani, wymagane badania lub nieznani</t>
     <t id="8752">Pokaż wszystkie statki</t>
     <t id="8753">Niewykwalifikowani: %1 - wymagane badania: %2 - nieznani: %3</t>
     <t id="8760">Edytuj zasięg działania</t>
@@ -860,6 +860,11 @@
     <t id="8843">Planuje wymianę pilotów między wszystkimi statkami GalaxyTrader. Zaznaczenia są pomijane.</t>
     <t id="8844">Nadkwalifikowany</t>
     <t id="8845">Bez kwalifikacji: poziom pilota poniżej wymagania klasy jego statku. Nadkwalifikowany: poziom osiąga już wymaganie następnej, większej klasy. Dobrzy kandydaci do wymiany pilotów.</t>
+    <t id="8846">Wszystkie statusy</t>
+    <t id="8847">%1 - pilotów: %2</t>
+    <t id="8848">Dowódcy flot: %1</t>
+    <t id="8849">Tylko dowódcy flot</t>
+    <t id="8850">Grupuj według floty</t>
     <t id="9001">Zmień nazwę GT</t>
     <t id="9903">Trening ręczny w kolejce dla %1. Pilot rozpocznie szkolenie po bieżącym cyklu.</t>
     <t id="9904">Trening w kolejce po bieżącym cyklu</t>

@@ -21,7 +21,8 @@ Wire (MD -> Lua): player.entity.$GT_FleetActionResult = table[$Request, $Outcome
 Duplicates: while a request waits for its reply the action is pending and cannot be sent again. A
 lost reply is not retried (the session end clears it). An action that opens a dialog is available
 again after the reply. An action that changes the fleet right away (promote) and a refused
-action stay held until an accepted snapshot newer than the reply shows the real state.
+action stay held until an accepted snapshot newer than the reply shows the real state. A reply never
+rebuilds the screen on its own; its state shows with the next rebuild the player causes.
 
 ]]
 
@@ -55,7 +56,6 @@ local REASON_TEXT = {
 local entries = {}   -- "<shipId>|<action>" -> { session, request, kind, status, reason, at }
 local byRequest = {} -- request -> entry key, while the reply is outstanding
 local lastRequest = 0
-local listener = nil
 
 local function entryKey(shipId, actionId)
     return shipId .. "|" .. actionId
@@ -146,11 +146,6 @@ function FleetActions.close(session)
     end
 end
 
---- fn(session) is called when a reply changed what the session should show.
-function FleetActions.setListener(fn)
-    listener = fn
-end
-
 local field = GT_FleetData.field
 
 local function onResult(_, param)
@@ -170,9 +165,6 @@ local function onResult(_, param)
     end
     byRequest[request] = nil
     entry.status, entry.reason, entry.at = outcome, field(result, "Reason"), GT_FleetData.now()
-    if listener then
-        listener(entry.session)
-    end
 end
 
 RegisterEvent("gt.fleetActionResult", onResult)

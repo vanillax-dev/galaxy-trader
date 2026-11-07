@@ -756,7 +756,7 @@
     <t id="8692">Zurück</t>
     <t id="8693">Weiter</t>
     <t id="8694">Keine Schiffe entsprechen Suche und Filtern.</t>
-    <t id="8695">Ausgewählt: %1 - durch Suche oder Filter ausgeblendet: %2</t>
+    <t id="8695">Ausgewählt: %1 - davon nicht in der Liste: %2</t>
     <t id="8696">Ausgewählte Schiffe nicht mehr in der Flotte: %1</t>
     <t id="8697">Alle passenden auswählen</t>
     <t id="8698">Auswahl aufheben</t>
@@ -787,7 +787,7 @@
     <t id="8748">Der Bonus der Stufe %1 braucht Konsortium-Forschung.</t>
     <t id="8749">Unbekannt: Der Pilot ist nicht bei GalaxyTrader registriert.</t>
     <t id="8750">Unbekannt: Die Schiffsklasse wird nicht erkannt.</t>
-    <t id="8751">Nur Unqualifizierte</t>
+    <t id="8751">Nur unqualifiziert, Forschung nötig oder unbekannt</t>
     <t id="8752">Alle Schiffe anzeigen</t>
     <t id="8753">Unqualifiziert: %1 - Forschung nötig: %2 - unbekannt: %3</t>
     <t id="8760">Einsatzradius bearbeiten</t>
@@ -860,6 +860,11 @@
     <t id="8843">Plant einen Pilotentausch über alle GalaxyTrader-Schiffe. Markierungen werden ignoriert.</t>
     <t id="8844">Überqualifiziert</t>
     <t id="8845">Unqualifiziert: Pilotenstufe unter der Anforderung der Schiffsklasse. Überqualifiziert: Die Stufe erreicht bereits die Anforderung der nächstgrößeren Klasse. Gute Kandidaten für einen Pilotentausch.</t>
+    <t id="8846">Alle Status</t>
+    <t id="8847">%1 - Piloten: %2</t>
+    <t id="8848">Flottenkommandanten: %1</t>
+    <t id="8849">Nur Flottenkommandanten</t>
+    <t id="8850">Nach Flotte gruppieren</t>
     <t id="9001">GT umbenennen</t>
     <t id="9903">Manuelle Schulung für %1 in der Warteschlange. Der Pilot wird nach dem aktuellen Zyklus mit der Ausbildung beginnen.</t>
     <t id="9904">Das Training steht nach dem aktuellen Zyklus in der Warteschlange</t>

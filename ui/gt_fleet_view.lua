@@ -12,16 +12,15 @@ List rows carry rowdata { ROW_TAG, shipId }; column LIST_COLS is the multi-selec
 Group header rows carry no rowdata and are not selectable.
 ]]
 
-local FleetView = { ROW_TAG = "gt_fleet_ship" }
+local FleetView = { ROW_TAG = "gt_fleet_ship", PILOT_TAG = "gt_fleet_pilot" }
 
-local PAGE = 77000
 local TXT = {
     title = 8000, shipId = 8100, pilot = 8101, ship = 8102, location = 8108, refresh = 8200,
     role = 8602, subordinate = 8603, loading = 8604, empty = 8605, malformed = 8606,
     unsupported = 8607, selectHint = 8610, noPilot = 8613, notRegistered = 8614,
     commander = 8615, shipGone = 8616, actions = 8704,
     groupNone = 8680, groupCommander = 8681, groupHomeStation = 8682, groupHomeSector = 8683,
-    groupRole = 8684, independent = 8685, noHomeStation = 8686, noHomeSector = 8687,
+    groupRole = 8684, independent = 8685, noHomeStation = 8686, noHomeSector = 8687, groupFleet = 8850,
     groupTotal = 8688, allRoles = 8689, searchHint = 8690, matching = 8691, previous = 8692, next = 8693,
     noMatch = 8694, markedCount = 8695, markedGone = 8696, markAll = 8697, clearMarked = 8698, markColumn = 8699,
     -- ticket 04 qualification (ids 8740-8753; "Status" and "Unknown" reuse the existing 8103 and 8629).
@@ -35,6 +34,8 @@ local TXT = {
     -- ticket 06 attention view and activity filter (ids 8790-8806; "Unqualified" reuses 8745, "Show all ships" 8752).
     attention = 8790, attentionCount = 8791, allActivities = 8792, lasting = 8803, lastingAtLeast = 8804,
     noDuration = 8805, staleReason = 8806,
+    -- fleet commander filter
+    commanderCount = 8848, onlyCommanders = 8849,
     -- ticket 08 bulk edit (ids 8760-8786; "Close" reuses 8205, "Unknown" 8629).
     editRange = 8760, editScope = 8761, keep = 8762, current = 8763, mixed = 8764, previewSummary = 8765,
     apply = 8766, cancel = 8767, close = 8205, changeLine = 8768, now = 8769, afterQueued = 8770,
@@ -49,6 +50,8 @@ local TXT = {
     markedExchange = 8839, exchangeMarked = 8840, exchangeAll = 8841, exchangeMarkedHint = 8842, exchangeAllHint = 8843,
     -- Pilots tab qualification filter ("All Pilots" and "No pilots match filter" are the former overview's).
     allPilots = 8300, noPilotMatch = 8401, overqualified = 8844, fitHint = 8845,
+    -- Pilots tab status filter.
+    allStatuses = 8846, pilotTotal = 8847,
 }
 local PILOT_STATUS = { active = 8827, paused = 8828, ejected = 8829, crew = 8830 }
 -- Rank titles: global.$GT_Config.$XP.$TraderTitles index 1..6 is text 6000 + index.
@@ -58,18 +61,22 @@ local TABS = {
     { id = "pilots", text = TXT.tabPilots, icon = "pi_personnelmanagement" },
     { id = "profit", text = TXT.tabProfit, icon = "pi_statistics" },
 }
--- Bulk edit buttons in the controls band: setting id of GT_FleetBulkEdit.SETTINGS, button text, column.
-local EDIT_BUTTONS = {
-    { setting = "notifications", text = TXT.editNotifications, col = 1 },
-    { setting = "trading", text = TXT.editTrading, col = 2 },
-    { setting = "range", text = TXT.editRange, col = 3 },
+-- Bulk actions of the summary band, shown while more than one ship is selected. `setting` is a
+-- GT_FleetBulkEdit.SETTINGS id and edits only the selected fleet commanders (subordinates follow their
+-- commander); rename opens the GT rename dialog for every selected ship. Pilot exchange is on the Pilots tab.
+local BULK_ACTIONS = {
+    { kind = "rename", icon = "menu_edit", text = 9001 },
+    { kind = "edit", setting = "trading", icon = "order_traderoutine", text = TXT.editTrading },
+    { kind = "edit", setting = "notifications", icon = "logbook_notifications", text = TXT.editNotifications },
+    { kind = "edit", setting = "range", icon = "mapst_ao_default_global", text = TXT.editRange },
 }
 local EDIT_STATUS = {
     change = 8771, same = 8772, skipped = 8773, applied = 8774, rejected = 8775, incompatible = 8776, unknown = 8629,
 }
+-- Page 77000 text ids, or { page, id } for a game text (Undock is the vanilla order name).
 local ACTIVITY_TEXT = {
     working = 8621, waiting = 8622, searching = 8623, training = 8302, repair = 8625,
-    resupply = 8626, retreat = 8627, exchange = 8628, unknown = 8629,
+    resupply = 8626, retreat = 8627, exchange = 8628, undocking = { 1041, 531 }, unknown = 8629,
 }
 -- One text per GT_FleetModel.ATTENTION code.
 local REASON_TEXT = {
@@ -77,88 +84,49 @@ local REASON_TEXT = {
     trade_rules = 8795, route_blocked = 8796, no_home = 8797, unreachable = 8798, cargo_unsellable = 8799,
     no_trade_unknown = 8802,
 }
+-- Ship action buttons are icons; the action label is their mouse-over text.
+local ACTION_ICONS = {
+    diagnose = "menu_info", academy = "vt_reward_crewskill", rename = "menu_edit", promote = "order_assigncommander",
+}
+local SHOW_ON_MAP_ICON, OPEN_ORDERS_ICON = "mapst_mission_guidance", "mapst_orderqueue"
+-- The selected ship's row ends with its action icons: the two native jumps, then the GT ship actions.
+local ROW_ACTION_COLS = 2 + #GT_FleetActions.LIST
 local ALL = "all"
 local ALL_ACTIVITIES = "all_activities"
--- Ship, Role, Pilot, selection check box (always last). A qualification badge column (while qualification is
--- shown) and an attention column (while the Attention needed filter is on) precede the check box.
-local LIST_COLS = 4
+local ALL_STATUSES = "all_statuses"
+-- Ship, Role, Pilot, the row action icons, selection check box (always last). A qualification badge column
+-- (while qualification is shown) and an attention column (while the Attention needed filter is on) precede
+-- the action icons.
+local LIST_COLS = 5 + ROW_ACTION_COLS
 local GROUPINGS = {
     { id = "none", text = TXT.groupNone }, { id = "commander", text = TXT.groupCommander },
+    { id = "fleet", text = TXT.groupFleet },
     { id = "homeStation", text = TXT.groupHomeStation }, { id = "homeSector", text = TXT.groupHomeSector },
     { id = "role", text = TXT.groupRole },
 }
-local NONE_GROUP = { commander = TXT.independent, homeStation = TXT.noHomeStation, homeSector = TXT.noHomeSector }
+local NONE_GROUP = { commander = TXT.independent, fleet = TXT.independent, homeStation = TXT.noHomeStation,
+                     homeSector = TXT.noHomeSector }
 
-local function T(id)
-    return GT_UI.safeReadText(PAGE, id)
-end
+local T = GT_UI.text
 
--- menu_map config.mapRowHeight / config.mapFontSize.
-local ROW_HEIGHT = Helper.standardTextHeight
-local FONT_SIZE = Helper.standardFontSize
-
--- A table as the native info panels build theirs: inset by the container offset, on the subsection
--- background, inside the shared frame border, with the map's row height and font size as defaults.
-local function addPanelTable(frame, cols, ctx, props)
-    props.x = Helper.standardContainerOffset
-    props.width = ctx.width - 2 * Helper.standardContainerOffset
-    props.backgroundID = "solid"
-    props.backgroundColor = Color["container_subsection_background"]
-    props.backgroundPadding = 0
-    props.frameborder = ctx.frameborder
-    local t = frame:addTable(cols, props)
-    t:setDefaultCellProperties("text", { minRowHeight = ROW_HEIGHT, fontsize = FONT_SIZE })
-    t:setDefaultCellProperties("button", { height = ROW_HEIGHT })
-    t:setDefaultComplexCellProperties("button", "text", { fontsize = FONT_SIZE })
-    return t
-end
-
-local function button(cell, text, onClick, active, mouseOverText)
-    cell:createButton({ active = active, mouseOverText = mouseOverText }):setText(text, { halign = "center" })
-    if active ~= false then
-        cell.handlers.onClick = function() onClick() end
+local function activityLabel(activity)
+    local text = ACTIVITY_TEXT[activity]
+    if type(text) == "table" then
+        return GT_UI.safeReadText(text[1], text[2])
     end
+    return T(text)
 end
 
--- Square icon button as in the native logbook pager.
-local function iconButton(cell, icon, mouseOverText, onClick, active)
-    local size = Helper.scaleY(ROW_HEIGHT)
-    cell:createButton({ active = active, mouseOverText = mouseOverText, scaling = false, width = size, height = size,
-                        cellBGColor = Color["row_background"] })
-        :setIcon(icon, { width = size, height = size })
-    if active ~= false then
-        cell.handlers.onClick = function() onClick() end
-    end
-end
+-- menu_map config.mapRowHeight
+local ROW_HEIGHT = GT_UI.DEFAULTS.rowHeight
 
--- Section title row (menu_map createPropertySection).
-local function addSectionRow(tbl, title, cols)
-    tbl:addRow(false, Helper.headerRowProperties)[1]:setColSpan(cols):createText(title, Helper.headerRowCenteredProperties)
-end
-
--- Explanatory note spanning the table: muted and wrapped on its own row.
-local function addNoteRow(tbl, text, cols, color)
-    tbl:addRow(false, {})[1]:setColSpan(cols):createText(text, { wordwrap = true, color = color or Color["text_inactive"] })
-end
-
-local function dropDown(cell, options, startOption, onConfirmed)
-    cell:createDropDown(options, { height = ROW_HEIGHT, startOption = startOption }):setTextProperties({ fontsize = FONT_SIZE })
-    cell.handlers.onDropDownConfirmed = function(_, id) onConfirmed(id) end
-end
-
-local function format1(id, value)
-    return (string.gsub(T(id), "%%1", function() return value end))
-end
-
---- Replaces %1..%9 in one pass, so values may contain "%" themselves.
-local function formatN(id, ...)
-    local values = { ... }
-    return (string.gsub(T(id), "%%(%d)", function(n) return tostring(values[tonumber(n)]) end))
-end
-
-local function roleText(row)
+-- `short` drops the brand every locale's GT order name starts with ("GalaxyTrader MK1 Sales" -> "MK1 Sales").
+local function roleText(row, short)
     local role = row.roleName or row.roleOrderId
-    return row.isSubordinate and format1(TXT.subordinate, role) or role
+    if short then
+        role = string.gsub(role, "^GalaxyTrader ", "")
+    end
+    return row.isSubordinate and T(TXT.subordinate, role) or role
 end
 
 local function pilotText(row)
@@ -193,7 +161,7 @@ local function durationText(reason)
     if not reason.duration then
         return T(TXT.noDuration)
     end
-    return format1(reason.sinceExact and TXT.lasting or TXT.lastingAtLeast, ConvertTimeString(reason.duration, "%h:%M:%S"))
+    return T(reason.sinceExact and TXT.lasting or TXT.lastingAtLeast, ConvertTimeString(reason.duration, "%h:%M:%S"))
 end
 
 -- Number of list columns: the badge column exists only while qualification is shown, the attention
@@ -214,13 +182,13 @@ end
 local function listPercents(projection)
     local badge, attention = projection.qualification.shown, projection.filters.attention
     if badge and attention then
-        return { 26, 16, 15, 12 }
+        return { 19, 12, 11, 11, 10 }
     elseif badge then
-        return { 38, 23, 22 }
+        return { 26, 17, 16, 15 }
     elseif attention then
-        return { 30, 19, 18 }
+        return { 22, 14, 13, 13 }
     end
-    return { 46, 28 }
+    return { 32, 20, 18 }
 end
 
 -- Group header inside the scroll list, styled as a native property section title (not fixed: fixed rows
@@ -232,35 +200,57 @@ local function addGroupRow(list, group, groupBy, cols)
     else
         name = shipLabel(group.name or "?", group.idcode)
     end
-    addSectionRow(list, formatN(TXT.groupTotal, name, group.count), cols)
+    GT_UI.addSectionRow(list, T(TXT.groupTotal, name, group.count), cols)
 end
 
--- Column header as the native sortable headers (menu_diplomacy): a button, highlighted with a direction
--- arrow while it is the sort column.
+-- Sortable column header bound to a FleetModel / FleetOverview sort intent.
 local function addSortHeader(cell, text, column, sort, intent)
-    local active = sort.column == column
-    local btn = cell:createButton({ height = Helper.sortButtonHeight,
-                                    bgColor = active and Color["row_background_selected"] or nil })
-        :setText(text, { halign = "center" })
-    if active then
-        local arrow = Helper.scaleY(Helper.sortButtonHeight)
-        btn:setIcon(sort.descending and "table_arrow_inv_up" or "table_arrow_inv_down",
-                    { scaling = false, width = arrow, height = arrow, x = cell:getColSpanWidth() - arrow })
-    end
-    cell.handlers.onClick = function() intent("setSort", column) end
+    GT_UI.addSortHeader(cell, text, { active = sort.column == column, descending = sort.descending,
+                                      onClick = function() intent("setSort", column) end })
 end
 
 local function addHeaderText(cell, text, mouseOverText)
     cell:createText(text, { halign = "center", cellBGColor = Color["row_title_background"], mouseOverText = mouseOverText })
 end
 
-local function addListRows(list, projection, intent)
+-- Why an action is not available (or the state of its request); "" when there is nothing to say.
+local function actionNote(item)
+    if not item.note then
+        return ""
+    end
+    if item.noteArg then
+        return T(item.note, T(item.noteArg))
+    end
+    return T(item.note)
+end
+
+-- The action icons of one ship row, from column `first`: Show on map, Open orders, then the GT ship actions
+-- with their availability (ctx.actions). The label and the note are the mouse-over text. The Trading Academy
+-- is left out in vanilla XP mode, where it has no effect.
+local function addRowActions(added, first, row, ctx, vanillaXp)
+    local shipId = row.id
+    GT_UI.iconButton(added[first], SHOW_ON_MAP_ICON, { mouseOverText = T(TXT.showOnMap), onClick = function() ctx.onShowMap(shipId) end })
+    GT_UI.iconButton(added[first + 1], OPEN_ORDERS_ICON, { mouseOverText = T(TXT.openOrders), onClick = function() ctx.onOpenOrders(shipId) end })
+    local col = first + 1
+    for _, item in ipairs(ctx.actions(row)) do
+        if not (vanillaXp and item.id == "academy") then
+            local icon = assert(ACTION_ICONS[item.id], "[GT Fleet] no icon for action " .. tostring(item.id))
+            local note = actionNote(item)
+            local tip = note ~= "" and (T(item.label) .. " - " .. note) or T(item.label)
+            col = col + 1
+            GT_UI.iconButton(added[col], icon, { mouseOverText = tip, onClick = function() ctx.onAction(shipId, item.id) end, active = item.state == "available" })
+        end
+    end
+end
+
+local function addListRows(list, projection, intent, ctx)
     local cols = listColumns(projection)
+    local firstAction = cols - ROW_ACTION_COLS
     local badge = projection.qualification.shown
     local ready = projection.status == "ready"
     local header = list:addRow(ready or nil, { fixed = true })
     local col = 0
-    for _, h in ipairs({ { TXT.ship, "name" }, { TXT.role, "role" }, { TXT.pilot, "pilot" } }) do
+    for _, h in ipairs({ { TXT.ship, "name" }, { TXT.role, "role" }, { TXT.pilot, "pilot" }, { TXT.home, "sector" } }) do
         col = col + 1
         if ready then
             addSortHeader(header[col], T(h[1]), h[2], projection.sort, intent)
@@ -277,6 +267,7 @@ local function addListRows(list, projection, intent)
         col = col + 1
         addHeaderText(header[col], T(TXT.attention))
     end
+    addHeaderText(header[firstAction]:setColSpan(ROW_ACTION_COLS), T(TXT.actions))
     -- The check box column is one row height wide: its title is the mouse-over text.
     addHeaderText(header[cols], "", T(TXT.markColumn))
     local message
@@ -309,9 +300,11 @@ local function addListRows(list, projection, intent)
         end
         local added = list:addRow({ FleetView.ROW_TAG, row.id }, {})
         added[1]:createText(shipLabel(row.name, row.idcode), { x = Helper.standardTextOffsetx })
-        added[2]:createText(roleText(row))
+        added[2]:createText(roleText(row, true))
         added[3]:createText(pilotText(row))
-        local col = 3
+        local sector = row.homeSectorName or T(TXT.unknown)
+        added[4]:createText(row.fleetStationName and (row.fleetStationName .. " - " .. sector) or sector)
+        local col = 4
         if badge then
             col = col + 1
             local text, color = badgeCell(row)
@@ -321,6 +314,11 @@ local function addListRows(list, projection, intent)
             col = col + 1
             local main = attention[row.id].reasons[1]
             added[col]:createText(reasonText(main) .. " - " .. durationText(main), { color = Color["text_warning"] })
+        end
+        -- The widget system shares 200 buttons across every open map panel: icons on all 50 rows of a page
+        -- would exhaust them, so only the selected ship's row carries its actions.
+        if projection.selected == row then
+            addRowActions(added, firstAction, row, ctx, projection.vanillaXp)
         end
         local shipId = row.id
         added[cols]:createCheckBox(projection.marked.ids[shipId] == true, { width = ROW_HEIGHT, height = ROW_HEIGHT })
@@ -339,7 +337,7 @@ local function unknownText()
 end
 
 local function activityText(row)
-    return T(ACTIVITY_TEXT[row.activity])
+    return activityLabel(row.activity)
 end
 
 local function destinationText(row)
@@ -348,9 +346,9 @@ local function destinationText(row)
     end
     local where = row.destinationSector and (row.destinationName .. ", " .. row.destinationSector) or row.destinationName
     if row.destinationLeg == "buy" then
-        return format1(TXT.buy, where)
+        return T(TXT.buy, where)
     elseif row.destinationLeg == "sell" then
-        return format1(TXT.sell, where)
+        return T(TXT.sell, where)
     end
     return where
 end
@@ -381,13 +379,36 @@ local function addInfoLine(detail, label, value, color)
     row[2]:createText(value, { halign = "right", wordwrap = true, color = color })
 end
 
+-- Fleet name of the ship's top-level fleet, editable in place: a confirmed change renames the fleet (also one
+-- attached to a station, where the native map offers no rename).
+local function addFleetRow(detail, row, ctx)
+    local label = GT_UI.safeReadText(1001, 9919)
+    if not row.fleetCommanderId then
+        addInfoLine(detail, label, "-")
+        return
+    end
+    local line = detail:addRow(true, {})
+    line[1]:createText(label, { x = Helper.standardTextOffsetx + Helper.standardIndentStep })
+    local current, commanderId = row.fleetName or "", row.fleetCommanderId
+    line[2]:createEditBox({ description = GT_UI.safeReadText(1001, 7895), height = ROW_HEIGHT })
+        :setText(current, { halign = "right" })
+    line[2].handlers.onEditBoxActivated = function() ctx.onEditing(true) end
+    line[2].handlers.onEditBoxDeactivated = function(_, text, _, isconfirmed)
+        ctx.onEditing(false)
+        if isconfirmed and text ~= "" and text ~= current then
+            ctx.onRenameFleet(commanderId, text)
+        end
+    end
+end
+
 -- Information section of the detail pane (ticket 05).
-local function addInfoRows(detail, row)
+local function addInfoRows(detail, row, ctx)
     local function line(labelId, value)
         addInfoLine(detail, T(labelId), value)
     end
     line(TXT.ship, row.name)
     line(TXT.shipId, row.idcode)
+    addFleetRow(detail, row, ctx)
     line(TXT.role, roleText(row))
     if row.isSubordinate then
         line(TXT.commander, row.commanderName or unknownText())
@@ -408,27 +429,19 @@ local function addInfoRows(detail, row)
     line(TXT.location, row.sector or unknownText())
 end
 
--- Native navigation (ticket 05). Both buttons only ask the host to jump; the view never calls the engine.
-local function addNavigationRows(detail, row, ctx)
-    local line = detail:addRow(true, {})
-    button(line[1], T(TXT.showOnMap), function() ctx.onShowMap(row.id) end)
-    button(line[2], T(TXT.openOrders), function() ctx.onOpenOrders(row.id) end)
-end
-
--- Information and navigation sections of the detail pane. The gameplay action buttons (ticket 07)
--- are a separate section, addActionRows below, so the two do not share code.
+-- Information section of the detail pane. Navigation and the gameplay actions are icons on the ship's
+-- list row (addRowActions).
 local function addDetailRows(detail, projection, ctx)
     local row = projection.selected
     if not row then
         if projection.selectedGone then
-            addNoteRow(detail, T(TXT.shipGone), 2)
+            GT_UI.addCaptionRow(detail, T(TXT.shipGone), { colSpan = 2, halign = "left", fixed = false })
         elseif projection.status == "ready" then
-            addNoteRow(detail, T(TXT.selectHint), 2)
+            GT_UI.addCaptionRow(detail, T(TXT.selectHint), { colSpan = 2, halign = "left", fixed = false })
         end
         return
     end
-    addInfoRows(detail, row)
-    addNavigationRows(detail, row, ctx)
+    addInfoRows(detail, row, ctx)
 end
 
 -- Qualification section of the detail pane (its own section, only while qualification is shown).
@@ -441,12 +454,12 @@ local function addQualificationRows(detail, projection)
         return
     end
     local q = row.qualification
-    addSectionRow(detail, T(TXT.qualification), 2)
+    GT_UI.addSectionRow(detail, T(TXT.qualification), 2)
     local function line(labelId, value)
         addInfoLine(detail, T(labelId), value)
     end
     local function note(text)
-        addNoteRow(detail, text, 2)
+        GT_UI.addCaptionRow(detail, text, { colSpan = 2, halign = "left", fixed = false })
     end
     local status, color = T(TXT.unknown), nil
     if q.state == "unqualified" then
@@ -469,7 +482,7 @@ local function addQualificationRows(detail, projection)
     elseif q.state == "unknown_class" then
         note(T(TXT.unknownClass))
     elseif q.state == "qualified" and q.researchTier > 0 then
-        note(format1(TXT.researchTier, tostring(q.researchTier)))
+        note(T(TXT.researchTier, tostring(q.researchTier)))
     end
 end
 
@@ -491,28 +504,28 @@ local function setupControlColumns(controls)
     end
 end
 
-local function addFilterRow(controls, projection, intent)
+local function addFilterRow(controls, projection, intent, ctx)
     local row = controls:addRow(true, { fixed = true })
     local groupings = {}
     for _, g in ipairs(GROUPINGS) do
         groupings[#groupings + 1] = dropdownOption(g.id, T(g.text))
     end
-    dropDown(row[1], groupings, projection.groupBy, function(id) intent("setGroup", id) end)
+    GT_UI.dropDown(row[1], groupings, projection.groupBy, function(id) intent("setGroup", id) end, nil, ctx.onEditing)
     local roles = { dropdownOption(ALL, T(TXT.allRoles)) }
     for _, role in ipairs(projection.roles) do
-        roles[#roles + 1] = dropdownOption(role.id, formatN(TXT.groupTotal, role.name, role.count))
+        roles[#roles + 1] = dropdownOption(role.id, T(TXT.groupTotal, role.name, role.count))
     end
-    dropDown(row[2], roles, projection.filters.role or ALL, function(id)
+    GT_UI.dropDown(row[2], roles, projection.filters.role or ALL, function(id)
         intent("setFilter", "role", id ~= ALL and id or nil)
-    end)
+    end, nil, ctx.onEditing)
     local activities = { dropdownOption(ALL_ACTIVITIES, T(TXT.allActivities)) }
     for _, activity in ipairs(projection.activities) do
         activities[#activities + 1] = dropdownOption(activity.id,
-            formatN(TXT.groupTotal, T(ACTIVITY_TEXT[activity.id]), activity.count))
+            T(TXT.groupTotal, activityLabel(activity.id), activity.count))
     end
-    dropDown(row[3]:setColSpan(CONTROL_COLS - 2), activities, projection.filters.activity or ALL_ACTIVITIES, function(id)
+    GT_UI.dropDown(row[3]:setColSpan(CONTROL_COLS - 2), activities, projection.filters.activity or ALL_ACTIVITIES, function(id)
         intent("setFilter", "activity", id ~= ALL_ACTIVITIES and id or nil)
-    end)
+    end, nil, ctx.onEditing)
 end
 
 local function addSearchRow(controls, projection, intent, ctx)
@@ -524,127 +537,123 @@ local function addSearchRow(controls, projection, intent, ctx)
         ctx.onEditing(false)
         intent("setSearch", text)
     end
-    local size = Helper.scaleY(ROW_HEIGHT)
-    row[3]:createButton({ scaling = false, width = size, height = size, cellBGColor = Color["row_background"] })
-        :setText("X", { halign = "center", font = Helper.standardFontBold })
-    row[3].handlers.onClick = function() intent("setSearch", "") end
+    GT_UI.iconButton(row[3], "widget_cross_01", { onClick = function() intent("setSearch", "") end })
 
     local page = projection.page
     local back, forward = page.number > 1, page.number < page.count
-    iconButton(row[4], "widget_arrow_skip_left_01", nil, function() intent("setPage", 1) end, back)
-    iconButton(row[5], "widget_arrow_left_01", T(TXT.previous), function() intent("setPage", page.number - 1) end, back)
+    GT_UI.iconButton(row[4], "widget_arrow_skip_left_01", { onClick = function() intent("setPage", 1) end, active = back })
+    GT_UI.iconButton(row[5], "widget_arrow_left_01", { mouseOverText = T(TXT.previous), onClick = function() intent("setPage", page.number - 1) end, active = back })
     row[6]:createText(page.number .. " / " .. page.count, { halign = "center" })
-    iconButton(row[7], "widget_arrow_right_01", T(TXT.next), function() intent("setPage", page.number + 1) end, forward)
-    iconButton(row[8], "widget_arrow_skip_right_01", nil, function() intent("setPage", page.count) end, forward)
+    GT_UI.iconButton(row[7], "widget_arrow_right_01", { mouseOverText = T(TXT.next), onClick = function() intent("setPage", page.number + 1) end, active = forward })
+    GT_UI.iconButton(row[8], "widget_arrow_skip_right_01", { onClick = function() intent("setPage", page.count) end, active = forward })
 end
 
 local function addControlRows(controls, projection, intent, ctx)
-    addFilterRow(controls, projection, intent)
+    addFilterRow(controls, projection, intent, ctx)
     addSearchRow(controls, projection, intent, ctx)
+end
+
+-- Filter band below the controls: each summary line with its filter toggle directly after it.
+local SUMMARY_COLS = 3
+
+local function addSummaryTable(frame, projection, intent, ctx, y)
+    local summary = GT_UI.addPanelTable(frame, SUMMARY_COLS, ctx.width, ctx.frameborder, { tabOrder = 5, y = y, reserveScrollBar = false })
+    summary:setColWidthPercent(1, 35)
+    summary:setColWidth(2, Helper.scaleY(ROW_HEIGHT), false)
+
+    local lines = {}
+    local qualification = projection.qualification
+    if qualification.shown then
+        local active = projection.filters.unqualified == true
+        lines[#lines + 1] = { text = T(TXT.qualSummary, qualification.unqualified, qualification.research, qualification.unknown),
+                              icon = "menu_filter", tip = T(active and TXT.showAll or TXT.onlyUnqualified), selected = active,
+                              toggle = function() intent("setFilter", "unqualified", (not active) or nil) end }
+    end
+    local attention = projection.filters.attention == true
+    lines[#lines + 1] = { text = T(TXT.attentionCount, projection.attention.count), icon = "menu_warning",
+                          tip = T(attention and TXT.showAll or TXT.attention), selected = attention,
+                          toggle = function() intent("setFilter", "attention", (not attention) or nil) end }
+    local commanders = projection.filters.commanders == true
+    lines[#lines + 1] = { text = T(TXT.commanderCount, projection.commanders), icon = "menu_filter",
+                          tip = T(commanders and TXT.showAll or TXT.onlyCommanders), selected = commanders,
+                          toggle = function() intent("setFilter", "commanders", (not commanders) or nil) end }
+
+    for _, line in ipairs(lines) do
+        local row = summary:addRow(true, { fixed = true })
+        row[1]:createText(line.text, { wordwrap = true })
+        GT_UI.iconButton(row[2], line.icon, { mouseOverText = line.tip, onClick = line.toggle, selected = line.selected })
+    end
+    return summary
+end
+
+-- Selection band below the filters: matching and selected counts, select all / clear, and the bulk actions
+-- right-aligned on the selected line while more than one ship is selected.
+local SELECTION_COLS = 3 + #BULK_ACTIONS
+
+local function addSelectionTable(frame, projection, intent, ctx, y)
+    local selection = GT_UI.addPanelTable(frame, SELECTION_COLS, ctx.width, ctx.frameborder, { tabOrder = 6, y = y, reserveScrollBar = false })
+    selection:setColWidthPercent(1, 30)
+    selection:setColWidthPercent(2, 30)
+    for col = 4, SELECTION_COLS do
+        selection:setColWidth(col, Helper.scaleY(ROW_HEIGHT), false)
+    end
+
     local page = projection.page
-    controls:addRow(false, { fixed = true })[1]:setColSpan(CONTROL_COLS)
-        :createText(formatN(TXT.matching, #projection.rows, projection.total, page.number, page.count))
+    selection:addRow(false, { fixed = true })[1]:setColSpan(SELECTION_COLS)
+        :createText(T(TXT.matching, #projection.rows, projection.total, page.number, page.count))
 
     local marked = projection.marked
-    controls:addRow(false, { fixed = true })[1]:setColSpan(CONTROL_COLS)
-        :createText(formatN(TXT.markedCount, marked.shown + marked.hidden, marked.hidden))
+    local row = selection:addRow(true, { fixed = true })
+    row[1]:setColSpan(3):createText(T(TXT.markedCount, marked.shown + marked.hidden, marked.hidden))
+    if #marked.rows > 1 then
+        local shipIds = {}
+        for k, r in ipairs(marked.rows) do
+            shipIds[k] = r.id
+        end
+        local canEdit = ctx.edit() == nil and #GT_FleetBulkEdit.commanders(marked) > 0
+        for k, action in ipairs(BULK_ACTIONS) do
+            local onClick, active
+            if action.kind == "rename" then
+                onClick = function() ctx.onBulkRename(shipIds) end
+            else
+                local setting = action.setting
+                onClick, active = function() ctx.onEdit("open", setting, marked) end, canEdit
+            end
+            GT_UI.iconButton(row[3 + k], action.icon, { mouseOverText = T(action.text), onClick = onClick, active = active })
+        end
+    end
     if marked.gone > 0 then
-        controls:addRow(false, { fixed = true })[1]:setColSpan(CONTROL_COLS)
-            :createText(formatN(TXT.markedGone, marked.gone), { color = Color["text_warning"] })
+        selection:addRow(false, { fixed = true })[1]:setColSpan(SELECTION_COLS)
+            :createText(T(TXT.markedGone, marked.gone), { color = Color["text_warning"] })
     end
     local matching = {}
     for i, r in ipairs(projection.rows) do
         matching[i] = r.id
     end
-    local row = controls:addRow(true, { fixed = true })
-    button(row[1], T(TXT.markAll), function() intent("markAll", matching) end)
-    button(row[2], T(TXT.clearMarked), function() intent("clearMarked") end, next(marked.ids) ~= nil or marked.gone > 0)
-    row = controls:addRow(true, { fixed = true })
-    local canEdit = #marked.rows > 0 and ctx.edit() == nil
-    for _, edit in ipairs(EDIT_BUTTONS) do
-        local setting = edit.setting
-        local cell = edit.col == 3 and row[3]:setColSpan(CONTROL_COLS - 2) or row[edit.col]
-        button(cell, T(edit.text), function() ctx.onEdit("open", setting, marked) end, canEdit)
-    end
-
-    -- Qualification summary and the Unqualified filter toggle (only while qualification is shown).
-    local qualification = projection.qualification
-    if qualification.shown then
-        row = controls:addRow(true, { fixed = true })
-        row[1]:setColSpan(2):createText(formatN(TXT.qualSummary, qualification.unqualified, qualification.research,
-                                                qualification.unknown), { wordwrap = true })
-        local active = projection.filters.unqualified == true
-        button(row[3]:setColSpan(CONTROL_COLS - 2), T(active and TXT.showAll or TXT.onlyUnqualified),
-               function() intent("setFilter", "unqualified", (not active) or nil) end)
-    end
-end
-
--- Actions section: below the information rows. One button per action; the reason an action is not
--- available (or the state of its request) is the text next to it. Availability comes from ctx.actions.
-local function actionNote(item)
-    if not item.note then
-        return ""
-    end
-    if item.noteArg then
-        return format1(item.note, T(item.noteArg))
-    end
-    return T(item.note)
-end
-
-local function addActionButton(detail, row, item, ctx)
-    local line = detail:addRow(true, {})
-    button(line[1], T(item.label), function() ctx.onAction(row.id, item.id) end, item.state == "available")
-    local note = actionNote(item)
-    if note ~= "" then
-        line[2]:createText(note, { wordwrap = true, color = Color["text_inactive"] })
-    end
-end
-
-local function addActionRows(detail, projection, ctx)
-    local row = projection.selected
-    if not row then
-        return
-    end
-    addSectionRow(detail, T(TXT.actions), 2)
-    for _, item in ipairs(ctx.actions(row)) do
-        addActionButton(detail, row, item, ctx)
-    end
+    local buttons = selection:addRow(true, { fixed = true })
+    GT_UI.createButton(buttons[1], T(TXT.markAll), { onClick = function() intent("markAll", matching) end, fontSize = GT_UI.DEFAULTS.fontSize })
+    GT_UI.createButton(buttons[2], T(TXT.clearMarked), { onClick = function() intent("clearMarked") end, active = next(marked.ids) ~= nil or marked.gone > 0, fontSize = GT_UI.DEFAULTS.fontSize })
+    return selection
 end
 
 -- Attention section of the detail pane (ticket 06), only for a ship with an attention entry: each recorded
--- reason with its duration (a stale one says so), then the actions relevant to these reasons with the same
--- availability, notes and request handling as the actions band.
-local function addAttentionRows(detail, projection, ctx)
+-- reason with its duration (a stale one says so). The actions for them are the icons on the ship's row.
+local function addAttentionRows(detail, projection)
     local row = projection.selected
     local entry = row and projection.attention.byId[row.id]
     if not entry then
         return
     end
-    addSectionRow(detail, T(TXT.attention), 2)
+    GT_UI.addSectionRow(detail, T(TXT.attention), 2)
     for _, reason in ipairs(entry.reasons) do
         local line = detail:addRow(false, {})
         line[1]:createText(reasonText(reason), { x = Helper.standardTextOffsetx + Helper.standardIndentStep,
                                                  wordwrap = true, color = Color["text_warning"] })
         line[2]:createText(durationText(reason), { halign = "right" })
         if reason.stale then
-            addNoteRow(detail, T(TXT.staleReason), 2)
+            GT_UI.addCaptionRow(detail, T(TXT.staleReason), { colSpan = 2, halign = "left", fixed = false })
         end
     end
-    for _, item in ipairs(ctx.actions(row)) do
-        if entry.actions[item.id] then
-            addActionButton(detail, row, item, ctx)
-        end
-    end
-end
-
--- Attention count and the Attention needed toggle (one controls row, only with an accepted snapshot; the
--- activity filter is in the filter row).
-local function addAttentionControls(controls, projection, intent)
-    local row = controls:addRow(true, { fixed = true })
-    row[1]:setColSpan(2):createText(format1(TXT.attentionCount, projection.attention.count))
-    local active = projection.filters.attention == true
-    button(row[3]:setColSpan(CONTROL_COLS - 2), T(active and TXT.showAll or TXT.attention),
-           function() intent("setFilter", "attention", (not active) or nil) end)
 end
 
 -- Bulk edit section (ticket 08): replaces the detail pane while an edit is open. Shows the scope,
@@ -667,9 +676,9 @@ local function currentText(field)
         if current.yes == 0 or current.yes == current.count then
             return valueText(field.scale, current.yes > 0)
         end
-        return formatN(TXT.mixedYesNo, current.yes, current.count - current.yes)
+        return T(TXT.mixedYesNo, current.yes, current.count - current.yes)
     end
-    return current.low == current.high and tostring(current.low) or formatN(TXT.mixed, current.low, current.high)
+    return current.low == current.high and tostring(current.low) or T(TXT.mixed, current.low, current.high)
 end
 
 local function valueOptions(field)
@@ -700,11 +709,10 @@ local function editShipText(ship)
         local parts = {}
         for i, change in ipairs(ship.changes) do
             local scale = change.field.scale
-            parts[i] = formatN(TXT.changeLine, GT_UI.safeReadText(change.field.page, change.field.text),
-                               valueText(scale, change.from), valueText(scale, change.to))
+            parts[i] = T(TXT.changeLine, GT_UI.safeReadText(change.field.page, change.field.text), valueText(scale, change.from), valueText(scale, change.to))
         end
         local text = table.concat(parts, "; ") .. " - "
-            .. (ship.queued > 0 and format1(TXT.afterQueued, ship.queued) or T(TXT.now))
+            .. (ship.queued > 0 and T(TXT.afterQueued, ship.queued) or T(TXT.now))
         if ship.autoRange then
             text = text .. " - " .. T(TXT.autoRange)
         end
@@ -713,7 +721,7 @@ local function editShipText(ship)
     if not ship.reason then
         return ""
     end
-    return format1(ship.reason, ship.arg ~= nil and tostring(ship.arg) or "")
+    return T(ship.reason, ship.arg ~= nil and tostring(ship.arg) or "")
 end
 
 local function addEditRows(detail, edit, ctx)
@@ -721,31 +729,41 @@ local function addEditRows(detail, edit, ctx)
         detail:addRow(false, {})[1]:setColSpan(2):createText(value, { wordwrap = true })
     end
     local indent = Helper.standardTextOffsetx + Helper.standardIndentStep
-    addSectionRow(detail, T(edit.setting.label), 2)
-    text(formatN(TXT.editScope, edit.total, edit.hidden, edit.gone))
+    GT_UI.addSectionRow(detail, T(edit.setting.label), 2)
+    text(T(TXT.editScope, edit.total, edit.hidden, edit.gone))
+    -- Only fields at least one selected ship can take: a field no selected role has is not offered.
+    local offered = {}
     for _, field in ipairs(edit.fields) do
+        if field.current.count > 0 then
+            offered[#offered + 1] = field
+        end
+    end
+    if #offered == 0 then
+        GT_UI.addCaptionRow(detail, T(GT_FleetBulkEdit.EDIT_TEXT.noSetting), { colSpan = 2, halign = "left", fixed = false })
+    end
+    for _, field in ipairs(offered) do
         local row = detail:addRow(true, {})
-        row[1]:createText(GT_UI.safeReadText(field.page, field.text) .. " - " .. format1(TXT.current, currentText(field)),
+        row[1]:createText(GT_UI.safeReadText(field.page, field.text) .. " - " .. T(TXT.current, currentText(field)),
                           { x = indent, wordwrap = true })
         local chosen = field.value ~= nil
         if edit.state == "preview" then
-            dropDown(row[2], valueOptions(field), chosen and tostring(field.value) or "keep", function(id)
+            GT_UI.dropDown(row[2], valueOptions(field), chosen and tostring(field.value) or "keep", function(id)
                 ctx.onEdit("value", field.param, chosenValue(field, id))
-            end)
+            end, nil, ctx.onEditing)
         else
             row[2]:createText(chosen and valueText(field.scale, field.value) or T(TXT.keep), { halign = "right" })
         end
     end
     local c = edit.counts
     if edit.state == "preview" then
-        text(formatN(TXT.previewSummary, c.change or 0, c.same or 0, c.incompatible or 0, c.skipped or 0, c.rejected or 0))
+        text(T(TXT.previewSummary, c.change or 0, c.same or 0, c.incompatible or 0, c.skipped or 0, c.rejected or 0))
         local row = detail:addRow(true, { fixed = true })
         local id = edit.id
-        button(row[1], T(TXT.apply), function() ctx.onEdit("apply", id) end, edit.canApply)
-        button(row[2], T(TXT.cancel), function() ctx.onEdit("close") end)
+        GT_UI.createButton(row[1], T(TXT.apply), { onClick = function() ctx.onEdit("apply", id) end, active = edit.canApply, fontSize = GT_UI.DEFAULTS.fontSize })
+        GT_UI.createButton(row[2], T(TXT.cancel), { onClick = function() ctx.onEdit("close") end, fontSize = GT_UI.DEFAULTS.fontSize })
     else
-        text(formatN(TXT.appliedSummary, c.applied or 0, c.skipped or 0, c.rejected or 0, c.unknown or 0))
-        button(detail:addRow(true, { fixed = true })[1], T(TXT.close), function() ctx.onEdit("close") end)
+        text(T(TXT.appliedSummary, c.applied or 0, c.skipped or 0, c.rejected or 0, c.unknown or 0))
+        GT_UI.createButton(detail:addRow(true, { fixed = true })[1], T(TXT.close), { onClick = function() ctx.onEdit("close") end, fontSize = GT_UI.DEFAULTS.fontSize })
     end
     for _, ship in ipairs(edit.ships) do
         local row = detail:addRow(false, {})
@@ -758,8 +776,8 @@ local function addEditRows(detail, edit, ctx)
     end
     if edit.pageCount > 1 then
         local row = detail:addRow(true, { fixed = true })
-        button(row[1], T(TXT.previous), function() ctx.onEdit("page", edit.page - 1) end, edit.page > 1)
-        button(row[2], T(TXT.next), function() ctx.onEdit("page", edit.page + 1) end, edit.page < edit.pageCount)
+        GT_UI.createButton(row[1], T(TXT.previous), { onClick = function() ctx.onEdit("page", edit.page - 1) end, active = edit.page > 1, fontSize = GT_UI.DEFAULTS.fontSize })
+        GT_UI.createButton(row[2], T(TXT.next), { onClick = function() ctx.onEdit("page", edit.page + 1) end, active = edit.page < edit.pageCount, fontSize = GT_UI.DEFAULTS.fontSize })
     end
 end
 
@@ -782,7 +800,8 @@ ctx:
   tab            "fleet" | "pilots" | "profit"; onTab(tab) switches
   pilots, profit GT_FleetOverview projections of the Pilots and Profit tabs; onPilotSort(column),
                  onProfitSort(ranking, column)
-  onPilotMark(pilotId, on), onPilotClear()  pilot exchange marks; onPilotFilter(fit | nil) qualification filter
+  onPilotMark(pilotId, on), onPilotClear()  pilot exchange marks; onPilotFilter(fit | nil) qualification filter;
+                 onPilotStatus(status | nil) status filter
   onPilotExchange(shipIds | nil)  pilot exchange planner for the marked pilots' ships, or every GT ship (nil)
 ]]
 
@@ -792,7 +811,7 @@ local TITLE_COLS = #TABS + 2
 
 local function addTitleTable(frame, ctx)
     local gap = Helper.standardContainerOffset
-    local title = addPanelTable(frame, TITLE_COLS, ctx, { tabOrder = 1, y = gap, reserveScrollBar = false })
+    local title = GT_UI.addPanelTable(frame, TITLE_COLS, ctx.width, ctx.frameborder, { tabOrder = 1, y = gap, reserveScrollBar = false })
     for i = 1, #TABS do
         title:setColWidth(i, ctx.iconSize, false)
     end
@@ -820,9 +839,9 @@ local function addTitleTable(frame, ctx)
         :createText(activeName, Helper.subTabTitleTextProperties)
     row = title:addRow(true, { fixed = true })
     row[1]:setColSpan(TITLE_COLS - 1):createText(ctx.status, { wordwrap = true })
-    button(row[TITLE_COLS], T(TXT.refresh), ctx.onRefresh)
+    GT_UI.createButton(row[TITLE_COLS], T(TXT.refresh), { onClick = ctx.onRefresh, fontSize = GT_UI.DEFAULTS.fontSize })
     for _, notice in ipairs(ctx.notices or {}) do
-        addNoteRow(title, notice, TITLE_COLS, Color["text_warning"])
+        GT_UI.addCaptionRow(title, notice, { colSpan = TITLE_COLS, halign = "left", fixed = false, color = Color["text_warning"] })
     end
     return title
 end
@@ -839,12 +858,12 @@ end
 -- addControls(controls) is given) and filling the frame.
 local function addTabList(frame, ctx, cols, addControls)
     local gap = Helper.standardContainerOffset
-    local list = addPanelTable(frame, cols, ctx, { tabOrder = 2 })
+    local list = GT_UI.addPanelTable(frame, cols, ctx.width, ctx.frameborder, { tabOrder = 2 })
     local title = addTitleTable(frame, ctx)
     local top = title.properties.y + title:getFullHeight() + gap
     title:addConnection(1, 2, true)
     if addControls then
-        local controls = addPanelTable(frame, 3, ctx, { tabOrder = 3, y = top, reserveScrollBar = false })
+        local controls = GT_UI.addPanelTable(frame, 3, ctx.width, ctx.frameborder, { tabOrder = 3, y = top, reserveScrollBar = false })
         addControls(controls)
         top = top + controls:getFullHeight() + gap
         controls:addConnection(2, 2)
@@ -870,85 +889,165 @@ end
 
 -- Pilots tab: every registered GT pilot, also those without a ship. Unknown registry facts read "?". A pilot
 -- with a ship can be marked (last column) for the pilot exchange planner; pilots without one cannot swap seats.
-local PILOT_COLS = 8
+-- The column before it shows where the pilot is on the map (their ship, or their spacesuit when ejected).
+-- In vanilla XP mode GT progression has no effect: rank, level, XP and the exchange planner are left out.
+
+-- Text of each GT_FleetOverview.pilotStatus value (Status column and status filter).
+local PILOT_STATUS_TEXT = {
+    active = PILOT_STATUS.active, paused = PILOT_STATUS.paused, ejected = PILOT_STATUS.ejected, crew = PILOT_STATUS.crew,
+    training = ACTIVITY_TEXT.training, unknown = TXT.unknown,
+}
 
 local function pilotStatusText(pilot)
-    if pilot.trainingState == "training_in_progress" then
-        return T(ACTIVITY_TEXT.training)
-    end
-    return PILOT_STATUS[pilot.status] and T(PILOT_STATUS[pilot.status]) or T(TXT.unknown)
+    return T(PILOT_STATUS_TEXT[GT_FleetOverview.pilotStatus(pilot)])
 end
 
 -- Marked count, then the pilot exchange planner for the marked pilots' ships or for every GT ship.
 local function addPilotControls(controls, projection, ctx)
-    local marked = projection.marked
-    local count = marked and #marked.ships or 0
-    controls:addRow(false, { fixed = true })[1]:setColSpan(3):createText(format1(TXT.markedExchange, count))
+    if not projection.vanillaXp then
+        local marked = projection.marked
+        local count = marked and #marked.ships or 0
+        controls:addRow(false, { fixed = true })[1]:setColSpan(3):createText(T(TXT.markedExchange, count))
+        local row = controls:addRow(true, { fixed = true })
+        GT_UI.createButton(row[1], T(TXT.exchangeMarked), { onClick = function() ctx.onPilotExchange(marked.ships) end, active = count >= 2, mouseOverText = T(TXT.exchangeMarkedHint), fontSize = GT_UI.DEFAULTS.fontSize })
+        GT_UI.createButton(row[2], T(TXT.exchangeAll), { onClick = function() ctx.onPilotExchange(nil) end, active = projection.status == "ready", mouseOverText = T(TXT.exchangeAllHint), fontSize = GT_UI.DEFAULTS.fontSize })
+        GT_UI.createButton(row[3], T(TXT.clearMarked), { onClick = ctx.onPilotClear, active = marked ~= nil and next(marked.ids) ~= nil, fontSize = GT_UI.DEFAULTS.fontSize })
+    end
+    if projection.status ~= "ready" then
+        return
+    end
+    -- Filters: pilot status, and the qualification fit only while qualification is shown (modifications
+    -- effective), as on the Fleet tab.
     local row = controls:addRow(true, { fixed = true })
-    button(row[1], T(TXT.exchangeMarked), function() ctx.onPilotExchange(marked.ships) end, count >= 2,
-           T(TXT.exchangeMarkedHint))
-    button(row[2], T(TXT.exchangeAll), function() ctx.onPilotExchange(nil) end, projection.status == "ready",
-           T(TXT.exchangeAllHint))
-    button(row[3], T(TXT.clearMarked), ctx.onPilotClear, marked ~= nil and next(marked.ids) ~= nil)
-    -- Qualification filter, only while qualification is shown (modifications effective), as on the Fleet tab.
+    local statuses = { dropdownOption(ALL_STATUSES, T(TXT.allStatuses)) }
+    for _, option in ipairs(projection.statusFilter.options) do
+        statuses[#statuses + 1] = dropdownOption(option.id, T(TXT.pilotTotal, T(PILOT_STATUS_TEXT[option.id]), option.count))
+    end
+    GT_UI.dropDown(row[1], statuses, projection.statusFilter.selected or ALL_STATUSES,
+                   function(id) ctx.onPilotStatus(id ~= ALL_STATUSES and id or nil) end, nil, ctx.onEditing)
     local q = projection.qualification
-    if q and q.shown then
+    if q.shown then
         local options = {
             dropdownOption(ALL, T(TXT.allPilots)),
-            dropdownOption("unqualified", formatN(TXT.groupTotal, T(TXT.unqualified), q.counts.unqualified)),
-            dropdownOption("overqualified", formatN(TXT.groupTotal, T(TXT.overqualified), q.counts.overqualified)),
+            dropdownOption("unqualified", T(TXT.groupTotal, T(TXT.unqualified), q.counts.unqualified)),
+            dropdownOption("overqualified", T(TXT.groupTotal, T(TXT.overqualified), q.counts.overqualified)),
         }
-        row = controls:addRow(true, { fixed = true })
-        row[1]:createDropDown(options, { height = ROW_HEIGHT, startOption = q.filter or ALL, mouseOverText = T(TXT.fitHint) })
-            :setTextProperties({ fontsize = FONT_SIZE })
-        row[1].handlers.onDropDownConfirmed = function(_, id) ctx.onPilotFilter(id ~= ALL and id or nil) end
+        GT_UI.dropDown(row[2], options, q.filter or ALL, function(id) ctx.onPilotFilter(id ~= ALL and id or nil) end,
+                       T(TXT.fitHint), ctx.onEditing)
     end
 end
 
-local FIT_COLOR = { unqualified = Color["text_warning"], overqualified = Color["text_positive"] }
+-- Pilots tab level colour and mouse-over by qualification grade (GT_FleetOverview pilotGrade).
+local GRADE_COLOR = { full = Color["text_positive"], partial = Color["text_warning"], none = Color["text_negative"] }
+local GRADE_TEXT = { full = TXT.qualified, partial = TXT.researchNeeded, none = TXT.unqualified }
+
+-- Text columns of the Pilots tab: header text, sort key, width percent (the last one takes the rest) and
+-- cell. progression: GT rank/level/XP, left out in vanilla XP mode.
+local PILOT_TEXT_COLUMNS = {
+    { text = TXT.pilot, sort = "name", pct = 20, cell = function(cell, pilot)
+        cell:createText((pilot.name and pilot.name ~= "") and pilot.name or "?", { x = Helper.standardTextOffsetx })
+    end },
+    { text = TXT.rank, pct = 12, progression = true, cell = function(cell, pilot)
+        cell:createText(pilot.rankIndex and T(RANK_TEXT_BASE + pilot.rankIndex) or "?")
+    end },
+    { text = TXT.level, sort = "level", pct = 6, progression = true, cell = function(cell, pilot, projection)
+        local grade = projection.qualification.grade[pilot]
+        cell:createText(pilot.level and tostring(pilot.level) or "?",
+                        { halign = "right", color = GRADE_COLOR[grade], mouseOverText = grade and T(GRADE_TEXT[grade]) or nil })
+    end },
+    { text = TXT.xp, pct = 12, progression = true, cell = function(cell, pilot)
+        local xp = pilot.xp and number(pilot.xp) or "?"
+        cell:createText(pilot.xpNext and (xp .. " / " .. number(pilot.xpNext)) or xp, { halign = "right" })
+    end },
+    { text = TXT.status, pct = 9, cell = function(cell, pilot) cell:createText(pilotStatusText(pilot)) end },
+    { text = TXT.ship, pct = 17, cell = function(cell, pilot)
+        cell:createText(pilot.shipName and shipLabel(pilot.shipName, pilot.shipIdcode) or "-")
+    end },
+    { text = TXT.shipClass, pct = 7, cell = function(cell, pilot, projection)
+        local class = projection.shipClass[pilot]
+        cell:createText(class and string.upper(class) or "-", { halign = "center" })
+    end },
+    { text = TXT.profit, sort = "profit", cell = function(cell, pilot)
+        cell:createText(pilot.profit and credits(pilot.profit) or "-", { halign = "right", color = pilot.profit and profitColor(pilot.profit) })
+    end },
+}
 
 local function renderPilots(frame, projection, ctx)
-    local list = addTabList(frame, ctx, PILOT_COLS, function(controls) addPilotControls(controls, projection, ctx) end)
-    for i, pct in ipairs({ 22, 13, 6, 13, 10, 17 }) do
-        list:setColWidthPercent(i, pct)
+    local columns = {}
+    for _, c in ipairs(PILOT_TEXT_COLUMNS) do
+        if not (c.progression and projection.vanillaXp) then
+            columns[#columns + 1] = c
+        end
     end
-    list:setColWidth(PILOT_COLS, Helper.scaleY(ROW_HEIGHT), false)
+    local exchange = not projection.vanillaXp
+    local mapCol = #columns + 1
+    local cols = exchange and mapCol + 1 or mapCol
+    local ready = projection.status == "ready"
+    -- Without the exchange planner the controls only hold the filters, which need a snapshot.
+    local addControls = (exchange or ready) and function(controls) addPilotControls(controls, projection, ctx) end or nil
+    local list = addTabList(frame, ctx, cols, addControls)
+    -- Freed progression widths go to the ship column.
+    local spare = 0
+    for _, c in ipairs(PILOT_TEXT_COLUMNS) do
+        if c.progression and projection.vanillaXp then spare = spare + c.pct end
+    end
+    for i, c in ipairs(columns) do
+        if c.pct then
+            list:setColWidthPercent(i, c.text == TXT.ship and c.pct + spare or c.pct)
+        end
+    end
+    list:setColWidth(mapCol, Helper.scaleY(ROW_HEIGHT), false)
+    if exchange then
+        list:setColWidth(cols, Helper.scaleY(ROW_HEIGHT), false)
+    end
     local message = snapshotMessage(projection)
     if not message and #projection.rows == 0 then
-        message = T(projection.qualification.filter and TXT.noPilotMatch or TXT.noPilots)
+        local filtered = projection.qualification.filter or projection.statusFilter.selected
+        message = T(filtered and TXT.noPilotMatch or TXT.noPilots)
     end
-    local ready = projection.status == "ready"
     local header = list:addRow(ready or nil, { fixed = true })
-    local columns = { { TXT.pilot, "name" }, { TXT.rank }, { TXT.level, "level" }, { TXT.xp }, { TXT.status }, { TXT.ship },
-                      { TXT.profit, "profit" } }
     for col, c in ipairs(columns) do
-        if ready and c[2] then
-            addSortHeader(header[col], T(c[1]), c[2], projection.sort, function(_, column) ctx.onPilotSort(column) end)
+        if ready and c.sort then
+            addSortHeader(header[col], T(c.text), c.sort, projection.sort, function(_, column) ctx.onPilotSort(column) end)
         else
-            addHeaderText(header[col], T(c[1]))
+            addHeaderText(header[col], T(c.text))
         end
     end
-    addHeaderText(header[PILOT_COLS], "", T(TXT.markColumn))
+    addHeaderText(header[mapCol], "")
+    if exchange then
+        addHeaderText(header[cols], "", T(TXT.markColumn))
+    end
     if message then
-        addMessageRow(list, message, PILOT_COLS)
+        addMessageRow(list, message, cols)
         return
     end
+    local selectedIndex
     for _, pilot in ipairs(projection.rows) do
-        local row = list:addRow(true, {})
-        row[1]:createText((pilot.name and pilot.name ~= "") and pilot.name or "?", { x = Helper.standardTextOffsetx })
-        row[2]:createText(pilot.rankIndex and T(RANK_TEXT_BASE + pilot.rankIndex) or "?")
-        row[3]:createText(pilot.level and tostring(pilot.level) or "?",
-                          { halign = "right", color = FIT_COLOR[projection.qualification.fit[pilot]] })
-        local xp = pilot.xp and number(pilot.xp) or "?"
-        row[4]:createText(pilot.xpNext and (xp .. " / " .. number(pilot.xpNext)) or xp, { halign = "right" })
-        row[5]:createText(pilotStatusText(pilot))
-        row[6]:createText(pilot.shipName and shipLabel(pilot.shipName, pilot.shipIdcode) or "-")
-        row[7]:createText(pilot.profit and credits(pilot.profit) or "-", { halign = "right", color = pilot.profit and profitColor(pilot.profit) })
-        if pilot.id and pilot.shipId then
-            local pilotId = pilot.id
-            row[8]:createCheckBox(projection.marked.ids[pilotId] == true, { width = ROW_HEIGHT, height = ROW_HEIGHT })
-            row[8].handlers.onClick = function(_, checked) ctx.onPilotMark(pilotId, checked) end
+        local row = list:addRow(pilot.id and { FleetView.PILOT_TAG, pilot.id } or true, {})
+        local selected = pilot.id ~= nil and pilot.id == projection.selected
+        if selected then
+            selectedIndex = row.index
         end
+        for col, c in ipairs(columns) do
+            c.cell(row[col], pilot, projection)
+        end
+        -- Selected row only: the widget system's 200 buttons are shared by every open map panel.
+        if selected and pilot.locationId then
+            local locationId = pilot.locationId
+            GT_UI.iconButton(row[mapCol], SHOW_ON_MAP_ICON, { mouseOverText = T(TXT.showOnMap),
+                                                             onClick = function() ctx.onShowMap(locationId) end })
+        end
+        if exchange and pilot.id and pilot.shipId then
+            local pilotId = pilot.id
+            row[cols]:createCheckBox(projection.marked.ids[pilotId] == true, { width = ROW_HEIGHT, height = ROW_HEIGHT })
+            row[cols].handlers.onClick = function(_, checked) ctx.onPilotMark(pilotId, checked) end
+        end
+    end
+    if ctx.topRow then
+        list:setTopRow(ctx.topRow)
+    end
+    if selectedIndex then
+        list:setSelectedRow(selectedIndex)
     end
 end
 
@@ -957,9 +1056,9 @@ local PROFIT_COLS = 3
 
 -- One ranking: section title, sortable column headers (name, lifetime profit, trade count), rows.
 local function addRankingRows(list, ranking, ctx, title, nameText, rows, label, note)
-    addSectionRow(list, T(title), PROFIT_COLS)
+    GT_UI.addSectionRow(list, T(title), PROFIT_COLS)
     if note then
-        addNoteRow(list, note, PROFIT_COLS)
+        GT_UI.addCaptionRow(list, note, { colSpan = PROFIT_COLS, halign = "left", fixed = false })
     end
     local header = list:addRow(true, {})
     local sort = ctx.profit.sort[ranking]
@@ -989,7 +1088,7 @@ local function renderProfit(frame, projection, ctx)
         return
     end
     local summary = projection.summary
-    addSectionRow(list, T(TXT.fleetSummary), PROFIT_COLS)
+    GT_UI.addSectionRow(list, T(TXT.fleetSummary), PROFIT_COLS)
     local function line(labelId, value, color)
         local row = list:addRow(false, {})
         row[1]:createText(T(labelId), { x = Helper.standardTextOffsetx + Helper.standardIndentStep })
@@ -1004,58 +1103,65 @@ local function renderProfit(frame, projection, ctx)
                    function(ship) return shipLabel(ship.name, ship.idcode) end)
     addRankingRows(list, "wares", ctx, TXT.profitByWare, TXT.ware, projection.wares, function(ware) return ware.name end,
                    T(TXT.wareSince))
+    if ctx.topRow then
+        list:setTopRow(ctx.topRow)
+    end
 end
 
 local function renderFleet(frame, projection, ctx)
     local gap = Helper.standardContainerOffset
 
     local cols = listColumns(projection)
-    local list = addPanelTable(frame, cols, ctx, { tabOrder = 2 })
+    local list = GT_UI.addPanelTable(frame, cols, ctx.width, ctx.frameborder, { tabOrder = 2 })
     for i, pct in ipairs(listPercents(projection)) do
         list:setColWidthPercent(i, pct)
     end
-    list:setColWidth(cols, Helper.scaleY(ROW_HEIGHT), false)
+    for col = cols - ROW_ACTION_COLS, cols do
+        list:setColWidth(col, Helper.scaleY(ROW_HEIGHT), false)
+    end
 
     local title = addTitleTable(frame, ctx)
 
     local listTop = title.properties.y + title:getFullHeight() + gap
-    local controls
+    local controls, summary, selection
     if projection.status == "ready" then
-        controls = addPanelTable(frame, CONTROL_COLS, ctx, { tabOrder = 4, y = listTop, reserveScrollBar = false })
+        controls = GT_UI.addPanelTable(frame, CONTROL_COLS, ctx.width, ctx.frameborder, { tabOrder = 4, y = listTop, reserveScrollBar = false })
         setupControlColumns(controls)
         addControlRows(controls, projection, ctx.onIntent, ctx)
-        addAttentionControls(controls, projection, ctx.onIntent)
         listTop = listTop + controls:getFullHeight() + gap
+        summary = addSummaryTable(frame, projection, ctx.onIntent, ctx, listTop)
+        listTop = listTop + summary:getFullHeight() + gap
+        selection = addSelectionTable(frame, projection, ctx.onIntent, ctx, listTop)
+        listTop = listTop + selection:getFullHeight() + gap
     end
 
     -- The detail table is created only when it gets rows: an empty table pinned to the frame bottom has no
-    -- vertical space and the widget system skips it with an error.
+    -- vertical space and the widget system skips it with an error. An open edit sits above the list instead:
+    -- its dropdowns open downwards over the list, which at the frame bottom would run off the screen.
     local edit = ctx.edit()
     local detail
     local listBottom = ctx.height
     if edit or projection.selected or projection.selectedGone or projection.status == "ready" then
-        detail = addPanelTable(frame, 2, ctx, { tabOrder = 3 })
+        detail = GT_UI.addPanelTable(frame, 2, ctx.width, ctx.frameborder, { tabOrder = 3 })
         detail:setColWidthPercent(1, edit and 45 or 35)
-        local detailHeight
         if edit then
             addEditRows(detail, edit, ctx)
             detail.properties.maxVisibleHeight = math.floor(ctx.height / 2)
-            detailHeight = math.min(detail:getFullHeight(), detail.properties.maxVisibleHeight)
+            detail.properties.y = listTop
+            listTop = listTop + math.min(detail:getFullHeight(), detail.properties.maxVisibleHeight) + gap
         else
             addDetailRows(detail, projection, ctx)
             addQualificationRows(detail, projection)
-            addAttentionRows(detail, projection, ctx)
-            addActionRows(detail, projection, ctx)
-            detailHeight = detail:getFullHeight()
+            addAttentionRows(detail, projection)
+            detail.properties.y = ctx.height - detail:getFullHeight() - gap
+            listBottom = detail.properties.y
         end
-        detail.properties.y = ctx.height - detailHeight - gap
-        listBottom = detail.properties.y
     end
 
     list.properties.y = listTop
     local budget = listBottom - list.properties.y - gap
     list.properties.maxVisibleHeight = math.max(budget, 4 * ROW_HEIGHT)
-    local selectedIndex = addListRows(list, projection, ctx.onIntent)
+    local selectedIndex = addListRows(list, projection, ctx.onIntent, ctx)
     if ctx.topRow then
         list:setTopRow(ctx.topRow)
     end
@@ -1066,10 +1172,12 @@ local function renderFleet(frame, projection, ctx)
     title:addConnection(1, 2, true)
     if controls then
         controls:addConnection(2, 2)
+        summary:addConnection(3, 2)
+        selection:addConnection(4, 2)
     end
-    list:addConnection(3, 2)
+    list:addConnection(5, 2)
     if detail then
-        detail:addConnection(4, 2)
+        detail:addConnection(6, 2)
     end
 end
 

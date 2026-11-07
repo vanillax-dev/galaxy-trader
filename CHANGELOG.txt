@@ -20,10 +20,20 @@ CHANGE: **Promote is not offered in vanilla XP only mode** - promotion is part o
 Pilot Exchange:
 NEW: **The exchange preview flags moves below the ship-modification threshold** - when a pilot would land on a ship whose class needs a higher level for the first modification bonus, the preview names the ship, the pilot level it gets and the level it needs. Shown only while ship modifications are effective (`ui/gt_context_redistribute.lua`, `md/gt_context_diagnose.xml`, `md/gt_ship_modifications.xml`).
 
+Diagnose:
+NEW: **MK2 Diagnose shows why the last trade search found nothing** - when an MK2 ship with source and destination stations finds no trade, it now records how many candidates it had and how many were refused for checks Diagnose cannot simulate (too small a shipment, reserved by another ship, ping-pong protection, docking, sector blacklist, supplier price cap, distance). Diagnose shows this as Runtime Last Skip under Pair Details, so a ship that reports trades available but stays empty now shows the reason. The reason is cleared at the start of every search, so it never outlives the search that produced it (`aiscripts/order.trade.galaxytradermk2.xml`, `md/gt_context_diagnose.xml`).
+NEW: **Diagnose checks docking and cargo drones** - Ship State shows whether an L/XL ship carries cargo drones, which it needs to load and unload. MK2 Pair Details now runs the same docking check as the trade search for each source and destination: a route is marked BLOCK when a station has no trading or storage dock for the ship's size, or when neither the ship nor the station has cargo drones. Previously such routes showed PASS while the ship never took them (`md/gt_context_diagnose.xml`).
+CHANGE: **Autoscale and pilot tier max are marked inactive in vanilla XP mode** - in vanilla XP only mode the jump distance is not capped by pilot level, but Diagnose still listed Autoscale as on next to a tier max of 1, which read like a 1-jump limit. Both rows now say they do not apply in that mode (`md/gt_context_diagnose.xml`).
+
 GT ship modifications:
 CHANGE: **One rule decides whether ship modifications are effective** - reconciliation, Diagnose, the performance display and the fleet screen all read the same check (modifications switched on and vanilla XP only mode off), and the first-bonus pilot levels per class are defined once (`md/gt_ship_modifications.xml`, `md/gt_libraries_general.xml`).
 
 The new texts are translated in all 16 supported languages (`t/0001-l*.xml`).
+
+Pilot training:
+CHANGE: **Civilian Economy hubs are not used as training stations** - As requested by the  author for compatibility with Civilian Economy (https://www.nexusmods.com/x4foundations/mods/2405), trading stations owned by the Civilian faction are excluded from training station selection (`md/gt_xp_training.xml`).
+FIX: **Pilots serving as crew on another ship were marked Ejected when their old ship was destroyed** - a destroyed player ship flagged a GT pilot through leftover ship links in the pilot registry, even when that pilot had moved on. A linked pilot now counts as aboard when they are in the ship or a spacesuit, or, as unspawned crew, when their seed is not found in another player ship's crew. Pilots that served elsewhere only lose the links to the destroyed ship. Every GT pilot aboard is now marked ejected, including demoted pilots in the service crew, which eject together with the pilot (`gt_core_system.xml`).
+FIX: **Repair of pilots wrongly shown as Ejected** - at load, an Ejected pilot found serving as crew on a player ship (by people seed) is restored to Paused on that ship with level and XP intact (`gt_core_system.xml`).
 
 Version 1.0.3 (2026-10-24)
 

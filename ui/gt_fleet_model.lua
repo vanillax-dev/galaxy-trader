@@ -6,7 +6,7 @@ selected ship. Selection is held by ship identity, never by row index. No engine
 View intents (each returns true when the view changed; the caller then invalidates):
   select(view, shipId)        current ship for the detail pane
   setSearch(view, text)       ship name, ship id code or pilot name; plain, case-insensitive
-  setSort(view, column)       "name" | "role" | "pilot"; the same column again flips direction
+  setSort(view, column)       "name" | "role" | "pilot" | "sector" (home sector); the same column again flips direction
   setFilter(view, kind, v)    kind from FleetModel.FILTERS; nil clears it
   setGroup(view, groupBy)     "none" or a key of FleetModel.GROUPS
   setPage(view, number)       explicit list page (PAGE_SIZE ships each)
@@ -123,10 +123,15 @@ end
 FleetModel.FILTERS = {
     role = function(row, value) return row.roleOrderId == value end,
     activity = function(row, value) return row.activity == value end,
-    -- Only a known pilot below the first bonus tier of a known class. A research block (qualified), an
-    -- unknown pilot and an unknown class never match.
-    unqualified = function(row) return row.qualification.state == "unqualified" end,
+    -- The ships of the three qualification summary counts: unqualified, research needed (qualified with a
+    -- research block) and unknown (no registered pilot, unrecognised class or no data).
+    unqualified = function(row)
+        local q = row.qualification
+        return q.state ~= "qualified" or q.researchTier > 0
+    end,
     attention = function(row, _, ctx) return ctx.attention[row.id] ~= nil end,
+    -- Ships with their own setup: subordinates that take their settings from a commander are hidden.
+    commanders = function(row) return not row.followsCommander end,
 }
 
 --[[
@@ -321,6 +326,8 @@ FleetModel.GROUPS = {
         end
         return nil
     end,
+    -- The top-level fleet: ships under one fleet commander (a ship or a station), named by the fleet name.
+    fleet = function(row) return row.fleetCommanderId, row.fleetName end,
     homeStation = function(row) return row.homeStationId, row.homeStationName end,
     homeSector = function(row) return row.homeSectorId, row.homeSectorName end,
     role = function(row) return row.roleOrderId, row.roleName or row.roleOrderId end,
@@ -416,6 +423,11 @@ local SORT_KEYS = {
     name = function(row) return string.lower(row.name) end,
     role = function(row) return string.lower(row.roleName or row.roleOrderId) end,
     pilot = function(row) return string.lower(row.pilotName or "") end,
+    -- As the column reads: "station - home sector" for a fleet attached to a station.
+    sector = function(row)
+        local sector = row.homeSectorName or ""
+        return string.lower(row.fleetStationName and (row.fleetStationName .. " - " .. sector) or sector)
+    end,
 }
 
 --- Same column again flips the direction; another column starts ascending.
@@ -536,6 +548,8 @@ Projection:
   activities    activity filter options { id, count } over the whole snapshot
   attention     { count, byId = { [shipId] = { reasons, actions } } } over the whole snapshot (see
                 attentionEntry); unqualified reasons only while qualification is shown
+  commanders    ships with their own setup (not following a commander) over the whole snapshot
+  vanillaXp     vanilla XP only mode is on (the Trading Academy has no effect and is not offered)
   selected      row of the selected ship, or nil
   selectedGone  a ship was selected but is not in the accepted snapshot
   page          { number, count, first, last }: the listed slice rows[first .. last]
@@ -552,12 +566,18 @@ function FleetModel.project(state, view)
                          sort = { column = view.sort.column, descending = view.sort.descending },
                          filters = filters, roles = {}, activities = {}, groupBy = view.groupBy,
                          qualification = { shown = false, unqualified = 0, research = 0, unknown = 0 },
-                         attention = { count = 0, byId = {} } }
+                         attention = { count = 0, byId = {} }, commanders = 0 }
     local snapshot = state.snapshot
     if not snapshot then
         return projection
     end
+    for _, row in ipairs(snapshot.ships) do
+        if not row.followsCommander then
+            projection.commanders = projection.commanders + 1
+        end
+    end
     projection.qualification = qualificationSummary(snapshot, state.modifications)
+    projection.vanillaXp = state.modifications ~= nil and state.modifications.reason == "vanilla_xp_mode"
     projection.attention = attentionEntries(snapshot, projection.qualification.shown)
     local ctx = { attention = projection.attention.byId }
     local needle = string.lower(view.search)

@@ -836,7 +836,7 @@
     <t id="8692">Previous</t>
     <t id="8693">Next</t>
     <t id="8694">No ships match the search and filters.</t>
-    <t id="8695">Selected: %1 - hidden by search or filter: %2</t>
+    <t id="8695">Selected: %1 - of these not listed: %2</t>
     <t id="8696">Selected ships no longer in the fleet: %1</t>
     <t id="8697">Select all matching</t>
     <t id="8698">Clear selection</t>
@@ -867,7 +867,7 @@
     <t id="8748">Tier %1 bonus needs Consortium research.</t>
     <t id="8749">Unknown: the pilot is not registered with GalaxyTrader.</t>
     <t id="8750">Unknown: the ship class is not recognised.</t>
-    <t id="8751">Only unqualified</t>
+    <t id="8751">Only unqualified, research needed or unknown</t>
     <t id="8752">Show all ships</t>
     <t id="8753">Unqualified: %1 - research needed: %2 - unknown: %3</t>
     <t id="8760">Edit operating range</t>
@@ -940,6 +940,11 @@
     <t id="8843">Plan a pilot exchange across all GalaxyTrader ships. Marks are ignored.</t>
     <t id="8844">Overqualified</t>
     <t id="8845">Unqualified: pilot level below the requirement of their ship's class. Overqualified: level already reaches the requirement of the next larger class. Good candidates for a pilot exchange.</t>
+    <t id="8846">All statuses</t>
+    <t id="8847">%1 - pilots: %2</t>
+    <t id="8848">Fleet commanders: %1</t>
+    <t id="8849">Only fleet commanders</t>
+    <t id="8850">Group by fleet</t>
     
     
     <t id="9001">GT Rename</t>

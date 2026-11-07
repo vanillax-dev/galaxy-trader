@@ -756,7 +756,7 @@
     <t id="8692">Anterior</t>
     <t id="8693">Siguiente</t>
     <t id="8694">Ninguna nave coincide con la búsqueda y los filtros.</t>
-    <t id="8695">Seleccionadas: %1 - ocultas por búsqueda o filtro: %2</t>
+    <t id="8695">Seleccionadas: %1 - de ellas fuera de la lista: %2</t>
     <t id="8696">Naves seleccionadas que ya no están en la flota: %1</t>
     <t id="8697">Seleccionar todas las coincidentes</t>
     <t id="8698">Borrar selección</t>
@@ -787,7 +787,7 @@
     <t id="8748">El bono del nivel %1 necesita una investigación del Consorcio.</t>
     <t id="8749">Desconocido: el piloto no está registrado en GalaxyTrader.</t>
     <t id="8750">Desconocido: no se reconoce la clase de la nave.</t>
-    <t id="8751">Solo no cualificados</t>
+    <t id="8751">Solo no cualificados, investigación necesaria o desconocidos</t>
     <t id="8752">Mostrar todas las naves</t>
     <t id="8753">No cualificados: %1 - investigación necesaria: %2 - desconocidos: %3</t>
     <t id="8760">Editar radio de operación</t>
@@ -860,6 +860,11 @@
     <t id="8843">Planifica un intercambio de pilotos entre todas las naves GalaxyTrader. Las marcas se ignoran.</t>
     <t id="8844">Sobrecualificado</t>
     <t id="8845">No cualificado: el nivel del piloto está por debajo del requisito de la clase de su nave. Sobrecualificado: el nivel ya alcanza el de la clase superior. Buenos candidatos para un intercambio de pilotos.</t>
+    <t id="8846">Todos los estados</t>
+    <t id="8847">%1 - pilotos: %2</t>
+    <t id="8848">Comandantes de flota: %1</t>
+    <t id="8849">Solo comandantes de flota</t>
+    <t id="8850">Agrupar por flota</t>
     <t id="9001">Cambiar nombre GT</t>
     <t id="9903">Entrenamiento manual en cola para %1. El piloto comenzará a entrenar después del ciclo actual.</t>
     <t id="9904">Entrenamiento en cola después del ciclo actual</t>

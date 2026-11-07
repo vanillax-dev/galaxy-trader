@@ -8,6 +8,10 @@ Wire (MD -> Lua), written by md.GT_Fleet_Data before 'gt.fleetSnapshotReady' (pa
   player.entity.$GT_FleetSnapshotShips  list of flat row tables (see readRow)
   player.entity.$GT_FleetSnapshot       header table: Schema, Session, Request, ObservedAt,
                                         Complete, ShipCount, ModificationsEffective, ModificationsReason
+Fleet: FleetCommander (top-level fleet commander: a ship, or the station a fleet is attached to; nil when none)
+and FleetName (that fleet's name); FleetStationName when that commander is a station.
+Row flags: IsSubordinate (Assist member), FollowsCommander (settings come from the commander: an Assist member,
+or an inheriting order under a commander running the same order; the bulk edit leaves such ships out).
 Row detail keys (all optional, see readDetail): Activity, ActivitySource, DestinationStation,
 DestinationName, DestinationSector, DestinationLeg, CargoCapacity, CargoUsed, CargoWares.
 Row qualification keys (see readQualification): QualState, QualClass, QualPilotLevel, QualRequiredLevel,
@@ -15,7 +19,8 @@ QualNextLevel (optional), QualResearchTier.
 Row reason keys (all optional, see readReasons): NoTradeReason, NoTradeSince, NoTradeSinceExact, OpUnreachable,
 OpCargoDisposal, TrainingState.
 Row statistics keys (together or neither, see readStatistics): Profit (whole Cr), Trades.
-  player.entity.$GT_FleetSnapshotPilots  every registered GT pilot (see readPilot), header PilotCount
+  player.entity.$GT_FleetSnapshotPilots  every registered GT pilot (see readPilot), header PilotCount;
+                                         Location = the object a live pilot is in (ship, or spacesuit when ejected)
   player.entity.$GT_FleetSnapshotWares   lifetime profit per ware (see readWare), header WareCount
 Wire (MD -> Lua), written by md.GT_Fleet_Data.GT_Fleet_ModificationsChanged before 'gt.fleetModificationsChanged':
   player.entity.$GT_FleetModifications  table: Effective (bool), ReasonCode
@@ -47,7 +52,7 @@ local FleetData = {
     -- authoritative state identified an activity; it is never "idle" or "healthy".
     ACTIVITIES = {
         working = true, waiting = true, searching = true, training = true, repair = true,
-        resupply = true, retreat = true, exchange = true, unknown = true,
+        resupply = true, retreat = true, exchange = true, undocking = true, unknown = true,
     },
 }
 
@@ -287,6 +292,10 @@ local function readRow(raw)
     detail.roleOrderId = roleOrderId
     detail.roleName = orderName(roleOrderId)
     detail.isSubordinate = flag(field(raw, "IsSubordinate"))
+    detail.followsCommander = flag(field(raw, "FollowsCommander"))
+    detail.fleetCommanderId = FleetData.idKey(field(raw, "FleetCommander"))
+    detail.fleetName = text(field(raw, "FleetName"))
+    detail.fleetStationName = text(field(raw, "FleetStationName"))
     detail.commanderId = FleetData.idKey(field(raw, "Commander"))
     detail.commanderName = text(field(raw, "CommanderName"))
     detail.pilotId = FleetData.idKey(field(raw, "Pilot"))
@@ -310,9 +319,12 @@ local function readPilot(raw)
     end
     local rawId = field(raw, "Pilot")
     local id = FleetData.idKey(rawId)
+    local rawLocation = field(raw, "Location")
+    local locationId = FleetData.idKey(rawLocation)
     local lvl, xp, xpNext, rank = field(raw, "Level"), field(raw, "XP"), field(raw, "XPNext"), field(raw, "RankIndex")
     local profit, trades = field(raw, "Profit"), field(raw, "Trades")
-    local invalid = (rawId ~= nil and not id and "Pilot") or (not optionalText(raw, "Name") and "Name")
+    local invalid = (rawId ~= nil and not id and "Pilot") or (rawLocation ~= nil and not locationId and "Location")
+        or (not optionalText(raw, "Name") and "Name")
         or (lvl ~= nil and level(lvl) == nil and "Level") or (xp ~= nil and not amount(xp) and "XP")
         or (xpNext ~= nil and not amount(xpNext) and "XPNext")
         or (rank ~= nil and not (level(rank) and rank >= 1) and "RankIndex")
@@ -329,7 +341,7 @@ local function readPilot(raw)
     return readOnly({
         id = id, name = field(raw, "Name"), level = lvl, xp = xp, xpNext = xpNext, rankIndex = rank,
         status = field(raw, "Status"), trainingState = field(raw, "TrainingState"),
-        shipId = FleetData.idKey(field(raw, "Ship")), shipName = field(raw, "ShipName"),
+        shipId = FleetData.idKey(field(raw, "Ship")), shipName = field(raw, "ShipName"), locationId = locationId,
         shipIdcode = field(raw, "ShipIdCode"), profit = profit, trades = trades,
     })
 end
@@ -469,6 +481,7 @@ end
 -- md.GT_Fleet_Data.GT_Fleet_ModificationsChanged: the settings menu changed the modifications toggle or the
 -- vanilla-XP-only mode. The published state is newer than any snapshot collected before it, so it replaces
 -- the snapshot's flag for every open session until the session ends (later events replace it again).
+-- The screen only rebuilds on player input, so the new state shows with the next rebuild.
 local function onModificationsChanged()
     local open = {}
     for id in pairs(sessions) do
@@ -492,9 +505,6 @@ local function onModificationsChanged()
     local state = { effective = effective, reason = text(field(raw, "ReasonCode")) }
     for _, id in ipairs(open) do
         sessions[id].modifications = state
-        if listener then
-            listener(id)
-        end
     end
 end
 

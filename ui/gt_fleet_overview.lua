@@ -8,10 +8,15 @@ Tab state of the fleet screen and the projections of the Pilots and Profit tabs 
   setPilotSort(view, column) "name" | "level" | "profit"; the same column again flips the direction
   setPilotMarked(view, pilotId, on), clearPilotMarks(view)  pilots marked for a pilot exchange
   setPilotFilter(view, fit)  nil | "unqualified" | "overqualified"; applies only while qualification is shown
+  setPilotStatus(view, status)  nil | one of PILOT_STATUSES (pilotStatus(pilot)); combines with the fit filter
+  setPilotSelected(view, pilotId)  the selected pilot row (projectPilots().selected)
   setProfitSort(view, ranking, column)  ranking "ships" | "wares", column "name" | "profit" | "trades"
-  projectPilots(state, view) { status, error, rows, sort, marked = { ids, ships }, qualification }; marked.ships
+  projectPilots(state, view) { status, error, rows, sort, marked = { ids, ships }, shipClass = { [row] = class },
+                             statusFilter = { selected, options = { { id, count } } }, qualification }; marked.ships
                              lists the current ship of every marked pilot that has one (filtered out or not);
-                             qualification = { shown, filter, fit = { [row] = fit }, counts = { [fit] = n } }
+                             qualification = { shown, filter, fit = { [row] = fit }, grade = { [row] = "full" |
+                             "partial" | "none" }, counts = { [fit] = n } }; vanillaXp: vanilla XP only mode
+                             is on (GT rank, level, XP and the exchange planner have no effect)
   projectProfit(state, view) { status, error, summary, ships, wares, sort = { ships, wares } }
 ]]
 
@@ -23,6 +28,8 @@ function Overview.newView()
         pilotSort = { column = "level", descending = true },
         pilotMarked = {},
         pilotFilter = nil,
+        pilotStatus = nil,
+        pilotSelected = nil,
         profitSort = { ships = { column = "profit", descending = true }, wares = { column = "profit", descending = true } },
     }
 end
@@ -47,6 +54,36 @@ function Overview.setPilotFilter(view, fit)
     return true
 end
 
+-- Pilot status as the Pilots tab shows it: training in progress wins over the registry status.
+Overview.PILOT_STATUSES = { "active", "training", "paused", "ejected", "crew", "unknown" }
+local STATUS_KNOWN = {}
+for _, status in ipairs(Overview.PILOT_STATUSES) do STATUS_KNOWN[status] = true end
+
+function Overview.pilotStatus(pilot)
+    if pilot.trainingState == "training_in_progress" then
+        return "training"
+    end
+    return STATUS_KNOWN[pilot.status] and pilot.status or "unknown"
+end
+
+--- The pilot row the player selected (pilot id); its row carries the Show on map button.
+function Overview.setPilotSelected(view, pilotId)
+    if view.pilotSelected == pilotId then
+        return false
+    end
+    view.pilotSelected = pilotId
+    return true
+end
+
+function Overview.setPilotStatus(view, status)
+    assert(status == nil or STATUS_KNOWN[status], "unknown pilot status " .. tostring(status))
+    if view.pilotStatus == status then
+        return false
+    end
+    view.pilotStatus = status
+    return true
+end
+
 -- How a pilot fits the ship they fly, from that ship's qualification facts (MD's thresholds): "unqualified"
 -- below the first bonus tier of the class, "overqualified" at or above the first tier of the next larger class
 -- (they could carry a bigger ship), nil otherwise or without a ship / known facts.
@@ -61,6 +98,21 @@ local function pilotFit(pilot, snapshot)
     end
     if q.state == "qualified" and q.nextLevel and q.pilotLevel >= q.nextLevel then
         return "overqualified"
+    end
+    return nil
+end
+
+-- How fully a pilot is qualified for the ship they fly: "full" (qualified), "partial" (qualified, but a bonus
+-- tier is blocked by research), "none" (unqualified); nil for an unknown pilot / class or without a ship.
+local function pilotGrade(pilot, snapshot)
+    local ship = pilot.shipId and snapshot.byId[pilot.shipId]
+    local q = ship and ship.qualification
+    if not q or q.state == nil then
+        return nil
+    elseif q.state == "unqualified" then
+        return "none"
+    elseif q.state == "qualified" then
+        return q.researchTier > 0 and "partial" or "full"
     end
     return nil
 end
@@ -154,21 +206,38 @@ function Overview.projectPilots(state, view)
     local all = sorted(state.snapshot.pilots, PILOT_KEYS[sort.column], sort.descending)
     local shown = state.modifications ~= nil and state.modifications.effective == true
     local filter = shown and view.pilotFilter or nil
-    local fit, counts, rows, ships = {}, { unqualified = 0, overqualified = 0 }, {}, {}
+    local fit, grade, class, counts, rows, ships = {}, {}, {}, { unqualified = 0, overqualified = 0 }, {}, {}
+    local statusCounts = {}
     for _, row in ipairs(all) do
+        local status = Overview.pilotStatus(row)
+        statusCounts[status] = (statusCounts[status] or 0) + 1
         local f = shown and pilotFit(row, state.snapshot) or nil
         if f then
             fit[row], counts[f] = f, counts[f] + 1
         end
-        if not filter or f == filter then
+        grade[row] = shown and pilotGrade(row, state.snapshot) or nil
+        -- The ship class is a fact of the ship, read independently of the modifications toggle.
+        local ship = row.shipId and state.snapshot.byId[row.shipId]
+        class[row] = ship and ship.qualification.class or nil
+        if (not filter or f == filter) and (not view.pilotStatus or status == view.pilotStatus) then
             rows[#rows + 1] = row
         end
         if row.id and view.pilotMarked[row.id] and row.shipId then
             ships[#ships + 1] = row.shipId
         end
     end
+    -- Status filter options: the statuses present in the snapshot (and the selected one), in display order.
+    local options = {}
+    for _, status in ipairs(Overview.PILOT_STATUSES) do
+        if statusCounts[status] or status == view.pilotStatus then
+            options[#options + 1] = { id = status, count = statusCounts[status] or 0 }
+        end
+    end
     return { status = "ready", rows = rows, sort = sort, marked = { ids = view.pilotMarked, ships = ships },
-             qualification = { shown = shown, filter = filter, fit = fit, counts = counts } }
+             shipClass = class, statusFilter = { selected = view.pilotStatus, options = options },
+             selected = view.pilotSelected,
+             vanillaXp = state.modifications ~= nil and state.modifications.reason == "vanilla_xp_mode",
+             qualification = { shown = shown, filter = filter, fit = fit, grade = grade, counts = counts } }
 end
 
 local RANKING_KEYS = {

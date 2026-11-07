@@ -407,6 +407,18 @@
           <set_value name="$dockSize" exact="'XL'"/>
         </do_elseif>
         <append_to_list name="$sec1.$Rows" exact="table[$Check = 'Dock Size', $Status = 'INFO', $Detail = $dockSize]"/>
+        <do_if value="$ship.iscapitalship">
+          <set_value name="$diagCargoDrones" exact="$ship.availableunits.{unitcategory.transport}.count"/>
+          <do_if value="$diagCargoDrones gt 0">
+            <append_to_list name="$sec1.$Rows" exact="table[$Check = 'Cargo Drones', $Status = 'PASS', $Detail = '' + $diagCargoDrones + ' available']"/>
+          </do_if>
+          <do_else>
+            <append_to_list name="$sec1.$Rows" exact="table[$Check = 'Cargo Drones', $Status = 'WARN', $Detail = 'none - L/XL ships move cargo with drones, so this ship can only trade at stations that have their own cargo drones']"/>
+          </do_else>
+        </do_if>
+        <do_else>
+          <append_to_list name="$sec1.$Rows" exact="table[$Check = 'Cargo Drones', $Status = 'INFO', $Detail = 'not needed (S/M ships dock directly)']"/>
+        </do_else>
 
         <!-- Current sector -->
         <set_value name="$currentSectorName" exact="'Unknown'"/>
@@ -1438,8 +1450,14 @@
               <param name="skill_level" value="global.$GT_Pilots.{$ship.pilot}.$Level"/>
             </run_actions>
           </do_if>
-          <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Autoscale', $Status = 'INFO', $Detail = if $autoJumpOn then 'on' else 'off']"/>
-          <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Stored vs Tier Max', $Status = 'INFO', $Detail = 'buy/sell order ' + $rawMaxBuy + '/' + $rawMaxSell + ' vs tier max ' + $gtTierMax]"/>
+          <do_if value="$diagUseVanillaXPOnly">
+            <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Autoscale', $Status = 'INFO', $Detail = (if $autoJumpOn then 'on' else 'off') + ' - inactive in vanilla XP mode (order distance is used as set)']"/>
+            <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Stored vs Tier Max', $Status = 'INFO', $Detail = 'buy/sell order ' + $rawMaxBuy + '/' + $rawMaxSell + ' - pilot tier max not applied in vanilla XP mode']"/>
+          </do_if>
+          <do_else>
+            <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Autoscale', $Status = 'INFO', $Detail = if $autoJumpOn then 'on' else 'off']"/>
+            <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Stored vs Tier Max', $Status = 'INFO', $Detail = 'buy/sell order ' + $rawMaxBuy + '/' + $rawMaxSell + ' vs tier max ' + $gtTierMax]"/>
+          </do_else>
         </do_if>
         <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Effective Max Distance', $Status = if $maxDistance gt 0 then 'PASS' else 'FAIL', $Detail = '' + $maxDistance + ' jumps (max of buy/sell)']"/>
         <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Diagnose Search Distance', $Status = 'INFO', $Detail = '' + $diagSearchDistance + ' jumps' + (if $orderId == 'GalaxyMiner' then ' (miner sell range)' else '')]"/>
@@ -2321,7 +2339,7 @@
             <set_value name="$mk2LowVolDetail" exact="'ON - floor ' + $mk2LowVolumeFloorEffPercent + '% of hold (order slider). Activates at pilot level 6+ or critical dest (at or below 5%); critical dest can half that floor. Pilot level ' + $mk2PilotForFill + '.'"/>
           </do_if>
           <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Allow Low Volume', $Status = if $mk2AllowLowVolume then 'PASS' else 'INFO', $Detail = $mk2LowVolDetail]"/>
-          <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Diagnose vs Runtime Gaps', $Status = 'INFO', $Detail = 'Pair eval mirrors station gates + min cargo fill. Not simulated: in-flight ware reservations / fleet fairness, ping-pong anti-oscillation, docking permission, sector blacklist. If rows say PASS but the ship stays empty, check those next.']"/>
+          <append_to_list name="$sec3.$Rows" exact="table[$Check = 'Diagnose vs Runtime Gaps', $Status = 'INFO', $Detail = 'Pair eval mirrors station gates, docking (trading/storage bay and cargo drones) + min cargo fill. Not simulated: in-flight ware reservations / fleet fairness, ping-pong anti-oscillation, sector blacklist. If rows say PASS but the ship stays empty, the Runtime Last Skip row in Pair Details shows which of these blocked the last search.']"/>
 
           <!-- Per-source / per-ware static-storage gate evaluation.
                Mirrors the runtime gate at order.trade.galaxytraderMK2.xml:
@@ -8512,6 +8530,7 @@
           <set_value name="$mk2PairSkipNoNeed" exact="0"/>
           <set_value name="$mk2PairSkipMinTrade" exact="0"/>
           <set_value name="$mk2PairSkipRouteIllegal" exact="0"/>
+          <set_value name="$mk2PairSkipDocking" exact="0"/>
           <set_value name="$mk2PairRows" exact="[]"/>
           <set_value name="$mk2NoBasketWares" exact="($mk2SourceCount le 0 and not $mk2AutoSourceMode) or $mk2DestCount le 0"/>
           <do_if value="$mk2AutoSourceMode">
@@ -8795,6 +8814,28 @@
                     </do_elseif>
                   </do_if>
 
+                  <!-- Gate 7b: docking (skipDocking). Runtime probes both stations only when either
+                       side uses storage discovery; offer-based pairs go through tradematch. -->
+                  <do_if value="$pmStatus2 == 'PASS' and ($pmSrcStorageDiscovery or $pmDstStorageDiscovery)">
+                    <run_actions ref="md.GT_Libraries_General.GT_CanDock" result="$pmSrcDock">
+                      <param name="station" value="$pmSrc"/>
+                      <param name="ship" value="$ship"/>
+                      <param name="purpose" value="'trade'"/>
+                      <param name="allowStorageDock" value="$mk2OrderIgnoreOffers and $pmSrc.isplayerowned"/>
+                    </run_actions>
+                    <run_actions ref="md.GT_Libraries_General.GT_CanDock" result="$pmDstDock">
+                      <param name="station" value="$pmDst"/>
+                      <param name="ship" value="$ship"/>
+                      <param name="purpose" value="'trade'"/>
+                      <param name="allowStorageDock" value="$mk2OrderIgnoreOffers and $pmDst.isplayerowned"/>
+                    </run_actions>
+                    <do_if value="not $pmSrcDock.$CanDock or not $pmDstDock.$CanDock">
+                      <set_value name="$pmStatus2" exact="'BLOCK'"/>
+                      <set_value name="$pmReason2" exact="'docking: ' + (if not $pmSrcDock.$CanDock then ('source ' + $pmSrcDock.$Reason) else '') + (if not $pmSrcDock.$CanDock and not $pmDstDock.$CanDock then ', ' else '') + (if not $pmDstDock.$CanDock then ('destination ' + $pmDstDock.$Reason) else '') + ' (no_trading_bay = no ' + $dockSize + ' trading or storage dock; no_transport_units = neither ship nor station has cargo drones)'"/>
+                      <set_value name="$mk2PairSkipDocking" operation="add"/>
+                    </do_if>
+                  </do_if>
+
                   <!-- Gate 8: bucket / need check (skipNoNeed, runtime line 1726-1778).
                        Simplified to the L4+ profile (the diag does not know pilot level
                        at order params time); uses the same thresholds. -->
@@ -8954,7 +8995,7 @@
             <append_to_list name="$sec8b.$Rows" exact="table[$Check = 'No Pairs', $Status = 'WARN', $Detail = if $mk2AutoSourceMode then 'Auto-source active - classic pair mesh not applicable' else 'No source/destination stations configured (see MK2 Specific section)']"/>
           </do_if>
           <do_if value="$mk2PairCount gt 0">
-            <append_to_list name="$sec8b.$Rows" exact="table[$Check = 'Skip Breakdown', $Status = 'INFO', $Detail = 'illegal/cargo=' + $mk2PairSkipIllegal + ', routeIllegal=' + $mk2PairSkipRouteIllegal + ', noSrcOffer=' + $mk2PairSkipNoSrc + ', srcNoTarget=' + $mk2PairSkipSrcNoTarget + ', srcBelowStatic=' + $mk2PairSkipBelowStatic + ', self=' + $mk2PairSkipSelf + ', peerRole=' + $mk2PairSkipPeerRole + ', distance=' + $mk2PairSkipDistance + ', noDstOffer=' + $mk2PairSkipNoDst + ', noNeed=' + $mk2PairSkipNoNeed + ', minTrade/tooSmall=' + $mk2PairSkipMinTrade]"/>
+            <append_to_list name="$sec8b.$Rows" exact="table[$Check = 'Skip Breakdown', $Status = 'INFO', $Detail = 'illegal/cargo=' + $mk2PairSkipIllegal + ', routeIllegal=' + $mk2PairSkipRouteIllegal + ', noSrcOffer=' + $mk2PairSkipNoSrc + ', srcNoTarget=' + $mk2PairSkipSrcNoTarget + ', srcBelowStatic=' + $mk2PairSkipBelowStatic + ', self=' + $mk2PairSkipSelf + ', peerRole=' + $mk2PairSkipPeerRole + ', distance=' + $mk2PairSkipDistance + ', noDstOffer=' + $mk2PairSkipNoDst + ', docking=' + $mk2PairSkipDocking + ', noNeed=' + $mk2PairSkipNoNeed + ', minTrade/tooSmall=' + $mk2PairSkipMinTrade]"/>
           </do_if>
           <do_if value="global.$GT_Ships? and global.$GT_Ships.{$ship}? and global.$GT_Ships.{$ship}.$DiagMk2LastSkipReason? and global.$GT_Ships.{$ship}.$DiagMk2LastSkipReason != ''">
             <append_to_list name="$sec8b.$Rows" exact="table[$Check = 'Runtime Last Skip', $Status = 'WARN', $Detail = '' + global.$GT_Ships.{$ship}.$DiagMk2LastSkipReason]"/>

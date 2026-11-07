@@ -58,8 +58,8 @@
          $GT_Ships / $GT_Pilots and the search scheduler's per-ship phase); when none of it identifies an activity the
          answer is 'unknown'. The per-role evidence inventory is in the ticket 05 notes.
          Precedence, first match wins: retreat, training, repair, resupply, exchange, working,
-         searching, waiting. A MK3/MK4 pilot keeps command.trade after a trade ends, so the command
-         alone never means working; only trade orders (or mining) do. -->
+         undocking, searching, waiting. A MK3/MK4 pilot keeps command.trade after a trade ends, so the command
+         alone never means working; only trade orders, a queued TradePerform leg (or mining) do. -->
     <library name="GT_Fleet_ReadShipDetail" purpose="run_actions">
       <params>
         <param name="ship"/>
@@ -79,7 +79,17 @@
         </do_if>
         <set_value name="$withdrawing" exact="@$pilot.command.value == command.withdrawbattle"/>
         <set_value name="$commandWait" exact="@$pilot.command.value == command.wait"/>
+        <!-- Every GT trader order (MK1-MK4) sets this command action while it looks for a trade, also
+             outside the MK3/MK4 scheduler phases. -->
+        <set_value name="$searchingAction" exact="@$pilot.commandaction.value == commandaction.searchingtrades"/>
         <set_value name="$commandMining" exact="@$pilot.command.value == command.freemining or @$pilot.command.value == command.mining"/>
+        <!-- Only the Galaxy Miner routine sets freetrade: it sells its cargo, or waits between sale attempts. -->
+        <set_value name="$commandFreeTrade" exact="@$pilot.command.value == command.freetrade"/>
+        <!-- Galaxy Miner while it picks a field (top-level order, no mining command yet) or looks for resources. -->
+        <set_value name="$searchingResources" exact="@$pilot.commandaction.value == commandaction.searchingresources"/>
+        <!-- MK1 and MK2 set this right before they create the trade orders of a found trade; the orders follow
+             a moment later. -->
+        <set_value name="$queuingTrade" exact="@$pilot.commandaction.value == commandaction.flying"/>
 
         <!-- Engine order facts: the current order and the whole queue -->
         <create_list name="$orderIds"/>
@@ -95,6 +105,9 @@
         <set_value name="$hasExchange" exact="false"/>
         <set_value name="$hasIdlePark" exact="false"/>
         <set_value name="$hasMiningCollect" exact="false"/>
+        <set_value name="$hasTradePerform" exact="false"/>
+        <set_value name="$hasReturnHome" exact="false"/>
+        <set_value name="$hasUndock" exact="false"/>
         <do_all exact="$orderIds.count" counter="$oi">
           <set_value name="$orderId" exact="$orderIds.{$oi}"/>
           <do_if value="$orderId == 'DockAndTrain'">
@@ -112,8 +125,21 @@
           <do_elseif value="$orderId == 'GTIdlePark'">
             <set_value name="$hasIdlePark" exact="true"/>
           </do_elseif>
+          <!-- MK1 parks at home between cycles with DockAndReturnHome (the others use GTIdlePark). -->
+          <do_elseif value="$orderId == 'DockAndReturnHome'">
+            <set_value name="$hasReturnHome" exact="true"/>
+          </do_elseif>
+          <!-- GT leaves parking, return home and training with a plain Undock, then resumes its default order. -->
+          <do_elseif value="$orderId == 'Undock'">
+            <set_value name="$hasUndock" exact="true"/>
+          </do_elseif>
           <do_elseif value="$orderId == 'MiningCollect'">
             <set_value name="$hasMiningCollect" exact="true"/>
+          </do_elseif>
+          <!-- GT hands its trades to vanilla TradePerform legs; a leg keeps running after its deal is done
+               (undocking, the rest of the leg), when $ship.tradeorders is already empty. -->
+          <do_elseif value="$orderId == 'TradePerform'">
+            <set_value name="$hasTradePerform" exact="true"/>
           </do_elseif>
         </do_all>
         <set_value name="$tradeOrderCount" exact="$ship.tradeorders.count"/>
@@ -157,17 +183,41 @@
           <set_value name="$activity" exact="'working'"/>
           <set_value name="$source" exact="'trade_orders'"/>
         </do_elseif>
+        <do_elseif value="$hasTradePerform">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'order_tradeperform'"/>
+        </do_elseif>
         <do_elseif value="$commandMining">
           <set_value name="$activity" exact="'working'"/>
           <set_value name="$source" exact="'command_mining'"/>
+        </do_elseif>
+        <do_elseif value="$commandFreeTrade">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'command_freetrade'"/>
+        </do_elseif>
+        <do_elseif value="$searchingResources">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'commandaction_searchingresources'"/>
+        </do_elseif>
+        <do_elseif value="$queuingTrade">
+          <set_value name="$activity" exact="'working'"/>
+          <set_value name="$source" exact="'commandaction_flying'"/>
         </do_elseif>
         <do_elseif value="$hasMiningCollect">
           <set_value name="$activity" exact="'working'"/>
           <set_value name="$source" exact="'order_mining_collect'"/>
         </do_elseif>
+        <do_elseif value="$hasUndock">
+          <set_value name="$activity" exact="'undocking'"/>
+          <set_value name="$source" exact="'order_undock'"/>
+        </do_elseif>
         <do_elseif value="$searchPhase != null">
           <set_value name="$activity" exact="'searching'"/>
           <set_value name="$source" exact="'search_phase_' + $searchPhase"/>
+        </do_elseif>
+        <do_elseif value="$searchingAction">
+          <set_value name="$activity" exact="'searching'"/>
+          <set_value name="$source" exact="'commandaction_searchingtrades'"/>
         </do_elseif>
         <do_elseif value="$commandWait">
           <set_value name="$activity" exact="'waiting'"/>
@@ -176,6 +226,10 @@
         <do_elseif value="$hasIdlePark">
           <set_value name="$activity" exact="'waiting'"/>
           <set_value name="$source" exact="'order_idlepark'"/>
+        </do_elseif>
+        <do_elseif value="$hasReturnHome">
+          <set_value name="$activity" exact="'waiting'"/>
+          <set_value name="$source" exact="'order_returnhome'"/>
         </do_elseif>
 
         <!-- Destination: the partner of the running trade order, else of the first queued one.
@@ -320,6 +374,23 @@
               <set_value name="$isSubordinate" exact="true"/>
               <set_value name="$commander" exact="$commanderStatus.$Commander"/>
             </do_if>
+            <!-- Settings come from the commander (the fleet screen's bulk edit leaves the ship out): an Assist member,
+                 or an MK3 / MK4 supply ship whose immediate commander runs the same order
+                 (ui/gt_order_settings_policy.lua P.inheritsFromCommander). -->
+            <set_value name="$followsCommander" exact="$isSubordinate"/>
+            <do_if value="(@$ship.defaultorder.id == 'GalaxyTraderMK3' or @$ship.defaultorder.id == 'GalaxyTraderMK4Supply') and @$ship.commander.defaultorder.id == @$ship.defaultorder.id">
+              <set_value name="$followsCommander" exact="true"/>
+            </do_if>
+            <!-- The fleet the ship belongs to: its top-level fleet commander (a ship, or the station a fleet is
+                 attached to) and that fleet's name. The fleet screen renames it there (vanilla offers no rename
+                 for a fleet attached to a station). -->
+            <set_value name="$fleetCommander" exact="@$ship.fleet.commander"/>
+            <set_value name="$fleetName" exact="@$fleetCommander.fleet.name"/>
+            <!-- A fleet attached to a station: the list shows it before the home sector. -->
+            <set_value name="$fleetStationName" exact="null"/>
+            <do_if value="@$fleetCommander.isclass.station">
+              <set_value name="$fleetStationName" exact="$fleetCommander.knownname"/>
+            </do_if>
             <set_value name="$roleOrderId" exact="@$roleShip.defaultorder.id"/>
             <!-- Internal MK4 stub id is MK4 supply (TODO MK4-2 migrate: drop with the stub). -->
             <do_if value="$roleOrderId == 'GalaxyTraderMK4Supply2'">
@@ -353,6 +424,10 @@
               $Name = $ship.knownname,
               $RoleOrderId = $roleOrderId,
               $IsSubordinate = $isSubordinate,
+              $FollowsCommander = $followsCommander,
+              $FleetCommander = $fleetCommander,
+              $FleetName = $fleetName,
+              $FleetStationName = $fleetStationName,
               $Commander = $commander,
               $CommanderName = @$commander.knownname,
               $Pilot = $pilot,
@@ -465,8 +540,14 @@
             <do_if value="@$entry.$Ship.exists">
               <set_value name="$ship" exact="$entry.$Ship"/>
             </do_if>
+            <!-- Where a live pilot is now (Pilots tab "Show on map"): their ship, or the spacesuit of an ejected pilot. -->
+            <set_value name="$location" exact="null"/>
+            <do_if value="$live and @$pilot.container.exists">
+              <set_value name="$location" exact="$pilot.container"/>
+            </do_if>
             <set_value name="$row" exact="table[
               $Pilot = if $live then $pilot else null,
+              $Location = $location,
               $Name = $name,
               $Level = $level,
               $XP = @$entry.$XP,

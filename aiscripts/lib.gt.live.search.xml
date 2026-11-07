@@ -1925,6 +1925,9 @@
           <do_if value="$completionBuyOffers? and $completionBuyOffers.count gt 0">
             <do_all exact="$completionBuyOffers.count" counter="$cpoi">
               <set_value name="$offer" exact="$completionBuyOffers.{$cpoi}"/>
+              <do_if value="not $offer? or not @$offer.exists">
+                <continue/>
+              </do_if>
               <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
               <include_interrupt_actions ref="GT_CheckSearchFactions"/>
               <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
@@ -2218,6 +2221,9 @@
             <do_if value="$foundBuyOffers? and $foundBuyOffers.count gt 0">
               <do_all exact="$foundBuyOffers.count" counter="$oi">
                 <set_value name="$offer" exact="$foundBuyOffers.{$oi}"/>
+                <do_if value="not $offer? or not @$offer.exists">
+                  <continue/>
+                </do_if>
                 <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
                 <include_interrupt_actions ref="GT_CheckSearchFactions"/>
                 <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
@@ -2515,6 +2521,9 @@
               </do_if>
               <do_all exact="$foundBuyOffers.count" counter="$oi">
                 <set_value name="$offer" exact="$foundBuyOffers.{$oi}"/>
+                <do_if value="not $offer? or not @$offer.exists">
+                  <continue/>
+                </do_if>
                 <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
                 <include_interrupt_actions ref="GT_CheckSearchFactions"/>
                 <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
@@ -2812,6 +2821,9 @@
             <do_if value="$playerBuyOffers? and $playerBuyOffers.count gt 0">
               <do_all exact="$playerBuyOffers.count" counter="$oi">
                 <set_value name="$offer" exact="$playerBuyOffers.{$oi}"/>
+                <do_if value="not $offer? or not @$offer.exists">
+                  <continue/>
+                </do_if>
                 <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
                 <include_interrupt_actions ref="GT_CheckSearchFactions"/>
                 <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
@@ -2995,6 +3007,9 @@
                 </do_if>
                 <do_all exact="$playerBuyOffers.count" counter="$oi">
                   <set_value name="$offer" exact="$playerBuyOffers.{$oi}"/>
+                  <do_if value="not $offer? or not @$offer.exists">
+                    <continue/>
+                  </do_if>
                   <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
                   <include_interrupt_actions ref="GT_CheckSearchFactions"/>
                   <do_if value="$gtSearchFactionBlocked"><continue/></do_if>
@@ -3392,6 +3407,9 @@
                   </do_if>
                   <do_all exact="$foundBuyOffers.count" counter="$oi">
                     <set_value name="$offer" exact="$foundBuyOffers.{$oi}"/>
+                    <do_if value="not $offer? or not @$offer.exists">
+                      <continue/>
+                    </do_if>
                     <set_value name="$gtSearchOwners" exact="[@$offer.owner]"/>
                     <include_interrupt_actions ref="GT_CheckSearchFactions"/>
                     <do_if value="$gtSearchFactionBlocked"><continue/></do_if>

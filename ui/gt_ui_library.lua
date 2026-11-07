@@ -2,19 +2,17 @@
 ==============================================================================
 GalaxyTrader MK3 - UI Element Library
 ==============================================================================
-Reusable UI components for consistent styling and behavior across all GT UI.
-All patterns are validated against working GT UI code (info menu, context
-menus, diagnose report).
+The shared widget helpers of every GT screen. Styling follows the native map
+panels (menu_map createObjectList / createInfoSubmenu, the logbook pager,
+menu_diplomacy sort headers).
 
 IMPORTANT: This file MUST be loaded BEFORE any UI file that uses GT_UI.
            Ensure it appears first in ui.xml.
 
 Usage (files loaded via ui.xml share _G):
-    GT_UI.createScrollTable(frame, 3, { ... })
-    GT_UI.addHeaderRow(tbl, {"Col1", "Col2", "Col3"})
-    GT_UI.formatMoney(150000)
-
-
+    local tbl = GT_UI.addPanelTable(frame, 3, width, frameborderId, { tabOrder = 2 })
+    GT_UI.createButton(row[1], GT_UI.text(8200), { onClick = refresh })
+    GT_UI.iconButton(row[2], "menu_edit", { mouseOverText = GT_UI.text(8702), onClick = rename })
 ==============================================================================
 ]]--
 
@@ -24,9 +22,11 @@ local GT_UI = {}
 -- CONSTANTS
 -- =============================================================================
 
+GT_UI.PAGE = 77000  -- GalaxyTrader text page
+
 GT_UI.DEFAULTS = {
-    rowHeight       = Helper.standardTextHeight,
-    fontSize        = Helper.standardFontSize,
+    rowHeight       = Helper.standardTextHeight,  -- menu_map config.mapRowHeight
+    fontSize        = Helper.standardFontSize,    -- menu_map config.mapFontSize
     maxRowsPerPage  = 38,   -- max rows before pagination kicks in
                             -- X4 computes full table min-height even with maxVisibleHeight;
                             -- at ~26px/row + ~130px fixed rows, 38 rows ≈ 1118px which fits
@@ -41,8 +41,6 @@ GT_UI.COLORS = {
     headerBg        = Color["row_title_background"],
     selectedBg      = Color["row_background_selected"],
     buttonBg        = Color["button_background_default"],
-    tabActiveBg     = Color["row_background_selected"],
-    tabInactiveBg   = Color["row_background_blue"],
     textPositive    = Color["text_positive"],
     textNegative    = Color["text_negative"],
     textWarning     = Color["text_warning"],
@@ -143,6 +141,25 @@ function GT_UI.safeReadText(page, id, fallback)
     return fallback or string.format("{%d,%d}", page, id)
 end
 
+--- Substitute "%1".."%9" placeholders in one pass, so values may contain "%" themselves.
+--- A placeholder without a value stays visible as "%N".
+--- @param template string
+--- @return string
+function GT_UI.formatText(template, ...)
+    local values = { ... }
+    return (string.gsub(template, "%%(%d)", function(n)
+        local value = values[tonumber(n)]
+        return value ~= nil and tostring(value) or ("%" .. n)
+    end))
+end
+
+--- GalaxyTrader text (page 77000) with its placeholders filled.
+--- @param id number  Text entry id on GT_UI.PAGE
+--- @return string
+function GT_UI.text(id, ...)
+    return GT_UI.formatText(GT_UI.safeReadText(GT_UI.PAGE, id), ...)
+end
+
 -- =============================================================================
 -- STRING HELPERS
 -- =============================================================================
@@ -233,62 +250,31 @@ function GT_UI.createScrollTable(frame, columnCount, options)
 end
 
 --[[
-    Add a lightweight floating text label to a frame.
-    Designed for non-interactive overlays that must not participate in tab flow.
+    A table as the native info panels build theirs: inset by the container offset, on the
+    subsection background, inside the shared frame border, with the map's row height and
+    font size as defaults for text, buttons and button texts.
 
     Parameters:
-        frame   : parent frame
-        options : {
-            x          = number (required)
-            y          = number (required)
-            width      = number (required)
-            height     = number (required)
-            text       = string OR function() -> string
-            halign     = string (default "left")
-            fontsize   = number (default GT_UI.DEFAULTS.fontSize)
-            color      = color (optional)
-            tabOrder   = number (default 0)
-        }
+        frame       : parent frame
+        columnCount : number of columns
+        panelWidth  : width of the panel the table is inset into
+        frameborder : id of the panel's frame border (frame:addFrameBorder(...).id)
+        props       : further addTable properties (tabOrder, y, maxVisibleHeight, ...)
 
     Returns: table object
 ]]
-function GT_UI.addFloatingLabel(frame, options)
-    options = options or {}
-
-    local rowHeight = options.height or GT_UI.DEFAULTS.rowHeight
-
-    local tbl = frame:addTable(1, {
-        tabOrder         = options.tabOrder or 0,
-        x                = options.x or 0,
-        y                = options.y or 0,
-        width            = options.width or 300,
-        height           = rowHeight,
-        scaling          = false,
-        highlightMode    = "off",
-        reserveScrollBar = false,
-        skipTabChange    = true,
-    })
-
-    tbl:setDefaultCellProperties("text", {
-        minRowHeight = rowHeight,
-        fontsize     = options.fontsize or GT_UI.DEFAULTS.fontSize,
-    })
-
-    local labelText = options.text or ""
-    if type(labelText) == "function" then
-        labelText = labelText() or ""
-    end
-
-    local row = tbl:addRow(nil, { fixed = true })
-    row[1]:createText(labelText, {
-        halign   = options.halign or "left",
-        fontsize = options.fontsize or GT_UI.DEFAULTS.fontSize,
-        color    = options.color,
-        wordwrap = false,
-        x        = 0,
-        y        = 0,
-    })
-
+function GT_UI.addPanelTable(frame, columnCount, panelWidth, frameborder, props)
+    props = props or {}
+    props.x = Helper.standardContainerOffset
+    props.width = panelWidth - 2 * Helper.standardContainerOffset
+    props.backgroundID = "solid"
+    props.backgroundColor = Color["container_subsection_background"]
+    props.backgroundPadding = 0
+    props.frameborder = frameborder
+    local tbl = frame:addTable(columnCount, props)
+    tbl:setDefaultCellProperties("text", { minRowHeight = GT_UI.DEFAULTS.rowHeight, fontsize = GT_UI.DEFAULTS.fontSize })
+    tbl:setDefaultCellProperties("button", { height = GT_UI.DEFAULTS.rowHeight })
+    tbl:setDefaultComplexCellProperties("button", "text", { fontsize = GT_UI.DEFAULTS.fontSize })
     return tbl
 end
 
@@ -299,12 +285,7 @@ end
 
     Parameters:
         tbl     : table object
-        widths  : array of {colIndex, percent} or just array of percents
-                  e.g. {22, 8} sets columns 1=22%, 2=8%, rest flexible
-
-    Example:
-        GT_UI.setColPercents(tbl, {22, 8})
-        -- Column 1 = 22%, Column 2 = 8%, Column 3+ = flexible
+        widths  : array of percents, e.g. {22, 8} sets columns 1=22%, 2=8%, rest flexible
 ]]
 function GT_UI.setColPercents(tbl, widths)
     if not widths then return end
@@ -316,7 +297,7 @@ function GT_UI.setColPercents(tbl, widths)
 end
 
 -- =============================================================================
--- HEADER / ROW / FOOTER CREATION
+-- HEADER / ROW CREATION
 -- =============================================================================
 
 --[[
@@ -324,9 +305,7 @@ end
 
     Parameters:
         tbl         : table object
-        headers     : array of strings or tables:
-                      string -> simple centered text
-                      table  -> { text=, halign=, sortColumn=, currentSort=, onSort= }
+        headers     : array of strings (centered) or tables { text=, halign= }
         options     : { bgColor=, font= }
 
     Returns: row object
@@ -342,41 +321,49 @@ function GT_UI.addHeaderRow(tbl, headers, options)
     for i, hdr in ipairs(headers) do
         local cell = row[i]
         if not cell then break end
-
-        if type(hdr) == "string" then
-            cell:createText(hdr, {
-                halign = "center",
-                font   = options.font or Helper.headerRow1Font,
-            })
-        else
-            -- Table config: sortable header
-            local text    = hdr.text or ""
-            local halign  = hdr.halign or "center"
-
-            if hdr.sortColumn and hdr.onSort then
-                -- Sortable: use button
-                local displayText = text
-                if hdr.currentSort and hdr.currentSort.column == hdr.sortColumn then
-                    displayText = displayText .. (hdr.currentSort.descending and " v" or " ^")
-                end
-                local btn = cell:createButton({ height = GT_UI.DEFAULTS.rowHeight })
-                btn:setText(displayText, { halign = halign })
-                local sortCol = hdr.sortColumn
-                local sortFn  = hdr.onSort
-                cell.handlers.onClick = function()
-                    sortFn(sortCol)
-                    return true
-                end
-            else
-                cell:createText(text, {
-                    halign = halign,
-                    font   = options.font or Helper.headerRow1Font,
-                })
-            end
+        local text, halign = hdr, "center"
+        if type(hdr) == "table" then
+            text, halign = hdr.text or "", hdr.halign or "center"
         end
+        cell:createText(text, { halign = halign, font = options.font or Helper.headerRow1Font })
     end
 
     return row
+end
+
+--[[
+    Column header as the native sortable headers (menu_diplomacy): a button, highlighted with
+    a direction arrow while it is the sort column.
+
+    Parameters:
+        cell    : header cell
+        text    : column title
+        options : { active = bool (this is the sort column), descending = bool, onClick = function }
+]]
+function GT_UI.addSortHeader(cell, text, options)
+    local btn = cell:createButton({ height = Helper.sortButtonHeight,
+                                    bgColor = options.active and GT_UI.COLORS.selectedBg or nil })
+        :setText(text, { halign = "center" })
+    if options.active then
+        local arrow = Helper.scaleY(Helper.sortButtonHeight)
+        btn:setIcon(options.descending and "table_arrow_inv_up" or "table_arrow_inv_down",
+                    { scaling = false, width = arrow, height = arrow, x = cell:getColSpanWidth() - arrow })
+    end
+    local fn = options.onClick
+    cell.handlers.onClick = function() fn() end
+end
+
+--[[
+    Section title row as the native property sections (menu_map createPropertySection).
+
+    Parameters:
+        tbl         : table object
+        title       : section title
+        columnCount : number of columns to span
+]]
+function GT_UI.addSectionRow(tbl, title, columnCount)
+    tbl:addRow(false, Helper.headerRowProperties)[1]:setColSpan(columnCount)
+        :createText(title, Helper.headerRowCenteredProperties)
 end
 
 --[[
@@ -459,8 +446,8 @@ function GT_UI.addEmptyRow(tbl, message, columnCount, options)
 end
 
 --[[
-    Add a small caption row (centered, muted color, word-wrapped). Useful as
-    an explanatory note beneath a disabled button or section header.
+    Add a small caption row (muted color, word-wrapped). Useful as an explanatory
+    note beneath a disabled button or section header.
 
     Cramming "label\n(reason)" into a single fixed-height row makes the second
     line overflow into the next row visually -- always render the caption on
@@ -469,14 +456,15 @@ end
     Parameters:
         tbl         : table object
         message     : string  (will be rendered verbatim; caller adds parens)
-        options     : { halign=, fontsize=, color=, wordwrap=, colSpan= }
+        options     : { halign= (default "center"), fontsize=, color=, wordwrap=, colSpan=,
+                        fixed= (default true; false inside a scrolling list) }
 
     Returns: row object
 ]]
 function GT_UI.addCaptionRow(tbl, message, options)
     options = options or {}
 
-    local row = tbl:addRow(nil, { fixed = true })
+    local row = tbl:addRow(nil, { fixed = (options.fixed ~= false) })
     if options.colSpan then
         row[1]:setColSpan(options.colSpan)
     end
@@ -489,49 +477,25 @@ function GT_UI.addCaptionRow(tbl, message, options)
     return row
 end
 
---[[
-    Add a footer row spanning all columns.
-
-    Parameters:
-        tbl         : table object
-        message     : string
-        columnCount : number of columns to span (REQUIRED - X4 has no getColumnCount)
-        options     : { halign=, fontsize=, bgColor= }
-
-    Returns: row object
-]]
-function GT_UI.addFooterRow(tbl, message, columnCount, options)
-    options = options or {}
-
-    local row = tbl:addRow(nil, {
-        fixed   = true,
-        bgColor = options.bgColor or GT_UI.COLORS.headerBg,
-    })
-    row[1]:setColSpan(columnCount):createText(message, {
-        halign   = options.halign or "center",
-        fontsize = options.fontsize or GT_UI.DEFAULTS.fontSize * 0.85,
-    })
-    return row
-end
-
 -- =============================================================================
--- BUTTONS
+-- BUTTONS AND INPUTS
 -- =============================================================================
 
 --[[
-    Create a button in a table cell.
+    Create a text button in a table cell.
 
     Parameters:
         cell    : cell object (row[n])
         text    : button label
         options : {
-            active   = bool    (default true; pass false for a disabled button)
-            height   = number  (default GT_UI.DEFAULTS.rowHeight)
-            bgColor  = color   (default GT_UI.COLORS.buttonBg)
-            fontSize = number  (default GT_UI.DEFAULTS.fontSize * 0.85)
-            halign   = string  (default "center")
-            color    = color   (text color, optional)
-            onClick  = function (ignored when active == false)
+            active        = bool    (default true; pass false for a disabled button)
+            height        = number  (default GT_UI.DEFAULTS.rowHeight)
+            bgColor       = color   (default GT_UI.COLORS.buttonBg)
+            fontSize      = number  (default GT_UI.DEFAULTS.fontSize * 0.85)
+            halign        = string  (default "center")
+            color         = color   (text color, optional)
+            mouseOverText = string  (optional)
+            onClick       = function (ignored when active == false)
         }
 
     Returns: button object
@@ -542,6 +506,7 @@ function GT_UI.createButton(cell, text, options)
     local btnConfig = {
         height  = options.height or GT_UI.DEFAULTS.rowHeight,
         bgColor = options.bgColor or GT_UI.COLORS.buttonBg,
+        mouseOverText = options.mouseOverText,
     }
     if options.active == false then
         btnConfig.active = false
@@ -567,83 +532,58 @@ function GT_UI.createButton(cell, text, options)
     return btn
 end
 
--- =============================================================================
--- TAB BAR
--- =============================================================================
-
 --[[
-    Create a tab bar row.
+    Square icon button as in the native logbook pager. The label belongs in mouseOverText.
 
     Parameters:
-        frame       : parent frame
-        tabs        : array of { name=string, sectionIdx=number }
-        activeIdx   : currently active section index
-        options     : {
-            x        = number
-            y        = number
-            width    = number
-            maxTabs  = number  (default 14)
-            fontSize = number  (default GT_UI.DEFAULTS.fontSize * 0.75)
-            truncLen = number  (default 12, tab names longer than this get truncated)
-            onClick  = function(sectionIdx)  -- called when a tab is clicked
+        cell    : cell object (row[n])
+        icon    : icon id from libraries/icons.xml
+        options : {
+            mouseOverText = string
+            active        = bool  (default true; false = disabled, no handler)
+            selected      = bool  (marks an active toggle with the selected-row background)
+            onClick       = function
         }
 
-    Returns: tabTable object, tabHeight (pixels)
+    Returns: button object
 ]]
-function GT_UI.createTabBar(frame, tabs, activeIdx, options)
+function GT_UI.iconButton(cell, icon, options)
     options = options or {}
-
-    local maxTabs  = math.min(#tabs, options.maxTabs or 14)
-    local truncLen = options.truncLen or 12
-    local fontSize = options.fontSize or (GT_UI.DEFAULTS.fontSize * 0.75)
-
-    local tabTable = frame:addTable(maxTabs, {
-        tabOrder         = 1,
-        x                = options.x or Helper.borderSize,
-        y                = options.y or 0,
-        width            = options.width,
-        highlightMode    = "off",
-        reserveScrollBar = false,
-    })
-
-    -- Equal column widths
-    local colPct = math.floor(100 / maxTabs)
-    for i = 1, maxTabs do
-        tabTable:setColWidthPercent(i, colPct)
+    local size = Helper.scaleY(GT_UI.DEFAULTS.rowHeight)
+    local btn = cell:createButton({ active = options.active, mouseOverText = options.mouseOverText, scaling = false,
+                                    width = size, height = size, cellBGColor = Color["row_background"],
+                                    bgColor = options.selected and GT_UI.COLORS.selectedBg or nil })
+        :setIcon(icon, { width = size, height = size })
+    if options.onClick and options.active ~= false then
+        local fn = options.onClick
+        cell.handlers.onClick = function() fn() end
     end
+    return btn
+end
 
-    local tabRow = tabTable:addRow(true, { fixed = true })
+--[[
+    Drop-down with the map's row height and font size.
 
-    for i = 1, maxTabs do
-        local tab = tabs[i]
-        if not tab then break end
-
-        local label = tab.name or ("Tab " .. i)
-        if #label > truncLen then
-            label = string.sub(label, 1, truncLen - 2) .. ".."
-        end
-
-        local isActive = (tab.sectionIdx == activeIdx)
-        local bgColor  = isActive and GT_UI.COLORS.tabActiveBg or GT_UI.COLORS.tabInactiveBg
-
-        local btn = tabRow[i]:createButton({
-            height  = GT_UI.DEFAULTS.rowHeight,
-            bgColor = bgColor,
-        })
-        btn:setText(label, { halign = "center", fontsize = fontSize })
-
-        if options.onClick then
-            local idx = tab.sectionIdx
-            local fn  = options.onClick
-            tabRow[i].handlers.onClick = function()
-                fn(idx)
-                return true
-            end
-        end
+    Parameters:
+        cell        : cell object (row[n])
+        options     : array of dropdown options ({ id=, text=, icon=, displayremoveoption= })
+        startOption : id of the selected option
+        onConfirmed : function(id)
+        mouseOverText : string (optional)
+]]
+-- onOpen(true) when the list opens, onOpen(false) when it closes with or without a choice (optional);
+-- a menu that rebuilds on a timer uses it to hold the rebuild, which would collapse the open list.
+function GT_UI.dropDown(cell, options, startOption, onConfirmed, mouseOverText, onOpen)
+    cell:createDropDown(options, { height = GT_UI.DEFAULTS.rowHeight, startOption = startOption, mouseOverText = mouseOverText })
+        :setTextProperties({ fontsize = GT_UI.DEFAULTS.fontSize })
+    cell.handlers.onDropDownConfirmed = function(_, id)
+        if onOpen then onOpen(false) end
+        onConfirmed(id)
     end
-
-    local tabHeight = GT_UI.DEFAULTS.rowHeight + 8
-    return tabTable, tabHeight
+    if onOpen then
+        cell.handlers.onDropDownActivated = function() onOpen(true) end
+        cell.handlers.onDropDownDeactivated = function() onOpen(false) end
+    end
 end
 
 -- =============================================================================
@@ -684,90 +624,6 @@ function GT_UI.paginate(totalRows, currentPage, maxPerPage)
         currentPage = currentPage,
         isPaginated = (totalRows > maxPerPage),
     }
-end
-
---[[
-    Add a pagination info header row (e.g. "Page 2/7 (rows 81-160 of 500)").
-    Only adds the row if pagination is active.
-
-    Parameters:
-        tbl         : table object
-        pageInfo    : result from GT_UI.paginate()
-        columnCount : number of columns to span
-
-    Returns: row object or nil
-]]
-function GT_UI.addPaginationHeader(tbl, pageInfo, columnCount)
-    if not pageInfo.isPaginated then return nil end
-
-    local row = tbl:addRow(nil, {
-        fixed   = true,
-        bgColor = GT_UI.COLORS.headerBg,
-    })
-    row[1]:setColSpan(columnCount):createText(
-        string.format("Page %d / %d  (rows %d - %d of %d total)",
-            pageInfo.currentPage, pageInfo.totalPages,
-            pageInfo.startIdx, pageInfo.endIdx,
-            pageInfo.totalRows),
-        { halign = "center", fontsize = GT_UI.DEFAULTS.fontSize * 0.8 }
-    )
-    return row
-end
-
---[[
-    Add pagination navigation buttons (Prev / page indicator / Next).
-    Only adds the row if pagination is active and there are multiple pages.
-
-    Parameters:
-        tbl         : table object (must have at least 3 columns)
-        pageInfo    : result from GT_UI.paginate()
-        onPageChange: function(newPage) - called when prev/next is clicked
-
-    Returns: row object or nil
-]]
-function GT_UI.addPaginationNav(tbl, pageInfo, onPageChange)
-    if not pageInfo.isPaginated or pageInfo.totalPages <= 1 then
-        return nil
-    end
-
-    local row = tbl:addRow(true, {
-        fixed   = true,
-        bgColor = GT_UI.COLORS.headerBg,
-    })
-
-    -- Prev button (column 1)
-    if pageInfo.currentPage > 1 then
-        GT_UI.createButton(row[1], "<< Prev", {
-            bgColor  = GT_UI.COLORS.tabInactiveBg,
-            fontSize = GT_UI.DEFAULTS.fontSize * 0.85,
-            onClick  = function()
-                onPageChange(pageInfo.currentPage - 1)
-            end,
-        })
-    else
-        row[1]:createText("", {})
-    end
-
-    -- Page indicator (column 2)
-    row[2]:createText(
-        string.format("%d / %d", pageInfo.currentPage, pageInfo.totalPages),
-        { halign = "center", fontsize = GT_UI.DEFAULTS.fontSize * 0.8 }
-    )
-
-    -- Next button (column 3)
-    if pageInfo.currentPage < pageInfo.totalPages then
-        GT_UI.createButton(row[3], "Next >>", {
-            bgColor  = GT_UI.COLORS.tabInactiveBg,
-            fontSize = GT_UI.DEFAULTS.fontSize * 0.85,
-            onClick  = function()
-                onPageChange(pageInfo.currentPage + 1)
-            end,
-        })
-    else
-        row[3]:createText("", {})
-    end
-
-    return row
 end
 
 -- =============================================================================

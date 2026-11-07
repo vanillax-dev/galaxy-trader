@@ -295,13 +295,7 @@ end
 -- Frame rendering
 -- ---------------------------------------------------------------------------
 
-local function fillPlaceholders(template, ...)
-    local args = { ... }
-    return (string.gsub(template, "%%(%d)", function(n)
-        local v = args[tonumber(n)]
-        return v ~= nil and tostring(v) or ("%" .. n)
-    end))
-end
+local fillPlaceholders = GT_UI.formatText
 
 local function renderCourseRow(tbl, course, ctx, component)
     local aggregate = aggregateCourseForShips(course, ctx.ships)

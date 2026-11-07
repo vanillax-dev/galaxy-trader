@@ -78,11 +78,10 @@ function menu.createGTRenameContext(frame)
     
     -- Confirmation buttons
     local row = shiptable:addRow(true, { fixed = true })
-    row[1]:createButton({}):setText(ReadText(1001, 2821), { halign = "center" })  -- "OK"
-    row[1].handlers.onClick = function () return menu.buttonGTRenameConfirm(true) end
-    
-    row[2]:createButton({}):setText(ReadText(1001, 64), { halign = "center" })  -- "Cancel"
-    row[2].handlers.onClick = function () return menu.closeContextMenu("back") end
+    GT_UI.createButton(row[1], ReadText(1001, 2821), { fontSize = GT_UI.DEFAULTS.fontSize,  -- "Confirm"
+                                                       onClick = function() menu.buttonGTRenameConfirm(true) end })
+    GT_UI.createButton(row[2], ReadText(1001, 64), { fontSize = GT_UI.DEFAULTS.fontSize,  -- "Cancel"
+                                                     onClick = function() menu.closeContextMenu("back") end })
     
     -- Adjust frame position if needed
     local neededheight = shiptable.properties.y + shiptable:getVisibleHeight()
@@ -119,7 +118,16 @@ function menu.buttonGTRenameConfirm(isconfirmed)
                 local targets = {}
                 local seen = {}
 
-                if menu.selectedcomponents and not menu.contextMenuData.singleTarget then
+                if menu.contextMenuData.targets then
+                    -- explicit ship list (fleet screen bulk rename): never the map selection
+                    for _, targetComponent in ipairs(menu.contextMenuData.targets) do
+                        local key = tostring(targetComponent)
+                        if not seen[key] then
+                            seen[key] = true
+                            table.insert(targets, targetComponent)
+                        end
+                    end
+                elseif menu.selectedcomponents and not menu.contextMenuData.singleTarget then
                     for id, _ in pairs(menu.selectedcomponents) do
                         local selectedComponent = ConvertStringTo64Bit(tostring(id))
                         if selectedComponent and selectedComponent ~= 0 and C.IsComponentClass(selectedComponent, "ship") then
@@ -181,8 +189,9 @@ else
     DebugError("[GT Context Rename] MapMenu.registerCallback missing")
 end
 
--- Function to open GT Rename context menu (can be called from anywhere)
-function menu.openGTRenameContext(component, originalName, singleTarget)
+-- Function to open GT Rename context menu (can be called from anywhere).
+-- targets: optional list of ship ids that all get the new name (MD skips ships not in GT service).
+function menu.openGTRenameContext(component, originalName, singleTarget, targets)
     DebugError("[GT Context Rename] openGTRenameContext called")
     
     if not component then
@@ -200,6 +209,7 @@ function menu.openGTRenameContext(component, originalName, singleTarget)
         component = component,
         originalName = originalName,  -- Store original name for display
         singleTarget = singleTarget,  -- rename only `component`, ignore the map selection
+        targets = targets,
         xoffset = mousepos.x + Helper.viewWidth / 2, 
         yoffset = mousepos.y + Helper.viewHeight / 2 
     }

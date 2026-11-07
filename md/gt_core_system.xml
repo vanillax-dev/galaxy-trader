@@ -398,6 +398,60 @@
                 </do_if>
               </do_if>
             </do_all>
+            <!-- No live actor: the pilot may be unspawned crew (a people entry, no entity), e.g. a
+                 demoted pilot wrongly marked ejected when an old ship was destroyed. A unique seed
+                 match in the fleet's personnel restores the demoted shape (paused, linked ship). -->
+            <do_if value="not $repaired">
+              <set_value name="$crewShip" exact="null"/>
+              <set_value name="$crewTemplate" exact="null"/>
+              <set_value name="$crewMatches" exact="0"/>
+              <do_all exact="$fleetShips.count" counter="$si">
+                <set_value name="$scanShip" exact="$fleetShips.{$si}"/>
+                <do_if value="$scanShip.exists and $scanShip.people? and $scanShip.people.count gt 0">
+                  <run_actions ref="md.GT_Ship_Management.Collect_Ship_Personnel_Templates" result="$crewPool">
+                    <param name="ship" value="$scanShip"/>
+                  </run_actions>
+                  <do_all exact="$crewPool.count" counter="$ci">
+                    <run_actions ref="md.GT_Ship_Management.Template_Stable_Key_From_Crew" result="$crewStable">
+                      <param name="ship" value="$scanShip"/>
+                      <param name="crewTemplate" value="$crewPool.{$ci}"/>
+                    </run_actions>
+                    <!-- The pool lists a template once per role list it is in; count ships, not entries. -->
+                    <do_if value="$crewStable == $orphanStable and $crewShip != $scanShip">
+                      <set_value name="$crewShip" exact="$scanShip"/>
+                      <set_value name="$crewTemplate" exact="$crewPool.{$ci}"/>
+                      <set_value name="$crewMatches" exact="$crewMatches + 1"/>
+                    </do_if>
+                  </do_all>
+                </do_if>
+              </do_all>
+              <do_if value="$crewMatches == 1">
+                <set_value name="$orphanEntry" exact="global.$GT_Pilots.{$orphanKey}"/>
+                <set_value name="$orphanEntry.$Status" exact="'paused'"/>
+                <set_value name="$orphanEntry.$Ship" exact="$crewShip"/>
+                <set_value name="$orphanEntry.$AssociatedShip" exact="$crewShip"/>
+                <set_value name="$orphanEntry.$ShipID" exact="$crewShip.idcode"/>
+                <set_value name="$orphanEntry.$PausedTime" exact="player.age"/>
+                <set_value name="$orphanEntry.$PausedReason" exact="'Load repair - ejected row found serving as crew'"/>
+                <set_value name="$orphanEntry.$LastDemotedTemplate" exact="$crewTemplate"/>
+                <do_if value="@$crewShip.people.{$crewTemplate}.seed">
+                  <set_value name="$orphanEntry.$LastDemotedPeopleSeed" exact="$crewShip.people.{$crewTemplate}.seed"/>
+                </do_if>
+                <remove_value name="$orphanEntry.$EjectedSector"/>
+                <run_actions ref="md.GT_Pilot_Ecosystem.GT_Pilot_Resolve_BySeed_Key" result="$seedTableKey">
+                  <param name="seedKey" value="$orphanStable"/>
+                </run_actions>
+                <do_if value="$seedTableKey? and $seedTableKey != null and global.$GT_PilotBySeed.{$seedTableKey}?">
+                  <set_value name="global.$GT_PilotBySeed.{$seedTableKey}.$Status" exact="'paused'"/>
+                  <set_value name="global.$GT_PilotBySeed.{$seedTableKey}.$Role" exact="'crew'"/>
+                </do_if>
+                <run_actions ref="md.GT_Pilot_Ecosystem.GT_Pilot_Request_Publish_UI_Maps"/>
+                <set_value name="$repaired" exact="true"/>
+              </do_if>
+              <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+                <debug_text text="'[GT-LoadHeal] RepairOrphanedEjectedPilotRowsOnLoad: crew seed matches=' + $crewMatches + (if $crewShip then ', ship=' + $crewShip.idcode else '')" chance="100"/>
+              </do_if>
+            </do_if>
             <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
               <debug_text text="'[GT-LoadHeal] RepairOrphanedEjectedPilotRowsOnLoad: orphan ' + $ri + '/' + $orphans.count + ' stable=' + $orphanStable + ' repaired=' + $repaired" chance="100"/>
             </do_if>
@@ -2257,32 +2311,133 @@
             <param name="liveActor" value="$ship.pilot"/>
           </run_actions>
         </do_if>
+        <!-- Below: stale ship references. A match only counts when that pilot was aboard, else a
+             demoted pilot now serving as crew elsewhere is marked ejected without any ejection. -->
         <do_if value="not $pilot and global.$GT_Ships? and global.$GT_Ships.{$ship}? and global.$GT_Ships.{$ship}.$Pilot? and global.$GT_Pilots? and global.$GT_Pilots.{global.$GT_Ships.{$ship}.$Pilot}?">
-          <set_value name="$pilot" exact="global.$GT_Ships.{$ship}.$Pilot"/>
+          <run_actions ref="md.GT_CoreSystem.GTPilotRowWasAboardDestroyedShip" result="$aboard">
+            <param name="pilot" value="global.$GT_Ships.{$ship}.$Pilot"/>
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <do_if value="$aboard">
+            <set_value name="$pilot" exact="global.$GT_Ships.{$ship}.$Pilot"/>
+          </do_if>
         </do_if>
         <do_if value="not $pilot and $destroyedShipID != '' and global.$GT_Ships? and global.$GT_Ships.keys.count gt 0">
           <do_all exact="global.$GT_Ships.keys.count" counter="$gsi">
             <set_value name="$regShip" exact="global.$GT_Ships.keys.{$gsi}"/>
             <do_if value="not $pilot and $regShip.idcode? and $regShip.idcode == $destroyedShipID and global.$GT_Ships.{$regShip}.$Pilot? and global.$GT_Pilots? and global.$GT_Pilots.{global.$GT_Ships.{$regShip}.$Pilot}?">
-              <set_value name="$pilot" exact="global.$GT_Ships.{$regShip}.$Pilot"/>
+              <run_actions ref="md.GT_CoreSystem.GTPilotRowWasAboardDestroyedShip" result="$aboard">
+                <param name="pilot" value="global.$GT_Ships.{$regShip}.$Pilot"/>
+                <param name="ship" value="$ship"/>
+              </run_actions>
+              <do_if value="$aboard">
+                <set_value name="$pilot" exact="global.$GT_Ships.{$regShip}.$Pilot"/>
+              </do_if>
             </do_if>
           </do_all>
         </do_if>
         <do_if value="not $pilot and global.$GT_Pilots? and global.$GT_Pilots.keys.count gt 0">
           <do_all exact="global.$GT_Pilots.keys.count" counter="$pi">
             <set_value name="$pKey" exact="global.$GT_Pilots.keys.{$pi}"/>
-            <do_if value="not $pilot and global.$GT_Pilots.{$pKey}.$Ship? and global.$GT_Pilots.{$pKey}.$Ship == $ship">
-              <set_value name="$pilot" exact="$pKey"/>
+            <set_value name="$pEntry" exact="global.$GT_Pilots.{$pKey}"/>
+            <do_if value="not $pilot and ((@$pEntry.$Ship == $ship) or (@$pEntry.$AssociatedShip == $ship) or ($destroyedShipID != '' and @$pEntry.$ShipID == $destroyedShipID))">
+              <run_actions ref="md.GT_CoreSystem.GTPilotRowWasAboardDestroyedShip" result="$aboard">
+                <param name="pilot" value="$pKey"/>
+                <param name="ship" value="$ship"/>
+              </run_actions>
+              <do_if value="$aboard">
+                <set_value name="$pilot" exact="$pKey"/>
+              </do_if>
             </do_if>
-            <do_elseif value="not $pilot and global.$GT_Pilots.{$pKey}.$AssociatedShip? and global.$GT_Pilots.{$pKey}.$AssociatedShip == $ship">
-              <set_value name="$pilot" exact="$pKey"/>
-            </do_elseif>
-            <do_elseif value="not $pilot and $destroyedShipID != '' and global.$GT_Pilots.{$pKey}.$ShipID? and global.$GT_Pilots.{$pKey}.$ShipID == $destroyedShipID">
-              <set_value name="$pilot" exact="$pKey"/>
-            </do_elseif>
           </do_all>
         </do_if>
         <return value="$pilot"/>
+      </actions>
+    </library>
+
+    <!-- Whether a registry row matched only through stale ship references was aboard the destroyed
+         ship. Pilot and service crew can all eject, so a demoted pilot aboard counts too.
+         A live entity counts when it is in the ship or a spacesuit. A gone entity (unspawned crew
+         is a people entry, no entity) counts unless its seed serves on another player ship. -->
+    <library name="GTPilotRowWasAboardDestroyedShip" purpose="run_actions">
+      <params>
+        <param name="pilot"/>
+        <param name="ship"/>
+      </params>
+      <actions>
+        <do_if value="@$pilot.exists">
+          <do_if value="@$pilot.container == $ship or @$pilot.roleobject == $ship or @$pilot.container.isclass.spacesuit">
+            <return value="true"/>
+          </do_if>
+          <return value="false"/>
+        </do_if>
+        <set_value name="$stable" exact="@global.$GT_Pilots.{$pilot}.$StableIdentity"/>
+        <do_if value="typeof $stable != datatype.string or $stable == ''">
+          <return value="true"/>
+        </do_if>
+        <find_ship_by_true_owner name="$fleetShips" faction="faction.player" space="player.galaxy" class="[class.ship_s, class.ship_m, class.ship_l, class.ship_xl]" multiple="true" checkoperational="true"/>
+        <do_all exact="$fleetShips.count" counter="$si">
+          <set_value name="$otherShip" exact="$fleetShips.{$si}"/>
+          <do_if value="$otherShip != $ship and $otherShip.exists and $otherShip.people? and $otherShip.people.count gt 0">
+            <run_actions ref="md.GT_Ship_Management.Collect_Ship_Personnel_Templates" result="$crewPool">
+              <param name="ship" value="$otherShip"/>
+            </run_actions>
+            <do_all exact="$crewPool.count" counter="$ci">
+              <run_actions ref="md.GT_Ship_Management.Template_Stable_Key_From_Crew" result="$crewStable">
+                <param name="ship" value="$otherShip"/>
+                <param name="crewTemplate" value="$crewPool.{$ci}"/>
+              </run_actions>
+              <do_if value="$crewStable == $stable">
+                <return value="false"/>
+              </do_if>
+            </do_all>
+          </do_if>
+        </do_all>
+        <return value="true"/>
+      </actions>
+    </library>
+
+    <!-- After the destroyed ship's pilot is handled: every other GT row linked to that ship. Rows
+         aboard (demoted pilots in the service crew eject too) are marked ejected; rows serving
+         elsewhere only lose the links to the destroyed ship and keep their status. -->
+    <library name="ProcessGTCrewRowsOnShipDestroyed" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+        <param name="destroyedShipID" default="''"/>
+        <param name="handledPilot" default="null"/>
+      </params>
+      <actions>
+        <do_if value="not global.$GT_Pilots?">
+          <return value="0"/>
+        </do_if>
+        <set_value name="$ejectedCount" exact="0"/>
+        <set_value name="$pKeys" exact="global.$GT_Pilots.keys.list"/>
+        <do_all exact="$pKeys.count" counter="$pi">
+          <set_value name="$pKey" exact="$pKeys.{$pi}"/>
+          <set_value name="$pEntry" exact="global.$GT_Pilots.{$pKey}"/>
+          <do_if value="$pKey != $handledPilot and @$pEntry.$Status != 'ejected' and ((@$pEntry.$Ship == $ship) or (@$pEntry.$AssociatedShip == $ship) or ($destroyedShipID != '' and @$pEntry.$ShipID == $destroyedShipID))">
+            <run_actions ref="md.GT_CoreSystem.GTPilotRowWasAboardDestroyedShip" result="$aboard">
+              <param name="pilot" value="$pKey"/>
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <do_if value="$aboard">
+              <run_actions ref="md.GT_CoreSystem.ProcessGTPilotEjectOnDestroy">
+                <param name="pilot" value="$pKey"/>
+                <param name="destroyedObject" value="$ship"/>
+              </run_actions>
+              <set_value name="$ejectedCount" exact="$ejectedCount + 1"/>
+            </do_if>
+            <do_else>
+              <remove_value name="$pEntry.$Ship"/>
+              <remove_value name="$pEntry.$AssociatedShip"/>
+              <remove_value name="$pEntry.$ShipID"/>
+              <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+                <debug_text text="'[GT-Core] ProcessGTCrewRowsOnShipDestroyed: row serves elsewhere, links cleared, status kept: ' + (if @$pEntry.$OriginalPilotName then $pEntry.$OriginalPilotName else 'NONE') + ' (status=' + @$pEntry.$Status + ', ship=' + $destroyedShipID + ')'" chance="100"/>
+              </do_if>
+            </do_else>
+          </do_if>
+        </do_all>
+        <return value="$ejectedCount"/>
       </actions>
     </library>
 
@@ -2324,6 +2479,10 @@
         <run_actions ref="md.GT_Ship_Management.Compute_Pilot_Stable_Key" result="$stableKey">
           <param name="pilot" value="$pilot"/>
         </run_actions>
+        <!-- Demoted crew have no entity to read a seed from; the row keeps it for the spacesuit retag. -->
+        <do_if value="(typeof $stableKey != datatype.string or $stableKey == '') and @global.$GT_Pilots.{$pilot}.$StableIdentity">
+          <set_value name="$stableKey" exact="global.$GT_Pilots.{$pilot}.$StableIdentity"/>
+        </do_if>
         <run_actions ref="md.GT_Ship_Management.Sync_Stable_Identity_Index">
           <param name="pilot" value="$pilot"/>
         </run_actions>
@@ -3903,6 +4062,17 @@
           <do_elseif value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
             <debug_text text="'[GT-Core] HandlePlayerOwnedShipDestroyedForGT: NO GT pilot resolved for ship=' + (if $destroyDiagID != 'NONE' then $destroyDiagID else 'NONE')" chance="100"/>
           </do_elseif>
+          <!-- Service crew eject with the pilot: other GT rows linked to the ship (demoted pilots). -->
+          <do_if value="$ship.isclass.ship">
+            <run_actions ref="md.GT_CoreSystem.ProcessGTCrewRowsOnShipDestroyed" result="$crewEjected">
+              <param name="ship" value="$ship"/>
+              <param name="destroyedShipID" value="$destroyedShipID"/>
+              <param name="handledPilot" value="$pilot"/>
+            </run_actions>
+            <do_if value="$crewEjected gt 0 and @global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+              <debug_text text="'[GT-Core] HandlePlayerOwnedShipDestroyedForGT: ' + $crewEjected + ' GT crew row(s) aboard marked ejected, ship=' + $destroyDiagID" chance="100"/>
+            </do_if>
+          </do_if>
         </do_if>
       </actions>
     </cue>

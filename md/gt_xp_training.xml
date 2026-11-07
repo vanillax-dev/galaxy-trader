@@ -2262,7 +2262,7 @@
           <find_station name="$tradingPosts" space="player.galaxy" multiple="true" tradestation="true" tradesknownto="faction.player">
             <match class="[class.station]"/>
             <match owner="[faction.player]" negate="true"/>
-            <match owner="[faction.xenon, faction.khaak, faction.yaki]" negate="true"/>
+            <match owner="[faction.xenon, faction.khaak, faction.yaki, faction.civilian]" negate="true"/>
             <match_relation_to object="$ship" relation="dock" comparison="ge"/>
           </find_station>
           

@@ -18,14 +18,7 @@ local PARAM = "factionblacklist"
 local session, requestSerial = nil, 0
 
 -- Player-visible text: page 77000, ids 33301-33315 ("%1" is substituted).
-local function T(id, ...)
-    local values = { ... }
-    return (tostring(ReadText(77000, id) or ""):gsub("%%(%d+)", function(index)
-        local value = values[tonumber(index)]
-        if value ~= nil then return tostring(value) end
-        return "%" .. index
-    end))
-end
+local T = GT_UI.text
 local createFrame
 
 -- Unlike gt_order_settings.lua's id64 (which also resolves numeric-string order
@@ -203,15 +196,15 @@ createFrame = function()
         local factionId = entry.id
         local row = list:addRow(true, {})
         row[1]:createText(entry.name, { wordwrap = true })
-        row[2]:createButton({ active = true }):setText(s.selected[factionId] and T(33306) or T(33307), {
-            halign = "center",
+        GT_UI.createButton(row[2], s.selected[factionId] and T(33306) or T(33307), {
             color = s.selected[factionId] and Color["text_negative"] or Color["text_positive"],
+            fontSize = GT_UI.DEFAULTS.fontSize,
+            onClick = function()
+                if session ~= s then return end
+                s.selected[factionId] = not s.selected[factionId] or nil
+                createFrame()
+            end,
         })
-        row[2].handlers.onClick = function()
-            if session ~= s then return end
-            s.selected[factionId] = not s.selected[factionId] or nil
-            createFrame()
-        end
     end
     -- Fit short lists and loading/error states; long lists retain the scroll cap.
     height = math.min(height, headerY + list:getFullHeight() + footerHeight + 2 * Helper.borderSize)
@@ -224,10 +217,9 @@ createFrame = function()
         reserveScrollBar = false, tabOrder = 2,
     })
     local row = footer:addRow(true, { fixed = true })
-    row[1]:createButton({ active = not s.loading and not s.failed }):setText(T(33308), { halign = "center" })
-    row[1].handlers.onClick = applyDraft
-    row[2]:createButton({ active = true }):setText(ReadText(1001, 64), { halign = "center" })
-    row[2].handlers.onClick = closePicker
+    GT_UI.createButton(row[1], T(33308), { active = not s.loading and not s.failed, onClick = applyDraft,
+                                            fontSize = GT_UI.DEFAULTS.fontSize })
+    GT_UI.createButton(row[2], ReadText(1001, 64), { onClick = closePicker, fontSize = GT_UI.DEFAULTS.fontSize })
     menu.contextFrame:display()
 end
 
@@ -283,10 +275,9 @@ local function addFilterRow(ftable, kind, instance, order)
     local active = menu.isInfoModeValidFor(ship, "orderqueue")
     local row = ftable:addRow({kind, "gt_faction_filter"}, {})
     row[2]:setColSpan(3):createText(T(33313))
-    row[5]:setColSpan(8):createButton({ active = active,
-        mouseOverText = owner and T(33314) or T(33315),
-    }):setText(text, { halign = "center" })
-    row[5].handlers.onClick = function() openPicker(ship, kind, instance) end
+    GT_UI.createButton(row[5]:setColSpan(8), text, { active = active, mouseOverText = owner and T(33314) or T(33315),
+                                                      fontSize = GT_UI.DEFAULTS.fontSize,
+                                                      onClick = function() openPicker(ship, kind, instance) end })
     return row
 end
 

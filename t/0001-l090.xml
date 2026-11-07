@@ -756,7 +756,7 @@
     <t id="8692">Önceki</t>
     <t id="8693">Sonraki</t>
     <t id="8694">Arama ve filtrelerle eşleşen gemi yok.</t>
-    <t id="8695">Seçili: %1 - arama veya filtreyle gizli: %2</t>
+    <t id="8695">Seçili: %1 - bunlardan listede olmayan: %2</t>
     <t id="8696">Artık filoda olmayan seçili gemiler: %1</t>
     <t id="8697">Eşleşenlerin tümünü seç</t>
     <t id="8698">Seçimi temizle</t>
@@ -787,7 +787,7 @@
     <t id="8748">%1. kademe bonusu Konsorsiyum araştırması gerektirir.</t>
     <t id="8749">Bilinmiyor: pilot GalaxyTrader'a kayıtlı değil.</t>
     <t id="8750">Bilinmiyor: gemi sınıfı tanınmadı.</t>
-    <t id="8751">Yalnızca yetersizler</t>
+    <t id="8751">Yalnızca yetersiz, araştırma gerekli veya bilinmeyen</t>
     <t id="8752">Tüm gemileri göster</t>
     <t id="8753">Yetersiz: %1 - araştırma gerekli: %2 - bilinmeyen: %3</t>
     <t id="8760">Faaliyet menzilini düzenle</t>
@@ -860,6 +860,11 @@
     <t id="8843">Tüm GalaxyTrader gemileri arasında pilot değişimi planlar. İşaretler dikkate alınmaz.</t>
     <t id="8844">Aşırı nitelikli</t>
     <t id="8845">Niteliksiz: pilot seviyesi gemisinin sınıf gereksiniminin altında. Aşırı nitelikli: seviye bir sonraki büyük sınıfın gereksinimine zaten ulaşıyor. Pilot değişimi için iyi adaylar.</t>
+    <t id="8846">Tüm durumlar</t>
+    <t id="8847">%1 - pilot: %2</t>
+    <t id="8848">Filo komutanları: %1</t>
+    <t id="8849">Yalnızca filo komutanları</t>
+    <t id="8850">Filoya göre grupla</t>
     <t id="9001">GT Yeniden adlandır</t>
     <t id="9903">Manuel eğitim %1 için sıraya alındı. Pilot mevcut döngüden sonra eğitime başlayacak.</t>
     <t id="9904">Eğitim mevcut döngüden sonra kuyruğa alındı</t>

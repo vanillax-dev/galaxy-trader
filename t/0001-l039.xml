@@ -756,7 +756,7 @@
     <t id="8692">Precedente</t>
     <t id="8693">Successiva</t>
     <t id="8694">Nessuna nave corrisponde alla ricerca e ai filtri.</t>
-    <t id="8695">Selezionate: %1 - nascoste da ricerca o filtro: %2</t>
+    <t id="8695">Selezionate: %1 - di cui non in elenco: %2</t>
     <t id="8696">Navi selezionate non più nella flotta: %1</t>
     <t id="8697">Seleziona tutte le corrispondenti</t>
     <t id="8698">Cancella selezione</t>
@@ -787,7 +787,7 @@
     <t id="8748">Il bonus del livello %1 richiede una ricerca del Consorzio.</t>
     <t id="8749">Sconosciuto: il pilota non è registrato in GalaxyTrader.</t>
     <t id="8750">Sconosciuto: la classe della nave non è riconosciuta.</t>
-    <t id="8751">Solo non qualificati</t>
+    <t id="8751">Solo non qualificati, ricerca necessaria o sconosciuti</t>
     <t id="8752">Mostra tutte le navi</t>
     <t id="8753">Non qualificati: %1 - ricerca necessaria: %2 - sconosciuti: %3</t>
     <t id="8760">Modifica raggio operativo</t>
@@ -860,6 +860,11 @@
     <t id="8843">Pianifica uno scambio di piloti tra tutte le navi GalaxyTrader. Le selezioni vengono ignorate.</t>
     <t id="8844">Sovraqualificato</t>
     <t id="8845">Non qualificato: livello del pilota sotto il requisito della classe della sua nave. Sovraqualificato: il livello raggiunge già quello della classe successiva. Buoni candidati per uno scambio di piloti.</t>
+    <t id="8846">Tutti gli stati</t>
+    <t id="8847">%1 - piloti: %2</t>
+    <t id="8848">Comandanti di flotta: %1</t>
+    <t id="8849">Solo comandanti di flotta</t>
+    <t id="8850">Raggruppa per flotta</t>
     <t id="9001">Rinomina GT</t>
     <t id="9903">Addestramento manuale in coda per %1. Il pilota inizierà l'addestramento dopo il ciclo corrente.</t>
     <t id="9904">Allenamento in coda dopo il ciclo corrente</t>
