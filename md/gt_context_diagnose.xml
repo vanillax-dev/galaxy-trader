@@ -6597,6 +6597,11 @@
         <set_value name="$rejectCantAfford" exact="0"/>
         <set_value name="$rejectDistance" exact="0"/>
         <set_value name="$rejectPathBlocked" exact="0"/>
+        <set_value name="$rejectDetour" exact="0"/>
+        <set_value name="$diagMaxDetour" exact="2"/>
+        <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$ThreatAvoidance? and global.$GT_GlobalSettings.$ThreatAvoidance.$MaxBlacklistDetourJumps?">
+          <set_value name="$diagMaxDetour" exact="global.$GT_GlobalSettings.$ThreatAvoidance.$MaxBlacklistDetourJumps"/>
+        </do_if>
         <set_value name="$rejectIllegal" exact="0"/>
         <set_value name="$rejectBlacklist" exact="0"/>
         <set_value name="$rejectMK1Supply" exact="0"/>
@@ -7723,6 +7728,26 @@
                 <set_value name="$pairReason" exact="'path_blocked_sell (unreachable: ' + $sellStation.knownname + ')'"/>
                 <set_value name="$rejectPathBlocked" operation="add"/>
               </do_elseif>
+              <!-- Check 12a: Detour budget (mirrors lib.gt.mk4.validate.reach + order.trade.galaxytrader).
+                   The blacklist-aware path may not exceed the plain shortest path by more than
+                   MaxBlacklistDetourJumps. Escape from a blacklisted current sector is exempt. -->
+              <do_elseif value="not @$currentSectorBL.$IsBlacklisted">
+                <set_value name="$diagDetourFrom" exact="if $homeSector? and $homeSector.exists then $homeSector else $ship.sector"/>
+                <set_value name="$diagBuyNormalDist" exact="if $diagDetourFrom == $buyStation.sector then 0 else $diagDetourFrom.gatedistance.{$buyStation.sector}"/>
+                <set_value name="$diagSellNormalDist" exact="if $buyStation.sector == $sellStation.sector then 0 else $buyStation.sector.gatedistance.{$sellStation.sector}"/>
+                <set_value name="$diagDetourBuyExtra" exact="if $diagBuyNormalDist ge 0 then $buyDist - $diagBuyNormalDist else 0"/>
+                <set_value name="$diagDetourSellExtra" exact="if $diagSellNormalDist ge 0 then $sellDist - $diagSellNormalDist else 0"/>
+                <do_if value="$diagDetourBuyExtra gt $diagMaxDetour">
+                  <set_value name="$pairVerdict" exact="'FAIL'"/>
+                  <set_value name="$pairReason" exact="'detour_exceeded_buy (' + $buyStation.knownname + ': ' + $buyDist + ' jumps around blacklist vs ' + $diagBuyNormalDist + ' direct, +' + $diagDetourBuyExtra + ' gt Max Blacklist Detour Jumps ' + $diagMaxDetour + ')'"/>
+                  <set_value name="$rejectDetour" operation="add"/>
+                </do_if>
+                <do_elseif value="$diagDetourSellExtra gt $diagMaxDetour">
+                  <set_value name="$pairVerdict" exact="'FAIL'"/>
+                  <set_value name="$pairReason" exact="'detour_exceeded_sell (' + $sellStation.knownname + ': ' + $sellDist + ' jumps around blacklist vs ' + $diagSellNormalDist + ' direct, +' + $diagDetourSellExtra + ' gt Max Blacklist Detour Jumps ' + $diagMaxDetour + ')'"/>
+                  <set_value name="$rejectDetour" operation="add"/>
+                </do_elseif>
+              </do_elseif>
               </do_if>
             </do_if>
 
@@ -8391,6 +8416,7 @@
         <append_to_list name="$sec8.$Rows" exact="table[$Check = 'Zero Amount', $Status = if $rejectZeroAmount gt 0 then 'WARN' else 'INFO', $Detail = '' + $rejectZeroAmount]"/>
         <append_to_list name="$sec8.$Rows" exact="table[$Check = 'Cant Afford', $Status = if $rejectCantAfford gt 0 then 'WARN' else 'INFO', $Detail = '' + $rejectCantAfford + (if $ignorePlayerPricing and $orderId == 'GalaxyTraderMK3' then ' (IPP player-supplier pairs exempt)' else '')]"/>
         <append_to_list name="$sec8.$Rows" exact="table[$Check = 'Path Blocked', $Status = if $rejectPathBlocked gt 0 then 'WARN' else 'INFO', $Detail = '' + $rejectPathBlocked]"/>
+        <append_to_list name="$sec8.$Rows" exact="table[$Check = 'Blacklist Detour Too Long', $Status = if $rejectDetour gt 0 then 'WARN' else 'INFO', $Detail = '' + $rejectDetour + ' (Max Blacklist Detour Jumps = ' + $diagMaxDetour + ')']"/>
         <append_to_list name="$sec8.$Rows" exact="table[$Check = 'Blacklisted (station/sector)', $Status = if $rejectBlacklist gt 0 then 'WARN' else 'INFO', $Detail = '' + $rejectBlacklist]"/>
         <append_to_list name="$sec8.$Rows" exact="table[$Check = 'MK1 Supply Excluded', $Status = if $rejectMK1Supply gt 0 then 'WARN' else 'INFO', $Detail = '' + $rejectMK1Supply + (if $ignoreMK1Supply then ' (supplier or customer leg in global.$GT_MK1SuppliedStations)' else '')]"/>
         <append_to_list name="$sec8.$Rows" exact="table[$Check = 'Ware Basket Excluded', $Status = if $rejectWareBasket gt 0 then 'WARN' else 'INFO', $Detail = '' + $rejectWareBasket + (if $diagPairWareFilterActive then ' (manual basket active)' else '')]"/>
@@ -8755,17 +8781,33 @@
                     </do_if>
                   </do_if>
 
-                  <!-- Gate 6: distance (skipDistance, runtime line 1437-1439) -->
+                  <!-- Gate 6: distance + blacklist detour budget (skipDistance; mirrors
+                       order.trade.galaxytradermk2: blacklist-aware path vs maxDistance, then
+                       BL path minus plain path vs MaxBlacklistDetourJumps). -->
                   <do_if value="$pmStatus2 == 'PASS' and $mk2OrderMaxDist gt 0">
-                    <set_value name="$pmDist" exact="$pmSrc.gatedistance.{$pmDst}"/>
+                    <set_value name="$pmDist" exact="0"/>
+                    <set_value name="$pmDistNormal" exact="0"/>
+                    <do_if value="$pmSrc.sector != $pmDst.sector">
+                      <set_value name="$pmDist" exact="$pmSrc.sector.gatedistance.{$pmDst.sector}.{if $diagBlacklistGroup? and $diagBlacklistGroup != null then $diagBlacklistGroup else blacklistgroup.civilian}.{$ship}"/>
+                      <set_value name="$pmDistNormal" exact="$pmSrc.sector.gatedistance.{$pmDst.sector}"/>
+                    </do_if>
+                    <set_value name="$pmMaxDetour" exact="2"/>
+                    <do_if value="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$ThreatAvoidance? and global.$GT_GlobalSettings.$ThreatAvoidance.$MaxBlacklistDetourJumps?">
+                      <set_value name="$pmMaxDetour" exact="global.$GT_GlobalSettings.$ThreatAvoidance.$MaxBlacklistDetourJumps"/>
+                    </do_if>
                     <do_if value="$pmDist lt 0">
                       <set_value name="$pmStatus2" exact="'BLOCK'"/>
-                      <set_value name="$pmReason2" exact="'distance: no gate path from source to destination (gatedistance=-1, sectors not connected)'"/>
+                      <set_value name="$pmReason2" exact="if $pmDistNormal ge 0 then 'distance: no gate path that avoids blacklisted sectors (direct path ' + $pmDistNormal + ' gates runs through the blacklist)' else 'distance: no gate path from source to destination (gatedistance=-1, sectors not connected)'"/>
                       <set_value name="$mk2PairSkipDistance" operation="add"/>
                     </do_if>
                     <do_elseif value="$pmDist gt $mk2OrderMaxDist">
                       <set_value name="$pmStatus2" exact="'BLOCK'"/>
-                      <set_value name="$pmReason2" exact="'distance: ' + $pmDist + ' gates &gt; ' + $mk2OrderMaxDist + ' maxDistance (raise pilot level or maxDistance)'"/>
+                      <set_value name="$pmReason2" exact="'distance: ' + $pmDist + ' gates' + (if $pmDist gt $pmDistNormal then ' (around blacklist, direct ' + $pmDistNormal + ')' else '') + ' &gt; ' + $mk2OrderMaxDist + ' maxDistance (raise pilot level or maxDistance)'"/>
+                      <set_value name="$mk2PairSkipDistance" operation="add"/>
+                    </do_elseif>
+                    <do_elseif value="$pmDistNormal ge 0 and ($pmDist - $pmDistNormal) gt $pmMaxDetour">
+                      <set_value name="$pmStatus2" exact="'BLOCK'"/>
+                      <set_value name="$pmReason2" exact="'detour: ' + $pmDist + ' gates around blacklist vs ' + $pmDistNormal + ' direct (+' + ($pmDist - $pmDistNormal) + ' &gt; Max Blacklist Detour Jumps ' + $pmMaxDetour + ')'"/>
                       <set_value name="$mk2PairSkipDistance" operation="add"/>
                     </do_elseif>
                   </do_if>
@@ -9844,7 +9886,7 @@
               <append_to_list name="$plainTips" exact="$mk2PairSkipBelowStatic + ' route(s): the source is at or below Static Storage % (' + $mk2StaticStorage + '%). Wait for more stock or lower that setting.'"/>
             </do_if>
             <do_if value="$mk2PairSkipDistance gt 0">
-              <append_to_list name="$suggestions" exact="'distance (' + $mk2PairSkipDistance + '): gate path missing or longer than Max Distance (' + (if $gtOrder.$maxDistance? then $gtOrder.$maxDistance else 0) + ').'"/>
+              <append_to_list name="$suggestions" exact="'distance (' + $mk2PairSkipDistance + '): blacklist-aware gate path missing, longer than Max Distance (' + (if $gtOrder.$maxDistance? then $gtOrder.$maxDistance else 0) + '), or a blacklist detour over Max Blacklist Detour Jumps.'"/>
               <append_to_list name="$plainTips" exact="$mk2PairSkipDistance + ' route(s): too far (more than Max Distance, ' + (if $gtOrder.$maxDistance? then $gtOrder.$maxDistance else 0) + ' jumps) or no gate connection. Raise Max Distance.'"/>
             </do_if>
             <do_if value="$mk2PairSkipRouteIllegal gt 0">
@@ -10185,6 +10227,11 @@
             <set_value name="$maxRejectName" exact="'path_blocked (blacklisted or unreachable)'"/>
             <set_value name="$maxRejectPlain" exact="'the way there is blocked or blacklisted'"/>
           </do_if>
+          <do_if value="$rejectDetour gt $maxReject">
+            <set_value name="$maxReject" exact="$rejectDetour"/>
+            <set_value name="$maxRejectName" exact="'detour_exceeded (blacklist bypass over MaxBlacklistDetourJumps)'"/>
+            <set_value name="$maxRejectPlain" exact="'the only safe route around blacklisted sectors needs too many extra jumps'"/>
+          </do_if>
           <do_if value="$rejectCantAfford gt $maxReject">
             <set_value name="$maxReject" exact="$rejectCantAfford"/>
             <set_value name="$maxRejectName" exact="'cant_afford'"/>
@@ -10329,6 +10376,10 @@
           </do_if>
           <do_if value="$rejectPathBlocked gt 0">
             <append_to_list name="$suggestions" exact="'Review blacklist settings - some routes may be blocked'"/>
+          </do_if>
+          <do_if value="$rejectDetour gt 0">
+            <append_to_list name="$suggestions" exact="'Blacklist detour budget blocked ' + $rejectDetour + ' pair(s): the station is reachable only by a blacklist bypass longer than Max Blacklist Detour Jumps. Raise that setting (Threat Avoidance) or review the blacklist.'"/>
+            <append_to_list name="$plainTips" exact="$rejectDetour + ' trade(s) can only be reached by a long way around blacklisted sectors. Raise Max Blacklist Detour Jumps in the GalaxyTrader Global Settings to allow longer detours.'"/>
           </do_if>
           <do_if value="($orderId == 'GalaxyTraderMK4Supply') and $rejectMK4ForeignCustomer gt 0">
             <append_to_list name="$suggestions" exact="'MK4 delivers only to player-owned customers. Foreign-customer pairs are listed as FAIL (mk4_customer_not_player_owned) in Pair Details.'"/>

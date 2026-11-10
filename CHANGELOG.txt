@@ -1,7 +1,13 @@
 GalaxyTrader - Changelog
 ========================================
 
-Version 1.0.4
+Version 1.0.5 (2026-11-10)
+
+Diagnose:
+FIX: **Diagnose applies Max Blacklist Detour Jumps** - the trade search skips a trade when the only route around blacklisted sectors is longer than the shortest route by more than Max Blacklist Detour Jumps, but Diagnose ignored this setting and showed such pairs as PASS. MK3/MK4 Pair Details now mark them FAIL (detour_exceeded_buy / detour_exceeded_sell) with the detour and direct jump counts and the limit. Search Summary gets a new Blacklist Detour Too Long row, and the verdict and tips name the setting when it is the main reason. As in the trade search, a ship escaping from a blacklisted sector is exempt (`md/gt_context_diagnose.xml`).
+FIX: **MK2 Pair Details use the blacklist-aware distance** - the MK2 distance gate compared the plain gate distance with Max Distance, while the trade search uses the route that avoids blacklisted sectors and then applies Max Blacklist Detour Jumps. Diagnose now does the same: routes that are blocked by the blacklist, too long around it, or over the detour limit show BLOCK with the reason (`md/gt_context_diagnose.xml`).
+
+Version 1.0.4 (2026-11-06)
 
 GalaxyTrader Fleet screen:
 NEW: **GalaxyTrader Fleet screen in the map sidebar** - lists every ship in GalaxyTrader service with its role, pilot, commander, home and current activity. Ships can be grouped by commander, home station, home sector or role, searched by ship name, ID or pilot, filtered by role and sorted by column; long lists are paged. The selection stays stable across refreshes and sorting, and the screen reports selected ships that are hidden by the search or have left the fleet. Data refreshes on GT ship events while the screen is open and shows when it is out of date. Requires kuertee UI Extensions and HUD (`ui/gt_fleet_menu.lua`, `ui/gt_fleet_menu_adapter.lua`, `ui/gt_fleet_model.lua`, `ui/gt_fleet_view.lua`, `ui/gt_fleet_data.lua`, `md/gt_fleet_data.xml`, `ui.xml`).
