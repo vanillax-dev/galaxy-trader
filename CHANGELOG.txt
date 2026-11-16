@@ -7,6 +7,9 @@ Diagnose:
 FIX: **Diagnose applies Max Blacklist Detour Jumps** - the trade search skips a trade when the only route around blacklisted sectors is longer than the shortest route by more than Max Blacklist Detour Jumps, but Diagnose ignored this setting and showed such pairs as PASS. MK3/MK4 Pair Details now mark them FAIL (detour_exceeded_buy / detour_exceeded_sell) with the detour and direct jump counts and the limit. Search Summary gets a new Blacklist Detour Too Long row, and the verdict and tips name the setting when it is the main reason. As in the trade search, a ship escaping from a blacklisted sector is exempt (`md/gt_context_diagnose.xml`).
 FIX: **MK2 Pair Details use the blacklist-aware distance** - the MK2 distance gate compared the plain gate distance with Max Distance, while the trade search uses the route that avoids blacklisted sectors and then applies Max Blacklist Detour Jumps. Diagnose now does the same: routes that are blocked by the blacklist, too long around it, or over the detour limit show BLOCK with the reason (`md/gt_context_diagnose.xml`).
 
+Training:
+FIX: **Docking your own ship no longer logs an InitiateTraining error** - the InitiateTraining cue listens for `event_object_docked` on `player.entity`, and that event gives the player character as the docking object, not a ship. The player character has no pilot, so reading `$ship.pilot` logged "Property lookup failed: $ship.pilot" every time the player docked while flying the ship (an AI pilot docking did not trigger it). The read is now guarded (`$ship.pilot` -> `@$ship.pilot`): `$pilot` is null and the cue skips as before, nothing else changes. Verified in game: flying the ship and docking twice gave 2 InitiateTraining errors in debug.txt before the change and 0 after (`md/gt_xp_training.xml`).
+
 Version 1.0.4 (2026-11-06)
 
 GalaxyTrader Fleet screen:
