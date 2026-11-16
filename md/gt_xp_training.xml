@@ -789,7 +789,7 @@
         <set_value name="$useVanillaXPOnly" exact="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly"/>
         <set_value name="$ship" exact="event.object"/>
         <set_value name="$station" exact="event.param"/>
-        <set_value name="$pilot" exact="$ship.pilot"/>
+        <set_value name="$pilot" exact="@$ship.pilot"/>
         <set_value name="$mustTrainNow" exact="false"/>
         <do_if value="$useVanillaXPOnly">
           <set_value name="$pilot" exact="null"/>
