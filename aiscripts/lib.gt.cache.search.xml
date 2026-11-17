@@ -1290,7 +1290,7 @@
             <do_if value="$cacheMinStorageWare != null">
               <set_value name="$cacheMinStorageTarget" exact="[$entrySellStation.cargo.{$cacheMinStorageWare}.target, 1].max"/>
               <set_value name="$cacheMinStorageCurrent" exact="$entrySellStation.cargo.{$cacheMinStorageWare}.count"/>
-              <set_value name="$cacheMinStorageFillPct" exact="if $cacheMinStorageTarget gt 0 then (($cacheMinStorageCurrent * 100) / $cacheMinStorageTarget)i else 0"/>
+              <set_value name="$cacheMinStorageFillPct" exact="if $cacheMinStorageTarget gt 0 then (($cacheMinStorageCurrent * 100L) / $cacheMinStorageTarget)i else 0"/>
               <do_if value="$cacheMinStorageFillPct ge $minstorage">
                 <continue/>
               </do_if>

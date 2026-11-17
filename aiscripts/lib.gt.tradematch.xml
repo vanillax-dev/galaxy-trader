@@ -390,7 +390,7 @@
         <do_if value="$fleetCoordination and $incomingReservedAmount gt 0">
           <set_value name="$cargoTargetSafe" exact="[$cargoTarget, 1].max"/>
           <set_value name="$effectiveDestCount" exact="[$station.cargo.{$wareText}.count + $incomingReservedAmount, 0].max"/>
-          <set_value name="$effectiveCargoRatio" exact="($effectiveDestCount * 100) / $cargoTargetSafe"/>
+          <set_value name="$effectiveCargoRatio" exact="(($effectiveDestCount * 100L) / $cargoTargetSafe)i"/>
         </do_if>
         <set_value name="$demandScore" exact="[0, 100 - $effectiveCargoRatio].max"/>
         <set_value name="$demandTiebreak" exact="[0, 9999].randominrange"/>

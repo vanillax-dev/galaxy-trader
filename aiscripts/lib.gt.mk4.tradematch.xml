@@ -1711,7 +1711,7 @@
             </do_if>
             <set_value name="$mk4Deficit" exact="[$mk4Target - $mk4Current, 0].max"/>
             <set_value name="$mk4FillRatio" exact="if $mk4Target gt 0 then (($mk4Current * 1.0) / $mk4Target) else 0"/>
-            <set_value name="$mk4DeficitPct" exact="if $mk4Target gt 0 then (($mk4Deficit * 100) / $mk4Target) else 0"/>
+            <set_value name="$mk4DeficitPct" exact="if $mk4Target gt 0 then (($mk4Deficit * 100L) / $mk4Target)i else 0"/>
             <!-- Min Station Storage: live station only (never Build Storage / Aux). 100 = disabled.
                  Do not key off stamped $mk4CustomerClass — BS-offer churn can leave Class=Buildstorage
                  while $sellStation is already the base station (same hole as class-at-0 validation). -->
