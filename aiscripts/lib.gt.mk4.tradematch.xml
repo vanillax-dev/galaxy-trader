@@ -1716,7 +1716,7 @@
                  Do not key off stamped $mk4CustomerClass — BS-offer churn can leave Class=Buildstorage
                  while $sellStation is already the base station (same hole as class-at-0 validation). -->
             <do_if value="$minstorage? and $minstorage lt 100 and $sellStation? and @$sellStation.exists and not @$sellStation.isclass.buildstorage and @$sellStation.isclass.station">
-              <set_value name="$mk4FillPct" exact="($mk4FillRatio * 100)i"/>
+              <set_value name="$mk4FillPct" exact="(($mk4Current * 100L) / $mk4Target)i"/>
               <do_if value="$mk4FillPct ge $minstorage">
                 <set_value name="this.$tm_tradesRejected" operation="add"/>
                 <set_value name="this.$tm_tradesRejectedMk4MinStorage" operation="add"/>
