@@ -1844,11 +1844,11 @@
           <get_ware_reservation object="$source" ware="$ware" type="buy" virtual="false" result="$sourceOutgoingReserved"/>
           <set_value name="$sourceEffectiveCount" exact="[$sourceCargoCount - $sourceOutgoingReserved, 0].max"/>
           <set_value name="$sourceTargetSafe" exact="[$sourceTarget, 1].max"/>
-          <set_value name="$sourceRatio" exact="($sourceEffectiveCount * 100) / $sourceTargetSafe"/>
-          <set_value name="$sourceFillRatio" exact="($sourceCargoCount * 100) / $sourceTargetSafe"/>
+          <set_value name="$sourceRatio" exact="(($sourceEffectiveCount * 100L) / $sourceTargetSafe)i"/>
+          <set_value name="$sourceFillRatio" exact="(($sourceCargoCount * 100L) / $sourceTargetSafe)i"/>
           <!-- Static reserve floor: only the surplus above staticStorage% is shippable.
                Effective stock already subtracts other ships' outgoing buy reservations. -->
-          <set_value name="$sourceStaticFloor" exact="(($sourceTargetSafe * this.$staticStorage) / 100)i"/>
+          <set_value name="$sourceStaticFloor" exact="(($sourceTargetSafe * 1L * this.$staticStorage) / 100)i"/>
           <set_value name="$sourceSurplusAboveStatic" exact="[$sourceEffectiveCount - $sourceStaticFloor, 0].max"/>
           <do_if value="$sourceTarget le 0">
             <set_value name="$skipSourceNoTarget" operation="add"/>
@@ -2087,7 +2087,7 @@
             </run_script>
             <set_value name="$destOffer" exact="$mk2DestOfferResolve.$Offer"/>
             <set_value name="$destTargetPeek" exact="[$dest.cargo.{$ware}.target, 1].max"/>
-            <set_value name="$destRatioPeek" exact="($dest.cargo.{$ware}.count * 100) / $destTargetPeek"/>
+            <set_value name="$destRatioPeek" exact="(($dest.cargo.{$ware}.count * 100L) / $destTargetPeek)i"/>
             <do_if value="this.$mk2UseWareExchange and $dest.isplayerowned">
               <!-- A ware-exchange delivery has no buy offer to shrink as peers claim it, so subtract
                    their inbound sell reservations from the storage gap here. -->
@@ -2354,7 +2354,7 @@
                     <set_value name="$destOfferAmount" exact="0"/>
                   </do_if>
                   <set_value name="$destTarget" exact="[$dest.cargo.{this.$mk2ScoringWare}.target, 1].max"/>
-                  <set_value name="$destRatio" exact="($dest.cargo.{this.$mk2ScoringWare}.count * 100) / $destTarget"/>
+                  <set_value name="$destRatio" exact="(($dest.cargo.{this.$mk2ScoringWare}.count * 100L) / $destTarget)i"/>
                 </do_if>
               </do_if>
 
@@ -2488,7 +2488,7 @@
               <set_value name="$effectiveDestRatio" exact="$destRatio"/>
               <do_if value="this.$fleetcoordination and $incomingReservedAmount gt 0">
                 <set_value name="$effectiveDestCount" exact="[$dest.cargo.{this.$mk2ScoringWare}.count + $incomingReservedAmount, 0].max"/>
-                <set_value name="$effectiveDestRatio" exact="($effectiveDestCount * 100) / $destTarget"/>
+                <set_value name="$effectiveDestRatio" exact="(($effectiveDestCount * 100L) / $destTarget)i"/>
               </do_if>
               <set_value name="$demandScore" exact="[0, 100 - $effectiveDestRatio].max"/>
               <set_value name="$demandTiebreak" exact="[0, 9999].randominrange"/>
@@ -2724,7 +2724,7 @@
                   <set_value name="$skipNoNeed" operation="add"/>
                   <continue/>
                 </do_if>
-                <set_value name="$destRatio" exact="($dest.cargo.{$ware}.count * 100) / $destTarget"/>
+                <set_value name="$destRatio" exact="(($dest.cargo.{$ware}.count * 100L) / $destTarget)i"/>
                 <set_value name="$needBucket" exact="'none'"/>
                 <set_value name="$bucketWeight" exact="1.0"/>
                 <set_value name="$isCriticalNeed" exact="false"/>
@@ -2988,7 +2988,7 @@
                 <set_value name="$effectiveDestRatio" exact="$destRatio"/>
                 <do_if value="this.$fleetcoordination and $incomingReservedAmount gt 0">
                   <set_value name="$effectiveDestCount" exact="[$dest.cargo.{$ware}.count + $incomingReservedAmount, 0].max"/>
-                  <set_value name="$effectiveDestRatio" exact="($effectiveDestCount * 100) / $destTargetSafe"/>
+                  <set_value name="$effectiveDestRatio" exact="(($effectiveDestCount * 100L) / $destTargetSafe)i"/>
                 </do_if>
                 <set_value name="$demandScore" exact="[0, 100 - $effectiveDestRatio].max"/>
                 <set_value name="$demandTiebreak" exact="[0, 9999].randominrange"/>
@@ -3285,7 +3285,7 @@
               <get_ware_reservation object="this.$mk2QueuedTrade.$Source" ware="this.$mk2QueuedTrade.$Ware" type="buy" virtual="false" result="$mk2ClampSrcReserved"/>
               <set_value name="$mk2ClampSrcEff" exact="[$mk2ClampSrcCount - $mk2ClampSrcReserved, 0].max"/>
               <!-- Auto-source buys market offers; the fixed-source staticStorage reserve does not apply. -->
-              <set_value name="$mk2ClampSrcFloor" exact="if this.$mk2AutoSourceMode then 0 else (($mk2ClampSrcTarget * this.$staticStorage) / 100)i"/>
+              <set_value name="$mk2ClampSrcFloor" exact="if this.$mk2AutoSourceMode then 0 else (($mk2ClampSrcTarget * 1L * this.$staticStorage) / 100)i"/>
               <set_value name="$mk2ClampSrcSurplus" exact="[$mk2ClampSrcEff - $mk2ClampSrcFloor, 0].max"/>
               <set_value name="$mk2SourceOfferStillAmount" exact="[$mk2SourceOfferStillAmount, $mk2ClampSrcSurplus].min"/>
             </do_if>
@@ -3470,7 +3470,7 @@
                 <get_ware_reservation object="$mk2ResSrc" ware="$mk2ResWare" type="buy" reserver="this.ship" virtual="false" result="$mk2ResSelfBefore"/>
                 <set_value name="$mk2ResOthers" exact="[$mk2ResTotalBefore - $mk2ResSelfBefore, 0].max"/>
                 <set_value name="$mk2ResTarget" exact="[$mk2ResSrc.cargo.{$mk2ResWare}.target, 1].max"/>
-                <set_value name="$mk2ResFloor" exact="if this.$mk2AutoSourceMode then 0 else (($mk2ResTarget * this.$staticStorage) / 100)i"/>
+                <set_value name="$mk2ResFloor" exact="if this.$mk2AutoSourceMode then 0 else (($mk2ResTarget * 1L * this.$staticStorage) / 100)i"/>
                 <set_value name="$mk2ResMaxAllowed" exact="[$mk2ResSrc.cargo.{$mk2ResWare}.count - $mk2ResOthers - $mk2ResFloor, 0].max"/>
                 <do_if value="$mk2ResWant gt $mk2ResMaxAllowed">
                   <set_value name="$mk2ResWant" exact="$mk2ResMaxAllowed"/>
@@ -3568,9 +3568,9 @@
                 <set_value name="$mk2LogSrcCount" exact="this.$mk2QueuedTrade.$Source.cargo.{$mk2LogWare}.count"/>
                 <get_ware_reservation object="this.$mk2QueuedTrade.$Source" ware="$mk2LogWare" type="buy" virtual="false" result="$mk2LogSrcReserved"/>
                 <set_value name="$mk2LogSrcEff" exact="[$mk2LogSrcCount - $mk2LogSrcReserved, 0].max"/>
-                <set_value name="$mk2LogSourceFill" exact="(($mk2LogSrcEff * 100) / $mk2LogSrcTarget)i"/>
+                <set_value name="$mk2LogSourceFill" exact="(($mk2LogSrcEff * 100L) / $mk2LogSrcTarget)i"/>
                 <set_value name="$mk2LogDstTarget" exact="[this.$mk2QueuedTrade.$Destination.cargo.{$mk2LogWare}.target, 1].max"/>
-                <set_value name="$mk2LogDestFill" exact="((this.$mk2QueuedTrade.$Destination.cargo.{$mk2LogWare}.count * 100) / $mk2LogDstTarget)i"/>
+                <set_value name="$mk2LogDestFill" exact="((this.$mk2QueuedTrade.$Destination.cargo.{$mk2LogWare}.count * 100L) / $mk2LogDstTarget)i"/>
                 <append_to_list name="this.$mk2PendingTradeLogs" exact="table[
                   $Ship = this.ship,
                   $IsMk2Distribution = true,

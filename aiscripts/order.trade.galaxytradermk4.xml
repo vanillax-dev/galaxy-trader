@@ -5992,7 +5992,7 @@
                     <do_if value="$valMinStorageWare != null">
                       <set_value name="$valMinStorageTarget" exact="[$sellStation.cargo.{$valMinStorageWare}.target, 1].max"/>
                       <set_value name="$valMinStorageCurrent" exact="$sellStation.cargo.{$valMinStorageWare}.count"/>
-                      <set_value name="$valMinStorageFillPct" exact="if $valMinStorageTarget gt 0 then (($valMinStorageCurrent * 100) / $valMinStorageTarget)i else 0"/>
+                      <set_value name="$valMinStorageFillPct" exact="if $valMinStorageTarget gt 0 then (($valMinStorageCurrent * 100L) / $valMinStorageTarget)i else 0"/>
                       <do_if value="$valMinStorageFillPct ge this.$effectiveMinStorage">
                         <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
                           <debug_text text="'[GT-AI] ' + this.ship.idcode + ': Trade REJECTED - Min Station Storage: ' + @$sellStation.knownname + ' ' + (if $valMinStorageWare.name? then @$valMinStorageWare.name else '?') + ' fill ' + $valMinStorageFillPct + '% ge ' + this.$effectiveMinStorage + '%'" chance="100"/>

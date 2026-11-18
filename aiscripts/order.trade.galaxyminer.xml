@@ -1856,10 +1856,10 @@
                 <set_value name="$neededAmount" exact="[$buyOfferAmount - $reservedIncoming - $projectedIncoming, 0].max"/>
                 <do_if value="$neededAmount gt 0">
                   <set_value name="$targetAmount" exact="[$stationEval.cargo.{$wareEval}.target, 1].max"/>
-                  <set_value name="$urgency" exact="$urgency + (($neededAmount * 100) / $targetAmount)"/>
+                  <set_value name="$urgency" exact="$urgency + (($neededAmount * 100L) / $targetAmount)i"/>
                   <set_value name="$currentAmount" exact="$stationEval.cargo.{$wareEval}.count"/>
                   <set_value name="$projectedStock" exact="$currentAmount + [$projectedIncoming, $reservedIncoming].max"/>
-                  <set_value name="$storagePercent" exact="($projectedStock * 100) / $targetAmount"/>
+                  <set_value name="$storagePercent" exact="(($projectedStock * 100L) / $targetAmount)i"/>
                   <do_if value="$storagePercent lt this.$overflowThreshold">
                     <set_value name="$hasPrimaryCapacity" exact="true"/>
                   </do_if>
@@ -2763,7 +2763,7 @@
               <get_ware_reservation object="$stationEval" ware="this.$minerPrimarySelectedWare" type="sell" result="$reservedIncoming"/>
               <set_value name="$effectiveIncoming" exact="[$projectedIncoming, $reservedIncoming].max"/>
               <set_value name="$projectedStock" exact="$currentAmount + $effectiveIncoming"/>
-              <set_value name="$storagePercent" exact="($projectedStock * 100) / [$targetAmount, 1].max"/>
+              <set_value name="$storagePercent" exact="(($projectedStock * 100L) / [$targetAmount, 1].max)i"/>
               <set_value name="$deficitAmount" exact="[0, $targetAmount - $projectedStock].max"/>
               <do_if value="$storagePercent lt this.$overflowThreshold and $deficitAmount gt this.$minerPrimaryBestDeficit">
                 <set_value name="this.$minerPrimaryBestDeficit" exact="$deficitAmount"/>

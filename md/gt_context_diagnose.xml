@@ -2391,7 +2391,7 @@
                     </do_if>
                   </do_if>
                   <do_else>
-                    <set_value name="$mk2swRatio" exact="($mk2swCount * 100) / $mk2swTarget"/>
+                    <set_value name="$mk2swRatio" exact="(($mk2swCount * 100L) / $mk2swTarget)i"/>
                     <set_value name="$mk2SourceWaresEvaluated" operation="add"/>
                     <set_value name="$mk2swPasses" exact="$mk2swRatio gt $mk2StaticStorage"/>
                     <do_if value="not $mk2swPasses">
@@ -2713,7 +2713,7 @@
                     <do_if value="not $dwPhysical?">
                       <set_value name="$dwPhysical" exact="0"/>
                     </do_if>
-                    <set_value name="$dwFillPct" exact="($dwPhysical * 100) / [$dwTarget, 1].max"/>
+                    <set_value name="$dwFillPct" exact="(($dwPhysical * 100L) / [$dwTarget, 1].max)i"/>
                     <do_if value="$dwFillPct lt $diagMinerOverflowThreshold">
                       <set_value name="$dwHasCap" exact="true"/>
                     </do_if>
@@ -2810,7 +2810,7 @@
                     <do_if value="not $pssTarget?">
                       <set_value name="$pssTarget" exact="0"/>
                     </do_if>
-                    <set_value name="$pssFillPct" exact="if $pssTarget gt 0 then (($pssPhysical * 100) / $pssTarget) else 0"/>
+                    <set_value name="$pssFillPct" exact="if $pssTarget gt 0 then (($pssPhysical * 100L) / $pssTarget)i else 0"/>
                     <set_value name="$pssStatus" exact="'WARN'"/>
                     <set_value name="$pssDetail" exact="''"/>
                     <do_if value="$pssTarget le 0">
@@ -3784,10 +3784,10 @@
                         <set_value name="$selWNeeded" exact="[$selWOfferAmount - $selWReserved, 0].max"/>
                         <do_if value="$selWNeeded gt 0">
                           <set_value name="$selWTarget" exact="[@$selWStation.cargo.{$selWWare}.target, 1].max"/>
-                          <set_value name="$selWUrgency" exact="$selWUrgency + (($selWNeeded * 100) / $selWTarget)"/>
+                          <set_value name="$selWUrgency" exact="$selWUrgency + (($selWNeeded * 100L) / $selWTarget)i"/>
                           <set_value name="$selWCurrent" exact="@$selWStation.cargo.{$selWWare}.count"/>
                           <do_if value="not $selWCurrent?"><set_value name="$selWCurrent" exact="0"/></do_if>
-                          <set_value name="$selWStoragePct" exact="($selWCurrent * 100) / $selWTarget"/>
+                          <set_value name="$selWStoragePct" exact="(($selWCurrent * 100L) / $selWTarget)i"/>
                           <do_if value="$selWStoragePct gt $selWStorageMax">
                             <set_value name="$selWStorageMax" exact="$selWStoragePct"/>
                           </do_if>
@@ -6361,7 +6361,7 @@
                 <get_ware_reservation object="$mk1DiagHome" ware="$m1gw" type="buy" reserver="$ship" virtual="false" result="$m1gResSelf"/>
                 <set_value name="$m1gResOther" exact="[($m1gResTotal - $m1gResSelf), 0].max"/>
                 <set_value name="$m1gEffCount" exact="[($m1gCount - $m1gResOther), 0].max"/>
-                <set_value name="$m1gFillPct" exact="($m1gEffCount * 100) / $m1gMax"/>
+                <set_value name="$m1gFillPct" exact="(($m1gEffCount * 100L) / $m1gMax)i"/>
                 <do_if value="$m1gFillPct ge $mk1DiagMinSellStorage">
                   <append_to_list name="$mk1DiagGatedWares" exact="$m1gw"/>
                 </do_if>
@@ -7355,7 +7355,7 @@
               <do_if value="not @$sellStation.isclass.buildstorage and @$sellStation.isclass.station">
                 <set_value name="$diagMinStorageTarget" exact="[$sellStation.cargo.{$pairWare}.target, 1].max"/>
                 <set_value name="$diagMinStorageCurrent" exact="$sellStation.cargo.{$pairWare}.count"/>
-                <set_value name="$diagMinStorageFillPct" exact="if $diagMinStorageTarget gt 0 then (($diagMinStorageCurrent * 100) / $diagMinStorageTarget)i else 0"/>
+                <set_value name="$diagMinStorageFillPct" exact="if $diagMinStorageTarget gt 0 then (($diagMinStorageCurrent * 100L) / $diagMinStorageTarget)i else 0"/>
                 <do_if value="$diagMinStorageFillPct ge $mk4MinStorage">
                   <set_value name="$pairVerdict" exact="'FAIL'"/>
                   <set_value name="$pairReason" exact="'min_station_storage (station fill ' + $diagMinStorageFillPct + '% ge ' + $mk4MinStorage + '%; Build Storage unaffected)'"/>
@@ -8656,7 +8656,7 @@
                 <do_if value="$pmStatus == 'PASS'">
                   <set_value name="$pmSrcSdTarget" exact="$pmSrc.cargo.{$pmWare}.target"/>
                   <set_value name="$pmSrcSdCount" exact="$pmSrc.cargo.{$pmWare}.count"/>
-                  <set_value name="$pmSrcSdFill" exact="if $pmSrcSdTarget gt 0 then (($pmSrcSdCount * 100) / $pmSrcSdTarget) else 0"/>
+                  <set_value name="$pmSrcSdFill" exact="if $pmSrcSdTarget gt 0 then (($pmSrcSdCount * 100L) / $pmSrcSdTarget)i else 0"/>
                   <do_if value="$mk2OrderIgnoreOffers and $pmSrc.isplayerowned and $pmSrcSdTarget gt 0 and $pmSrcSdCount gt 0 and $pmSrcSdFill ge $mk2StaticStorage">
                     <set_value name="$pmSrcStorageDiscovery" exact="true"/>
                   </do_if>
@@ -8707,7 +8707,7 @@
                 <set_value name="$pmSrcCount" exact="$pmSrc.cargo.{$pmWare}.count"/>
                 <set_value name="$pmSrcRatio" exact="-1"/>
                 <do_if value="$pmStatus == 'PASS' and $pmSrcTarget gt 0">
-                  <set_value name="$pmSrcRatio" exact="($pmSrcCount * 100) / $pmSrcTarget"/>
+                  <set_value name="$pmSrcRatio" exact="(($pmSrcCount * 100L) / $pmSrcTarget)i"/>
                   <do_if value="$pmSrcRatio le $mk2StaticStorage">
                     <set_value name="$pmStatus" exact="'BLOCK'"/>
                     <set_value name="$pmReason" exact="'srcBelowStatic: source has ' + $pmSrcCount + '/' + $pmSrcTarget + ' = ' + $pmSrcRatio + '% &lt;= ' + $mk2StaticStorage + '% staticStorage reserve (runtime refuses to drain a source below this floor)'"/>
@@ -8883,7 +8883,7 @@
                        at order params time); uses the same thresholds. -->
                   <set_value name="$pmDstCount" exact="$pmDst.cargo.{$pmWare}.count"/>
                   <set_value name="$pmDstTarget" exact="[$pmDst.cargo.{$pmWare}.target, 1].max"/>
-                  <set_value name="$pmDstRatio" exact="($pmDstCount * 100) / $pmDstTarget"/>
+                  <set_value name="$pmDstRatio" exact="(($pmDstCount * 100L) / $pmDstTarget)i"/>
                   <set_value name="$pmBucket" exact="'none'"/>
                   <do_if value="$pmStatus2 == 'PASS'">
                     <do_if value="$pmDstRatio le 5">

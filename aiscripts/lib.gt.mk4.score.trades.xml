@@ -58,7 +58,7 @@
           <set_value name="$rfCurrent" exact="$rfSellStation.cargo.{$rfWare}.count"/>
           <set_value name="$rfDeficit" exact="[$rfTarget - $rfCurrent, 0].max"/>
           <set_value name="$rfFillRatio" exact="if $rfTarget gt 0 then (($rfCurrent * 1.0) / $rfTarget) else 0"/>
-          <set_value name="$rfDeficitPct" exact="if $rfTarget gt 0 then (($rfDeficit * 100) / $rfTarget) else 0"/>
+          <set_value name="$rfDeficitPct" exact="if $rfTarget gt 0 then (($rfDeficit * 100L) / $rfTarget)i else 0"/>
           <set_value name="$rfBuildBonus" exact="0"/>
           <do_if value="@$rfSellStation.isclass.buildstorage">
             <set_value name="$rfBuildBonus" exact="20"/>
