@@ -801,6 +801,10 @@
             <param name="respect_hard_force" value="true"/>
           </run_actions>
           <set_value name="$mustTrainNow" exact="$pilotTrainingGate.$MustTrainNow"/>
+          <!-- XP API: an external pilot never starts GT training on dock (no charge, no state, no tag). -->
+          <do_if value="global.$GT_Pilots.{$pilot}.$ExternalSource?">
+            <set_value name="$mustTrainNow" exact="false"/>
+          </do_if>
         </do_if>
         
         <!-- Check if pilot needs training -->
@@ -2214,6 +2218,11 @@
           <set_value name="$hardForceTraining" exact="$pilotTrainingGate.$HardForce"/>
           <set_value name="$blockedLevel" exact="$pilotTrainingGate.$BlockedLevel"/>
           <set_value name="$shouldProcessTraining" exact="$mustTrainNow or ((not $hardForceTraining) and $blockedLevel gt 1)"/>
+          <!-- XP API: GT never dispatches training for an external pilot (no station search,
+               no DockAndTrain, no GT_Training_Station_Found). -->
+          <do_if value="global.$GT_Pilots.{$pilot}.$ExternalSource?">
+            <set_value name="$shouldProcessTraining" exact="false"/>
+          </do_if>
         </do_if>
         <do_if value="not $shouldProcessTraining">
           <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">

@@ -87,7 +87,11 @@
           <do_if value="global.$GT_Pilots? and global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$Level?">
             <set_value name="$pilotLevel" exact="global.$GT_Pilots.{$pilot}.$Level"/>
           </do_if>
-          <do_if value="$pilotLevel lt $maxCourseLevel">
+          <!-- XP API: external pilots are never offered in the Academy (enrolment issues DockAndTrain). -->
+          <run_actions ref="md.GT_Libraries_General.GT_IsExternalPilot" result="$pilotIsExternal">
+            <param name="pilot" value="$pilot"/>
+          </run_actions>
+          <do_if value="$pilotLevel lt $maxCourseLevel and not $pilotIsExternal">
             <set_value name="$result.$Eligible" exact="true"/>
             <set_value name="$result.$Entry" exact="table[
               $IdCode     = $ship.idcode,
@@ -198,6 +202,14 @@
           <return value="$result"/>
         </do_if>
         <set_value name="$pilot" exact="$ship.pilot"/>
+        <!-- XP API: refuse external pilots here too, in case the menu passes a ship that was
+             eligible when the list was built. -->
+        <run_actions ref="md.GT_Libraries_General.GT_IsExternalPilot" result="$pilotIsExternal">
+          <param name="pilot" value="$pilot"/>
+        </run_actions>
+        <do_if value="$pilotIsExternal">
+          <return value="$result"/>
+        </do_if>
         <!-- GT-service ships use full Register_Pilot; non-GT use academy light path
              (no $GT_Ships entry, no ship rename). Always refresh ship association. -->
         <run_actions ref="md.GLX_Lib_Orders.GLX_ShipIsInGTService" result="$isGTService">

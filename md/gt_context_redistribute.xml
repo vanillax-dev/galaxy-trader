@@ -431,6 +431,16 @@
             </do_else>
           </do_if>
         </do_if>
+        <!-- XP API: ships flown by external pilots never take part in a pilot exchange. -->
+        <do_all exact="$pairShips.count" counter="$xi" reverse="true">
+          <run_actions ref="md.GT_Libraries_General.GT_IsExternalPilot" result="$selPilotIsExternal">
+            <param name="pilot" value="@$pairShips.{$xi}.pilot"/>
+          </run_actions>
+          <do_if value="$selPilotIsExternal">
+            <remove_value name="$pairShips.{$xi}"/>
+            <set_value name="$result.$Source" exact="$result.$Source + '-external'"/>
+          </do_if>
+        </do_all>
         <!-- Exactly two selected player ships: any pilot, registered or not.
              The ship the player is sitting in refuses the pair. Larger selections stay GT-only
              and never count the ship the player is sitting in. -->
@@ -1374,7 +1384,22 @@
             <set_value name="global.$GT_RedistributePendingDockByShip" exact="table[]"/>
           </do_if>
 
-          <do_if value="$leftShip.exists and $rightShip.exists">
+          <!-- XP API: refuse the pair if either pilot is external. No session, no slot, no order.
+               Lua treats any reason other than no_station/station_full as final (no retry). -->
+          <run_actions ref="md.GT_Libraries_General.GT_IsExternalPilot" result="$pairHasExternal">
+            <param name="pilot" value="@$leftShip.pilot"/>
+          </run_actions>
+          <do_if value="not $pairHasExternal">
+            <run_actions ref="md.GT_Libraries_General.GT_IsExternalPilot" result="$pairHasExternal">
+              <param name="pilot" value="@$rightShip.pilot"/>
+            </run_actions>
+          </do_if>
+
+          <do_if value="$pairHasExternal">
+            <debug_text text="'[GT Redistribute] AssignDockOrders refused: external pilot in pair left=' + @$leftShip.idcode + ' right=' + @$rightShip.idcode" chance="100"/>
+            <raise_lua_event name="'gt.redistributeDockAssignResult'" param="'fail|' + (if $p.$left? then $p.$left else 'UNKNOWN') + '|' + (if $p.$right? then $p.$right else 'UNKNOWN') + '|external_pilot'"/>
+          </do_if>
+          <do_elseif value="$leftShip.exists and $rightShip.exists">
             <set_value name="$leftId" exact="$leftShip.idcode"/>
             <set_value name="$rightId" exact="$rightShip.idcode"/>
             <set_value name="$leftStationId" exact="''"/>
@@ -1555,7 +1580,7 @@
               <debug_text text="'[GT Redistribute] AssignDockOrders failed: ' + $failReason + ' left=' + $leftId + '@' + $leftStationId + ' right=' + $rightId + '@' + $rightStationId + ' leftSector=' + $leftSectorName + ' rightSector=' + $rightSectorName" chance="100"/>
               <raise_lua_event name="'gt.redistributeDockAssignResult'" param="'fail|' + $leftId + '|' + $rightId + '|' + $failReason"/>
             </do_else>
-          </do_if>
+          </do_elseif>
           <do_else>
             <raise_lua_event name="'gt.redistributeDockAssignResult'" param="'fail|' + (if $p.$left? then $p.$left else 'UNKNOWN') + '|' + (if $p.$right? then $p.$right else 'UNKNOWN') + '|missing_ship'"/>
           </do_else>

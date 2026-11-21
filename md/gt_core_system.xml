@@ -642,6 +642,17 @@
               </do_else>
             </do_if>
 
+            <!-- XP API: a subordinate flown by an external pilot is never taken over (no
+                 Register_Pilot, no Assist cancel/re-create) and is not retried. -->
+            <do_if value="$isCandidate">
+              <run_actions ref="md.GT_Libraries_General.GT_IsExternalPilot" result="$subPilotIsExternal">
+                <param name="pilot" value="@$sub.pilot"/>
+              </run_actions>
+              <do_if value="$subPilotIsExternal">
+                <set_value name="$isCandidate" exact="false"/>
+              </do_if>
+            </do_if>
+
             <do_if value="$isCandidate">
               <do_if value="not $sub.pilot?">
                 <!-- Pilot binding can lag one tick after AI restart. -->
@@ -5360,9 +5371,10 @@
           <run_actions ref="md.GT_CoreSystem.IsShipInRegistry" result="$shipInRegistry">
             <param name="ship" value="$ship"/>
           </run_actions>
-          <!-- Pilot registry link survives some detach races after GT_Ships cleanup. -->
+          <!-- Pilot registry link survives some detach races after GT_Ships cleanup.
+               XP API: an external pilot's row never links its ship to GT (defensive). -->
           <set_value name="$pilotRegistryLinked" exact="false"/>
-          <do_if value="$ship.pilot? and global.$GT_Pilots? and global.$GT_Pilots.{$ship.pilot}? and global.$GT_Pilots.{$ship.pilot}.$OriginalShipName?">
+          <do_if value="$ship.pilot? and global.$GT_Pilots? and global.$GT_Pilots.{$ship.pilot}? and global.$GT_Pilots.{$ship.pilot}.$OriginalShipName? and not global.$GT_Pilots.{$ship.pilot}.$ExternalSource?">
             <set_value name="$pilotData" exact="global.$GT_Pilots.{$ship.pilot}"/>
             <do_if value="($pilotData.$Ship? and $pilotData.$Ship == $ship) or ($pilotData.$AssociatedShip? and $pilotData.$AssociatedShip == $ship) or ($pilotData.$ShipID? and $pilotData.$ShipID == $ship.idcode)">
               <set_value name="$pilotRegistryLinked" exact="true"/>

@@ -4216,6 +4216,22 @@
     </library>
     
     <!-- ========================================= -->
+    <!-- EXTERNAL PILOT (XP API) -->
+    <!-- ========================================= -->
+
+    <!-- True when the pilot's registry row carries $ExternalSource: another mod registered this
+         pilot with GT's XP system and keeps control of the ship. GT must not issue orders for it,
+         rename its ship, tag the pilot or offer it for pilot exchange. Absent = native GT pilot. -->
+    <library name="GT_IsExternalPilot" purpose="run_actions">
+      <params>
+        <param name="pilot" default="null"/>
+      </params>
+      <actions>
+        <return value="$pilot != null and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$ExternalSource?"/>
+      </actions>
+    </library>
+
+    <!-- ========================================= -->
     <!-- TRAINING GATE UTILITIES -->
     <!-- ========================================= -->
     
