@@ -2676,6 +2676,21 @@
         <do_if value="$isExternalInit and global.$GT_Pilots.{$pilot}?">
           <set_value name="global.$GT_Pilots.{$pilot}.$ExternalSource" exact="$externalSource"/>
         </do_if>
+        <!-- XP API handover: a native registration of an external pilot whose ship now has a GT
+             order (direct, or Assist/Mimic inheriting a GT commander's order) makes the pilot
+             native. The marker is cleared on both rows, XP is kept, GT_API_PilotReleased is sent. -->
+        <do_if value="not $isExternalInit and @$ship != null and $ship.exists and global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$ExternalSource?">
+          <run_actions ref="md.GT_CoreSystem.DeterminePilotAssignmentHasGTOrder" result="$handoverHasGTOrder">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <do_if value="$handoverHasGTOrder">
+            <run_actions ref="md.GT_API.GT_API_ReleaseExternalPilot">
+              <param name="pilot" value="$pilot"/>
+              <param name="ship" value="$ship"/>
+              <param name="reason" value="'gt_order'"/>
+            </run_actions>
+          </do_if>
+        </do_if>
 
         <!-- Check if pilot exists and if they were paused -->
         <set_value name="$pilotExists" exact="global.$GT_Pilots.{$pilot}?"/>

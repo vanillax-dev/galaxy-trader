@@ -2580,20 +2580,20 @@
       <actions>
         <set_value name="$useVanillaXPOnly" exact="global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly"/>
         <set_value name="$xpData" exact="event.param2"/>
-        <set_value name="$ship" exact="$xpData.$Ship"/>
-        <set_value name="$pilot" exact="$xpData.$Pilot"/>
+        <set_value name="$ship" exact="@$xpData.$Ship"/>
+        <set_value name="$pilot" exact="@$xpData.$Pilot"/>
         <set_value name="$xpGained" exact="@$xpData.$XPGained"/>
-        <do_if value="not $ship? and $xpData.$ship?">
+        <do_if value="@$ship == null and @$xpData.$ship != null">
           <set_value name="$ship" exact="$xpData.$ship"/>
         </do_if>
-        <do_if value="not $pilot? and $xpData.$pilot?">
+        <do_if value="@$pilot == null and @$xpData.$pilot != null">
           <set_value name="$pilot" exact="$xpData.$pilot"/>
         </do_if>
-        <do_if value="(not $xpGained? or $xpGained le 0) and $xpData.$xpAmount?">
+        <do_if value="(not $xpGained? or $xpGained le 0) and @$xpData.$xpAmount != null">
           <set_value name="$xpGained" exact="$xpData.$xpAmount"/>
         </do_if>
         <!-- Legacy MK1/MK2 signals may omit XP amount; map them to configured base XP. -->
-        <do_if value="(not $xpGained? or $xpGained le 0) and $ship? and $ship.exists">
+        <do_if value="(not $xpGained? or $xpGained le 0) and @$ship != null and $ship.exists">
           <set_value name="$legacyOrderId" exact="@$ship.defaultorder.id"/>
           <set_value name="$legacyBaseOrderId" exact="if $ship.defaultorder? and $ship.defaultorder.$baseorder? then @$ship.defaultorder.$baseorder.id else null"/>
           <set_value name="$legacyMKSignal" exact="$legacyOrderId == 'GalaxyTraderMK1' or $legacyOrderId == 'GalaxyTraderMK2' or ($legacyOrderId == 'Assist' and ($legacyBaseOrderId == 'GalaxyTraderMK1' or $legacyBaseOrderId == 'GalaxyTraderMK2'))"/>
@@ -2618,11 +2618,11 @@
         <!-- Only process if we have valid XP data -->
         <do_if value="$xpGained? and $xpGained gt 0">
           <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-            <debug_text text="'[GalaxyTrader MK3] XP update signal received: ' + $xpGained + ' XP for ' + $pilot.name" chance="100"/>
+            <debug_text text="'[GalaxyTrader MK3] XP update signal received: ' + $xpGained + ' XP for ' + @$pilot.name" chance="100"/>
           </do_if>
 
           <!-- Legacy bridge: route update signals into the single XP mutator cue. -->
-          <do_if value="global.$GT_Pilots.{$pilot}?">
+          <do_if value="@$pilot != null and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}?">
             <signal_cue_instantly cue="md.GT_XP_Training.ProcessSingleXPEvent" param="table[
               $pilot = $pilot,
               $Ship = $ship,
@@ -2630,7 +2630,7 @@
               $ware = if @$xpData.$Ware != null then $xpData.$Ware else 'legacy_update_signal'
             ]"/>
             <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-              <debug_text text="'[GT-XP] Routed GT_Update_Pilot_XP to ProcessSingleXPEvent for ' + $pilot.name + ' (' + $xpGained + ' XP)'" chance="100"/>
+              <debug_text text="'[GT-XP] Routed GT_Update_Pilot_XP to ProcessSingleXPEvent for ' + @$pilot.name + ' (' + $xpGained + ' XP)'" chance="100"/>
             </do_if>
           </do_if>
           <do_else>
@@ -2638,7 +2638,7 @@
               <param name="key" value="'XP_UpdateSignalMissingPilot'"/>
             </run_actions>
             <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-              <debug_text text="'[GT-XP] Dropped GT_Update_Pilot_XP because pilot is not registered (pilot=' + (if @$pilot != null then $pilot.name else 'UNKNOWN') + ', ship=' + (if $ship? and $ship.exists then $ship.idcode else 'UNKNOWN') + ', count=' + $missingPilotFallbackCount + ')'" chance="100"/>
+              <debug_text text="'[GT-XP] Dropped GT_Update_Pilot_XP because pilot is not registered (pilot=' + (if @$pilot != null then $pilot.name else 'UNKNOWN') + ', ship=' + (if @$ship != null and $ship.exists then $ship.idcode else 'UNKNOWN') + ', count=' + $missingPilotFallbackCount + ')'" chance="100"/>
             </do_if>
           </do_else>
         </do_if>

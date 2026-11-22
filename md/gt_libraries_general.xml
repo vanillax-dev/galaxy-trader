@@ -4296,6 +4296,24 @@
             <return value="$gate"/>
           </do_if>
 
+          <!-- XP API: an external pilot with TrainingMode 'none' (the default) levels freely.
+               A block left from its native past is cleared once. 'external' = the gate applies
+               and the registering add-on runs the training. -->
+          <do_if value="global.$GT_Pilots.{$pilot}.$ExternalSource? and @global.$GT_Pilots.{$pilot}.$TrainingMode != 'external'">
+            <do_if value="global.$GT_Pilots.{$pilot}.$XPBlocked? or global.$GT_Pilots.{$pilot}.$BlockedLevel? or global.$GT_Pilots.{$pilot}.$PausedWithTrainingNeeded?">
+              <run_actions ref="md.GT_Libraries_General.GT_ClearTrainingBlocked">
+                <param name="pilot" value="$pilot"/>
+              </run_actions>
+            </do_if>
+            <set_value name="$gate.$XPBlocked" exact="false"/>
+            <set_value name="$gate.$BlockedLevel" exact="0"/>
+            <set_value name="$gate.$XPGainBlocked" exact="false"/>
+            <set_value name="$gate.$MustTrainNow" exact="false"/>
+            <set_value name="$gate.$CanTrade" exact="true"/>
+            <set_value name="$gate.$Reason" exact="'external_no_training'"/>
+            <return value="$gate"/>
+          </do_if>
+
           <set_value name="$xpBlockedFlag" exact="global.$GT_Pilots.{$pilot}.$XPBlocked?"/>
           <set_value name="$pausedWithTrainingNeeded" exact="global.$GT_Pilots.{$pilot}.$PausedWithTrainingNeeded?"/>
           <set_value name="$blockedLevel" exact="0"/>
@@ -4574,12 +4592,14 @@
         
         <set_value name="$trainingRequired" exact="false"/>
         <set_value name="$requiredTrainingLevel" exact="0"/>
+        <!-- XP API: external pilots with TrainingMode 'none' have no mandatory training levels. -->
+        <set_value name="$skipTrainingLevels" exact="@$pilot != null and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$ExternalSource? and @global.$GT_Pilots.{$pilot}.$TrainingMode != 'external'"/>
         
         <do_all exact="($newSkillLevel - $currentSkillLevel)" counter="$levelCheck">
           <set_value name="$checkLevel" exact="$currentSkillLevel + $levelCheck"/>
           
           <set_value name="$levelRequiresTraining" exact="false"/>
-          <do_if value="global.$GT_Config.$Training.$RequiredLevels?">
+          <do_if value="not $skipTrainingLevels and global.$GT_Config.$Training.$RequiredLevels?">
             <do_all exact="global.$GT_Config.$Training.$RequiredLevels.count" counter="$i">
               <do_if value="global.$GT_Config.$Training.$RequiredLevels.{$i} == $checkLevel">
                 <set_value name="$levelRequiresTraining" exact="true"/>
