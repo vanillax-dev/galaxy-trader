@@ -741,8 +741,9 @@
               <do_if value="$tagged == '' and $row.$OriginalPilotName? and $row.$OriginalPilotName != ''">
                 <set_value name="$tagged" exact="'(T:' + (if $row.$Level? then $row.$Level else 1) + ') ' + $row.$OriginalPilotName"/>
               </do_if>
-              <!-- XP API: no (T:n) display tag for external pilots ('' = no map entry, plain name). -->
-              <do_if value="$row.$ExternalSource?">
+              <!-- XP API: no (T:n) display tag for external pilots ('' = no map entry, plain name).
+                   The main row is authoritative; the seed copy can be an older row of the same pilot. -->
+              <do_if value="$row.$ExternalSource? or (@$row.$LiveEntity != null and global.$GT_Pilots? and global.$GT_Pilots.{$row.$LiveEntity}? and global.$GT_Pilots.{$row.$LiveEntity}.$ExternalSource?)">
                 <set_value name="$tagged" exact="''"/>
               </do_if>
               <set_value name="$raw" exact="null"/>
