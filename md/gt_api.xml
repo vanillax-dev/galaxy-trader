@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="GT_API" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
+  <!--
+    GT XP API. Other mods talk to GT's pilot XP system through signals on player.galaxy.
+    param is the signal name, param2 is a table. Every payload key is read with @ and validated.
+
+    In:
+      GT_API_RegisterPilot      $Pilot, $Source, $Ship (optional), $TrainingMode 'none' (default) | 'external'
+      GT_API_UnregisterPilot    $Pilot, $Source
+      GT_API_AddPilotXP         $Pilot, $Amount (> 0), $Source, $Ship (optional)
+      GT_API_CompleteTraining   $Pilot, $Source, $Level, $Ship (optional)  (stage 3)
+    Out:
+      GT_API_PilotXPRejected    $Pilot, $Source, $Reason, $Request
+      GT_API_PilotReleased      $Pilot, $Ship, $Source, $Reason ('gt_order')
+      GT_API_PilotXPGained      $Pilot, $Ship, $Amount, $TotalXP, $Level, $Activity, $Source, $External  (stage 3)
+      GT_API_PilotLevelUp       $Pilot, $Ship, $OldLevel, $NewLevel, $External, $Source  (stage 3)
+      GT_API_TrainingNeeded     $Pilot, $Ship, $RequiredLevel, $CurrentLevel, $BlockedXP, $TotalXP, $Source  (stage 3)
+
+    XPGained and LevelUp are sent for every GT pilot, native and external. XPGained: one per applied
+    award ($Amount after multiplier and level cap; nothing for blocked or capped-to-zero awards).
+    $Activity: 'trade', 'mining', 'ware_exchange', 'commander_bonus' or 'api'. $Source: the API
+    source for 'api' awards, otherwise 'gt'. LevelUp/TrainingNeeded $Source: the pilot's
+    $ExternalSource, or 'gt' for a native pilot. TrainingNeeded is sent only for external pilots in
+    TrainingMode 'external' when a mandatory level blocks them; $BlockedXP is the XP held back
+    since the block (restored on completion).
+
+    An external pilot's GT row carries $ExternalSource (the registering mod's id) and $TrainingMode.
+    global.$GT_API_Version is set on game start and load (2 = stage 3 signals).
+  -->
+  <cues>
+
+    <cue name="GT_API_Init" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_player_created/>
+          <event_game_loaded/>
+        </check_any>
+      </conditions>
+      <actions>
+        <set_value name="global.$GT_API_Version" exact="2"/>
+      </actions>
+    </cue>
+
+    <!-- ========================================= -->
+    <!-- HELPERS -->
+    <!-- ========================================= -->
+
+    <!-- Send GT_API_PilotXPRejected. -->
+    <library name="GT_API_Reject" purpose="run_actions">
+      <params>
+        <param name="pilot" default="null"/>
+        <param name="source" default="''"/>
+        <param name="reason"/>
+        <param name="request"/>
+      </params>
+      <actions>
+        <signal_objects object="player.galaxy" param="'GT_API_PilotXPRejected'" param2="table[
+          $Pilot = $pilot,
+          $Source = $source,
+          $Reason = $reason,
+          $Request = $request
+        ]"/>
+        <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+          <debug_text text="'[GT-API] ' + $request + ' rejected: reason=' + $reason + ' source=' + $source + ' pilot=' + (if @$pilot != null and typeof $pilot == datatype.component then @$pilot.name else 'NONE')" chance="100"/>
+        </do_if>
+      </actions>
+    </library>
+
+    <!-- Common payload checks. Returns table[$Ok, $Reason, $Pilot, $Source, $Ship].
+         $Ship is the given ship when valid, otherwise the ship the pilot controls, otherwise null. -->
+    <library name="GT_API_ReadPilotPayload" purpose="run_actions">
+      <params>
+        <param name="payload" default="null"/>
+      </params>
+      <actions>
+        <set_value name="$r" exact="table[$Ok = false, $Reason = 'bad_payload', $Pilot = null, $Source = '', $Ship = null]"/>
+        <do_if value="typeof $payload == datatype.table">
+          <set_value name="$pilot" exact="@$payload.$Pilot"/>
+          <set_value name="$source" exact="@$payload.$Source"/>
+          <set_value name="$ship" exact="@$payload.$Ship"/>
+          <do_if value="typeof $source == datatype.string and $source != ''">
+            <set_value name="$r.$Source" exact="$source"/>
+          </do_if>
+          <do_if value="typeof $pilot == datatype.component and $pilot.exists and $pilot.isclass.entity">
+            <set_value name="$r.$Pilot" exact="$pilot"/>
+          </do_if>
+          <do_if value="$r.$Pilot != null and $r.$Source != ''">
+            <do_if value="not $pilot.isplayerowned">
+              <set_value name="$r.$Reason" exact="'not_player_owned'"/>
+            </do_if>
+            <do_else>
+              <do_if value="typeof $ship == datatype.component and $ship.exists and $ship.isclass.{class.ship}">
+                <set_value name="$r.$Ship" exact="$ship"/>
+              </do_if>
+              <do_elseif value="typeof @$pilot.assignedcontrolled == datatype.component and $pilot.assignedcontrolled.exists and $pilot.assignedcontrolled.isclass.{class.ship}">
+                <set_value name="$r.$Ship" exact="$pilot.assignedcontrolled"/>
+              </do_elseif>
+              <set_value name="$r.$Ok" exact="true"/>
+              <set_value name="$r.$Reason" exact="''"/>
+            </do_else>
+          </do_if>
+        </do_if>
+        <return value="$r"/>
+      </actions>
+    </library>
+
+    <!-- Remove the external marker (and training mode) from the main row and the BySeed copy.
+         XP, level and the row itself stay. -->
+    <library name="GT_API_ClearExternalMarker" purpose="run_actions">
+      <params>
+        <param name="pilot"/>
+      </params>
+      <actions>
+        <do_if value="@$pilot != null and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}?">
+          <remove_value name="global.$GT_Pilots.{$pilot}.$ExternalSource"/>
+          <remove_value name="global.$GT_Pilots.{$pilot}.$TrainingMode"/>
+        </do_if>
+        <do_if value="@$pilot != null and global.$GT_PilotBySeed?">
+          <set_value name="$seedKey" exact="@global.$GT_PilotLiveIndex.{$pilot}"/>
+          <do_if value="$seedKey == null and md.GT_Pilot_Ecosystem.GT_Pilot_Compute_Seed_Raw?">
+            <run_actions ref="md.GT_Pilot_Ecosystem.GT_Pilot_Compute_Seed_Raw" result="$seedKey">
+              <param name="entity" value="$pilot"/>
+            </run_actions>
+          </do_if>
+          <do_if value="$seedKey != null and global.$GT_PilotBySeed.{$seedKey}? and global.$GT_PilotBySeed.{$seedKey}.$ExternalSource?">
+            <remove_value name="global.$GT_PilotBySeed.{$seedKey}.$ExternalSource"/>
+          </do_if>
+        </do_if>
+        <run_actions ref="GT_API_SyncSeedCopy">
+          <param name="pilot" value="$pilot"/>
+        </run_actions>
+      </actions>
+    </library>
+
+    <!-- Copy the main row into its $GT_PilotBySeed row now (marker included) and queue a UI map
+         publish, so the map/crew name tags follow the marker straight away. The API register path
+         goes through Initialize_Pilot_Data only, which does not sync the seed row itself. -->
+    <library name="GT_API_SyncSeedCopy" purpose="run_actions">
+      <params>
+        <param name="pilot"/>
+        <param name="ship" default="null"/>
+      </params>
+      <actions>
+        <do_if value="@$pilot != null and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}?">
+          <run_actions ref="md.GT_Pilot_Ecosystem.GT_Pilot_Sync_Entity_Into_BySeed">
+            <param name="entity" value="$pilot"/>
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <run_actions ref="md.GT_Pilot_Ecosystem.GT_Pilot_Request_Publish_UI_Maps"/>
+        </do_if>
+      </actions>
+    </library>
+
+    <!-- Stage 3 out: one applied XP award. Called by GT's XP code after the row is updated. -->
+    <library name="GT_API_SendXPGained" purpose="run_actions">
+      <params>
+        <param name="pilot"/>
+        <param name="ship" default="null"/>
+        <param name="amount" default="0"/>
+        <param name="activity" default="'trade'"/>
+        <param name="source" default="'gt'"/>
+      </params>
+      <actions>
+        <do_if value="@$pilot != null and $amount gt 0 and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}?">
+          <set_value name="$row" exact="global.$GT_Pilots.{$pilot}"/>
+          <signal_objects object="player.galaxy" param="'GT_API_PilotXPGained'" param2="table[
+            $Pilot = $pilot,
+            $Ship = $ship,
+            $Amount = $amount,
+            $TotalXP = @$row.$XP,
+            $Level = @$row.$Level,
+            $Activity = $activity,
+            $Source = $source,
+            $External = $row.$ExternalSource?
+          ]"/>
+        </do_if>
+      </actions>
+    </library>
+
+    <!-- Stage 3 out: the stored level went up (XP level-up or training completion). -->
+    <library name="GT_API_SendLevelUp" purpose="run_actions">
+      <params>
+        <param name="pilot"/>
+        <param name="ship" default="null"/>
+        <param name="oldLevel" default="0"/>
+        <param name="newLevel" default="0"/>
+      </params>
+      <actions>
+        <do_if value="@$pilot != null and $newLevel gt $oldLevel and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}?">
+          <set_value name="$row" exact="global.$GT_Pilots.{$pilot}"/>
+          <signal_objects object="player.galaxy" param="'GT_API_PilotLevelUp'" param2="table[
+            $Pilot = $pilot,
+            $Ship = $ship,
+            $OldLevel = $oldLevel,
+            $NewLevel = $newLevel,
+            $External = $row.$ExternalSource?,
+            $Source = (if $row.$ExternalSource? then $row.$ExternalSource else 'gt')
+          ]"/>
+        </do_if>
+      </actions>
+    </library>
+
+    <!-- Stage 3 out: a mandatory level blocked an external pilot in TrainingMode 'external'.
+         The registering add-on runs the training and answers with GT_API_CompleteTraining. -->
+    <library name="GT_API_SendTrainingNeeded" purpose="run_actions">
+      <params>
+        <param name="pilot"/>
+        <param name="ship" default="null"/>
+        <param name="requiredLevel" default="0"/>
+        <param name="currentLevel" default="0"/>
+      </params>
+      <actions>
+        <do_if value="@$pilot != null and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$ExternalSource? and @global.$GT_Pilots.{$pilot}.$TrainingMode == 'external'">
+          <set_value name="$row" exact="global.$GT_Pilots.{$pilot}"/>
+          <signal_objects object="player.galaxy" param="'GT_API_TrainingNeeded'" param2="table[
+            $Pilot = $pilot,
+            $Ship = $ship,
+            $RequiredLevel = $requiredLevel,
+            $CurrentLevel = $currentLevel,
+            $BlockedXP = (if $row.$BlockedXPPending? then $row.$BlockedXPPending else 0),
+            $TotalXP = @$row.$XP,
+            $Source = $row.$ExternalSource
+          ]"/>
+          <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+            <debug_text text="'[GT-API] TrainingNeeded ' + $pilot.name + ' required=' + $requiredLevel + ' current=' + $currentLevel + ' source=' + $row.$ExternalSource" chance="100"/>
+          </do_if>
+        </do_if>
+      </actions>
+    </library>
+
+    <!-- Handover: GT is registering an external pilot because the ship got a GT order (direct,
+         or Assist/Mimic inheriting a GT commander's order). The pilot becomes native, XP kept.
+         Called from Initialize_Pilot_Data for native registrations only. -->
+    <library name="GT_API_ReleaseExternalPilot" purpose="run_actions">
+      <params>
+        <param name="pilot"/>
+        <param name="ship" default="null"/>
+        <param name="reason" default="'gt_order'"/>
+      </params>
+      <actions>
+        <do_if value="@$pilot != null and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$ExternalSource?">
+          <set_value name="$source" exact="global.$GT_Pilots.{$pilot}.$ExternalSource"/>
+          <run_actions ref="GT_API_ClearExternalMarker">
+            <param name="pilot" value="$pilot"/>
+          </run_actions>
+          <signal_objects object="player.galaxy" param="'GT_API_PilotReleased'" param2="table[
+            $Pilot = $pilot,
+            $Ship = $ship,
+            $Source = $source,
+            $Reason = $reason
+          ]"/>
+          <debug_text text="'[GT-API] External pilot released to GT: pilot=' + $pilot.name + ' ship=' + (if @$ship != null and $ship.exists then $ship.idcode else 'NONE') + ' source=' + $source + ' reason=' + $reason" chance="100"/>
+        </do_if>
+      </actions>
+    </library>
+
+    <!-- ========================================= -->
+    <!-- LISTENERS -->
+    <!-- ========================================= -->
+
+    <cue name="GT_API_OnRegisterPilot" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_API_RegisterPilot'"/>
+      </conditions>
+      <actions>
+        <set_value name="$request" exact="'GT_API_RegisterPilot'"/>
+        <run_actions ref="GT_API_ReadPilotPayload" result="$in">
+          <param name="payload" value="event.param2"/>
+        </run_actions>
+        <set_value name="$mode" exact="'none'"/>
+        <do_if value="typeof event.param2 == datatype.table and @event.param2.$TrainingMode != null">
+          <set_value name="$mode" exact="event.param2.$TrainingMode"/>
+        </do_if>
+        <!-- Registration needs the pilot's ship: the row records it and GT checks its orders. -->
+        <do_if value="$in.$Ok and ($in.$Ship == null or $in.$Ship.pilot != $in.$Pilot or not $in.$Ship.isplayerowned or ($mode != 'none' and $mode != 'external'))">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'bad_payload'"/>
+        </do_if>
+        <do_if value="$in.$Ok">
+          <run_actions ref="md.GT_CoreSystem.DeterminePilotAssignmentHasGTOrder" result="$hasGTOrder">
+            <param name="ship" value="$in.$Ship"/>
+          </run_actions>
+          <do_if value="$hasGTOrder">
+            <set_value name="$in.$Ok" exact="false"/>
+            <set_value name="$in.$Reason" exact="'already_native'"/>
+          </do_if>
+        </do_if>
+        <!-- Another add-on already owns this pilot. The same source may re-register (updates TrainingMode). -->
+        <do_if value="$in.$Ok and global.$GT_Pilots? and global.$GT_Pilots.{$in.$Pilot}? and global.$GT_Pilots.{$in.$Pilot}.$ExternalSource? and global.$GT_Pilots.{$in.$Pilot}.$ExternalSource != $in.$Source">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'not_external_owner'"/>
+        </do_if>
+
+        <do_if value="not $in.$Ok">
+          <run_actions ref="GT_API_Reject">
+            <param name="pilot" value="$in.$Pilot"/>
+            <param name="source" value="$in.$Source"/>
+            <param name="reason" value="$in.$Reason"/>
+            <param name="request" value="$request"/>
+          </run_actions>
+        </do_if>
+        <do_else>
+          <!-- A paused native row (no GT order now) converts to external; XP and level stay. -->
+          <run_actions ref="md.GT_Ship_Management.Initialize_Pilot_Data" result="$wasNew">
+            <param name="pilot" value="$in.$Pilot"/>
+            <param name="ship" value="$in.$Ship"/>
+            <param name="externalSource" value="$in.$Source"/>
+          </run_actions>
+          <do_if value="global.$GT_Pilots.{$in.$Pilot}?">
+            <set_value name="global.$GT_Pilots.{$in.$Pilot}.$TrainingMode" exact="$mode"/>
+          </do_if>
+          <run_actions ref="GT_API_SyncSeedCopy">
+            <param name="pilot" value="$in.$Pilot"/>
+            <param name="ship" value="$in.$Ship"/>
+          </run_actions>
+          <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+            <debug_text text="'[GT-API] Registered external pilot ' + $in.$Pilot.name + ' on ' + $in.$Ship.idcode + ' source=' + $in.$Source + ' training=' + $mode + ' newRow=' + $wasNew" chance="100"/>
+          </do_if>
+        </do_else>
+      </actions>
+    </cue>
+
+    <cue name="GT_API_OnUnregisterPilot" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_API_UnregisterPilot'"/>
+      </conditions>
+      <actions>
+        <set_value name="$request" exact="'GT_API_UnregisterPilot'"/>
+        <run_actions ref="GT_API_ReadPilotPayload" result="$in">
+          <param name="payload" value="event.param2"/>
+        </run_actions>
+        <do_if value="$in.$Ok and (not global.$GT_Pilots? or not global.$GT_Pilots.{$in.$Pilot}?)">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'not_registered'"/>
+        </do_if>
+        <do_if value="$in.$Ok and @global.$GT_Pilots.{$in.$Pilot}.$ExternalSource != $in.$Source">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'not_external_owner'"/>
+        </do_if>
+
+        <do_if value="not $in.$Ok">
+          <run_actions ref="GT_API_Reject">
+            <param name="pilot" value="$in.$Pilot"/>
+            <param name="source" value="$in.$Source"/>
+            <param name="reason" value="$in.$Reason"/>
+            <param name="request" value="$request"/>
+          </run_actions>
+        </do_if>
+        <do_else>
+          <run_actions ref="GT_API_ClearExternalMarker">
+            <param name="pilot" value="$in.$Pilot"/>
+          </run_actions>
+          <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+            <debug_text text="'[GT-API] Unregistered external pilot ' + $in.$Pilot.name + ' source=' + $in.$Source + ' (XP kept)'" chance="100"/>
+          </do_if>
+        </do_else>
+      </actions>
+    </cue>
+
+    <cue name="GT_API_OnAddPilotXP" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_API_AddPilotXP'"/>
+      </conditions>
+      <actions>
+        <set_value name="$request" exact="'GT_API_AddPilotXP'"/>
+        <run_actions ref="GT_API_ReadPilotPayload" result="$in">
+          <param name="payload" value="event.param2"/>
+        </run_actions>
+        <set_value name="$amount" exact="0"/>
+        <do_if value="typeof event.param2 == datatype.table and (typeof @event.param2.$Amount).isnumeric">
+          <set_value name="$amount" exact="(event.param2.$Amount)i"/>
+        </do_if>
+        <do_if value="$in.$Ok and ($amount le 0 or $amount gt 1000000)">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'bad_payload'"/>
+        </do_if>
+        <do_if value="$in.$Ok and (not global.$GT_Pilots? or not global.$GT_Pilots.{$in.$Pilot}?)">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'not_registered'"/>
+        </do_if>
+        <do_if value="$in.$Ok and @global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'vanilla_xp_only'"/>
+        </do_if>
+        <!-- XP processing names the ship (logs, commander bonus): fall back to the row's ship. -->
+        <set_value name="$ship" exact="$in.$Ship"/>
+        <do_if value="$in.$Ok and $ship == null">
+          <set_value name="$rowShip" exact="@global.$GT_Pilots.{$in.$Pilot}.$AssociatedShip"/>
+          <do_if value="typeof $rowShip == datatype.component and $rowShip.exists and $rowShip.isclass.{class.ship}">
+            <set_value name="$ship" exact="$rowShip"/>
+          </do_if>
+          <do_else>
+            <set_value name="$in.$Ok" exact="false"/>
+            <set_value name="$in.$Reason" exact="'bad_payload'"/>
+          </do_else>
+        </do_if>
+
+        <do_if value="not $in.$Ok">
+          <run_actions ref="GT_API_Reject">
+            <param name="pilot" value="$in.$Pilot"/>
+            <param name="source" value="$in.$Source"/>
+            <param name="reason" value="$in.$Reason"/>
+            <param name="request" value="$request"/>
+          </run_actions>
+        </do_if>
+        <do_else>
+          <!-- Player XP multiplier (50-200 %), same fallback as trade XP. -->
+          <set_value name="$mult" exact="@global.$GT_GlobalSettings.$XP.$XPMultiplier"/>
+          <do_if value="not (typeof $mult).isnumeric or $mult lt 50 or $mult gt 200">
+            <set_value name="$mult" exact="100"/>
+          </do_if>
+          <set_value name="$xp" exact="($amount * ($mult / 100.0))i"/>
+          <do_if value="$xp lt 1">
+            <set_value name="$xp" exact="1"/>
+          </do_if>
+          <!-- Normal XP rules apply there: vanilla-only mode, level cap, training gate, commander bonus. -->
+          <signal_cue_instantly cue="md.GT_XP_Training.ProcessSingleXPEvent" param="table[
+            $pilot = $in.$Pilot,
+            $Ship = $ship,
+            $xpAmount = $xp,
+            $ware = null,
+            $Activity = 'api',
+            $Source = $in.$Source
+          ]"/>
+          <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+            <debug_text text="'[GT-API] AddPilotXP ' + $in.$Pilot.name + ' +' + $xp + ' XP (requested ' + $amount + ', multiplier ' + $mult + '%) source=' + $in.$Source" chance="100"/>
+          </do_if>
+        </do_else>
+      </actions>
+    </cue>
+
+    <!-- Stage 3 in: the owning add-on finished the training for the level GT blocked at. Feeds GT's
+         normal completion path (GT_Complete_Training): level raised, blocked XP restored. -->
+    <cue name="GT_API_OnCompleteTraining" instantiate="true">
+      <conditions>
+        <event_object_signalled object="player.galaxy" param="'GT_API_CompleteTraining'"/>
+      </conditions>
+      <actions>
+        <set_value name="$request" exact="'GT_API_CompleteTraining'"/>
+        <run_actions ref="GT_API_ReadPilotPayload" result="$in">
+          <param name="payload" value="event.param2"/>
+        </run_actions>
+        <set_value name="$level" exact="0"/>
+        <do_if value="typeof event.param2 == datatype.table and (typeof @event.param2.$Level).isnumeric">
+          <set_value name="$level" exact="(event.param2.$Level)i"/>
+        </do_if>
+        <do_if value="$in.$Ok and ($level lt 2 or $level gt 15)">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'bad_payload'"/>
+        </do_if>
+        <do_if value="$in.$Ok and (not global.$GT_Pilots? or not global.$GT_Pilots.{$in.$Pilot}?)">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'not_registered'"/>
+        </do_if>
+        <do_if value="$in.$Ok and @global.$GT_Pilots.{$in.$Pilot}.$ExternalSource != $in.$Source">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'not_external_owner'"/>
+        </do_if>
+        <!-- Only 'external' mode is ever blocked by GT; 'none' levels freely. -->
+        <do_if value="$in.$Ok and (@global.$GT_Pilots.{$in.$Pilot}.$TrainingMode != 'external' or not global.$GT_Pilots.{$in.$Pilot}.$XPBlocked? or @global.$GT_Pilots.{$in.$Pilot}.$BlockedLevel != $level)">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'not_blocked'"/>
+        </do_if>
+        <do_if value="$in.$Ok and @global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly">
+          <set_value name="$in.$Ok" exact="false"/>
+          <set_value name="$in.$Reason" exact="'vanilla_xp_only'"/>
+        </do_if>
+        <!-- The completion path names the ship: fall back to the row's ship. -->
+        <set_value name="$ship" exact="$in.$Ship"/>
+        <do_if value="$in.$Ok and $ship == null">
+          <set_value name="$rowShip" exact="@global.$GT_Pilots.{$in.$Pilot}.$AssociatedShip"/>
+          <do_if value="typeof $rowShip == datatype.component and $rowShip.exists and $rowShip.isclass.{class.ship}">
+            <set_value name="$ship" exact="$rowShip"/>
+          </do_if>
+          <do_else>
+            <set_value name="$in.$Ok" exact="false"/>
+            <set_value name="$in.$Reason" exact="'bad_payload'"/>
+          </do_else>
+        </do_if>
+
+        <do_if value="not $in.$Ok">
+          <run_actions ref="GT_API_Reject">
+            <param name="pilot" value="$in.$Pilot"/>
+            <param name="source" value="$in.$Source"/>
+            <param name="reason" value="$in.$Reason"/>
+            <param name="request" value="$request"/>
+          </run_actions>
+        </do_if>
+        <do_else>
+          <signal_objects object="player.galaxy" param="'GT_Complete_Training'" param2="table[
+            $Ship = $ship,
+            $Pilot = $in.$Pilot,
+            $Level = $level
+          ]"/>
+          <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+            <debug_text text="'[GT-API] CompleteTraining ' + $in.$Pilot.name + ' level=' + $level + ' source=' + $in.$Source" chance="100"/>
+          </do_if>
+        </do_else>
+      </actions>
+    </cue>
+
+  </cues>
+</mdscript>

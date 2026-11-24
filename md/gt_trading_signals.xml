@@ -99,6 +99,11 @@
                 <param name="refreshName" value="false"/>
               </run_actions>
 
+              <!-- XP API: a GalaxyMiner selling its ore is mining XP (directly, or as Assist/Mimic
+                   under a GalaxyMiner commander). Other trades stay 'trade' (the default). -->
+              <do_if value="@$ship.defaultorder.id == 'GalaxyMiner' or (@$ship.defaultorder.id == 'Assist' and (@$ship.defaultorder.$baseorder.id == 'GalaxyMiner' or @$ship.commander.defaultorder.id == 'GalaxyMiner'))">
+                <set_value name="$data.$Activity" exact="'mining'"/>
+              </do_if>
               <!-- 1. XP System -->
               <signal_cue_instantly cue="md.GT_XP_Training.ProcessSingleXPEvent" param="$data"/>
             
@@ -603,6 +608,8 @@
       <actions>
         <set_value name="$transferData" exact="event.param2"/>
         <do_if value="$transferData? and $transferData.$Ship? and $transferData.$pilot? and $transferData.$xpAmount?">
+          <!-- XP API stage 3: label the award for GT_API_PilotXPGained. -->
+          <set_value name="$transferData.$Activity" exact="'mining'"/>
           <signal_cue_instantly cue="md.GT_XP_Training.ProcessSingleXPEvent" param="$transferData"/>
           <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
             <debug_text text="'[GT-Miner] XP event routed for ' + $transferData.$Ship.idcode + ': +' + $transferData.$xpAmount + ' XP, ware=' + @$transferData.$ware + ', amount=' + @$transferData.$transferredAmount" chance="100"/>

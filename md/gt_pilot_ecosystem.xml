@@ -158,6 +158,13 @@
         <set_value name="global.$GT_PilotBySeed.{$tableKey}.$SeedRaw" exact="$tableKey"/>
         <set_value name="global.$GT_PilotBySeed.{$tableKey}.$XP" exact="if $src.$XP? then $src.$XP else 0"/>
         <set_value name="global.$GT_PilotBySeed.{$tableKey}.$Level" exact="if $src.$Level? then $src.$Level else 1"/>
+        <!-- XP API: mirror the external marker so GT_Pilot_Publish_UI_Maps can leave the pilot untagged. -->
+        <do_if value="$src.$ExternalSource?">
+          <set_value name="global.$GT_PilotBySeed.{$tableKey}.$ExternalSource" exact="$src.$ExternalSource"/>
+        </do_if>
+        <do_elseif value="global.$GT_PilotBySeed.{$tableKey}.$ExternalSource?">
+          <remove_value name="global.$GT_PilotBySeed.{$tableKey}.$ExternalSource"/>
+        </do_elseif>
         <set_value name="global.$GT_PilotBySeed.{$tableKey}.$OriginalPilotName" exact="if $src.$OriginalPilotName? then $src.$OriginalPilotName else (if $src.$PilotName? then $src.$PilotName else '')"/>
         <set_value name="global.$GT_PilotBySeed.{$tableKey}.$TotalTrades" exact="if $src.$TotalTrades? then $src.$TotalTrades else 0"/>
         <set_value name="global.$GT_PilotBySeed.{$tableKey}.$TotalProfit" exact="if $src.$TotalProfit? then $src.$TotalProfit else 0Cr"/>
@@ -733,6 +740,11 @@
               <set_value name="$tagged" exact="if $row.$TaggedName? and $row.$TaggedName != '' then $row.$TaggedName else ''"/>
               <do_if value="$tagged == '' and $row.$OriginalPilotName? and $row.$OriginalPilotName != ''">
                 <set_value name="$tagged" exact="'(T:' + (if $row.$Level? then $row.$Level else 1) + ') ' + $row.$OriginalPilotName"/>
+              </do_if>
+              <!-- XP API: no (T:n) display tag for external pilots ('' = no map entry, plain name).
+                   The main row is authoritative; the seed copy can be an older row of the same pilot. -->
+              <do_if value="$row.$ExternalSource? or (@$row.$LiveEntity != null and global.$GT_Pilots? and global.$GT_Pilots.{$row.$LiveEntity}? and global.$GT_Pilots.{$row.$LiveEntity}.$ExternalSource?)">
+                <set_value name="$tagged" exact="''"/>
               </do_if>
               <set_value name="$raw" exact="null"/>
               <do_if value="$row.$SeedRaw?">

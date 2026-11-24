@@ -21,6 +21,12 @@
         <do_if value="not $currentShip? or not $currentShip.exists">
           <return value="table[$EligibleClass=null, $CurrentShipClass=null, $CanPromote=false]"/>
         </do_if>
+
+        <!-- XP API: external pilots are never promoted or auto-transferred (that moves the pilot,
+             writes GT_Ships rows and cancels orders). -->
+        <do_if value="global.$GT_Pilots.{$pilot}.$ExternalSource?">
+          <return value="table[$EligibleClass=null, $CurrentShipClass=null, $CanPromote=false]"/>
+        </do_if>
         
         <!-- Detect current ship class -->
         <run_actions ref="md.GT_Ship_Management.Detect_Ship_Class" result="$classInfo">
@@ -335,6 +341,11 @@
         <!-- Verify pilot is on source ship -->
         <do_if value="not $sourceShip.pilot? or $sourceShip.pilot != $pilot">
           <return value="table[$Success=false, $Message='Pilot not on source ship']"/>
+        </do_if>
+
+        <!-- XP API: refuse external pilots (the manual path does not run the eligibility check). -->
+        <do_if value="global.$GT_Pilots? and global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$ExternalSource?">
+          <return value="table[$Success=false, $Message='External pilot']"/>
         </do_if>
         
         <!-- Verify target ship has no pilot -->

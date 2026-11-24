@@ -4274,7 +4274,8 @@
           <do_all exact="$pilotKeys.count" counter="$i">
             <set_value name="$pilot" exact="$pilotKeys.{$i}"/>
             <set_value name="$pilotsProcessed" operation="add"/>
-            <do_if value="$pilot? and $pilot.exists">
+            <!-- XP API: GT never tagged an external pilot, so it never renames one back either. -->
+            <do_if value="$pilot? and $pilot.exists and not global.$GT_Pilots.{$pilot}.$ExternalSource?">
               <set_value name="$restoreName" exact="null"/>
               <do_if value="global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$OriginalPilotName? and global.$GT_Pilots.{$pilot}.$OriginalPilotName != ''">
                 <set_value name="$restoreName" exact="global.$GT_Pilots.{$pilot}.$OriginalPilotName"/>
