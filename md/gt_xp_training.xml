@@ -485,7 +485,11 @@
         <set_value name="$ship" exact="$trade_data.$Ship"/>
         <set_value name="$amount" exact="$trade_data.$xpAmount"/>
         <set_value name="$ware" exact="$trade_data.$ware"/>
-        
+        <!-- XP API stage 3: what earned the XP and who sent it (for GT_API_PilotXPGained).
+             Callers set $Activity/$Source; anything else is a trade award from GT. -->
+        <set_value name="$xpActivity" exact="if typeof @$trade_data.$Activity == datatype.string then $trade_data.$Activity else 'trade'"/>
+        <set_value name="$xpSource" exact="if typeof @$trade_data.$Source == datatype.string then $trade_data.$Source else 'gt'"/>
+
         <!-- Check if pilot is valid and exists in our system -->
         <do_if value="$pilot and global.$GT_Pilots.{$pilot}?">
           <!-- Get current XP -->
@@ -679,6 +683,13 @@
                       <param name="nameType" value="'trader'"/>
                     </run_actions>
                   </do_else>
+                  <run_actions ref="md.GT_API.GT_API_SendXPGained">
+                    <param name="pilot" value="$commanderPilot"/>
+                    <param name="ship" value="$commander"/>
+                    <param name="amount" value="$commanderBonusXP"/>
+                    <param name="activity" value="'commander_bonus'"/>
+                    <param name="source" value="'gt'"/>
+                  </run_actions>
                   </do_if>
                   <do_elseif value="$commanderCap.$AtCap">
                     <set_value name="global.$GT_Pilots.{$commanderPilot}.$XP" exact="$commanderCap.$XP"/>
@@ -759,6 +770,14 @@
                 <param name="nameType" value="'trader'"/>
               </run_actions>
             </do_else>
+            <!-- XP API stage 3: after the level-up gate, so $Level in the signal is final. -->
+            <run_actions ref="md.GT_API.GT_API_SendXPGained">
+              <param name="pilot" value="$pilot"/>
+              <param name="ship" value="$ship"/>
+              <param name="amount" value="$amount"/>
+              <param name="activity" value="$xpActivity"/>
+              <param name="source" value="$xpSource"/>
+            </run_actions>
           </do_else>
           
           <!-- Store the last trade data for this pilot -->
@@ -1217,6 +1236,10 @@
               <do_if value="$pilot and global.$GT_Pilots.{$pilot}? and global.$GT_Pilots.{$pilot}.$XPBlocked?">
                 <!-- Training completed! -->
                 <set_value name="$shownLevelUpNotification" exact="false"/>
+                <!-- XP API stage 3: level before completion (for GT_API_PilotLevelUp). -->
+                <set_value name="$apiOldLevel" exact="if global.$GT_Pilots.{$pilot}.$Level? then global.$GT_Pilots.{$pilot}.$Level else 1"/>
+                <!-- A completion sent through GT_API_CompleteTraining has no training station. -->
+                <set_value name="$trainingStationLabel" exact="if typeof $trainingStation == datatype.component and $trainingStation.exists then $trainingStation.knownname else (if @$ship != null and $ship.exists then $ship.knownname else '')"/>
                 <set_value name="$trainedLevel" exact="global.$GT_Pilots.{$pilot}.$BlockedLevel"/>
                 <append_to_list name="global.$GT_Pilots.{$pilot}.$TrainingCompleted" exact="$trainedLevel"/>
 
@@ -1316,7 +1339,7 @@
                   
                   <!-- Show combined level-up + XP unlocked notification (replaces redundant separate messages) -->
                   <do_if value="global.$GT_Config.$Notifications.$LevelUp or global.$GT_Config.$Notifications.$TrainingCompleted">
-                    <set_value name="$levelUpMessage" exact="{77000,2005}.[$pilot.name, $pendingLevel, $trainingStation.knownname]"/>
+                    <set_value name="$levelUpMessage" exact="{77000,2005}.[$pilot.name, $pendingLevel, $trainingStationLabel]"/>
                     <set_value name="$greenColor" exact="'\033#FF00CC00#'"/>
                     <set_value name="$colorReset" exact="'\033X'"/>
                     <set_value name="$levelUpMessageColored" exact="$greenColor + $levelUpMessage + $colorReset"/>
@@ -1464,6 +1487,14 @@
                   <param name="clear_blocked_level" value="true"/>
                 </run_actions>
                 <set_value name="global.$GT_Pilots.{$pilot}.$TrainingState" exact="'active'"/>
+                <!-- XP API stage 3: one LevelUp for the levels this completion applied. Levels the
+                     completion gate below adds send their own from GT_ProcessLevelUpTrainingGate. -->
+                <run_actions ref="md.GT_API.GT_API_SendLevelUp">
+                  <param name="pilot" value="$pilot"/>
+                  <param name="ship" value="$ship"/>
+                  <param name="oldLevel" value="$apiOldLevel"/>
+                  <param name="newLevel" value="@global.$GT_Pilots.{$pilot}.$Level"/>
+                </run_actions>
 
                 <!-- Levels beyond the cap need their own course: gate them like live XP (blocks at the next
                      mandatory level, keeps the target as $PendingSkillLevel, renames and requests training) -->
@@ -1520,7 +1551,7 @@
                 
                 <!-- Show completion notification (only when not already shown as combined level-up message) -->
                 <do_if value="global.$GT_Config.$Notifications.$TrainingCompleted and not $shownLevelUpNotification">
-                  <set_value name="$message" exact="{77000,2007}.[$pilot.name, $trainedLevel, $trainingStation.knownname]"/>
+                  <set_value name="$message" exact="{77000,2007}.[$pilot.name, $trainedLevel, $trainingStationLabel]"/>
                   <set_value name="$greenColor" exact="'\033#FF00CC00#'"/>
                   <set_value name="$colorReset" exact="'\033X'"/>
                   <set_value name="$messageColored" exact="$greenColor + $message + $colorReset"/>
@@ -2627,7 +2658,8 @@
               $pilot = $pilot,
               $Ship = $ship,
               $xpAmount = $xpGained,
-              $ware = if @$xpData.$Ware != null then $xpData.$Ware else 'legacy_update_signal'
+              $ware = if @$xpData.$Ware != null then $xpData.$Ware else 'legacy_update_signal',
+              $Activity = (if (typeof @$xpData.$XPGained).isnumeric and $xpData.$XPGained gt 0 then 'ware_exchange' else 'trade')
             ]"/>
             <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
               <debug_text text="'[GT-XP] Routed GT_Update_Pilot_XP to ProcessSingleXPEvent for ' + @$pilot.name + ' (' + $xpGained + ' XP)'" chance="100"/>

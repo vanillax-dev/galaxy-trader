@@ -603,6 +603,8 @@
       <actions>
         <set_value name="$transferData" exact="event.param2"/>
         <do_if value="$transferData? and $transferData.$Ship? and $transferData.$pilot? and $transferData.$xpAmount?">
+          <!-- XP API stage 3: label the award for GT_API_PilotXPGained. -->
+          <set_value name="$transferData.$Activity" exact="'mining'"/>
           <signal_cue_instantly cue="md.GT_XP_Training.ProcessSingleXPEvent" param="$transferData"/>
           <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
             <debug_text text="'[GT-Miner] XP event routed for ' + $transferData.$Ship.idcode + ': +' + $transferData.$xpAmount + ' XP, ware=' + @$transferData.$ware + ', amount=' + @$transferData.$transferredAmount" chance="100"/>
