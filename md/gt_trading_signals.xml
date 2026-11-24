@@ -99,6 +99,11 @@
                 <param name="refreshName" value="false"/>
               </run_actions>
 
+              <!-- XP API: a GalaxyMiner selling its ore is mining XP (directly, or as Assist/Mimic
+                   under a GalaxyMiner commander). Other trades stay 'trade' (the default). -->
+              <do_if value="@$ship.defaultorder.id == 'GalaxyMiner' or (@$ship.defaultorder.id == 'Assist' and (@$ship.defaultorder.$baseorder.id == 'GalaxyMiner' or @$ship.commander.defaultorder.id == 'GalaxyMiner'))">
+                <set_value name="$data.$Activity" exact="'mining'"/>
+              </do_if>
               <!-- 1. XP System -->
               <signal_cue_instantly cue="md.GT_XP_Training.ProcessSingleXPEvent" param="$data"/>
             
