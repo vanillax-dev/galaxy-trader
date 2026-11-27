@@ -24,8 +24,13 @@
     TrainingMode 'external' when a mandatory level blocks them; $BlockedXP is the XP held back
     since the block (restored on completion).
 
+    Read (library, call with run_actions and result=):
+      GT_API_GetPilotInfo       param pilot -> table[$Registered, $Pilot, $External, $Source, $Level,
+                                $TotalXP, $NextLevelXP, $XPToNextLevel, $XPBlocked, $BlockedLevel,
+                                $BlockedXP, $TrainingMode]  (read-only; unknown pilot = $Registered false)
+
     An external pilot's GT row carries $ExternalSource (the registering mod's id) and $TrainingMode.
-    global.$GT_API_Version is set on game start and load (2 = stage 3 signals).
+    global.$GT_API_Version is set on game start and load (2 = stage 3 signals, 3 = GT_API_GetPilotInfo).
   -->
   <cues>
 
@@ -37,7 +42,7 @@
         </check_any>
       </conditions>
       <actions>
-        <set_value name="global.$GT_API_Version" exact="2"/>
+        <set_value name="global.$GT_API_Version" exact="3"/>
       </actions>
     </cue>
 
@@ -251,6 +256,86 @@
           ]"/>
           <debug_text text="'[GT-API] External pilot released to GT: pilot=' + $pilot.name + ' ship=' + (if @$ship != null and $ship.exists then $ship.idcode else 'NONE') + ' source=' + $source + ' reason=' + $reason" chance="100"/>
         </do_if>
+      </actions>
+    </library>
+
+    <!-- ========================================= -->
+    <!-- READ -->
+    <!-- ========================================= -->
+
+    <!-- Public getter for add-ons: a pilot's GT level, XP and training state, returned at once.
+         Reads global.$GT_Pilots only and writes nothing (no Ensure_Pilot_Fields, no
+         GT_GetTrainingGate: both can change the row). The block state mirrors GT_GetTrainingGate:
+         an external pilot not in TrainingMode 'external' is never blocked; otherwise $XPBlocked or
+         a $BlockedLevel above 1 holds XP back. Any bad input returns $Registered = false. -->
+    <library name="GT_API_GetPilotInfo" purpose="run_actions">
+      <params>
+        <param name="pilot" default="null"/>
+      </params>
+      <actions>
+        <set_value name="$info" exact="table[
+          $Registered = false,
+          $Pilot = null,
+          $External = false,
+          $Source = null,
+          $Level = null,
+          $TotalXP = null,
+          $NextLevelXP = null,
+          $XPToNextLevel = null,
+          $XPBlocked = false,
+          $BlockedLevel = 0,
+          $BlockedXP = 0,
+          $TrainingMode = null
+        ]"/>
+        <do_if value="typeof $pilot == datatype.component and @$pilot.exists and global.$GT_Pilots? and global.$GT_Pilots.{$pilot}?">
+          <set_value name="$row" exact="global.$GT_Pilots.{$pilot}"/>
+          <set_value name="$info.$Registered" exact="true"/>
+          <set_value name="$info.$Pilot" exact="$pilot"/>
+
+          <!-- Same defaults as Ensure_Pilot_Fields, without writing them. -->
+          <set_value name="$level" exact="1"/>
+          <do_if value="(typeof @$row.$Level).isnumeric">
+            <set_value name="$level" exact="($row.$Level)i"/>
+          </do_if>
+          <set_value name="$xp" exact="0"/>
+          <do_if value="(typeof @$row.$XP).isnumeric">
+            <set_value name="$xp" exact="$row.$XP"/>
+          </do_if>
+          <set_value name="$info.$Level" exact="$level"/>
+          <set_value name="$info.$TotalXP" exact="$xp"/>
+
+          <!-- Next level threshold (total XP), as in the GT info menu. None above the last rank. -->
+          <do_if value="global.$GT_Config? and global.$GT_Config.$XP? and global.$GT_Config.$XP.$SkillThresholds? and global.$GT_Config.$XP.$SkillThresholds.{$level + 1}?">
+            <set_value name="$next" exact="global.$GT_Config.$XP.$SkillThresholds.{$level + 1}"/>
+            <set_value name="$info.$NextLevelXP" exact="$next"/>
+            <set_value name="$info.$XPToNextLevel" exact="if $next gt $xp then $next - $xp else 0"/>
+          </do_if>
+
+          <do_if value="$row.$ExternalSource?">
+            <set_value name="$info.$External" exact="true"/>
+            <set_value name="$info.$Source" exact="$row.$ExternalSource"/>
+            <set_value name="$info.$TrainingMode" exact="if @$row.$TrainingMode == 'external' then 'external' else 'none'"/>
+          </do_if>
+          <do_else>
+            <set_value name="$info.$Source" exact="'gt'"/>
+            <set_value name="$info.$TrainingMode" exact="'gt'"/>
+          </do_else>
+
+          <do_if value="$info.$TrainingMode != 'none'">
+            <set_value name="$blockedLevel" exact="0"/>
+            <do_if value="(typeof @$row.$BlockedLevel).isnumeric">
+              <set_value name="$blockedLevel" exact="($row.$BlockedLevel)i"/>
+            </do_if>
+            <do_if value="$row.$XPBlocked? or $blockedLevel gt 1">
+              <set_value name="$info.$XPBlocked" exact="true"/>
+              <set_value name="$info.$BlockedLevel" exact="if $blockedLevel gt 1 then $blockedLevel else 0"/>
+              <do_if value="(typeof @$row.$BlockedXPPending).isnumeric">
+                <set_value name="$info.$BlockedXP" exact="$row.$BlockedXPPending"/>
+              </do_if>
+            </do_if>
+          </do_if>
+        </do_if>
+        <return value="$info"/>
       </actions>
     </library>
 
