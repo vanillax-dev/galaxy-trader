@@ -19,7 +19,8 @@ putting the ship on a GT order. Your mod registers a pilot, sends XP, and listen
 GT's level-ups. GT does the XP maths, the levels and the skill updates.
 
 Check that the API is there before using it:
-  global.$GT_API_Version  - 2 for everything below (not set = GT is missing or too old)
+  global.$GT_API_Version  - 3 for everything below (not set = GT is missing or too old)
+                            2 = everything except GT_API_GetPilotInfo
 
 Every signal goes to player.galaxy. param is the signal name, param2 is a table:
   <signal_objects object="player.galaxy" param="'GT_API_AddPilotXP'" param2="table[...]"/>
@@ -100,6 +101,41 @@ GT_API_PilotXPRejected - GT refused one of your signals
   $Source        string  the $Source you sent
   $Reason        string  see below
   $Request       string  the signal that was refused, e.g. 'GT_API_AddPilotXP'
+
+
+Reading a pilot (API version 3)
+-------------------------------
+
+GT_API_GetPilotInfo - a pilot's current GT level, XP and training state
+  Not a signal: call it as a library and get the answer back straight away. It works for
+  every pilot, native and add-on, including XP earned before your mod was installed. It
+  only reads; it changes nothing. A pilot GT doesn't know, or a bad value, gives
+  $Registered = false, never an error.
+
+  <do_if value="@global.$GT_API_Version ge 3">
+    <run_actions ref="md.GT_API.GT_API_GetPilotInfo" result="$info">
+      <param name="pilot" value="$pilot"/>
+    </run_actions>
+    <do_if value="$info.$Registered">
+      ... $info.$Level, $info.$TotalXP ...
+    </do_if>
+  </do_if>
+
+  Returned table (read every key except $Registered only when $Registered is true):
+  $Registered    bool    true when GT has a record for the pilot
+  $Pilot         entity  the pilot (null when not registered)
+  $External      bool    true for add-on pilots
+  $Source        string  the owning mod's id for add-on pilots, otherwise 'gt'
+  $Level         number  the pilot's GT level (1-15)
+  $TotalXP       number  the pilot's XP now
+  $NextLevelXP   number  total XP at which the next level starts; null at level 15
+  $XPToNextLevel number  XP still missing for the next level (0 when only training is
+                         missing); null at level 15
+  $XPBlocked     bool    true while a training level holds the pilot back
+  $BlockedLevel  number  the level that needs training, 0 when not blocked
+  $BlockedXP     number  XP held back since the block (given back when training completes)
+  $TrainingMode  string  'gt' for native GT pilots (GT runs the training), otherwise the
+                         add-on pilot's mode: 'none' or 'external'
 
 
 Reject reasons
