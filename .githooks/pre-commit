@@ -1,0 +1,32 @@
+#!/bin/sh
+# Pre-commit: scan the staged changes for secrets with gitleaks. Fails closed:
+# no gitleaks, or a finding, blocks the commit. Findings are printed redacted.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Install gitleaks:        winget install --id Gitleaks.Gitleaks --exact
+#                          (or see https://github.com/gitleaks/gitleaks#installing)
+
+GITLEAKS=$(command -v gitleaks 2>/dev/null)
+
+# winget installs gitleaks outside PATH until the shell restarts; look there too.
+if [ -z "$GITLEAKS" ] && [ -n "$LOCALAPPDATA" ]; then
+    LAD=$(cygpath -u "$LOCALAPPDATA" 2>/dev/null || printf '%s' "$LOCALAPPDATA")
+    for candidate in "$LAD"/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_*/gitleaks.exe; do
+        if [ -f "$candidate" ]; then
+            GITLEAKS=$candidate
+            break
+        fi
+    done
+fi
+
+if [ -z "$GITLEAKS" ]; then
+    echo "pre-commit: gitleaks not found - commit blocked." >&2
+    echo "  Install it: winget install --id Gitleaks.Gitleaks --exact" >&2
+    exit 1
+fi
+
+if ! "$GITLEAKS" git --staged --redact --no-banner --log-level warn --exit-code 1 .; then
+    echo "pre-commit: gitleaks reported a possible secret (or failed) - commit blocked." >&2
+    echo "  Remove it from the staged changes. Never bypass this with --no-verify." >&2
+    exit 1
+fi
