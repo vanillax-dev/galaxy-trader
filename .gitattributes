@@ -1,2 +1,18 @@
 # Git hooks run under sh; CRLF line endings break them.
 .githooks/* text eol=lf
+
+# Binary assets: never convert line endings or diff as text.
+# (Without this, a .dds without NUL bytes is treated as text and gets CRLF on checkout.)
+*.dds binary
+*.tga binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gz binary
+*.ogg binary
+*.wav binary
+*.dat binary
+*.xmf binary
+*.xpl binary
+*.ani binary
+*.zip binary
