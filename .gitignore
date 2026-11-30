@@ -8,6 +8,16 @@
 /galaxy_trader.iml
 __pycache__/
 *.py
+*.pyc
+.pytest_cache/
+
+# Local settings and secrets - never commit (copy local.config.example.json instead)
+local.config.json
+*.local.*
+.env
+.env.*
+# Holds deploy credentials; replaced by a new deploy script that reads local.config.json
+scripts/deploydiscord.py
 
 # Not shipped by Create-Release.ps1 - only mod files are committed
 /tools/
