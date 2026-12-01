@@ -28,4 +28,4 @@ extensions/galaxy_trader/content.xml. Then start X4 and check that Galaxy Trader
 enabled under Settings > Extensions.
 
 
-Modders: API reference at https://github.com/vanillax-dev/galaxy-trader
+Modders: API reference at https://vanillax.dev/galaxy-trader/api/xp-api/

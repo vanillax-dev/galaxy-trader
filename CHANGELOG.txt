@@ -7,6 +7,7 @@ XP API for add-on mods:
 NEW: **Add-ons can read a pilot's GT level and XP** - GT_API_GetPilotInfo is called as a library (run_actions with result=) and answers at once with the pilot's level, XP, XP to the next level and training state, for native GT pilots and add-on pilots alike, including XP earned before the add-on was installed. It only reads and changes nothing; an unknown pilot or a bad value gives $Registered = false instead of an error. global.$GT_API_Version is now 3; no existing GT_API_* signal, cue or global changed. The returned fields are listed at https://vanillax.dev/galaxy-trader/api/xp-api/ (`md/gt_api.xml`).
 
 General:
+FIX: **GT's right-click menus could be missing when UI Extensions loaded after GT** - GT's right-click entries (Diagnose, Trading Academy, Rename, Pilot Exchange, Sector Blacklist and others) hook into kuertee's UI Extensions and HUD, so it has to load before GT. GT asked for that under an id the mod does not use (`kuerteeUIExtensionsAndHUD`; UI Extensions is `ws_3477279743`), so the game was free to load it after GT, and then those entries could be missing. GT now names both ids; UI Extensions stays optional (`content.xml`).
 CHANGE: **Author shown as "GoAhead, GamingShane"** - GamingShane (Vanilla X) now maintains Galaxy Trader; the author field in the game's extension list credits both (`content.xml`).
 
 Version 1.0.5 (2026-11-25)

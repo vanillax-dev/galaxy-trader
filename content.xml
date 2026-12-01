@@ -7,6 +7,7 @@
   <dependency version="900" optional="false" name="X4: Foundations 9.00" />
   <dependency id="ws_2042901274" optional="true" name="SirNukes Mod Support APIs" />
   <dependency id="kuerteeUIExtensionsAndHUD" optional="true" name="kuertee UI Extensions and HUD" />
+  <dependency id="ws_3477279743" optional="true" name="kuertee UI Extensions and HUD" />
   <dependency id="ego_dlc_boron" optional="true" name="Boron DLC" />
   <dependency id="ego_dlc_split" optional="true" name="Split DLC" />
   <dependency id="ego_dlc_terran" optional="true" name="Terran DLC" />
