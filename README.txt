@@ -11,6 +11,8 @@ Steam: https://steamcommunity.com/sharedfiles/filedetails/?id=3715175855
 
 Full documentation: https://crapcode.dev/
 
+Parts of Galaxy Trader are developed with AI assistance.
+
 API FOR ADD-ON MODS
 ===================
 
