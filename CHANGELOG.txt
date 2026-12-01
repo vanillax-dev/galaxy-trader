@@ -4,7 +4,7 @@ GalaxyTrader - Changelog
 Version 1.0.6 (unreleased)
 
 XP API for add-on mods:
-NEW: **Add-ons can read a pilot's GT level and XP** - GT_API_GetPilotInfo is called as a library (run_actions with result=) and answers at once with the pilot's level, XP, XP to the next level and training state, for native GT pilots and add-on pilots alike, including XP earned before the add-on was installed. It only reads and changes nothing; an unknown pilot or a bad value gives $Registered = false instead of an error. global.$GT_API_Version is now 3; no existing GT_API_* signal, cue or global changed. The returned fields are listed in README.txt (`md/gt_api.xml`, `README.txt`).
+NEW: **Add-ons can read a pilot's GT level and XP** - GT_API_GetPilotInfo is called as a library (run_actions with result=) and answers at once with the pilot's level, XP, XP to the next level and training state, for native GT pilots and add-on pilots alike, including XP earned before the add-on was installed. It only reads and changes nothing; an unknown pilot or a bad value gives $Registered = false instead of an error. global.$GT_API_Version is now 3; no existing GT_API_* signal, cue or global changed. The returned fields are listed in README.md (`md/gt_api.xml`, `README.md`).
 
 General:
 CHANGE: **Author shown as "GoAhead, GamingShane"** - GamingShane (Vanilla X) now maintains Galaxy Trader; the author field in the game's extension list credits both (`content.xml`).
