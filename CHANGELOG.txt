@@ -1,7 +1,15 @@
 GalaxyTrader - Changelog
 ========================================
 
-Version 1.0.5 (2026-11-10)
+Version 1.0.6 (unreleased)
+
+XP API for add-on mods:
+NEW: **Add-ons can read a pilot's GT level and XP** - GT_API_GetPilotInfo is called as a library (run_actions with result=) and answers at once with the pilot's level, XP, XP to the next level and training state, for native GT pilots and add-on pilots alike, including XP earned before the add-on was installed. It only reads and changes nothing; an unknown pilot or a bad value gives $Registered = false instead of an error. global.$GT_API_Version is now 3; no existing GT_API_* signal, cue or global changed. The returned fields are listed in README.txt (`md/gt_api.xml`, `README.txt`).
+
+General:
+CHANGE: **Author shown as "GoAhead, Vanilla X"** - Vanilla X now maintains Galaxy Trader; the author field in the game's extension list credits both (`content.xml`).
+
+Version 1.0.5 (2026-11-25)
 
 XP API for add-on mods:
 NEW: **Other mods can use GT pilot XP and ranks** - an add-on registers its own pilots with GT_API_RegisterPilot, awards XP with GT_API_AddPilotXP and gives them back with GT_API_UnregisterPilot. GT applies its usual XP rules (player XP multiplier, level cap, skill updates, level-up notifications, commander bonus) but never gives these pilots' ships orders, never renames them and never tags the pilot; pilot exchange and the Trading Academy leave them alone. If the player puts such a ship on a GT order, GT takes the pilot over with its XP and sends GT_API_PilotReleased. Bad requests are answered with GT_API_PilotXPRejected and a reason. global.$GT_API_Version is 2. The signals and payloads are listed in README.txt (`md/gt_api.xml`, `md/gt_ship_management.xml`, `md/gt_pilot_ecosystem.xml`, `README.txt`).
@@ -15,6 +23,9 @@ FIX: **MK2 Pair Details use the blacklist-aware distance** - the MK2 distance ga
 
 Trading:
 FIX: **Stations holding more than about 21.5 million units of a ware no longer read as empty** - GT works out a station's fill as stock * 100 / target. X4 script integers are 32-bit, so stock * 100 wraps above 21,474,836 units and the percentage comes out negative or far too low: a station with 30,000,000 of 30,000,000 Energy Cells read as -43%. MK2 then skipped full sources as "below static" and its traders never took from them, and Diagnose showed the same wrong value (for example -43% in Source Reserve). The same wrong values affected the MK2 destination fill and static reserve floor, MK1 home station supply and candidate fill, MK4 Min Station Storage and supply urgency, and Galaxy Miner station storage and urgency. The multiply now uses a largeint (`* 100L`) and the result is converted back to an integer with `i`, so the percentage is exact. Below the threshold every value is identical to before, because both forms truncate toward zero. The 32-bit wrap and the largeint results were verified in game with a test extension. The MK4 match-time Min Station Storage check now uses the same exact maths as validation and the trade cache, so they agree at exact % boundaries. Log lines show the same corrected values (`aiscripts/order.trade.galaxytradermk2.xml`, `aiscripts/order.trade.galaxytradermk1.xml`, `aiscripts/order.trade.galaxytradermk4.xml`, `aiscripts/order.trade.galaxyminer.xml`, `aiscripts/lib.gt.tradematch.xml`, `aiscripts/lib.gt.cache.search.xml`, `aiscripts/lib.gt.mk4.tradematch.xml`, `aiscripts/lib.gt.mk4.score.trades.xml`, `md/gt_context_diagnose.xml`).
+
+Training:
+FIX: **Docking your own ship no longer logs an InitiateTraining error** - the InitiateTraining cue listens for `event_object_docked` on `player.entity`, and that event gives the player character as the docking object, not a ship. The player character has no pilot, so reading `$ship.pilot` logged "Property lookup failed: $ship.pilot" every time the player docked while flying the ship (an AI pilot docking did not trigger it). The read is now guarded (`$ship.pilot` -> `@$ship.pilot`): `$pilot` is null and the cue skips as before, nothing else changes. Verified in game: flying the ship and docking twice gave 2 InitiateTraining errors in debug.txt before the change and 0 after (`md/gt_xp_training.xml`).
 
 Version 1.0.4 (2026-11-06)
 
