@@ -7,10 +7,10 @@ pilot gains experience as it goes.
 ## Features
 
 - **Five orders:**
+  - **MK1** sells the products of one of your stations.
+  - **MK2** moves wares between stations you list.
   - **MK3** roams for profit.
   - **MK4** supplies your stations.
-  - **MK2** moves wares between stations you list.
-  - **MK1** sells the products of one of your stations.
   - **Galaxy Miner** gathers resources and delivers them.
 - **Pilot progression:** pilots earn XP from trades and climb 15 levels and six ranks, from
   Apprentice to Long-Distance Merchant. Higher levels allow longer trade routes (up to 25
@@ -65,7 +65,7 @@ GoAhead (Critical_Orbit) created Galaxy Trader. It is maintained by GamingShane 
 
 ## License
 
-The code is MIT licensed; see [LICENSE.md](LICENSE.md). The documentation on vanillax.dev is
+The code is MIT licensed; see [LICENSE.md](LICENSE.md). The documentation on [vanillax.dev](https://vanillax.dev/galaxy-trader/) is
 licensed CC BY 4.0.
 
 Parts of Galaxy Trader are developed with AI assistance.
