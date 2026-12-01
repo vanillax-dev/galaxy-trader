@@ -1,0 +1,13 @@
+# gitleaks config: the default rules plus a Discord webhook rule.
+# Add allowlist entries only after checking the match is not a secret, and say why.
+[extend]
+useDefault = true
+
+# The default rules (gitleaks 8.30.1) do not detect Discord webhook URLs. The id plus the
+# token lets anyone post to the channel, so the token is the secret.
+[[rules]]
+id = "discord-webhook-url"
+description = "Discord webhook URL (id + token lets anyone post to the channel)"
+regex = '''(?i)https?://(?:(?:canary|ptb)\.)?discord(?:app)?\.com/api(?:/v\d+)?/webhooks/(\d{17,20})/([A-Za-z0-9_-]{60,80})'''
+secretGroup = 2
+keywords = ["/webhooks/"]
