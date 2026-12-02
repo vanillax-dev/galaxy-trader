@@ -16,7 +16,9 @@ REQUIREMENTS
 
 - X4: Foundations 9.00 or later
 - Optional: SirNukes Mod Support APIs
-- Optional: kuertee UI Extensions and HUD
+- Recommended: kuertee UI Extensions and HUD. Needed for GT's right-click menus
+  (Diagnose, Trading Academy, Promote, Rename and others) and the GalaxyTrader Fleet
+  screen. GT's trading works without it.
 - Optional: Boron, Split and Terran DLCs
 
 
