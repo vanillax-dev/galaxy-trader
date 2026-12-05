@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<content id="GalaxyTraderMK3" name="GalaxyTrader MK3" description="Advanced Trading AI with XP Progression System" author="GoAhead" version="10005" date="2026-11-15" save="0" enabled="1">
-  <text language="44" name="GalaxyTrader MK3" description="Advanced Trading AI with XP Progression System" author="GoAhead" />
-  <text language="49" name="GalaxyTrader MK3" description="Advanced Trading AI with XP Progression System" author="GoAhead" />
-  <text language="55" name="GalaxyTrader MK3" description="IA de Comércio Avançada com Sistema de Progressão de XP" author="GoAhead" />
+<content id="GalaxyTraderMK3" name="GalaxyTrader MK3" description="Advanced Trading AI with XP Progression System" author="GoAhead, GamingShane" version="10006" date="2026-12-06" save="0" enabled="1">
+  <text language="44" name="GalaxyTrader MK3" description="Advanced Trading AI with XP Progression System" author="GoAhead, GamingShane" />
+  <text language="49" name="GalaxyTrader MK3" description="Advanced Trading AI with XP Progression System" author="GoAhead, GamingShane" />
+  <text language="55" name="GalaxyTrader MK3" description="IA de Comércio Avançada com Sistema de Progressão de XP" author="GoAhead, GamingShane" />
   <!-- Dependencies -->
   <dependency version="900" optional="false" name="X4: Foundations 9.00" />
   <dependency id="ws_2042901274" optional="true" name="SirNukes Mod Support APIs" />
