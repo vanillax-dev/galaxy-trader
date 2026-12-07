@@ -54,6 +54,7 @@
           $Reroute = false,
           $Clearance = false,
           $Unreachable = false,
+          $Stranded = false,
           $PilotExchange = false,
           $HasRepair = false,
           $HasResupply = false
@@ -113,6 +114,9 @@
           </do_if>
           <do_if value="$shipData.$Unreachable? and $shipData.$Unreachable">
             <set_value name="$flags.$Unreachable" exact="true"/>
+          </do_if>
+          <do_if value="$shipData.$Stranded? and $shipData.$Stranded">
+            <set_value name="$flags.$Stranded" exact="true"/>
           </do_if>
           <set_value name="$showPilotExchangeState" exact="false"/>
           <do_if value="md.GT_Ship_State_Utilities.GT_CheckPilotExchangeStatus?">
@@ -176,6 +180,12 @@
             <param name="stateType" value="'Unreachable'"/>
           </run_actions>
           <append_to_list name="$labels" exact="table[$StateType = 'Unreachable', $Abbr = $abbr]"/>
+        </do_if>
+        <do_if value="$flags.$Stranded">
+          <run_actions ref="md.GT_Ship_Management.Get_State_Abbreviation" result="$abbr">
+            <param name="stateType" value="'Stranded'"/>
+          </run_actions>
+          <append_to_list name="$labels" exact="table[$StateType = 'Stranded', $Abbr = $abbr]"/>
         </do_if>
         <do_if value="$flags.$PilotExchange">
           <run_actions ref="md.GT_Ship_Management.Get_State_Abbreviation" result="$abbr">
@@ -315,7 +325,7 @@
             <do_if value="$labelRow.$StateType? and $labelRow.$StateType == 'CustomBlacklist'">
               <set_value name="$segment" exact="'\033#FFFFFF00#' + $segment + '\033X'"/>
             </do_if>
-            <do_elseif value="$labelRow.$StateType? and $labelRow.$StateType == 'Unreachable'">
+            <do_elseif value="$labelRow.$StateType? and ($labelRow.$StateType == 'Unreachable' or $labelRow.$StateType == 'Stranded')">
               <set_value name="$segment" exact="'\033#FFCC0000#' + $segment + '\033X'"/>
             </do_elseif>
             <set_value name="$result" exact="$result + $segment"/>

@@ -2110,7 +2110,7 @@
     <library name="GT_ShipOpState" purpose="run_actions">
       <params>
         <param name="ship" comment="Ship to update"/>
-        <param name="opState" comment="Registry field: Rerouting, CargoDisposal, Escaping, NeedsRepair, Unreachable, PilotExchange"/>
+        <param name="opState" comment="Registry field: Rerouting, CargoDisposal, Escaping, NeedsRepair, Unreachable, Stranded, PilotExchange"/>
         <param name="active" default="true" comment="true=set flag, false=clear flag"/>
         <param name="refreshName" default="true" comment="Re-render ship name after a real state change"/>
         <param name="reason" default="''" comment="Optional debug tag"/>
@@ -2206,6 +2206,20 @@
           <do_else>
             <do_if value="global.$GT_Ships.{$ship}.$Unreachable?">
               <remove_value name="global.$GT_Ships.{$ship}.$Unreachable"/>
+              <set_value name="$changed" exact="true"/>
+            </do_if>
+          </do_else>
+        </do_elseif>
+        <do_elseif value="$opState == 'Stranded'">
+          <do_if value="$active">
+            <do_if value="not global.$GT_Ships.{$ship}.$Stranded?">
+              <set_value name="global.$GT_Ships.{$ship}.$Stranded" exact="true"/>
+              <set_value name="$changed" exact="true"/>
+            </do_if>
+          </do_if>
+          <do_else>
+            <do_if value="global.$GT_Ships.{$ship}.$Stranded?">
+              <remove_value name="global.$GT_Ships.{$ship}.$Stranded"/>
               <set_value name="$changed" exact="true"/>
             </do_if>
           </do_else>

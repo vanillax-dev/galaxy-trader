@@ -887,6 +887,17 @@
     <t id="9929">Training abbrechen</t>
     <t id="9937">Training für Pilot %1 abgebrochen.</t>
     <t id="9938">Training für %1 Piloten abgebrochen.</t>
+    <t id="9939">Festsitzende Schiffe:</t>
+    <t id="9940">Was ein Schiff tut, wenn Sektoren auf der Sperrliste jeden Weg zu seinem Heimatsektor abschneiden. Nur melden: Es sucht keine Handelsgeschäfte mehr und meldet sich einmal im Logbuch. Heimkehren: Es fliegt nach Hause, ohne die Sperrliste zu beachten, und handelt danach normal weiter. Standard: Nur melden.</t>
+    <t id="9941">Nur melden</t>
+    <t id="9942">Heimkehren</t>
+    <t id="9943">Festgesessen: %1</t>
+    <t id="9944">Kommandant,\n\nich sitze in %2 fest. Jeder Weg zu meinem Heimatsektor %3 führt durch Sektoren auf der Sperrliste, deshalb suche ich keine Handelsgeschäfte mehr.\n\nHolen Sie mich von Hand heraus oder ändern Sie die Sperrliste, dann handle ich von selbst weiter.</t>
+    <t id="9945">Kommandant,\n\nich sitze in %2 fest. Jeder Weg zu meinem Heimatsektor %3 führt durch Sektoren auf der Sperrliste.\n\nWie unter Festsitzende Schiffe eingestellt, fliege ich jetzt nach Hause und beachte die Sperrliste dabei nicht. Der Weg kann gefährlich sein. Zu Hause handle ich wieder normal.</t>
+    <t id="9946">\n\nWarnung: Mein Heimatsektor %3 steht selbst auf der Sperrliste.</t>
+    <t id="9947">Kommandant,\n\nich konnte meinen Heimatsektor %3 von %2 aus nicht erreichen. Ich suche keine Handelsgeschäfte mehr. Holen Sie mich von Hand heraus oder ändern Sie die Sperrliste, dann handle ich von selbst weiter.</t>
+    <t id="9948">Abkürzung für festsitzenden Status:</t>
+    <t id="9949">Abkürzung für den Status Festsitzend. Standard: ST</t>
     <t id="9932">Pilotenumbenennung (GT):</t>
     <t id="9933">GT-Pilotenkennzeichnung umschalten: (T:Stufe) Pilotenname</t>
     <t id="9934">Pilotenumbenennung zurücksetzen:</t>

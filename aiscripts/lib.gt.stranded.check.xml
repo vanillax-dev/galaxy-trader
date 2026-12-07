@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- lib.gt.stranded.check - is the ship stranded away from home? (GT 1.0.7)
+     Stranded = the ship is outside its home sector, its own sector is not blacklisted, it is not in
+     isolated mode, and every route home passes through blacklisted sectors: the blacklist-aware
+     gatedistance to home is -1 while the plain one is not. Runtime trade validation measures paths
+     from the ship's sector with the same blacklist-aware gatedistance
+     (lib.gt.mk4.validate.reach), so a stranded ship gets every trade rejected as path_blocked.
+     If the home sector is itself blacklisted, the route counts as clean when the ship can reach,
+     blacklist-aware, the last non-blacklisted sector on the plain route home (the destination's own
+     blacklist must not strand a ship that can still trade next to it).
+     The MD copy for Diagnose is md.GT_Libraries_Blacklist.GT_GetStrandedStatus: keep both in sync.
+     $Status: 'no_home' | 'at_home' | 'in_blacklisted' | 'isolated' | 'ok' | 'no_route' | 'stranded' -->
+<aiscript name="lib.gt.stranded.check" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/aiscripts.xsd" version="1">
+  <params>
+    <param name="ship" default="this.ship"/>
+    <param name="homeBase" default="null" comment="Station or sector (effectiveHome)"/>
+    <param name="blacklistgroup" default="blacklistgroup.civilian"/>
+    <param name="sectorWhitelist" default="[]" comment="Whitelist overrides the sector blacklist (as in lib.gt.mk4.validate.reach)"/>
+  </params>
+  <attention min="unknown">
+    <actions>
+      <set_value name="$status" exact="'ok'"/>
+      <set_value name="$currentSector" exact="@$ship.sector"/>
+      <set_value name="$homeSector" exact="null"/>
+      <set_value name="$cleanJumps" exact="-1"/>
+      <set_value name="$anyJumps" exact="-1"/>
+      <set_value name="$homeBlacklisted" exact="false"/>
+      <set_value name="$whitelist" exact="if $sectorWhitelist? and $sectorWhitelist != null then $sectorWhitelist else []"/>
+
+      <do_if value="@$homeBase.exists">
+        <do_if value="$homeBase.isclass.sector">
+          <set_value name="$homeSector" exact="$homeBase"/>
+        </do_if>
+        <do_elseif value="@$homeBase.sector.exists">
+          <set_value name="$homeSector" exact="$homeBase.sector"/>
+        </do_elseif>
+      </do_if>
+
+      <do_if value="$homeSector == null or not @$currentSector.exists">
+        <set_value name="$status" exact="'no_home'"/>
+      </do_if>
+      <do_elseif value="$currentSector == $homeSector">
+        <set_value name="$status" exact="'at_home'"/>
+      </do_elseif>
+      <do_else>
+        <!-- Home blacklist state (whitelist overrides), reported in the logbook text -->
+        <do_if value="$whitelist.indexof.{$homeSector} == 0">
+          <set_value name="$homeBlacklisted" exact="@$homeSector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{$ship} or @$homeSector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{$ship}"/>
+        </do_if>
+        <set_value name="$currentBlacklisted" exact="false"/>
+        <do_if value="$whitelist.indexof.{$currentSector} == 0">
+          <set_value name="$currentBlacklisted" exact="@$currentSector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{$ship} or @$currentSector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{$ship}"/>
+        </do_if>
+
+        <do_if value="$currentBlacklisted">
+          <!-- The escape mode moves the ship out of a blacklisted sector. -->
+          <set_value name="$status" exact="'in_blacklisted'"/>
+        </do_if>
+        <do_elseif value="global.$GT_IsolatedTradeActive? and global.$GT_IsolatedTradeActive.{$ship}?">
+          <!-- Isolated mode (all neighbours blacklisted) keeps trading inside its sector. -->
+          <set_value name="$status" exact="'isolated'"/>
+        </do_elseif>
+        <do_else>
+          <set_value name="$cleanJumps" exact="$ship.gatedistance.{$homeSector}.{$blacklistgroup}.{$ship}"/>
+          <set_value name="$anyJumps" exact="$ship.gatedistance.{$homeSector}"/>
+          <do_if value="$cleanJumps lt 0 and $anyJumps ge 0 and $homeBlacklisted">
+            <!-- Blacklisted home: measure to the last non-blacklisted sector on the plain route. -->
+            <get_jump_path component="$strandedPath" multiple="true" uselocalhighways="true">
+              <start object="$ship"/>
+              <end object="$homeSector"/>
+            </get_jump_path>
+            <set_value name="$approachSector" exact="$currentSector"/>
+            <do_all exact="$strandedPath.count" counter="$spi">
+              <set_value name="$spEntry" exact="$strandedPath.{$spi}"/>
+              <do_if value="@$spEntry.isclass.gate or @$spEntry.isclass.highwayentrygate">
+                <set_value name="$spSector" exact="@$spEntry.destination.sector"/>
+                <do_if value="@$spSector.exists and $spSector != $homeSector">
+                  <set_value name="$spBlacklisted" exact="false"/>
+                  <do_if value="$whitelist.indexof.{$spSector} == 0">
+                    <set_value name="$spBlacklisted" exact="@$spSector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{$ship} or @$spSector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{$ship}"/>
+                  </do_if>
+                  <do_if value="not $spBlacklisted">
+                    <set_value name="$approachSector" exact="$spSector"/>
+                  </do_if>
+                </do_if>
+              </do_if>
+            </do_all>
+            <do_if value="$approachSector == $currentSector">
+              <set_value name="$cleanJumps" exact="$anyJumps"/>
+            </do_if>
+            <do_elseif value="$ship.gatedistance.{$approachSector}.{$blacklistgroup}.{$ship} ge 0">
+              <set_value name="$cleanJumps" exact="$anyJumps"/>
+            </do_elseif>
+          </do_if>
+
+          <do_if value="$cleanJumps ge 0">
+            <set_value name="$status" exact="'ok'"/>
+          </do_if>
+          <do_elseif value="$anyJumps lt 0">
+            <!-- No route at all, blacklist or not: not a blacklist problem. -->
+            <set_value name="$status" exact="'no_route'"/>
+          </do_elseif>
+          <do_else>
+            <set_value name="$status" exact="'stranded'"/>
+          </do_else>
+        </do_else>
+      </do_else>
+
+      <!-- Yield once: an instant-return attention can trigger director wake loops (see lib.gt.ship.opstate). -->
+      <wait exact="1ms"/>
+      <return value="table[
+        $Status = $status,
+        $HomeSector = $homeSector,
+        $CurrentSector = $currentSector,
+        $CleanJumps = $cleanJumps,
+        $AnyJumps = $anyJumps,
+        $HomeBlacklisted = $homeBlacklisted
+      ]"/>
+    </actions>
+  </attention>
+</aiscript>

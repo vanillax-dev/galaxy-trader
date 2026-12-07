@@ -887,6 +887,17 @@
     <t id="9929">Eğitimi İptal Et</t>
     <t id="9937">%1 pilotunun eğitimi iptal edildi.</t>
     <t id="9938">%1 pilotun eğitimi iptal edildi.</t>
+    <t id="9939">Mahsur Kalan Gemiler:</t>
+    <t id="9940">Kara listedeki sektörler ana sektöre giden tüm yolları kestiğinde geminin ne yapacağı. Yalnızca bildir: ticaret aramayı bırakır ve seyir defterinde bir kez bildirir. Eve dön: yolda kara listeyi yok sayarak eve döner, sonra yeniden normal ticaret yapar. Varsayılan: Yalnızca bildir.</t>
+    <t id="9941">Yalnızca bildir</t>
+    <t id="9942">Eve dön</t>
+    <t id="9943">Mahsur: %1</t>
+    <t id="9944">Komutan,\n\n%2 sektöründe mahsur kaldım. Ana sektörüm olan %3 sektörüne giden tüm yollar kara listedeki sektörlerden geçiyor, bu yüzden ticaret aramayı bıraktım.\n\nBeni elle çıkarın ya da kara listeyi değiştirin, ticarete kendiliğimden yeniden başlarım.</t>
+    <t id="9945">Komutan,\n\n%2 sektöründe mahsur kaldım. Ana sektörüm olan %3 sektörüne giden tüm yollar kara listedeki sektörlerden geçiyor.\n\nMahsur Kalan Gemiler ayarına göre şimdi yolda kara listeyi yok sayarak eve dönüyorum, bu yüzden rota tehlikeli olabilir. Eve vardığımda yeniden ticaret yapacağım.</t>
+    <t id="9946">\n\nUyarı: ana sektörüm %3 de kara listede.</t>
+    <t id="9947">Komutan,\n\n%2 sektöründen, ana sektörüm olan %3 sektörüne ulaşamadım. Ticaret aramayı bıraktım. Beni elle çıkarın ya da kara listeyi değiştirin, ticarete kendiliğimden yeniden başlarım.</t>
+    <t id="9948">Mahsur Durum Kısaltması:</t>
+    <t id="9949">Mahsur durumu için kısaltma. Varsayılan: ST</t>
     <t id="9932">Pilot yeniden adlandırma (GT):</t>
     <t id="9933">GT pilot etiketlerini aç/kapat: (T:Seviye) PilotAdı</t>
     <t id="9934">Pilot yeniden adlandırmayı temizle:</t>

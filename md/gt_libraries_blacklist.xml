@@ -262,6 +262,113 @@
         <return value="$needsEscape"/>
       </actions>
     </library>
+
+    <!-- Stranded status (GT 1.0.7): MD copy of aiscripts/lib.gt.stranded.check.xml for Diagnose.
+         Keep both in sync. Stranded = outside the home sector, own sector not blacklisted, not in
+         isolated mode, and every route home passes through blacklisted sectors (blacklist-aware
+         gatedistance to home -1, plain gatedistance not). A blacklisted home counts as reachable
+         when the last non-blacklisted sector on the plain route home is.
+         $Status: 'no_home' | 'at_home' | 'in_blacklisted' | 'isolated' | 'ok' | 'no_route' | 'stranded' -->
+    <library name="GT_GetStrandedStatus" purpose="run_actions">
+      <params>
+        <param name="ship" comment="Ship to check"/>
+        <param name="homeSector" comment="Home sector (null = none)"/>
+        <param name="blacklistgroup" default="null" comment="Blacklist group (auto-determined if null)"/>
+        <param name="sectorWhitelist" default="null" comment="Sector whitelist (auto-determined from the ship's order if null)"/>
+      </params>
+      <actions>
+        <set_value name="$status" exact="'ok'"/>
+        <set_value name="$currentSector" exact="@$ship.sector"/>
+        <set_value name="$cleanJumps" exact="-1"/>
+        <set_value name="$anyJumps" exact="-1"/>
+        <set_value name="$homeBlacklisted" exact="false"/>
+        <do_if value="not $blacklistgroup? or $blacklistgroup == null">
+          <run_actions ref="md.GT_Libraries_Blacklist.GT_GetBlacklistGroup" result="$blacklistgroup">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+        </do_if>
+        <set_value name="$whitelist" exact="[]"/>
+        <do_if value="$sectorWhitelist? and $sectorWhitelist != null">
+          <set_value name="$whitelist" exact="$sectorWhitelist"/>
+        </do_if>
+        <do_else>
+          <run_actions ref="md.GT_Libraries_Blacklist.GT_GetSectorWhitelist" result="$whitelist">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+        </do_else>
+
+        <do_if value="not @$homeSector.exists or not @$currentSector.exists">
+          <set_value name="$status" exact="'no_home'"/>
+        </do_if>
+        <do_elseif value="$currentSector == $homeSector">
+          <set_value name="$status" exact="'at_home'"/>
+        </do_elseif>
+        <do_else>
+          <do_if value="$whitelist.indexof.{$homeSector} == 0">
+            <set_value name="$homeBlacklisted" exact="@$homeSector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{$ship} or @$homeSector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{$ship}"/>
+          </do_if>
+          <set_value name="$currentBlacklisted" exact="false"/>
+          <do_if value="$whitelist.indexof.{$currentSector} == 0">
+            <set_value name="$currentBlacklisted" exact="@$currentSector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{$ship} or @$currentSector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{$ship}"/>
+          </do_if>
+          <do_if value="$currentBlacklisted">
+            <set_value name="$status" exact="'in_blacklisted'"/>
+          </do_if>
+          <do_elseif value="global.$GT_IsolatedTradeActive? and global.$GT_IsolatedTradeActive.{$ship}?">
+            <set_value name="$status" exact="'isolated'"/>
+          </do_elseif>
+          <do_else>
+            <set_value name="$cleanJumps" exact="$ship.gatedistance.{$homeSector}.{$blacklistgroup}.{$ship}"/>
+            <set_value name="$anyJumps" exact="$ship.gatedistance.{$homeSector}"/>
+            <do_if value="$cleanJumps lt 0 and $anyJumps ge 0 and $homeBlacklisted">
+              <get_jump_path component="$strandedPath" multiple="true" uselocalhighways="true">
+                <start object="$ship"/>
+                <end object="$homeSector"/>
+              </get_jump_path>
+              <set_value name="$approachSector" exact="$currentSector"/>
+              <do_all exact="$strandedPath.count" counter="$spi">
+                <set_value name="$spEntry" exact="$strandedPath.{$spi}"/>
+                <do_if value="@$spEntry.isclass.gate or @$spEntry.isclass.highwayentrygate">
+                  <set_value name="$spSector" exact="@$spEntry.destination.sector"/>
+                  <do_if value="@$spSector.exists and $spSector != $homeSector">
+                    <set_value name="$spBlacklisted" exact="false"/>
+                    <do_if value="$whitelist.indexof.{$spSector} == 0">
+                      <set_value name="$spBlacklisted" exact="@$spSector.isblacklisted.{blacklisttype.sectoractivity}.{$blacklistgroup}.{$ship} or @$spSector.isblacklisted.{blacklisttype.sectortravel}.{$blacklistgroup}.{$ship}"/>
+                    </do_if>
+                    <do_if value="not $spBlacklisted">
+                      <set_value name="$approachSector" exact="$spSector"/>
+                    </do_if>
+                  </do_if>
+                </do_if>
+              </do_all>
+              <do_if value="$approachSector == $currentSector">
+                <set_value name="$cleanJumps" exact="$anyJumps"/>
+              </do_if>
+              <do_elseif value="$ship.gatedistance.{$approachSector}.{$blacklistgroup}.{$ship} ge 0">
+                <set_value name="$cleanJumps" exact="$anyJumps"/>
+              </do_elseif>
+            </do_if>
+            <do_if value="$cleanJumps ge 0">
+              <set_value name="$status" exact="'ok'"/>
+            </do_if>
+            <do_elseif value="$anyJumps lt 0">
+              <set_value name="$status" exact="'no_route'"/>
+            </do_elseif>
+            <do_else>
+              <set_value name="$status" exact="'stranded'"/>
+            </do_else>
+          </do_else>
+        </do_else>
+        <return value="table[
+          $Status = $status,
+          $HomeSector = $homeSector,
+          $CurrentSector = $currentSector,
+          $CleanJumps = $cleanJumps,
+          $AnyJumps = $anyJumps,
+          $HomeBlacklisted = $homeBlacklisted
+        ]"/>
+      </actions>
+    </library>
     
     <!-- Check Connected Sectors Blacklist Status -->
     <!-- Returns information about connected sectors and whether the sector is isolated -->

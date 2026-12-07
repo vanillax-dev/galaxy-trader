@@ -887,6 +887,17 @@
     <t id="9929">Zrušit výcvik</t>
     <t id="9937">Výcvik pilota %1 zrušen.</t>
     <t id="9938">Výcvik %1 pilotů zrušen.</t>
+    <t id="9939">Uvízlé lodě:</t>
+    <t id="9940">Co loď udělá, když sektory na černé listině odříznou všechny cesty do jejího domovského sektoru. Jen oznámit: přestane hledat obchody a jednou to oznámí v deníku. Vrátit se domů: odletí domů, cestou ignoruje černou listinu, a pak znovu normálně obchoduje. Výchozí: Jen oznámit.</t>
+    <t id="9941">Jen oznámit</t>
+    <t id="9942">Vrátit se domů</t>
+    <t id="9943">Uvízlá loď: %1</t>
+    <t id="9944">Veliteli,\n\nuvízl jsem v sektoru %2. Všechny cesty do mého domovského sektoru %3 vedou přes sektory na černé listině, proto jsem přestal hledat obchody.\n\nPřesuňte mě ručně ven nebo upravte černou listinu a já začnu znovu obchodovat sám.</t>
+    <t id="9945">Veliteli,\n\nuvízl jsem v sektoru %2. Všechny cesty do mého domovského sektoru %3 vedou přes sektory na černé listině.\n\nPodle nastavení Uvízlé lodě teď letím domů a cestou ignoruji černou listinu, takže cesta může být nebezpečná. Až budu doma, začnu znovu obchodovat.</t>
+    <t id="9946">\n\nVarování: můj domovský sektor %3 je sám na černé listině.</t>
+    <t id="9947">Veliteli,\n\nnepodařilo se mi dostat ze sektoru %2 do mého domovského sektoru %3. Přestal jsem hledat obchody. Přesuňte mě ručně ven nebo upravte černou listinu a já začnu znovu obchodovat sám.</t>
+    <t id="9948">Zkratka stavu uvíznutí:</t>
+    <t id="9949">Zkratka pro stav Uvízlá. Výchozí: ST</t>
     <t id="9932">Přejmenování pilotů (GT):</t>
     <t id="9933">Přepíná značky pilotů GT: (T:Úroveň) JménoPilota</t>
     <t id="9934">Zrušit přejmenování pilotů:</t>

@@ -753,6 +753,28 @@
               $onRightClick = GT_Setting_Toggle,
               $echo = ['$ThreatAvoidance', '$BlacklistVoiceAlerts', global.$GT_GlobalSettings.$ThreatAvoidance.$BlacklistVoiceAlerts]
             ]"/>
+
+            <!-- Stranded Ships (1.0.7): Notify only / Return home -->
+            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
+              $col = 1,
+              $colSpan = 4,
+              $text = {77000,9939},
+              $mouseOverText = {77000,9940}
+            ]"/>
+            <set_value name="$strandedShipsMode" exact="if @global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips == 'returnhome' then 'returnhome' else 'notify'"/>
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Button" param="table[
+              $col = 5,
+              $colSpan = 4,
+              $text = table[
+                $text = if $strandedShipsMode == 'returnhome' then {77000,9942} else {77000,9941},
+                $color = if $strandedShipsMode == 'returnhome' then 'Color.text_warning' else 'Color.text_normal',
+                $halign = 'center'
+              ],
+              $onClick = GT_StrandedShips_Cycle,
+              $onRightClick = GT_StrandedShips_Cycle,
+              $echo = ['$ThreatAvoidance', '$StrandedShips', $strandedShipsMode]
+            ]"/>
             
             <!-- Recreate Blacklist Button -->
             <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
@@ -2722,6 +2744,27 @@
               $onEditBoxDeactivated = GT_StateAbbreviation_Update,
               $echo = table[$state = 'Unreachable', $setting = '$Unreachable']
             ]"/>
+
+            <!-- Stranded State Abbreviation (1.0.7) -->
+            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
+              $col = 1,
+              $colSpan = 4,
+              $text = {77000,9948},
+              $mouseOverText = {77000,9949}
+            ]"/>
+            <set_value name="$strandedAbbr" exact="'ST'"/>
+            <do_if value="global.$GT_GlobalSettings.$ShipNaming? and global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations? and global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Stranded?">
+              <set_value name="$strandedAbbr" exact="@global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Stranded"/>
+            </do_if>
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_EditBox" param="table[
+              $col = 5,
+              $colSpan = 4,
+              $defaultText = $strandedAbbr,
+              $maxChars = 12,
+              $onEditBoxDeactivated = GT_StateAbbreviation_Update,
+              $echo = table[$state = 'Stranded', $setting = '$Stranded']
+            ]"/>
             </do_if>
             <do_else>
 
@@ -3259,6 +3302,24 @@
         </do_if>
         <set_value name="global.$GT_GlobalSettings.{$section}.{$setting}" exact="$newValue"/>
         <signal_cue_instantly cue="md.GT_CoreSystem.UpdateAllShipNames"/>
+        <signal_cue_instantly cue="md.Simple_Menu_API.Refresh_Menu"/>
+      </actions>
+    </cue>
+
+    <!-- Stranded Ships cycle handler (notify <-> returnhome). Running orders read the setting on
+         their next stranded check, so no ship needs a restart. -->
+    <cue name="GT_StrandedShips_Cycle" instantiate="true">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <do_if value="not global.$GT_GlobalSettings.$ThreatAvoidance?">
+          <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance" exact="table[]"/>
+        </do_if>
+        <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips" exact="if event.param.$echo.{3} == 'returnhome' then 'notify' else 'returnhome'"/>
+        <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+          <debug_text text="'[GalaxyTrader MK3] Stranded ships setting = ' + global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips" chance="100"/>
+        </do_if>
         <signal_cue_instantly cue="md.Simple_Menu_API.Refresh_Menu"/>
       </actions>
     </cue>
@@ -4461,6 +4522,7 @@
         <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$BlacklistThreshold" exact="3"/>
         <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$MaxBlacklistDetourJumps" exact="2"/>
         <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$BlacklistVoiceAlerts" exact="true"/>
+        <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips" exact="'notify'"/>
         
         <!-- Debug Settings (reset to false by default) -->
         <set_value name="global.$GT_GlobalSettings.$Debug" exact="table[]"/>
@@ -4500,6 +4562,7 @@
         <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Reroute" exact="'RR'"/>
         <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Clearance" exact="'CL'"/>
         <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Unreachable" exact="'UR'"/>
+        <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Stranded" exact="'ST'"/>
         <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$PilotExchange" exact="'PE'"/>
         <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Blocked" exact="'BL'"/>
         <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$CustomBlacklist" exact="'CB'"/>

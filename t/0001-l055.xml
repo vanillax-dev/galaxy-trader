@@ -887,6 +887,17 @@
     <t id="9929">Cancelar Treinamento</t>
     <t id="9937">Treinamento cancelado para o piloto %1.</t>
     <t id="9938">Treinamento cancelado para %1 pilotos.</t>
+    <t id="9939">Naves Encalhadas:</t>
+    <t id="9940">O que uma nave faz quando setores da lista negra cortam todas as rotas para o seu setor inicial. Apenas avisar: ela para de procurar negociações e avisa uma vez no registro. Voltar para casa: ela volta para casa ignorando a lista negra no caminho e depois negocia normalmente de novo. Padrão: Apenas avisar.</t>
+    <t id="9941">Apenas avisar</t>
+    <t id="9942">Voltar para casa</t>
+    <t id="9943">Nave encalhada: %1</t>
+    <t id="9944">Comandante,\n\nEstou encalhado em %2. Todas as rotas para o meu setor inicial %3 passam por setores da lista negra, então parei de procurar negociações.\n\nTire-me daqui manualmente ou altere a lista negra, e voltarei a negociar por conta própria.</t>
+    <t id="9945">Comandante,\n\nEstou encalhado em %2. Todas as rotas para o meu setor inicial %3 passam por setores da lista negra.\n\nConforme a configuração Naves Encalhadas, estou voltando para casa agora e ignorando a lista negra no caminho, então a rota pode ser perigosa. Voltarei a negociar quando estiver em casa.</t>
+    <t id="9946">\n\nAviso: meu setor inicial %3 também está na lista negra.</t>
+    <t id="9947">Comandante,\n\nNão consegui chegar ao meu setor inicial %3 a partir de %2. Parei de procurar negociações. Tire-me daqui manualmente ou altere a lista negra, e voltarei a negociar por conta própria.</t>
+    <t id="9948">Abreviatura de estado encalhado:</t>
+    <t id="9949">Abreviatura do estado Encalhada. Padrão: ST</t>
     <t id="9932">Renomeação de pilotos (GT):</t>
     <t id="9933">Alterna as etiquetas de piloto GT: (T:Nível) NomeDoPiloto</t>
     <t id="9934">Limpar renomeação de pilotos:</t>

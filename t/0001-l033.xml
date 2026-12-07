@@ -887,6 +887,17 @@
     <t id="9929">Annuler la formation</t>
     <t id="9937">Formation annulée pour le pilote %1.</t>
     <t id="9938">Formation annulée pour %1 pilotes.</t>
+    <t id="9939">Vaisseaux bloqués :</t>
+    <t id="9940">Ce que fait un vaisseau quand des secteurs en liste noire coupent toutes les routes vers son secteur d'accueil. Signaler seulement : il cesse de chercher des échanges et vous prévient une fois dans le journal. Rentrer : il rentre en ignorant la liste noire en chemin, puis reprend le commerce normalement. Par défaut : Signaler seulement.</t>
+    <t id="9941">Signaler seulement</t>
+    <t id="9942">Rentrer</t>
+    <t id="9943">Bloqué : %1</t>
+    <t id="9944">Commandant,\n\nJe suis bloqué dans %2. Toutes les routes vers mon secteur d'accueil %3 passent par des secteurs en liste noire, j'ai donc cessé de chercher des échanges.\n\nSortez-moi de là manuellement ou modifiez la liste noire, et je reprendrai le commerce de moi-même.</t>
+    <t id="9945">Commandant,\n\nJe suis bloqué dans %2. Toutes les routes vers mon secteur d'accueil %3 passent par des secteurs en liste noire.\n\nComme réglé dans Vaisseaux bloqués, je rentre maintenant en ignorant la liste noire en chemin, la route peut donc être dangereuse. Je reprendrai le commerce une fois rentré.</t>
+    <t id="9946">\n\nAttention : mon secteur d'accueil %3 est lui-même en liste noire.</t>
+    <t id="9947">Commandant,\n\nJe n'ai pas pu rejoindre mon secteur d'accueil %3 depuis %2. J'ai cessé de chercher des échanges. Sortez-moi de là manuellement ou modifiez la liste noire, et je reprendrai le commerce de moi-même.</t>
+    <t id="9948">Abréviation de l'état bloqué :</t>
+    <t id="9949">Abréviation de l'état Bloqué. Par défaut : ST</t>
     <t id="9932">Renommage des pilotes (GT) :</t>
     <t id="9933">Basculer les étiquettes de pilote GT : (T:Niveau) NomDuPilote</t>
     <t id="9934">Effacer le renommage des pilotes :</t>

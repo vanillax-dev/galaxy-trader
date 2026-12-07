@@ -887,6 +887,17 @@
     <t id="9929">Cancelar formación</t>
     <t id="9937">Formación cancelada para el piloto %1.</t>
     <t id="9938">Formación cancelada para %1 pilotos.</t>
+    <t id="9939">Naves varadas:</t>
+    <t id="9940">Qué hace una nave cuando sectores de la lista negra cortan todas las rutas hacia su sector base. Solo avisar: deja de buscar comercios y avisa una vez en el registro. Volver a casa: vuelve a casa ignorando la lista negra por el camino y luego comercia con normalidad. Por defecto: Solo avisar.</t>
+    <t id="9941">Solo avisar</t>
+    <t id="9942">Volver a casa</t>
+    <t id="9943">Nave varada: %1</t>
+    <t id="9944">Comandante,\n\nEstoy varado en %2. Todas las rutas hacia mi sector base %3 pasan por sectores de la lista negra, así que he dejado de buscar comercios.\n\nSáqueme de aquí manualmente o cambie la lista negra, y volveré a comerciar por mi cuenta.</t>
+    <t id="9945">Comandante,\n\nEstoy varado en %2. Todas las rutas hacia mi sector base %3 pasan por sectores de la lista negra.\n\nSegún el ajuste Naves varadas, vuelvo ahora a casa ignorando la lista negra por el camino, así que la ruta puede ser peligrosa. Volveré a comerciar cuando llegue a casa.</t>
+    <t id="9946">\n\nAviso: mi sector base %3 también está en la lista negra.</t>
+    <t id="9947">Comandante,\n\nNo he podido llegar a mi sector base %3 desde %2. He dejado de buscar comercios. Sáqueme de aquí manualmente o cambie la lista negra, y volveré a comerciar por mi cuenta.</t>
+    <t id="9948">Abreviatura de estado varado:</t>
+    <t id="9949">Abreviatura del estado Varada. Por defecto: ST</t>
     <t id="9932">Renombrado de pilotos (GT):</t>
     <t id="9933">Alternar etiquetas de piloto GT: (T:Nivel) NombreDelPiloto</t>
     <t id="9934">Borrar el renombrado de pilotos:</t>

@@ -971,6 +971,17 @@
     <t id="9929">Cancel Training</t>
     <t id="9937">Training canceled for pilot %1.</t>
     <t id="9938">Training canceled for %1 pilots.</t>
+    <t id="9939">Stranded Ships:</t>
+    <t id="9940">What a ship does when blacklisted sectors cut off every route to its home sector. Notify only: it stops searching for trades and tells you once in the logbook. Return home: it flies home, ignoring the blacklist on the way, then trades normally again. Default: Notify only.</t>
+    <t id="9941">Notify only</t>
+    <t id="9942">Return home</t>
+    <t id="9943">Stranded: %1</t>
+    <t id="9944">Commander,\n\nI am stranded in %2. Every route to my home sector %3 passes through blacklisted sectors, so I have stopped searching for trades.\n\nMove me out by hand or change the blacklist, and I will start trading again on my own.</t>
+    <t id="9945">Commander,\n\nI am stranded in %2. Every route to my home sector %3 passes through blacklisted sectors.\n\nAs set under Stranded Ships, I am flying home now and ignoring the blacklist on the way, so the route may be dangerous. I will trade again once I am home.</t>
+    <t id="9946">\n\nWarning: my home sector %3 is itself blacklisted.</t>
+    <t id="9947">Commander,\n\nI could not reach my home sector %3 from %2. I have stopped searching for trades. Move me out by hand or change the blacklist, and I will start trading again on my own.</t>
+    <t id="9948">Stranded State Abbreviation:</t>
+    <t id="9949">Abbreviation for the Stranded state. Default: ST</t>
     <t id="9932">Pilot renaming (GT):</t>
     <t id="9933">Toggle GT pilot tags: (T:Level) PilotName</t>
     <t id="9934">Clear pilot renaming:</t>

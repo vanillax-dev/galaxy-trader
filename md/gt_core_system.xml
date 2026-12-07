@@ -5245,6 +5245,7 @@
           <set_value name="$preservedEscaping" exact="$shipRow.$Escaping? and $shipRow.$Escaping"/>
           <set_value name="$preservedNeedsRepair" exact="$shipRow.$NeedsRepair? and $shipRow.$NeedsRepair"/>
           <set_value name="$preservedUnreachable" exact="$shipRow.$Unreachable? and $shipRow.$Unreachable"/>
+          <set_value name="$preservedStranded" exact="$shipRow.$Stranded? and $shipRow.$Stranded"/>
           <set_value name="$preservedPilotExchange" exact="$shipRow.$PilotExchange? and $shipRow.$PilotExchange"/>
           <!-- MK4 fleet cache identity (CONTEXT-009) belongs to the ship and outlives a pause: dropping
                it made the root allocate a new key on resume (stranding the warm bucket), and
@@ -5257,7 +5258,7 @@
           <remove_value name="global.$GT_Ships.{$ship}"/>
           <set_value name="$restoreShipRow" exact="$preservedOriginalShipName? and $preservedOriginalShipName != null and $preservedOriginalShipName != ''"/>
           <do_if value="not $restoreShipRow">
-            <set_value name="$restoreShipRow" exact="$preservedCargoDisposal or $preservedRerouting or $preservedEscaping or $preservedNeedsRepair or $preservedUnreachable or $preservedPilotExchange or $preservedHasMk4FleetKey"/>
+            <set_value name="$restoreShipRow" exact="$preservedCargoDisposal or $preservedRerouting or $preservedEscaping or $preservedNeedsRepair or $preservedUnreachable or $preservedStranded or $preservedPilotExchange or $preservedHasMk4FleetKey"/>
           </do_if>
           <do_if value="$restoreShipRow">
             <set_value name="global.$GT_Ships.{$ship}" exact="table[]"/>
@@ -5282,6 +5283,9 @@
             <do_if value="$preservedUnreachable">
               <set_value name="global.$GT_Ships.{$ship}.$Unreachable" exact="true"/>
             </do_if>
+            <do_if value="$preservedStranded">
+              <set_value name="global.$GT_Ships.{$ship}.$Stranded" exact="true"/>
+            </do_if>
             <do_if value="$preservedPilotExchange">
               <set_value name="global.$GT_Ships.{$ship}.$PilotExchange" exact="true"/>
             </do_if>
@@ -5294,7 +5298,7 @@
             </do_if>
           </do_if>
           <!-- Re-apply op-state into the visible name after pause (TradePerform freezes knownname otherwise). -->
-          <do_if value="$preservedCargoDisposal or $preservedRerouting or $preservedEscaping or $preservedNeedsRepair or $preservedUnreachable or $preservedPilotExchange">
+          <do_if value="$preservedCargoDisposal or $preservedRerouting or $preservedEscaping or $preservedNeedsRepair or $preservedUnreachable or $preservedStranded or $preservedPilotExchange">
             <run_actions ref="md.GT_Ship_Management.GT_RefreshShipName">
               <param name="ship" value="$ship"/>
               <param name="nameType" value="'trader'"/>

@@ -1,6 +1,15 @@
 GalaxyTrader - Changelog
 ========================================
 
+Version 1.0.7 (unreleased)
+
+Trading:
+NEW: **Stranded ships** - when blacklisted sectors cut off every route from an MK3 Unitrader or MK4 Supply ship to its home sector, the ship used to keep searching and turning down every trade it found, with an "Unreachable Routes" logbook entry every few minutes. Now it notices, shows [ST] in its name, stops searching and writes one logbook entry. The new Global Setting Stranded Ships (under the blacklist settings) decides what happens next. Notify only (the default): the ship waits until you move it or change the blacklist, then starts trading again by itself. Return home: the ship flies home, ignoring the blacklist on the way, and trades normally once it is there. If the home sector itself is blacklisted, the logbook entry says so. If a ship cannot get home after a few tries, it stops and waits for you, as with Notify only. The [ST] abbreviation can be changed with the other ship name abbreviations.
+
+Diagnose:
+NEW: **Home Reachable row** - shows whether the ship can reach its home sector without passing through blacklisted sectors, and how many jumps that takes. A stranded ship shows FAIL here, and Search Pipeline shows STRANDED.
+FIX: **MK3 and MK4 routes are checked from where the ship is** - Diagnose measured the way to the buy station from the home sector, while the ship itself measures from its current position. A ship far from home could show PASS for trades it cannot fly. Diagnose now measures from the ship's position for these orders, the same way the ship does.
+
 Version 1.0.6 (2026-12-06)
 
 XP API for add-on mods:
