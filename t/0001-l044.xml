@@ -982,6 +982,9 @@
     <t id="9947">Commander,\n\nI could not reach my home sector %3 from %2. I have stopped searching for trades. Move me out by hand or change the blacklist, and I will start trading again on my own.</t>
     <t id="9948">Stranded State Abbreviation:</t>
     <t id="9949">Abbreviation for the Stranded state. Default: ST</t>
+    <t id="9950">Pilot %1 gained additional skill levels from blocked XP!\nNow at Level %2 with %3 stars!</t>
+    <t id="9951">Bonus Level Up: %1</t>
+    <t id="9952">Pilot %1 completed Level %2 training!\nAwarded %3 blocked XP. Total XP: %4</t>
     <t id="9932">Pilot renaming (GT):</t>
     <t id="9933">Toggle GT pilot tags: (T:Level) PilotName</t>
     <t id="9934">Clear pilot renaming:</t>

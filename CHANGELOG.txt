@@ -10,6 +10,10 @@ Diagnose:
 NEW: **Home Reachable row** - shows whether the ship can reach its home sector without passing through blacklisted sectors, and how many jumps that takes. A stranded ship shows FAIL here, and Search Pipeline shows STRANDED.
 FIX: **MK3 and MK4 routes are checked from where the ship is** - Diagnose measured the way to the buy station from the home sector, while the ship itself measures from its current position. A ship far from home could show PASS for trades it cannot fly. Diagnose now measures from the ship's position for these orders, the same way the ship does.
 
+Languages:
+FIX: **Training notices in your language** - the notice when a pilot finishes training and gets back the XP held during it, and the notice when that XP lifts a pilot by extra levels, were always in English. They now come in all 16 languages.
+FIX: **English and mixed-up texts in other languages** - some texts showed in English or in the wrong language. Fixed: Czech logbook entries and settings, Turkish settings and ship modification descriptions, Japanese, Korean and Traditional Chinese logbook entries and trade messages, one Bulgarian setting text that was in Russian, and three settings texts that Japanese, Simplified Chinese and Traditional Chinese had mixed up. The new texts outside English and German are machine-translated.
+
 Version 1.0.6 (2026-12-06)
 
 XP API for add-on mods:

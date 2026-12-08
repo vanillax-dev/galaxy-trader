@@ -898,6 +898,9 @@
     <t id="9947">Comandante,\n\nNão consegui chegar ao meu setor inicial %3 a partir de %2. Parei de procurar negociações. Tire-me daqui manualmente ou altere a lista negra, e voltarei a negociar por conta própria.</t>
     <t id="9948">Abreviatura de estado encalhado:</t>
     <t id="9949">Abreviatura do estado Encalhada. Padrão: ST</t>
+    <t id="9950">O piloto %1 ganhou níveis de habilidade extras com o XP bloqueado!\nAgora está no nível %2 com %3 estrelas!</t>
+    <t id="9951">Subida de nível bônus: %1</t>
+    <t id="9952">O piloto %1 concluiu o treinamento de nível %2!\nXP bloqueado concedido: %3. XP total: %4</t>
     <t id="9932">Renomeação de pilotos (GT):</t>
     <t id="9933">Alterna as etiquetas de piloto GT: (T:Nível) NomeDoPiloto</t>
     <t id="9934">Limpar renomeação de pilotos:</t>

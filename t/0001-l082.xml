@@ -195,7 +195,7 @@
     <t id="31344">조종사 교환 (함대)</t>
     <t id="31345">함선 수정 기준 미달: %1 (%2, %3)에 레벨 %4 조종사 배치, 필요 레벨 %5</t>
     <t id="31339">이송 절차를 승인했습니다. %1이(가) 이송 포드 또는 직접 승무원 이송으로 지휘석을 교환합니다.</t>
-    <t id="3200">Hello Commander %1,\n\nI have gained enough experience to take my certification exam for the title "%2". The examination will take approximately %3 minutes at %4.\n\nThis is an important milestone in my career development. The exam will test my knowledge of advanced trading protocols, market analysis, and fleet coordination procedures.\n\nI'm confident in my abilities and excited to prove myself worthy of this advancement. Wish me luck!\n\nRespectfully,\n%5\nAboard %6</t>
+    <t id="3200">지휘관 %1님께,\n\n충분한 경험을 쌓아 "%2" 칭호의 인증 시험을 볼 수 있게 되었습니다. 시험은 %4에서 약 %3분 동안 진행됩니다.\n\n이는 제 경력에서 중요한 이정표입니다. 시험에서는 고급 무역 프로토콜, 시장 분석, 함대 조정 절차에 대한 지식을 평가합니다.\n\n제 능력에 자신이 있으며 이 승진에 걸맞은 사람임을 증명할 수 있어 기대됩니다. 행운을 빌어 주십시오!\n\n존경을 담아,\n%5\n%6 함선에서</t>
     <t id="3201">지휘관 %1님께,\n\n좋은 소식입니다! 인증 시험을 성공적으로 완료하고 "%2" 칭호를 받았습니다!\n\n시험은 고급 무역 전략, 위험 평가 프로토콜 및 함대 조정 절차를 다루었습니다. 우수한 성적으로 통과했다고 보고드립니다.\n\n이제 더 복잡한 무역 작업을 처리할 자격이 있으며 함대의 성공에 더 큰 기여를 할 수 있게 되어 기쁩니다. 제 전문성 개발에 투자해 주셔서 감사합니다.\n\n새로운 헌신과 함께,\n%3\n인증된 %2\n%4 함선에서</t>
     <t id="3202">지휘관 %1님께,\n\n작전 요구사항으로 인해 인증 시험이 중단되었음을 알려드립니다. 상황이 허락할 때 다시 예약해야 합니다.\n\n저는 제 스킬을 향상시키는 데 계속 헌신하며 시험 과정을 재개할 수 있을 때 알려드리겠습니다.\n\n존경을 담아,\n%2\n%3 함선에서</t>
     <t id="3203">지휘관 %1님께,\n\n현재 인증 시험을 위해 %2로 향하는 중입니다. 여행은 제가 배운 것을 복습하고 경력의 이 중요한 단계에 대해 정신적으로 준비할 시간을 줍니다.\n\n예상 도착: %3분\n시험 소요 시간: %4분\n\n제 능력에 대한 신뢰와 승진 기회에 감사드립니다.\n\n결의를 가지고,\n%5\n%6 함선에서</t>
@@ -327,7 +327,7 @@
     <t id="3257">%1에서 재보급 명령을 내렸습니다.%2</t>
     <t id="3258">%2 %1개 구매</t>
     <t id="3259">%2 %1개 판매</t>
-    <t id="3220">Commander,\n\nENEMY SHIP ESCAPED\n\nOur threat intelligence system has lost track of enemy ship %3, which has escaped from blacklisted sector %1.\n\nDETAILS:\n- Escaped Ship: %3\n- Sector Left: %1\n- Destination Sector: %2\n- Status: Tracking lost - ship has left our monitored area\n\nWhile this ship is no longer a threat in sector %1, we have lost visual contact and cannot confirm its current status or intentions in sector %2.\n\nOur tracking systems will continue monitoring sector %1 for remaining threats. If all tracked enemies leave or are eliminated, the sector will be automatically cleared from the blacklist.\n\nWith vigilance,\nThreat Intelligence System</t>
+    <t id="3220">지휘관님께,\n\n적 함선 탈출\n\n위협 정보 시스템이 블랙리스트 섹터 %1에서 탈출한 적 함선 %3의 추적을 놓쳤습니다.\n\n세부 정보:\n- 탈출한 함선: %3\n- 떠난 섹터: %1\n- 목적지 섹터: %2\n- 상태: 추적 상실 - 함선이 감시 구역을 벗어났습니다\n\n이 함선은 더 이상 섹터 %1의 위협이 아니지만, 시각 접촉을 잃어 섹터 %2에서의 현재 상태나 의도를 확인할 수 없습니다.\n\n추적 시스템은 남은 위협에 대비해 섹터 %1을 계속 감시합니다. 추적 중인 적이 모두 떠나거나 제거되면 해당 섹터는 블랙리스트에서 자동으로 해제됩니다.\n\n경계를 늦추지 않으며,\n위협 정보 시스템</t>
     <t id="3221">지휘관님께,\n\n더 먼 거리(최대 %3 점프)에서 수익성 있는 무역 기회를 찾을 수 없었습니다. 이러한 경로가 현재 섹터 이동 제한(블랙리스트된 경로)으로 인해 접근할 수 없기 때문입니다.\n\n상황:\n현재 섹터: %2\n원래 검색 범위: %3 점프\n폴백 검색 범위: %4 점프\n\n이제 %4 점프 내의 인근 섹터에 검색을 집중하겠습니다. 이 지역에서는 경로가 접근 가능할 가능성이 더 높습니다. 이것은 실제 수익성 부족이 아닌 거리 제한으로 인해 이전에 필터링된 수익성 있는 무역을 찾는 데 도움이 될 것입니다.\n\n인근 지역에서 적절한 무역 기회를 찾으면 알려드리겠습니다.\n\n존경을 담아,\n%1 함선에서</t>
     <t id="3222">지휘관님께,\n\n블랙리스트된 섹터\n\n위협 정보 시스템이 섹터 %1에서 적대적 활동을 감지하고 무역 작업을 보호하기 위해 이 섹터를 자동으로 블랙리스트에 추가했습니다.\n\n감지된 적 함선:\n%2\n\n감지한 함선: %3\n\n우리 함선과 승무원의 안전을 위해 이 섹터를 통한 모든 무역 경로가 차단되었습니다. 우리 함선은 위협이 제거될 때까지 이 섹터를 자동으로 우회할 것입니다.\n\n추적 중인 모든 적 함선이 제거되거나 지역을 떠나면 섹터가 자동으로 블랙리스트에서 제거됩니다.\n\n경계하며,\n위협 정보 시스템</t>
     <t id="3223">지휘관님께,\n\n레벨 %1 시험을 위한 접근 가능한 훈련 스테이션을 찾을 수 없습니다. 요청하신 대로 무역 작업을 계속하겠지만, 필요한 훈련을 완료할 때까지 경험치를 얻지 못할 것임을 이해합니다. 이 무역 항해 후 다시 가능한 훈련 기회를 찾아보겠습니다.\n\n존경을 담아,\n%2 함선에서</t>
@@ -898,6 +898,9 @@
     <t id="9947">지휘관님께,\n\n%2에서 모항 섹터 %3까지 갈 수 없었습니다. 거래 검색을 멈췄습니다. 수동으로 저를 이동시키거나 블랙리스트를 변경해 주십시오. 그러면 스스로 거래를 다시 시작하겠습니다.</t>
     <t id="9948">발이 묶인 상태 약어:</t>
     <t id="9949">발이 묶인 상태의 약어입니다. 기본값: ST</t>
+    <t id="9950">파일럿 %1: 차단되었던 XP로 추가 스킬 레벨 획득!\n현재 레벨 %2, 별 %3개!</t>
+    <t id="9951">보너스 레벨 업: %1</t>
+    <t id="9952">파일럿 %1: 레벨 %2 훈련 완료!\n차단되었던 XP 지급: %3. 총 XP: %4</t>
     <t id="9932">조종사 이름 변경 (GT):</t>
     <t id="9933">GT 조종사 태그 전환: (T:레벨) 조종사이름</t>
     <t id="9934">조종사 이름 변경 해제:</t>
@@ -1031,9 +1034,9 @@
     <t id="30203">홈 스테이션 %1은(는) 더 이상 플레이어 소유가 아닙니다. 주문이 취소되었습니다.</t>
     <t id="30204">스테이션 할당 필요 - 주문 취소됨</t>
     <t id="30205">MK1 스테이션 트레이더가 %1에 시작되었습니다.</t>
-    <t id="30206">Completed sale: %1 %2 sold to %3 for %4 Cr (profit: %5 Cr)</t>
+    <t id="30206">판매 완료: %1 %2, 구매자 %3, 가격 %4 Cr, 이익 %5 Cr</t>
     <t id="30207">다중 상품 여행: %1 상품을 %2 목적지로 배송</t>
-    <t id="30208">Supplying %1 %2 to %3 from %4</t>
+    <t id="30208">%1 %2 공급 중: %4 출발, %3 도착</t>
     <t id="30500">GalaxyTrader MK1 설정</t>
     <t id="30501">스테이션 트레이더 기본값</t>
     <t id="30502">기본 최대 판매 거리</t>
