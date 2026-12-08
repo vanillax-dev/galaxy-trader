@@ -3389,7 +3389,7 @@
             <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
               $Message = $logbookMessage,
               $Category = 'tips',
-              $Title = 'Cargo Safety: ' + this.ship.knownname,
+              $Title = {77000,9966}.[this.ship.knownname],
               $Object = this.ship,
               $Interaction = 'showonmap',
               $CheckGlobalSettings = false
@@ -9004,7 +9004,7 @@
             <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
               $Message = $logbookMessage,
               $Category = 'general',
-              $Title = 'Escape Route: ' + this.ship.knownname,
+              $Title = {77000,9968}.[this.ship.knownname],
               $Object = this.ship,
               $Interaction = 'showonmap',
               $CheckGlobalSettings = false
@@ -9261,7 +9261,7 @@
                 <set_value name="$urMessage" exact="{77000,3221}.[this.ship.knownname, $urCurrentSectorName, $urNormalRange, $urNearbyRange]"/>
                 <set_value name="$redColor" exact="'\033#FFCC0000#'"/>
                 <set_value name="$colorReset" exact="'\033X'"/>
-                <set_value name="$urTitle" exact="$redColor + 'Unreachable Routes: ' + $colorReset + this.ship.knownname"/>
+                <set_value name="$urTitle" exact="$redColor + {77000,9969} + ' ' + $colorReset + this.ship.knownname"/>
                 <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
                   $Message = $urMessage,
                   $Category = 'alerts',
@@ -9528,7 +9528,7 @@
                     <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
                       $Message = $logbookMessage,
                       $Category = 'alerts',
-                      $Title = 'Illegal Route Blocked: ' + this.ship.knownname,
+                      $Title = {77000,9970}.[this.ship.knownname],
                       $Object = this.ship,
                       $Interaction = 'showonmap',
                       $Highlighted = false
@@ -9954,7 +9954,7 @@
           <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
             $Message = $logbookMessage,
             $Category = 'general',
-            $Title = 'Escape Fallback: ' + this.ship.knownname,
+            $Title = {77000,9971}.[this.ship.knownname],
             $Object = this.ship,
             $Interaction = 'showonmap',
             $CheckGlobalSettings = false
@@ -10070,7 +10070,7 @@
             <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
               $Message = $logbookMessage,
               $Category = 'alerts',
-              $Title = 'Insufficient Funds: ' + this.ship.knownname,
+              $Title = {77000,9972}.[this.ship.knownname],
               $Object = this.ship,
               $Interaction = 'showonmap',
               $CheckGlobalSettings = false
@@ -10293,7 +10293,7 @@
           <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
             $Message = $logbookMessage,
             $Category = 'alerts',
-            $Title = 'Cargo Disposal Failed: ' + this.ship.knownname,
+            $Title = {77000,9973}.[this.ship.knownname],
             $Object = this.ship,
             $Interaction = 'showonmap',
             $CheckGlobalSettings = false

@@ -4699,10 +4699,10 @@
                (TrainingMode 'external'); the add-on gets GT_API_TrainingNeeded instead. -->
           <set_value name="$addOnTrains" exact="global.$GT_Pilots.{$pilot}.$ExternalSource? and @global.$GT_Pilots.{$pilot}.$TrainingMode == 'external'"/>
           <do_if value="global.$GT_Config.$Notifications.$TrainingRequired and not $addOnTrains">
-            <set_value name="$message" exact="'Pilot ' + $pilot.name + ' needs training to advance to skill level ' + $requiredTrainingLevel + '! Dock at a training station to unlock further progression.'"/>
+            <set_value name="$message" exact="{77000,9955}.[$pilot.name, $requiredTrainingLevel]"/>
             <show_notification text="$message" timeout="8s"/>
             <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-              <write_to_logbook category="upkeep" title="'Training Required: ' + $pilot.name + ' (' + $ship.knownname + ')'" text="$message" interaction="showonmap" object="$ship"/>
+              <write_to_logbook category="upkeep" title="{77000,9988}.[$pilot.name] + ' (' + $ship.knownname + ')'" text="$message" interaction="showonmap" object="$ship"/>
             </do_if>
           </do_if>
           
@@ -4783,7 +4783,7 @@
             <set_value name="$coloredMessage" exact="$greenColor + $message + $colorReset"/>
             <show_notification text="$coloredMessage" timeout="6s"/>
             <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
-              <write_to_logbook category="news" title="'Level Up: ' + $pilot.name + ' (' + $ship.knownname + ')'" text="$message" interaction="showonmap" object="$ship"/>
+              <write_to_logbook category="news" title="{77000,9993}.[$pilot.name] + ' (' + $ship.knownname + ')'" text="$message" interaction="showonmap" object="$ship"/>
             </do_if>
           </do_if>
           

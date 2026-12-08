@@ -682,7 +682,7 @@
                 <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                   <param name="Message" value="$logbookMessage"/>
                   <param name="Category" value="'alerts'"/>
-                  <param name="Title" value="'Auto-Repair Unreachable: ' + $ship.knownname"/>
+                  <param name="Title" value="{77000,9975}.[$ship.knownname]"/>
                   <param name="Object" value="$ship"/>
                   <param name="Interaction" value="'showonmap'"/>
                   <param name="Highlighted" value="true"/>
@@ -718,7 +718,7 @@
                     <set_value name="$message" exact="{77000,3212}.[$hullPercentage,$repairThreshold,$repairStation.knownname,$ship.knownname]"/>
                     <write_to_logbook 
                       category="alerts" 
-                      title="'Auto-Repair Unreachable: ' + $ship.knownname" 
+                      title="{77000,9975}.[$ship.knownname]" 
                       text="$message"
                       interaction="showonmap" 
                       object="$ship"
@@ -809,13 +809,13 @@
               
               <set_value name="$repairOrderCreated" exact="true"/>
               
-              <show_notification text="' ' + $ship.knownname + ' needs repairs but insufficient funds!\nCost: ' + ($estimatedCost / 1Cr) + ' Cr, Available: ' + ($playerMoney / 1Cr) + ' Cr\nAttempting partial repair.'" timeout="10s"/>
+              <show_notification text="{77000,9956}.[$ship.knownname, $estimatedCost / 1Cr, $playerMoney / 1Cr]" timeout="10s"/>
             </do_elseif>
             <do_else>
               <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
                 <debug_text text="'[GT-Maintenance] Insufficient funds for repair (' + ($playerMoney / 1Cr) + ' Cr available, need ' + ($estimatedCost / 1Cr) + ' Cr)'" chance="100"/>
               </do_if>
-              <show_notification text="'' + $ship.knownname + ' needs repairs but insufficient funds!\nCost: ' + ($estimatedCost / 1Cr) + ' Cr, Available: ' + ($playerMoney / 1Cr) + ' Cr'" timeout="10s"/>
+              <show_notification text="{77000,9957}.[$ship.knownname, $estimatedCost / 1Cr, $playerMoney / 1Cr]" timeout="10s"/>
             </do_else>
           </do_if>
           <do_else>
@@ -1467,7 +1467,7 @@
                     <set_value name="$message" exact="{77000,3213}.[$equipmentStation.knownname,$ship.knownname]"/>
                     <write_to_logbook 
                       category="alerts" 
-                      title="'Auto-Resupply Unreachable: ' + $ship.knownname" 
+                      title="{77000,9976}.[$ship.knownname]" 
                       text="$message"
                       interaction="showonmap" 
                       object="$ship"

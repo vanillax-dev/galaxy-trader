@@ -1058,7 +1058,7 @@
                     <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                       <param name="Message" value="$logbookMessage"/>
                       <param name="Category" value="'general'"/>
-                      <param name="Title" value="'Isolated Trading: ' + $shipName"/>
+                      <param name="Title" value="{77000,9974}.[$shipName]"/>
                       <param name="Object" value="$ship"/>
                       <param name="Interaction" value="'showonmap'"/>
                       <param name="CheckGlobalSettings" value="false"/>

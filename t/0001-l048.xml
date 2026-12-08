@@ -49,7 +49,7 @@
     <t id="1066">Towary faworyzowane w punktacji handlowej. Ich wynik jest mnożony przez % Wyniku Priorytetu.</t>
     <t id="1067">Mnożnik punktów dla towarów priorytetowych: 100%=normalny, 150%=+50%%, 200%=2x, 300%=3x. Zastosowano jako ostatnie.</t>
     <t id="1068">-- Filtr towarów priorytetowych --</t>
-    <t id="1069">Towary (ręczne)</t>
+    <t id="1069">Towary \(ręczne\)</t>
     <t id="1070">Sprawdź legalność trasy</t>
     <t id="1072">Zaopatruj tylko bazę domową</t>
     <t id="1073">Priorytet dostawcy gracza</t>
@@ -72,16 +72,16 @@
     <t id="1094">Zablokowane stacje</t>
     <t id="1095">Wybrane tutaj stacje są wykluczone z handlu MK3. Handlowiec nie będzie na nich kupować ani im sprzedawać.</t>
     <t id="1096">Postój bezczynny</t>
-    <t id="1097">Po włączeniu statki, które wielokrotnie nie znajdują pracy, parkują przy stacji domowej lub w sektorze domowym. Parkowanie w sektorze preferuje stacje gracza, potem przyjazne stacje. Czas zwolnienia doku ustawia się w ustawieniach globalnych (0 = pozostaje zacumowany, dopóki nie znajdzie pracy).</t>
+    <t id="1097">Po włączeniu statki, które wielokrotnie nie znajdują pracy, parkują przy stacji domowej lub w sektorze domowym. Parkowanie w sektorze preferuje stacje gracza, potem przyjazne stacje. Czas zwolnienia doku ustawia się w ustawieniach globalnych \(0 = pozostaje zacumowany, dopóki nie znajdzie pracy\).</t>
     <t id="1098">Autoskalowanie</t>
     <t id="1099">Po włączeniu suwaki zasięgu skoków są ustawiane na maksymalny dozwolony zasięg pilota po obowiązkowym szkoleniu lub ukończeniu Akademii Handlowej. Odznacz, aby ustawić dystanse ręcznie.</t>
     <t id="1100">Zezwalaj na małe dostawy do celu</t>
     <t id="1101">Gdy Minimalne wykorzystanie ładowni jest włączone, pozwala na dodatkowe odcinki handlu wielokrotnego poniżej progu jednej trzeciej ładowni, jeśli w pełni pokrywają pozostałe zapotrzebowanie celu.</t>
-    <t id="1110">Wpływ odległości na ocenę transakcji: 0%=Ignoruj odległość (czysty zysk), 50%=Zrównoważony, 100%=Preferuj bliskie transakcje (podwójna kara za odległość)</t>
+    <t id="1110">Wpływ odległości na ocenę transakcji: 0%=Ignoruj odległość \(czysty zysk\), 50%=Zrównoważony, 100%=Preferuj bliskie transakcje \(podwójna kara za odległość\)</t>
     <t id="1111">Gdy bazą jest stacja: przypisz statek jako podwładnego handlowego stacji</t>
     <t id="1112">Priorytet dostawców gracza: 0 = pomiń dostawców gracza, 1-10 = preferencja względem dostawców frakcyjnych</t>
     <t id="1113">Priorytet dostawców frakcyjnych: 0 = pomiń dostawców niebędących własnością gracza, 1-10 = preferencja względem dostawców gracza</t>
-    <t id="1114">Liczba powiązanych rund handlowych na cykl (maks. 3)</t>
+    <t id="1114">Liczba powiązanych rund handlowych na cykl \(maks. 3\)</t>
     <t id="1115">Włącz Minimalne wykorzystanie ładowni</t>
     <t id="1116">Włącza filtr minimalnego wykorzystania ładowni dla partii zaopatrzenia</t>
     <t id="1117">Docelowe wypełnienie ładowni w % na partię zaopatrzenia</t>
@@ -89,14 +89,14 @@
     <t id="11002">Priorytet stacji</t>
     <t id="11003">Priorytet statków pomocniczych</t>
     <t id="11004">Priorytet lotniskowców</t>
-    <t id="11005">0 = wyłączone. 1-10 = mnożnik oceny (10 = najsilniejsza preferencja). Ocena końcowa = ocena zaopatrzenia x mnożnik.</t>
-    <t id="11006">1 = brak dodatkowej oceny (lista towarów priorytetowych bez zmian). 2-10 = dodaje (mnożnik-1)x bazową ocenę zaopatrzenia, gdy towar transakcji jest na liście priorytetowej. Stosowane ponad ocenę typu.</t>
+    <t id="11005">0 = wyłączone. 1-10 = mnożnik oceny \(10 = najsilniejsza preferencja\). Ocena końcowa = ocena zaopatrzenia x mnożnik.</t>
+    <t id="11006">1 = brak dodatkowej oceny \(lista towarów priorytetowych bez zmian\). 2-10 = dodaje \(mnożnik-1\)x bazową ocenę zaopatrzenia, gdy towar transakcji jest na liście priorytetowej. Stosowane ponad ocenę typu.</t>
     <t id="11007">Bonus towarów priorytetowych</t>
-    <t id="11008">%1: Wszystkie suwaki priorytetu celów dostawy są ustawione na 0 - to zlecenie nie ma celów dostawy. Włącz co najmniej jedną klasę (Magazyn budowy, Stacje lub Statki pomocnicze), aby wznowić kursy zaopatrzeniowe.</t>
+    <t id="11008">%1: Wszystkie suwaki priorytetu celów dostawy są ustawione na 0 - to zlecenie nie ma celów dostawy. Włącz co najmniej jedną klasę \(Magazyn budowy, Stacje lub Statki pomocnicze\), aby wznowić kursy zaopatrzeniowe.</t>
     <t id="11015">Biała lista stacji</t>
     <t id="11016">Stacje gracza: dozwolone jako odbiorca i dostawca. Stacje NPC: dozwolone tylko jako dostawca. Jeśli nie wpisano żadnej stacji gracza, dozwoleni są wszyscy odbiorcy. Jeśli nie wpisano żadnej stacji NPC, dozwoleni są wszyscy dostawcy. Pusta lista = bez ograniczeń.</t>
     <t id="11017">Czarna lista stacji</t>
-    <t id="11018">Stacje gracza: blokowane jako odbiorca i dostawca. Stacje NPC: blokowane tylko jako dostawca. Blokady odbiorców aktywują się, gdy na liście jest co najmniej jedna stacja gracza. Blokady dostawców aktywują się, gdy na liście jest dowolna stacja (gracza lub NPC). Pusta lista = bez ograniczeń.</t>
+    <t id="11018">Stacje gracza: blokowane jako odbiorca i dostawca. Stacje NPC: blokowane tylko jako dostawca. Blokady odbiorców aktywują się, gdy na liście jest co najmniej jedna stacja gracza. Blokady dostawców aktywują się, gdy na liście jest dowolna stacja \(gracza lub NPC\). Pusta lista = bez ograniczeń.</t>
     <t id="7001">[OSIĄGNIĘCIE]</t>
     <t id="7002">[SZKOLENIE]</t>
     <t id="7008">[POWRÓT]</t>
@@ -107,8 +107,8 @@
     <t id="7006">[PRZEPROWADŹ]</t>
     <t id="7007">[LUZ]</t>
     <t id="1020">Wybierz sektor macierzysty lub stację, na której działa trader</t>
-    <t id="1021">Maksymalna odległość skoku przy zakupie towarów (ograniczona umiejętnościami pilota)</t>
-    <t id="1022">Maksymalna odległość skoku podczas sprzedaży towarów (ograniczona umiejętnościami pilota)</t>
+    <t id="1021">Maksymalna odległość skoku przy zakupie towarów \(ograniczona umiejętnościami pilota\)</t>
+    <t id="1022">Maksymalna odległość skoku podczas sprzedaży towarów \(ograniczona umiejętnościami pilota\)</t>
     <t id="1023">Automatyczny wybór odpowiednich towarów na podstawie kategorii</t>
     <t id="1024">Ręczny wybór konkretnych towarów handlowych</t>
     <t id="1025">Zezwalaj na handel kontrabandą i nielegalnymi towarami</t>
@@ -119,22 +119,22 @@
     <t id="1030">Koncentracja na towarach: 0=Zrównoważony, 1=Zaawansowany, 2=Podstawowe potrzeby, 3=Nielegalne, 4=Towary masowe</t>
     <t id="1031">Obszar handlu: 0=Zrównoważony, 1=Skupienie na domu, 2=Swoboda poruszania się</t>
     <t id="1032">Poziom powiadamiania: 0=Minimalny, 1=Normalny, 2=Szczegółowe wiadomości</t>
-    <t id="1033">Minimalny procent wypełnienia ładowni wymagany do przyjęcia transakcji. 0 = wyłączone (akceptuj dowolną objętość). Wyższe wartości pomijają małe ładunki.</t>
+    <t id="1033">Minimalny procent wypełnienia ładowni wymagany do przyjęcia transakcji. 0 = wyłączone \(akceptuj dowolną objętość\). Wyższe wartości pomijają małe ładunki.</t>
     <t id="1034">Jak często aktualizowane są dane rynkowe i informacje o cenach</t>
     <t id="1035">Poziom wyjściowy debugowania: 0 = brak, 1 = podstawowy, 2 = pełne rejestrowanie</t>
-    <t id="1036">Udostępniaj dochodowe szlaki handlowe flocie (w pamięci podręcznej w celu szybkiego dostępu)</t>
+    <t id="1036">Udostępniaj dochodowe szlaki handlowe flocie \(w pamięci podręcznej w celu szybkiego dostępu\)</t>
     <t id="1037">Minimalny zysk wymagany do buforowania handlu i udostępniania go flocie</t>
     <t id="1038">Maksymalny dozwolony spadek zysku, zanim buforowane szlaki handlowe staną się nieważne</t>
     <t id="1039">Jak długo buforowane szlaki handlowe pozostają ważne przed wygaśnięciem</t>
-    <t id="1040">Włącz szczegółowe rejestrowanie ocen i odrzuceń poszczególnych transakcji (może być bardzo szczegółowe)</t>
-    <t id="1041">Włącz wpisy w dzienniku transakcji i wciągające komunikaty szkoleniowe (styl TaterTrader)</t>
-    <t id="1053">Sektory na tej liście są wykluczone z czarnych list (zawsze dozwolone)</t>
+    <t id="1040">Włącz szczegółowe rejestrowanie ocen i odrzuceń poszczególnych transakcji \(może być bardzo szczegółowe\)</t>
+    <t id="1041">Włącz wpisy w dzienniku transakcji i wciągające komunikaty szkoleniowe \(styl TaterTrader\)</t>
+    <t id="1053">Sektory na tej liście są wykluczone z czarnych list \(zawsze dozwolone\)</t>
     <t id="1055">Wyklucz z handlu lotniskowce i statki pomocnicze</t>
     <t id="1057">Wyklucz z handlu statki do składowania konstrukcji</t>
-    <t id="1059">Ignoruj ​​zasady handlu stacjami podczas wyszukiwania ofert (zaawansowane; może wybierać oferty normalnie blokowane)</t>
+    <t id="1059">Ignoruj ​​zasady handlu stacjami podczas wyszukiwania ofert \(zaawansowane; może wybierać oferty normalnie blokowane\)</t>
     <t id="1061">Pomija stacje gracza z handlarzem MK1 w trybie zaopatrzenia</t>
-    <t id="1062">Zwiększa ocenę transakcji na trasach obejmujących twoje własne stacje (premia 100% do oceny)</t>
-    <t id="1071">Gdy włączona jest opcja Zezwalaj na nielegalne towary, handluj tylko nielegalnymi towarami, jeśli są legalne we wszystkich sektorach na ścieżce przeskoku (sektory kupna, sprzedaży i sektory pośrednie).</t>
+    <t id="1062">Zwiększa ocenę transakcji na trasach obejmujących twoje własne stacje \(premia 100% do oceny\)</t>
+    <t id="1071">Gdy włączona jest opcja Zezwalaj na nielegalne towary, handluj tylko nielegalnymi towarami, jeśli są legalne we wszystkich sektorach na ścieżce przeskoku \(sektory kupna, sprzedaży i sektory pośrednie\).</t>
     <t id="1087">Maksymalna odległość skoku od domu w celu wyszukiwania zakupu dostawcy</t>
     <t id="1089">Po wyłączeniu statek może zaopatrywać stacje w obszarze zasięgu według priorytetu pilności, a nie w trybie "tylko w domu".</t>
     <t id="2000">%s zdobył %s XP!</t>
@@ -154,62 +154,62 @@
     <t id="3102">Sprzedawca stacji: Zaopatruje %1 %2 od %3 przy %5%% do %4 przy %6%%.</t>
     <t id="3103">Station Trader: Sprzedaję %1 %2 do %3 po %4. Oczekiwany zysk to %5.</t>
     <t id="3104">Transakcja zakończona pomyślnie dla %1 %2. Całkowity zysk: %3 Kredyty.</t>
-    <t id="3105">Szlak handlowy zapisany w pamięci podręcznej: %1 %2 z %3 do %4 (Zysk: %5 Cr)</t>
+    <t id="3105">Szlak handlowy zapisany w pamięci podręcznej: %1 %2 z %3 do %4 \(Zysk: %5 Cr\)</t>
     <t id="3106">\nCałkowity szacowany zysk w całym okresie przed tą transakcją: %1 Cr.</t>
     <t id="3107">W kolejce multitrade: %1. Powinienem zarobić %2 zysku.</t>
     <t id="3108">Kolejkuję zlecenie handlowe na %1 %2. Kupno w %3, sprzedaż w %4 po %5. Powinienem zarobić %6 zysku.</t>
-    <t id="3110">Kolejkowanie zlecenia zaopatrzenia dla %1 %2. Pozyskanie po %3 z %4, dostawa do %5. Limit zakupu klienta %6 - %7/szt. poniżej limitu (%8 łącznie).</t>
+    <t id="3110">Kolejkowanie zlecenia zaopatrzenia dla %1 %2. Pozyskanie po %3 z %4, dostawa do %5. Limit zakupu klienta %6 - %7/szt. poniżej limitu \(%8 łącznie\).</t>
     <t id="3111">Kolejkowanie zaopatrzenia %1 %2 z %3 do %4.</t>
-    <t id="3112">Zaopatrzenie w kolejce (%1 odcinków): %2. Łącznie %3 poniżej limitu zakupu klienta.</t>
+    <t id="3112">Zaopatrzenie w kolejce \(%1 odcinków\): %2. Łącznie %3 poniżej limitu zakupu klienta.</t>
     <t id="3113">Station Trader: Kolejkowanie eksportu wielu transakcji: %1. Oczekiwany zysk %2.</t>
     <t id="3120">Rozpoczęto transfer pilotażowy</t>
-    <t id="3121">Protokół przeniesienia potwierdzony. %1 (%2) i %3 (%4) zamienią się stanowiskami dowodzenia przez kapsułę transportową lub bezpośrednie przeniesienie załogi.</t>
-    <t id="31310">Wymiana pilotów (zaznaczone)</t>
+    <t id="3121">Protokół przeniesienia potwierdzony. %1 \(%2\) i %3 \(%4\) zamienią się stanowiskami dowodzenia przez kapsułę transportową lub bezpośrednie przeniesienie załogi.</t>
+    <t id="31310">Wymiana pilotów \(zaznaczone\)</t>
     <t id="31311">Wymiana pilotów: zaznacz co najmniej dwa statki GT.</t>
     <t id="31312">Wymiana pilotów: zaznaczenie zawiera tylko jedną klasę statków - zamiany nie są potrzebne.</t>
     <t id="31313">Wymiana pilotów: piloci są już dobrze dobrani.</t>
     <t id="31314">Wymiana pilotów: zakolejkowano zamian: %1.</t>
     <t id="31315">Plan wymiany pilotów</t>
     <t id="31316">Planowane zamiany:</t>
-    <t id="31317">%1 (%2, %3 Poz%4) &lt;-&gt; %5 (%6, %7 Poz%8)</t>
+    <t id="31317">%1 \(%2, %3 Poz%4\) &lt;-&gt; %5 \(%6, %7 Poz%8\)</t>
     <t id="31318">Miejsce spotkania:</t>
-    <t id="31319">%1 -&gt; %2 (%3), %4</t>
-    <t id="31320">Cykl: %1 statków, %2 krok(ów) zamiany przez kapsułę transportową</t>
+    <t id="31319">%1 -&gt; %2 \(%3\), %4</t>
+    <t id="31320">Cykl: %1 statków, %2 krok\(ów\) zamiany przez kapsułę transportową</t>
     <t id="31321">%1 niezależnych par, każda z własną stacją</t>
     <t id="31323">%1 -&gt; nie znaleziono odpowiedniej stacji</t>
     <t id="31324">Bez zmian:</t>
-    <t id="31329">%1 (%2, %3, Poz%4): %5</t>
+    <t id="31329">%1 \(%2, %3, Poz%4\): %5</t>
     <t id="31330">Już optymalny dla tej klasy statku</t>
     <t id="31331">Dowódca floty - nie otrzyma pilota niższego poziomu</t>
     <t id="31332">Zamiana między klasami spowodowałaby karę do umiejętności pilota</t>
     <t id="31333">Brak partnera z innej klasy w zaznaczeniu</t>
     <t id="31334">Brak dalszych korzystnych zamian w tym planie</t>
     <t id="31335">... oraz %1 więcej niepokazanych</t>
-    <t id="31336">Wykonano zamianę pilotów: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31337">Wykonano cykliczną zamianę pilotów: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31338">Wymiana pilotów (wszystkie statki GT)</t>
+    <t id="31336">Wykonano zamianę pilotów: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31337">Wykonano cykliczną zamianę pilotów: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31338">Wymiana pilotów \(wszystkie statki GT\)</t>
     <t id="31340">Już zakolejkowany do wymiany pilotów</t>
     <t id="31341">Pilot obecnie w trakcie szkolenia</t>
     <t id="31342">Pilot zablokowany - wymagane szkolenie</t>
     <t id="31343">Zakolejkowane wymiany:</t>
-    <t id="31344">Wymiana pilotów (flota)</t>
-    <t id="31345">Poniżej progu modyfikacji statku: %1 (%2, %3) otrzymuje pilota poziomu %4, wymagany poziom %5</t>
+    <t id="31344">Wymiana pilotów \(flota\)</t>
+    <t id="31345">Poniżej progu modyfikacji statku: %1 \(%2, %3\) otrzymuje pilota poziomu %4, wymagany poziom %5</t>
     <t id="31339">Protokół przeniesienia potwierdzony. %1 zamieni się stanowiskami dowodzenia przez kapsułę transportową lub bezpośrednie przeniesienie załogi.</t>
     <t id="3200">Witaj Dowódco %1,\n\nZdobyłem wystarczające doświadczenie, aby przystąpić do egzaminu certyfikacyjnego na tytuł "%2". Egzamin zajmie około %3 minut o godzinie %4.\n\nTo ważny kamień milowy w moim rozwoju kariery. Egzamin sprawdzi moją wiedzę na temat zaawansowanych protokołów handlowych, analizy rynku i procedur koordynacji floty.\n\nJestem pewny swoich umiejętności i podekscytowany możliwością udowodnienia, że ​​jestem godny tego awansu. Życzcie mi powodzenia!\n\nZ poważaniem,\n%5\nNa pokładzie %6</t>
     <t id="3201">Dowódco %1,\n\nWspaniała wiadomość! Pomyślnie ukończyłem egzamin certyfikacyjny i uzyskałem tytuł "%2"!\n\nEgzamin obejmował zaawansowane strategie handlowe, protokoły oceny ryzyka i procedury koordynacji floty. Z przyjemnością ogłaszam, że zdałem egzamin z wyróżnieniem.\n\nMam teraz kwalifikacje do obsługi bardziej złożonych operacji handlowych i nie mogę się doczekać, aby jeszcze bardziej przyczynić się do sukcesu naszej floty. Dziękuję za inwestowanie w mój rozwój zawodowy.\n\nZ nowym zaangażowaniem,\n%3\nCertyfikat %2\nNa pokładzie %4</t>
     <t id="3202">Dowódco %1,\n\nZ przykrością informuję, że mój egzamin certyfikacyjny został przerwany ze względu na wymagania operacyjne. Będę musiał przełożyć termin egzaminu, jeśli okoliczności na to pozwolą.\n\nNadal będę zaangażowany w doskonalenie swoich umiejętności i powiadomię Cię, kiedy będę mógł wznowić proces egzaminacyjny.\n\nZ poważaniem,\n%2\nNa pokładzie %3</t>
     <t id="3203">Dowódco %1,\n\nJestem obecnie w drodze do %2 na egzamin certyfikacyjny. Ta podróż daje mi czas na podsumowanie studiów i przygotowanie psychiczne na ten ważny etap w mojej karierze.\n\nOczekiwany przyjazd: %3 minut\nCzas trwania egzaminu: %4 minut\n\nDoceniam Twoją wiarę w moje umiejętności i możliwości awansu.\n\nZ determinacją\n%5\nNa pokładzie %6</t>
     <t id="3204">Komandorze,\n\nPodczas sprawdzania systemów wykryłem ładunek w mojej ładowni. Zanim będę mógł rozpocząć normalne operacje handlowe, muszę sprzedać ten towar.\n\nKorzystam z naszej wyszukiwarki transakcji, aby znaleźć najlepszego kupca i bezpiecznie wyładować ten ładunek. Gdy moja blokada będzie już jasna, przejdę do automatycznego handlu.\n\nStan: Wyszukiwanie optymalnej lokalizacji sprzedaży\n\nZ należytą starannością,\nNa pokładzie %1</t>
-    <t id="3205">Dowódco,\n\nIntegralność mojego kadłuba spadła do %1%% (próg: %2%%). Jako pilot poziomu %3 mam uprawnienia do zamawiania usług naprawy automatycznej.\n\nUdaję się do %4 w celu naprawy. Szacunkowy koszt to %5 Cr i mieści się w naszym budżecie.\n\nPo zakończeniu naprawy wznowię działalność handlową z zachowaniem pełnej integralności strukturalnej.\n\nZ wyrazami szacunku,\nNa pokładzie %6</t>
-    <t id="3206">Dowódco,\n\nPILNE OSTRZEŻENIE FINANSOWE\n\nMoja integralność kadłuba jest krytyczna na poziomie %1%% (próg: %2%%), ale nasze dostępne fundusze (%3 Cr) są niewystarczające na pełne naprawy (szacunkowy koszt: %4 Cr).\n\nPrzystępuję do %5 w celu NAPRAW CZĘŚCIOWYCH, korzystając z naszych dostępnych środków. Nie jest to idealne rozwiązanie, ale konieczne do utrzymania zdolności operacyjnej.\n\nProszę rozważyć przeznaczenie dodatkowych środków na przyszłe operacje konserwacyjne.\n\nZaniepokojony, ale zdeterminowany,\nNa pokładzie %6</t>
+    <t id="3205">Dowódco,\n\nIntegralność mojego kadłuba spadła do %1%% \(próg: %2%%\). Jako pilot poziomu %3 mam uprawnienia do zamawiania usług naprawy automatycznej.\n\nUdaję się do %4 w celu naprawy. Szacunkowy koszt to %5 Cr i mieści się w naszym budżecie.\n\nPo zakończeniu naprawy wznowię działalność handlową z zachowaniem pełnej integralności strukturalnej.\n\nZ wyrazami szacunku,\nNa pokładzie %6</t>
+    <t id="3206">Dowódco,\n\nPILNE OSTRZEŻENIE FINANSOWE\n\nMoja integralność kadłuba jest krytyczna na poziomie %1%% \(próg: %2%%\), ale nasze dostępne fundusze \(%3 Cr\) są niewystarczające na pełne naprawy \(szacunkowy koszt: %4 Cr\).\n\nPrzystępuję do %5 w celu NAPRAW CZĘŚCIOWYCH, korzystając z naszych dostępnych środków. Nie jest to idealne rozwiązanie, ale konieczne do utrzymania zdolności operacyjnej.\n\nProszę rozważyć przeznaczenie dodatkowych środków na przyszłe operacje konserwacyjne.\n\nZaniepokojony, ale zdeterminowany,\nNa pokładzie %6</t>
     <t id="3207">Komandorze,\n\nMoja certyfikacja poziomu %1 upoważnia do automatycznego uzupełniania wyposażenia obronnego. Po sprawdzeniu systemów ustaliłem, że moje środki zaradcze i rozstawiane urządzenia są poniżej zalecanych progów.\n\nKieruję się do %2, aby uzupełnić wyposażenie obronne:\n- Środki zaradcze: uzupełnienie do optymalnego zapasu\n- Drony obronne, drony handlowe, wieże laserowe: zastosowanie profilu zrównoważonego\n\nTo uzupełnienie zapewnia najlepszą ochronę przed zagrożeniami w przestrzeni przy zachowaniu wydajności handlowej.\n\nZ czujnością,\nNa pokładzie %3</t>
-    <t id="3212">Dowódco,\n\nMoja integralność kadłuba spadła do %1%% (próg: %2%%) i potrzebuję usług naprawczych. Jednak najbliższa stacja naprawcza pod adresem %3 jest obecnie nieosiągalna ze względu na ograniczenia w podróżowaniu do tego sektora (trasy znajdują się na czarnej liście).\n\nBędę kontynuował działalność handlową pomimo tego ograniczenia. Gdy bezpieczne trasy staną się ponownie dostępne, automatycznie poszukam usług naprawy.\n\nBędę monitorować sytuację i powiadomię Cię, gdy naprawa stanie się możliwa.\n\nZ wyrazami szacunku,\nNa pokładzie %4</t>
-    <t id="3213">Dowódco,\n\nMój sprzęt obronny wymaga uzupełnienia, ale najbliższa stacja wyposażenia w %1 jest obecnie nieosiągalna ze względu na ograniczenia w podróżowaniu do sektora (trasy na czarnej liście).\n\nBędę kontynuował działalność handlową pomimo tego ograniczenia. Gdy bezpieczne trasy staną się ponownie dostępne, automatycznie poszukam usług zaopatrzenia.\n\nBędę monitorować sytuację i powiadomię Cię, gdy zaopatrzenie stanie się możliwe.\n\nZ wyrazami szacunku,\nNa pokładzie %2</t>
-    <t id="3208">Dowódco,\n\nUkończyłem wyczerpującą analizę rynku %1 i sąsiednich sektorów (w zakresie %2 skoków, minimalny próg zysku: %3 Cr), ale niestety nie znalazłem żadnych zyskownych możliwości handlowych spełniających nasze wymagania.\n\nRAPORT Z ANALIZY HANDLU:\nOceniona całkowita liczba możliwości: %4\n\nPODZIAŁ ODRZUCENIA:\n- Ograniczenia dokowania: %5 transakcje\n (Stacja nie pozwala na klasę mojego statku)\n- Niewystarczająca rentowność: %6 transakcje\n (Poniżej minimalnego progu zysku)\n- Niewystarczający wolumen: %7 transakcje\n (Zero lub ujemna kwota handlowa)\n- Ograniczenia bezpieczeństwa: %8 transakcje\n (Stacje na czarnej liście lub niebezpieczne sektory)\n\nZALECENIA:\n- Rozważ skorygowanie zysku progi\n- Zwiększ maksymalną odległość handlową\n- Sprawdź ustawienia czarnej listy sektorów\n- Poczekaj, aż warunki rynkowe się poprawią\n\nBędę nadal monitorować rynek i powiadomię Cię, gdy pojawią się zyskowne możliwości.\n\nCzekamy,\nNa pokładzie Twojej usługi</t>
-    <t id="3209">Dowódco,\n\nPILNY ALARM NA TRAsie\n\nMój system analizy zagrożeń wykrył, że sektor %1 (poziom zagrożenia %2) znajduje się teraz na moim planowanym szlaku handlowym. Dla bezpieczeństwa statku i załogi natychmiast przerywam obecną operację handlową.\n\nPODJĘTE DZIAŁANIA:\n- Wszystkie zlecenia handlowe anulowane\n- Powrót do trybu bezpiecznej operacji\n- Znajdę alternatywną trasę handlową, która ominie niebezpieczne sektory\n- Obsługa ładunku: Automatyczna (w razie potrzeby sprzeda każdy ładunek w bezpiecznym miejscu)\n\nSystem dynamicznej czarnej listy uniemożliwi przyszłe transakcje w tym sektorze do czasu usunięcia zagrożenia.\n\nBezpieczeństwo jest dla mnie najważniejsze. priorytet.\n\nZ zachowaniem czujności\nNa pokładzie %3</t>
-    <t id="3210">Dowódco,\n\nURZĄDZONY TRASA UCIECZKI\n\nObecnie znajduję się na czarnej liście sektora %1 i znalazłem szlak handlowy, który pozwoli mi bezpiecznie uciec.\n\nTRASA HANDLOWA:\nKup: %2 (Sektor: %3)\nSprzedaj: %4 (Sektor: %5)\nTowary: %6 (x%7)\nOczekiwany zysk: %8 Cr\n\nPo zakończeniu tej transakcji statek opuści sektor znajdujący się na czarnej liście.\n\nZ wyrazami szacunku,\nNa pokładzie Twojej służby</t>
-    <t id="3211">Dowódco,\n\nIZOLOWANY TRYB HANDLU\n\nJestem obecnie w sektorze %2, ale wszystkie trasy do innych sektorów są blokowane przez sektory centralne znajdujące się na czarnej liście. Oznacza to, że mogę handlować tylko w obrębie mojego obecnego sektora, dopóki nie zmieni się sytuacja na czarnej liście.\n\nSYTUACJA:\nBieżący sektor: %2\nStan: Odizolowany (sektor nie znajdujący się na czarnej liście z zablokowanymi trasami)\nTryb handlu: Tylko transakcje wewnątrzsektorowe\n\nMój system transakcyjny automatycznie dostosował progi zysku, aby nadać priorytet dostępnym możliwościom handlu wewnątrzsektorowego.\n\nBędę nadal monitorować sytuację i powiadomić Cię, jeśli trasy staną się dostępne jeszcze raz.\n\nZ wyrazami szacunku,\nNa pokładzie %1</t>
-    <t id="3218">Dowódco,\n\nWYKRYTO ZMIANĘ TRASY\n\nPo wejściu do sektora %1 mój system nawigacji wykrył, że trasa do mojego miejsca docelowego %2 (%3) uległa zmianie.\n\nANALIZA TRASY:\n- Normalny dystans: %4 skoków\n- Odległość uwzględniana na czarnej liście: %5\n- Stan: %6\n\nMoja nawigacja komputer wskazuje, że preferowana trasa nie jest już wykonalna ze względu na ograniczenia w podróżowaniu w sektorze. Dla bezpieczeństwa statku i załogi natychmiast przerywam obecną operację handlową.\n\nPODJĘTE DZIAŁANIA:\n- Wszystkie zlecenia handlowe anulowane\n- Powrót do trybu bezpiecznych operacji\n- Znajdę alternatywną trasę handlową, która ominie zablokowane sektory\n- Obsługa ładunku: Automatyczna (w razie potrzeby sprzeda każdy ładunek w bezpiecznym miejscu)\n\nMój system nawigacji automatycznie ominie zablokowane sektory podczas przyszłego planowania trasy.\n\nBezpieczeństwo jest moim priorytetem.\n\nDzięki czujność,\nNa pokładzie %7</t>
+    <t id="3212">Dowódco,\n\nMoja integralność kadłuba spadła do %1%% \(próg: %2%%\) i potrzebuję usług naprawczych. Jednak najbliższa stacja naprawcza pod adresem %3 jest obecnie nieosiągalna ze względu na ograniczenia w podróżowaniu do tego sektora \(trasy znajdują się na czarnej liście\).\n\nBędę kontynuował działalność handlową pomimo tego ograniczenia. Gdy bezpieczne trasy staną się ponownie dostępne, automatycznie poszukam usług naprawy.\n\nBędę monitorować sytuację i powiadomię Cię, gdy naprawa stanie się możliwa.\n\nZ wyrazami szacunku,\nNa pokładzie %4</t>
+    <t id="3213">Dowódco,\n\nMój sprzęt obronny wymaga uzupełnienia, ale najbliższa stacja wyposażenia w %1 jest obecnie nieosiągalna ze względu na ograniczenia w podróżowaniu do sektora \(trasy na czarnej liście\).\n\nBędę kontynuował działalność handlową pomimo tego ograniczenia. Gdy bezpieczne trasy staną się ponownie dostępne, automatycznie poszukam usług zaopatrzenia.\n\nBędę monitorować sytuację i powiadomię Cię, gdy zaopatrzenie stanie się możliwe.\n\nZ wyrazami szacunku,\nNa pokładzie %2</t>
+    <t id="3208">Dowódco,\n\nUkończyłem wyczerpującą analizę rynku %1 i sąsiednich sektorów \(w zakresie %2 skoków, minimalny próg zysku: %3 Cr\), ale niestety nie znalazłem żadnych zyskownych możliwości handlowych spełniających nasze wymagania.\n\nRAPORT Z ANALIZY HANDLU:\nOceniona całkowita liczba możliwości: %4\n\nPODZIAŁ ODRZUCENIA:\n- Ograniczenia dokowania: %5 transakcje\n \(Stacja nie pozwala na klasę mojego statku\)\n- Niewystarczająca rentowność: %6 transakcje\n \(Poniżej minimalnego progu zysku\)\n- Niewystarczający wolumen: %7 transakcje\n \(Zero lub ujemna kwota handlowa\)\n- Ograniczenia bezpieczeństwa: %8 transakcje\n \(Stacje na czarnej liście lub niebezpieczne sektory\)\n\nZALECENIA:\n- Rozważ skorygowanie zysku progi\n- Zwiększ maksymalną odległość handlową\n- Sprawdź ustawienia czarnej listy sektorów\n- Poczekaj, aż warunki rynkowe się poprawią\n\nBędę nadal monitorować rynek i powiadomię Cię, gdy pojawią się zyskowne możliwości.\n\nCzekamy,\nNa pokładzie Twojej usługi</t>
+    <t id="3209">Dowódco,\n\nPILNY ALARM NA TRAsie\n\nMój system analizy zagrożeń wykrył, że sektor %1 \(poziom zagrożenia %2\) znajduje się teraz na moim planowanym szlaku handlowym. Dla bezpieczeństwa statku i załogi natychmiast przerywam obecną operację handlową.\n\nPODJĘTE DZIAŁANIA:\n- Wszystkie zlecenia handlowe anulowane\n- Powrót do trybu bezpiecznej operacji\n- Znajdę alternatywną trasę handlową, która ominie niebezpieczne sektory\n- Obsługa ładunku: Automatyczna \(w razie potrzeby sprzeda każdy ładunek w bezpiecznym miejscu\)\n\nSystem dynamicznej czarnej listy uniemożliwi przyszłe transakcje w tym sektorze do czasu usunięcia zagrożenia.\n\nBezpieczeństwo jest dla mnie najważniejsze. priorytet.\n\nZ zachowaniem czujności\nNa pokładzie %3</t>
+    <t id="3210">Dowódco,\n\nURZĄDZONY TRASA UCIECZKI\n\nObecnie znajduję się na czarnej liście sektora %1 i znalazłem szlak handlowy, który pozwoli mi bezpiecznie uciec.\n\nTRASA HANDLOWA:\nKup: %2 \(Sektor: %3\)\nSprzedaj: %4 \(Sektor: %5\)\nTowary: %6 \(x%7\)\nOczekiwany zysk: %8 Cr\n\nPo zakończeniu tej transakcji statek opuści sektor znajdujący się na czarnej liście.\n\nZ wyrazami szacunku,\nNa pokładzie Twojej służby</t>
+    <t id="3211">Dowódco,\n\nIZOLOWANY TRYB HANDLU\n\nJestem obecnie w sektorze %2, ale wszystkie trasy do innych sektorów są blokowane przez sektory centralne znajdujące się na czarnej liście. Oznacza to, że mogę handlować tylko w obrębie mojego obecnego sektora, dopóki nie zmieni się sytuacja na czarnej liście.\n\nSYTUACJA:\nBieżący sektor: %2\nStan: Odizolowany \(sektor nie znajdujący się na czarnej liście z zablokowanymi trasami\)\nTryb handlu: Tylko transakcje wewnątrzsektorowe\n\nMój system transakcyjny automatycznie dostosował progi zysku, aby nadać priorytet dostępnym możliwościom handlu wewnątrzsektorowego.\n\nBędę nadal monitorować sytuację i powiadomić Cię, jeśli trasy staną się dostępne jeszcze raz.\n\nZ wyrazami szacunku,\nNa pokładzie %1</t>
+    <t id="3218">Dowódco,\n\nWYKRYTO ZMIANĘ TRASY\n\nPo wejściu do sektora %1 mój system nawigacji wykrył, że trasa do mojego miejsca docelowego %2 \(%3\) uległa zmianie.\n\nANALIZA TRASY:\n- Normalny dystans: %4 skoków\n- Odległość uwzględniana na czarnej liście: %5\n- Stan: %6\n\nMoja nawigacja komputer wskazuje, że preferowana trasa nie jest już wykonalna ze względu na ograniczenia w podróżowaniu w sektorze. Dla bezpieczeństwa statku i załogi natychmiast przerywam obecną operację handlową.\n\nPODJĘTE DZIAŁANIA:\n- Wszystkie zlecenia handlowe anulowane\n- Powrót do trybu bezpiecznych operacji\n- Znajdę alternatywną trasę handlową, która ominie zablokowane sektory\n- Obsługa ładunku: Automatyczna \(w razie potrzeby sprzeda każdy ładunek w bezpiecznym miejscu\)\n\nMój system nawigacji automatycznie ominie zablokowane sektory podczas przyszłego planowania trasy.\n\nBezpieczeństwo jest moim priorytetem.\n\nDzięki czujność,\nNa pokładzie %7</t>
     <t id="3219">Sektor %1 wyczyszczony - wszystkie zagrożenia wyeliminowane</t>
     <t id="3238">Sektor %1 na czarnej liście - wykryto zagrożenie wroga</t>
     <t id="3240">Sektor %1 - wykryto wrogie zagrożenie</t>
@@ -221,11 +221,11 @@
     <t id="3301">Zablokowane trasy: %1</t>
     <t id="3302">Wszystkie transakcje odrzucone: %1</t>
     <t id="3303">Naruszenie zasad handlu: %1</t>
-    <t id="3304">Komandorze,\n\nHandel zablokowany - wszystkie możliwe trasy prowadzą przez sektory z czarnej listy.\n\nStatek: %1\nSektor: %2\nZasięg: %3 skok(ów)\nPróby: %4\n\nWszystkie trasy handlowe w zasięgu są zablokowane przez rozpoznanie zagrożeń lub ustawienia czarnej listy. Statek nie może bezpiecznie dotrzeć do żadnej zyskownej stacji.\n\nSugestie:\n- Sprawdź ustawienia czarnej listy (Ustawienia GalaxyTrader &gt; Handel)\n- Zwiększ zasięg handlu, aby znaleźć trasy omijające zablokowane sektory\n- Przenieś ten statek do sektora o lepszych połączeniach\n- Sprawdź, czy poziomy zagrożenia ostatnio się zmieniły</t>
-    <t id="3305">Komandorze,\n\nWszyscy kandydaci na transakcje zostali odrzuceni po ocenie.\n\nStatek: %1\nSektor: %2\nZasięg: %3 skok(ów)\nMin. zysk: %4 Cr\nPróby: %5\n\nPodział odrzuceń (ocenionych %6):\n  Zbyt niski zysk: %7\n  Dokowanie ograniczone: %8\n  Zbyt mała ilość: %9\n  Poza zasięgiem: %10\n  Czarna lista/trasa zablokowana: %11\n</t>
-    <t id="3306">Komandorze,\n\nNaruszenie zasad handlu - stacje docelowe odrzucają transakcje z tym statkiem.\n\nStatek: %1\nSektor: %2\nPróby: %3\n\nMoże to wynikać z:\n- Ograniczeń magazynu budowy (stacja jest magazynem budowy)\n- Ograniczeń handlu lotniskowców/statków pomocniczych\n- Zmiany zasad handlu po rozpoczęciu wyszukiwania\n- Ograniczeń własności lub frakcji stacji\n\nSugestie:\n- Sprawdź ustawienia zasad handlu stacji\n- Przejrzyj IgnoreCarrierAux / IgnoreBuildStorage w ustawieniach GT\n- Zwiększ zasięg handlu, aby znaleźć alternatywne stacje</t>
-    <t id="3307">Komandorze,\n\nBrak dostępnych transakcji - %1.\n\nStatek: %2\nSektor: %3\nZasięg: %4 skok(ów)\nMin. zysk: %5 Cr\nPróby: %6 (osiągnięto czas odnowienia %7s)\n\nStatystyki ostatnich odrzuceń (ocenionych %8):\n  Zbyt niski zysk: %9\n  Dokowanie ograniczone: %10\n  Zbyt mała ilość: %11\n  Poza zasięgiem: %12\n  Czarna lista/trasa zablokowana: %13%14\n\nOstatnie próby (od najnowszej):</t>
-    <t id="3308">\n  (brak zapisanych statystyk dla tej próby)</t>
+    <t id="3304">Komandorze,\n\nHandel zablokowany - wszystkie możliwe trasy prowadzą przez sektory z czarnej listy.\n\nStatek: %1\nSektor: %2\nZasięg: %3 skok\(ów\)\nPróby: %4\n\nWszystkie trasy handlowe w zasięgu są zablokowane przez rozpoznanie zagrożeń lub ustawienia czarnej listy. Statek nie może bezpiecznie dotrzeć do żadnej zyskownej stacji.\n\nSugestie:\n- Sprawdź ustawienia czarnej listy \(Ustawienia GalaxyTrader &gt; Handel\)\n- Zwiększ zasięg handlu, aby znaleźć trasy omijające zablokowane sektory\n- Przenieś ten statek do sektora o lepszych połączeniach\n- Sprawdź, czy poziomy zagrożenia ostatnio się zmieniły</t>
+    <t id="3305">Komandorze,\n\nWszyscy kandydaci na transakcje zostali odrzuceni po ocenie.\n\nStatek: %1\nSektor: %2\nZasięg: %3 skok\(ów\)\nMin. zysk: %4 Cr\nPróby: %5\n\nPodział odrzuceń \(ocenionych %6\):\n  Zbyt niski zysk: %7\n  Dokowanie ograniczone: %8\n  Zbyt mała ilość: %9\n  Poza zasięgiem: %10\n  Czarna lista/trasa zablokowana: %11\n</t>
+    <t id="3306">Komandorze,\n\nNaruszenie zasad handlu - stacje docelowe odrzucają transakcje z tym statkiem.\n\nStatek: %1\nSektor: %2\nPróby: %3\n\nMoże to wynikać z:\n- Ograniczeń magazynu budowy \(stacja jest magazynem budowy\)\n- Ograniczeń handlu lotniskowców/statków pomocniczych\n- Zmiany zasad handlu po rozpoczęciu wyszukiwania\n- Ograniczeń własności lub frakcji stacji\n\nSugestie:\n- Sprawdź ustawienia zasad handlu stacji\n- Przejrzyj IgnoreCarrierAux / IgnoreBuildStorage w ustawieniach GT\n- Zwiększ zasięg handlu, aby znaleźć alternatywne stacje</t>
+    <t id="3307">Komandorze,\n\nBrak dostępnych transakcji - %1.\n\nStatek: %2\nSektor: %3\nZasięg: %4 skok\(ów\)\nMin. zysk: %5 Cr\nPróby: %6 \(osiągnięto czas odnowienia %7s\)\n\nStatystyki ostatnich odrzuceń \(ocenionych %8\):\n  Zbyt niski zysk: %9\n  Dokowanie ograniczone: %10\n  Zbyt mała ilość: %11\n  Poza zasięgiem: %12\n  Czarna lista/trasa zablokowana: %13%14\n\nOstatnie próby \(od najnowszej\):</t>
+    <t id="3308">\n  \(brak zapisanych statystyk dla tej próby\)</t>
     <t id="3309">Wskazówka: %1</t>
     <t id="3310">wszystkie transakcje zarezerwowane przez flotę</t>
     <t id="3311">oferty handlowe wygasły podczas weryfikacji</t>
@@ -236,16 +236,16 @@
     <t id="3316">Wielu kandydatów nie przeszło kontroli dokowania. Sprawdź ograniczenia dokowania na stacjach.</t>
     <t id="3317">Ograniczenia czarnej listy odfiltrowały wiele tras. Przejrzyj ustawienia zagrożeń.</t>
     <t id="3318">Wielu kandydatów było poza zasięgiem. Zwiększ maksymalną odległość, jeśli to zasadne.</t>
-    <t id="3319">Nie zapisano jeszcze żadnych statystyk odrzuceń (prawdopodobnie nie ukończono oceny dla tego statku).</t>
+    <t id="3319">Nie zapisano jeszcze żadnych statystyk odrzuceń \(prawdopodobnie nie ukończono oceny dla tego statku\).</t>
     <t id="3320">Nie oceniono żadnej oferty. Rozważ zwiększenie zasięgu lub sprawdź, czy rynki są widoczne/odblokowane.</t>
     <t id="3321">Ograniczenia czarnej listy/tras odfiltrowały wiele tras. Przejrzyj czarne listy i ustawienia zagrożeń.</t>
-    <t id="3322">Wielu kandydatów było poza zasięgiem. Zwiększ maksymalną odległość (kupno/sprzedaż), jeśli to zasadne.</t>
+    <t id="3322">Wielu kandydatów było poza zasięgiem. Zwiększ maksymalną odległość \(kupno/sprzedaż\), jeśli to zasadne.</t>
     <t id="3323">%1 temu</t>
     <t id="3324">%1 | %2 | odrz.: %3</t>
     <t id="3325">zajęty</t>
-    <t id="3326">zajęty (partia)</t>
+    <t id="3326">zajęty \(partia\)</t>
     <t id="3327">odświeżanie bazy</t>
-    <t id="3328">zarezerwowane (flota)</t>
+    <t id="3328">zarezerwowane \(flota\)</t>
     <t id="3329">CZARNA LISTA</t>
     <t id="3330">wszystkie odrzucone</t>
     <t id="3331">zasady handlu</t>
@@ -272,34 +272,34 @@
     <t id="3405">Łączny zysk floty: %1\n</t>
     <t id="3406">Łącznie ukończonych transakcji: %1\n</t>
     <t id="3407">Średni zysk na transakcję: %1\n</t>
-    <t id="3408">\n=== WYDAJNOŚĆ POSZCZEGÓLNYCH STATKÓW (TOP 15) ===\n</t>
+    <t id="3408">\n=== WYDAJNOŚĆ POSZCZEGÓLNYCH STATKÓW \(TOP 15\) ===\n</t>
     <t id="3409">Raport floty GalaxyTrader MK3</t>
     <t id="3410">=== ANALIZA HANDLU GALAXYTRADER MK3 ===\n\n</t>
     <t id="3411">=== ANALIZA WOLUMENU HANDLU ===\n</t>
     <t id="3412">Łącznie unikalnych tras handlowych: %1\n</t>
     <t id="3413">Aktywnie handlujące statki: %1\n</t>
     <t id="3414">\n=== ANALIZA ZYSKOWNOŚCI ===\n</t>
-    <t id="3415">Najbardziej zyskowny statek: %1 (%2)\n</t>
+    <t id="3415">Najbardziej zyskowny statek: %1 \(%2\)\n</t>
     <t id="3416">Postęp szkolenia GalaxyTrader MK3</t>
     <t id="3417">nd.</t>
     <t id="3420">Zakolejkowana sprzedaż: %1 %2 do %3. Oczekiwana wartość: %4.</t>
     <t id="3421">Zakolejkowana dostawa: %1 %2 do %3.</t>
-    <t id="3422">Zapis do Akademii Handlu: %1 (%2)</t>
-    <t id="3423">Powiadomienie o szkoleniu: %1 (%2)</t>
-    <t id="3424">Szkolenie przerwane: %1 (%2)</t>
-    <t id="3425">%1: %2 (%3)</t>
+    <t id="3422">Zapis do Akademii Handlu: %1 \(%2\)</t>
+    <t id="3423">Powiadomienie o szkoleniu: %1 \(%2\)</t>
+    <t id="3424">Szkolenie przerwane: %1 \(%2\)</t>
+    <t id="3425">%1: %2 \(%3\)</t>
     <t id="3418">Pokazano %1 najlepszych z %2 aktywnych statków\n</t>
     <t id="3419">#%1 %2: %3, transakcji: %4 [%5]\n</t>
     <t id="3430">AKTYWNY</t>
     <t id="3432">ZABLOKOWANY</t>
     <t id="3433">\n+%1 statków niepokazanych\n</t>
     <t id="3434">\n=== STAN SYSTEMU SZKOLEŃ XP ===\n</t>
-    <t id="3435">Statki zablokowane (wymagają szkolenia): %1\n</t>
+    <t id="3435">Statki zablokowane \(wymagają szkolenia\): %1\n</t>
     <t id="3436">Statki obecnie w szkoleniu: %1\n</t>
     <t id="3437">Wymagane poziomy szkolenia: %1\n</t>
     <t id="3438">\n=== PODSUMOWANIE ROZPOZNANIA RYNKU ===\n</t>
     <t id="3439">Znalezione okazje rynkowe: %1\n</t>
-    <t id="3440">Najlepsza okazja: %1 %2 (potencjał %3%%)\n</t>
+    <t id="3440">Najlepsza okazja: %1 %2 \(potencjał %3%%\)\n</t>
     <t id="3441">\n=== STAN KOORDYNACJI FLOTY ===\n</t>
     <t id="3442">Aktywne rezerwacje tras: %1\n</t>
     <t id="3443">Maks. statków na trasę: %1\n</t>
@@ -312,23 +312,23 @@
     <t id="3450">=== AKTUALIZACJA POSTĘPU SZKOLENIA ===\n\n</t>
     <t id="3451">Statki w szkoleniu: %1\n\n</t>
     <t id="3452">%1: ukończono %2%%, pozostało %3 min\n</t>
-    <t id="3245">Dodaj do czarnej listy (na stałe)</t>
-    <t id="3246">Dodaj do białej listy (na stałe)</t>
-    <t id="3247">Ignoruj (to zagrożenie)</t>
+    <t id="3245">Dodaj do czarnej listy \(na stałe\)</t>
+    <t id="3246">Dodaj do białej listy \(na stałe\)</t>
+    <t id="3247">Ignoruj \(to zagrożenie\)</t>
     <t id="3248">Sektor %1 trwale wpisany na czarną listę</t>
     <t id="3249">Sektor %1 usunięty ze stałej czarnej listy</t>
     <t id="3250">Sektor %1 trwale na białej liście - zwolniony z automatycznych zagrożeń</t>
     <t id="3251">Sektor %1 usunięty ze stałej białej listy</t>
     <t id="3252">GT Sector BL: nieprawidłowy sektor docelowy</t>
     <t id="3253">Sektor %1 zignorowany dla bieżącego zagrożenia</t>
-    <t id="3254">Usuń z czarnej listy (na stałe)</t>
-    <t id="3255">Usuń z białej listy (na stałe)</t>
+    <t id="3254">Usuń z czarnej listy \(na stałe\)</t>
+    <t id="3255">Usuń z białej listy \(na stałe\)</t>
     <t id="3256">Wydano rozkaz naprawy kadłuba i komponentów w %1.\nAktualny stan kadłuba: %2%%. Zatwierdzony budżet: %3 Cr.</t>
     <t id="3257">Wydano rozkaz uzupełnienia zapasów w %1.%2</t>
     <t id="3258">Kup %1 %2</t>
     <t id="3259">Sprzedaj %1 %2</t>
     <t id="3220">Dowódco,\n\nWRÓG STATEK UCIEKŁ\n\nNasz system wykrywania zagrożeń stracił trop wrogiego statku %3, który uciekł z sektora znajdującego się na czarnej liście %1.\n\nSZCZEGÓŁY:\n- Uciekł statek: %3\n- Sektor lewy: %1\n- Sektor docelowy: %2\n- Status: Utracono śledzenie - statek opuścił nasz monitorowany obszar\n\nChociaż ten statek nie stanowi już zagrożenia w sektorze %1, straciliśmy kontakt wzrokowy i nie możemy potwierdzić jego obecnego stanu ani zamiarów w sektorze %2.\n\nNasze systemy śledzenia będą nadal monitorować sektor %1 pod kątem pozostałych zagrożeń. Jeśli wszyscy śledzeni wrogowie opuszczą lub zostaną wyeliminowani, sektor zostanie automatycznie usunięty z czarnej listy.\n\nPrzy zachowaniu czujności\nSystem analizy zagrożeń</t>
-    <t id="3221">Dowódco,\n\nNie udało mi się znaleźć zyskownych okazji do handlu na większych dystansach (do %3 skoków), ponieważ te trasy są obecnie niedostępne ze względu na ograniczenia w podróżowaniu do sektorów (ścieżki na czarnej liście).\n\nSYTUACJA:\nBieżący sektor: %2\nOryginalny zakres wyszukiwania: %3 skoków\nZakres wyszukiwania zastępczego: %4 skoków\n\nSkoncentruję teraz swoje poszukiwania na pobliskich sektory w obrębie %4 skoków, gdzie trasy są bardziej dostępne. Powinno mi to pomóc w znalezieniu zyskownych transakcji, które wcześniej zostały odfiltrowane ze względu na ograniczenia odległości, a nie rzeczywistą nieopłacalność.\n\nPowiadomię Cię, gdy znajdę odpowiednie możliwości handlowe w pobliskiej okolicy.\n\nZ poważaniem,\nNa pokładzie %1</t>
+    <t id="3221">Dowódco,\n\nNie udało mi się znaleźć zyskownych okazji do handlu na większych dystansach \(do %3 skoków\), ponieważ te trasy są obecnie niedostępne ze względu na ograniczenia w podróżowaniu do sektorów \(ścieżki na czarnej liście\).\n\nSYTUACJA:\nBieżący sektor: %2\nOryginalny zakres wyszukiwania: %3 skoków\nZakres wyszukiwania zastępczego: %4 skoków\n\nSkoncentruję teraz swoje poszukiwania na pobliskich sektory w obrębie %4 skoków, gdzie trasy są bardziej dostępne. Powinno mi to pomóc w znalezieniu zyskownych transakcji, które wcześniej zostały odfiltrowane ze względu na ograniczenia odległości, a nie rzeczywistą nieopłacalność.\n\nPowiadomię Cię, gdy znajdę odpowiednie możliwości handlowe w pobliskiej okolicy.\n\nZ poważaniem,\nNa pokładzie %1</t>
     <t id="3222">Dowódco,\n\nSEKTOR NA CZARNEJ LIŚCIE\n\nNasz system wykrywania zagrożeń wykrył wrogą działalność w sektorze %1 i automatycznie umieścił ten sektor na czarnej liście, aby chronić nasze operacje handlowe.\n\nWYKRYTE STATKI WROGA:\n%2\n\n WYKRYTE PRZEZ: %3\n\nW trosce o bezpieczeństwo naszych statków i załogi wszystkie szlaki handlowe przez ten sektor zostały zablokowane. Nasze statki będą automatycznie omijać ten sektor, dopóki zagrożenie nie zostanie wyeliminowane.\n\nSektor zostanie automatycznie usunięty z czarnej listy po wyeliminowaniu wszystkich śledzonych statków wroga lub opuszczeniu obszaru.\n\nPrzy zachowaniu czujności\nSystem wykrywania zagrożeń</t>
     <t id="3223">Dowódco,\n\nNie mogę znaleźć dostępnej stacji szkoleniowej do egzaminu na poziomie %1. Będę kontynuować transakcje handlowe zgodnie z instrukcjami, ale rozumiem, że nie zdobędę punktów doświadczenia, dopóki nie ukończę wymaganego szkolenia. Po tej wymianie handlowej ponownie będę szukać okazji do odbycia szkolenia.\n\nZ poważaniem,\nNa pokładzie %2</t>
     <t id="3224">Opłata za licencję szkoleniową: %1 Cr</t>
@@ -341,8 +341,8 @@
     <t id="3227">Kadłub stracony, godność czeka na odbiór</t>
     <t id="3228">Komandorze %1,\n\n%2 zgłasza się z sektora %3. Mój statek eksplodował. Ja nie. Jestem teraz najdroższym unoszącym się ładunkiem floty.\n\nZnacznik na mapie dołączony. Proszę się spieszyć - byłem w trakcie faktury.\n\nUnosząc się profesjonalnie,\n%2</t>
     <t id="3229">Pilot uratowany - Uzależnienie od tlenu wyleczone</t>
-    <t id="3230">Komandorze %1,\n\nAktualizacja floty: %2 został zabrany przez %3 (%4) i przestał naliczać przedłużone szkolenie EVA.\n\nTrwa ponowne powiązanie rejestru. Zalecenie: nie pytać o stary statek.\n\nZe wstydem,\n%2</t>
-    <t id="3231">Komandorze,\n\nNie mogłem dokończyć %2 towaru %1 (%4 jedn.) w %3. Transakcja rozpadła się, zanim cokolwiek zostało przekazane.\n\n%5 %6\n\nŁadownia: %7. %8\n\nPoszukam innej trasy.\n\nZ wyrazami szacunku,\nNa pokładzie %9</t>
+    <t id="3230">Komandorze %1,\n\nAktualizacja floty: %2 został zabrany przez %3 \(%4\) i przestał naliczać przedłużone szkolenie EVA.\n\nTrwa ponowne powiązanie rejestru. Zalecenie: nie pytać o stary statek.\n\nZe wstydem,\n%2</t>
+    <t id="3231">Komandorze,\n\nNie mogłem dokończyć %2 towaru %1 \(%4 jedn.\) w %3. Transakcja rozpadła się, zanim cokolwiek zostało przekazane.\n\n%5 %6\n\nŁadownia: %7. %8\n\nPoszukam innej trasy.\n\nZ wyrazami szacunku,\nNa pokładzie %9</t>
     <t id="3232">Partner nie mógł przyjąć ładunku - prawdopodobnie brak miejsca w magazynie, zmieniona oferta kupna lub niewłaściwy odbiorca tej przesyłki.</t>
     <t id="3233">Nasza ładownia nie mogła przyjąć więcej tego towaru.</t>
     <t id="3234">Sprzedający nie miał wystarczających zapasów, aby zrealizować transakcję.</t>
@@ -358,7 +358,7 @@
     <t id="80001">Towar %s dodany do czarnej listy</t>
     <t id="80002">Produkt %s usunięty z czarnej listy</t>
     <t id="80003">Towar %s dodano do białej listy</t>
-    <t id="80004">Automatycznie na czarnej liście (słaba wydajność): %s</t>
+    <t id="80004">Automatycznie na czarnej liście \(słaba wydajność\): %s</t>
     <t id="80005">Priorytetowo traktowane są niebezpieczne produkty: %s</t>
     <t id="80006">Filtr towarów: %s aktywny, handel %s zablokowany</t>
     <t id="80007">Wszystkie filtry oprogramowania zostały wyczyszczone</t>
@@ -411,27 +411,27 @@
     <t id="9121">Umożliwia inteligentne funkcje koordynacji floty, w tym optymalizację tras i równoważenie obciążenia.</t>
     <t id="9123">Umożliwia dzielenie się zyskownymi możliwościami handlowymi pomiędzy członkami floty w celu lepszej koordynacji.</t>
     <t id="9131">Kontroluje liczbę wyświetlanych powiadomień: 0=Ciche, 1=Tylko ważne, 2=Wszystkie powiadomienia</t>
-    <t id="9141">Automatycznie wysyła statki do naprawy po zakończeniu transakcji, gdy kadłub spadnie poniżej progu. Tylko dla doświadczonych pilotów (poziom 12+). Statki wybierają odpowiedni obiekt: Dok Sprzętowy S/M, Stocznia L/XL.</t>
+    <t id="9141">Automatycznie wysyła statki do naprawy po zakończeniu transakcji, gdy kadłub spadnie poniżej progu. Tylko dla doświadczonych pilotów \(poziom 12+\). Statki wybierają odpowiedni obiekt: Dok Sprzętowy S/M, Stocznia L/XL.</t>
     <t id="9142">Procent kadłuba, poniżej którego uruchamiana jest automatyczna naprawa. Domyślnie: 95%. W przypadku uszkodzenia statki automatycznie udają się do najbliższego zakładu naprawczego.</t>
-    <t id="9411">Po włączeniu górnicy czekają podczas oceny sond zasobów frakcji w sektorze (+5 s za każdą sondę powyżej jednej). Poziom GT pilota liniowo skraca ten czas od pełnego na poziomie 1 do 5 sekund na poziomie 15 (tylko tryb XP GT, gdy czas przekracza 5 s). Wyłączone = brak oczekiwania (zachowanie vanilla).</t>
-    <t id="9412">Kieruje statki MK3/MK4 do bliższych stacji zakupu przy sortowaniu zweryfikowanych transakcji. Ocena wyboru = ocena transakcji / (1 + skoki statek-zakup x waga). Suwak 0-100 (0 = wyłączone; 4 = domyślnie 0,04). Nie wpływa na ranking pamięci podręcznej ani na limity zasięgu terytorialnego.</t>
-    <t id="9143">Minimalny poziom pilota wymagany do funkcji automatycznej naprawy. Domyślnie: 12 (doświadczeni handlarze). Piloci niższego poziomu muszą naprawiać ręcznie.</t>
-    <t id="9104">Maksymalna cena względna dla ofert sprzedaży (statek kupuje OD stacji). Zakres: -1,0 do +1,0. Domyślnie: 0,5 (50% powyżej średniej). Wyższy = droższy, ale więcej opcji.</t>
-    <t id="9105">Minimalna cena względna dla ofert kupna (statek sprzedaje stacje TO). Zakres: -1,0 do +1,0. Domyślnie: -0,5 (50% poniżej średniej). Niższy = tańsi kupujący, ale więcej opcji.</t>
-    <t id="9106">Maksymalna cena sprzedaży dla izolowanych statków (utkniętych w jednym sektorze). Zakres: -1,0 do +1,0. Wartość domyślna: 0,5.</t>
-    <t id="9107">Kup cenę min. dla izolowanych statków (utkniętych w jednym sektorze). Zakres: -1,0 do +1,0. Wartość domyślna: -0,5.</t>
-    <t id="9108">Sprzedaj cenę maksymalną w przypadku wyszukiwania zastępczego (ostateczność, gdy normalne wyszukiwanie nie powiedzie się). Zakres: -1,0 do +1,0. Wartość domyślna: 0,5. Wyszukiwanie zastępcze wykorzystuje MaxDistance=2 i luźne progi zysku.</t>
-    <t id="9109">Kup cenę minimalną w przypadku wyszukiwania zastępczego (ostateczność, gdy normalne wyszukiwanie nie powiedzie się). Zakres: -1,0 do +1,0. Wartość domyślna: -0,5. Wyszukiwanie zastępcze wykorzystuje MaxDistance=2 i luźne progi zysku.</t>
-    <t id="9116">Podstawowy minimalny zysk na poziomie 15 dla średniego handlowca (ładunek referencyjny 8200). Rzeczywisty MinAbsoluteProfit jest obliczany na pilota + skalowany według ładunku:\n\npodstawa(L) = podstawa * ((L-1)^2 / 14^2)\nskalowany = podstawa(L) * (ładunek / 8200)\nkońcowy = max(skalowany, 25% podstawy(L))\n\nUstaw na 0, aby zaakceptować dowolny zysk (obowiązują tylko ROI/odległość/inne filtry).</t>
-    <t id="9125">Minimalna ilość pieniędzy gracza (kredytów) wymagana, zanim statki zaczną szukać okazji do wymiany. Kiedy pieniądze gracza spadną poniżej tego progu, wszystkie statki pomijają wyszukiwanie transakcji i czekają, zapobiegając kosztownemu skanowaniu pamięci podręcznej, które powoduje zacinanie się gry. Zakres: 1 000 - 100 000 Kr. Wartość domyślna: 1000 kr.</t>
-    <t id="9124">Maksymalny procentowy spadek ROI z wartości buforowanej przed odrzuceniem transakcji. Przykład: 20% buforowanego ROI z tolerancją 15% akceptuje ROI do 17% (spadek o 14%).</t>
-    <t id="9126">Minuty zacumowane przed odcumowaniem w celu zwolnienia portu (0-60). 0 = pozostaje zacumowany do znalezienia nowej pracy. Domyślnie: 1 minuta.</t>
-    <t id="9154">Automatycznie umieszczaj na czarnej liście wszystkie sektory należące do wrogich frakcji (pole wyboru relacji na czarnej liście)</t>
-    <t id="9155">Minimalny poziom zagrożenia (1-5) wymagany do umieszczenia sektora na czarnej liście:\n2=Średni (pojedynczy atak)\n3=Średnio-wysoki (wrogie frakcje)\n4=Wysoki (statki/pociski kapitałowe)\n5=Bardzo wysoki (Xenon/Khaak)</t>
-    <t id="9156">Ręcznie odtwórz czarną listę unikania zagrożeń (przydatne, jeśli została usunięta)</t>
+    <t id="9411">Po włączeniu górnicy czekają podczas oceny sond zasobów frakcji w sektorze \(+5 s za każdą sondę powyżej jednej\). Poziom GT pilota liniowo skraca ten czas od pełnego na poziomie 1 do 5 sekund na poziomie 15 \(tylko tryb XP GT, gdy czas przekracza 5 s\). Wyłączone = brak oczekiwania \(zachowanie vanilla\).</t>
+    <t id="9412">Kieruje statki MK3/MK4 do bliższych stacji zakupu przy sortowaniu zweryfikowanych transakcji. Ocena wyboru = ocena transakcji / \(1 + skoki statek-zakup x waga\). Suwak 0-100 \(0 = wyłączone; 4 = domyślnie 0,04\). Nie wpływa na ranking pamięci podręcznej ani na limity zasięgu terytorialnego.</t>
+    <t id="9143">Minimalny poziom pilota wymagany do funkcji automatycznej naprawy. Domyślnie: 12 \(doświadczeni handlarze\). Piloci niższego poziomu muszą naprawiać ręcznie.</t>
+    <t id="9104">Maksymalna cena względna dla ofert sprzedaży \(statek kupuje OD stacji\). Zakres: -1,0 do +1,0. Domyślnie: 0,5 \(50% powyżej średniej\). Wyższy = droższy, ale więcej opcji.</t>
+    <t id="9105">Minimalna cena względna dla ofert kupna \(statek sprzedaje stacje TO\). Zakres: -1,0 do +1,0. Domyślnie: -0,5 \(50% poniżej średniej\). Niższy = tańsi kupujący, ale więcej opcji.</t>
+    <t id="9106">Maksymalna cena sprzedaży dla izolowanych statków \(utkniętych w jednym sektorze\). Zakres: -1,0 do +1,0. Wartość domyślna: 0,5.</t>
+    <t id="9107">Kup cenę min. dla izolowanych statków \(utkniętych w jednym sektorze\). Zakres: -1,0 do +1,0. Wartość domyślna: -0,5.</t>
+    <t id="9108">Sprzedaj cenę maksymalną w przypadku wyszukiwania zastępczego \(ostateczność, gdy normalne wyszukiwanie nie powiedzie się\). Zakres: -1,0 do +1,0. Wartość domyślna: 0,5. Wyszukiwanie zastępcze wykorzystuje MaxDistance=2 i luźne progi zysku.</t>
+    <t id="9109">Kup cenę minimalną w przypadku wyszukiwania zastępczego \(ostateczność, gdy normalne wyszukiwanie nie powiedzie się\). Zakres: -1,0 do +1,0. Wartość domyślna: -0,5. Wyszukiwanie zastępcze wykorzystuje MaxDistance=2 i luźne progi zysku.</t>
+    <t id="9116">Podstawowy minimalny zysk na poziomie 15 dla średniego handlowca \(ładunek referencyjny 8200\). Rzeczywisty MinAbsoluteProfit jest obliczany na pilota + skalowany według ładunku:\n\npodstawa\(L\) = podstawa * \(\(L-1\)^2 / 14^2\)\nskalowany = podstawa\(L\) * \(ładunek / 8200\)\nkońcowy = max\(skalowany, 25% podstawy\(L\)\)\n\nUstaw na 0, aby zaakceptować dowolny zysk \(obowiązują tylko ROI/odległość/inne filtry\).</t>
+    <t id="9125">Minimalna ilość pieniędzy gracza \(kredytów\) wymagana, zanim statki zaczną szukać okazji do wymiany. Kiedy pieniądze gracza spadną poniżej tego progu, wszystkie statki pomijają wyszukiwanie transakcji i czekają, zapobiegając kosztownemu skanowaniu pamięci podręcznej, które powoduje zacinanie się gry. Zakres: 1 000 - 100 000 Kr. Wartość domyślna: 1000 kr.</t>
+    <t id="9124">Maksymalny procentowy spadek ROI z wartości buforowanej przed odrzuceniem transakcji. Przykład: 20% buforowanego ROI z tolerancją 15% akceptuje ROI do 17% \(spadek o 14%\).</t>
+    <t id="9126">Minuty zacumowane przed odcumowaniem w celu zwolnienia portu \(0-60\). 0 = pozostaje zacumowany do znalezienia nowej pracy. Domyślnie: 1 minuta.</t>
+    <t id="9154">Automatycznie umieszczaj na czarnej liście wszystkie sektory należące do wrogich frakcji \(pole wyboru relacji na czarnej liście\)</t>
+    <t id="9155">Minimalny poziom zagrożenia \(1-5\) wymagany do umieszczenia sektora na czarnej liście:\n2=Średni \(pojedynczy atak\)\n3=Średnio-wysoki \(wrogie frakcje\)\n4=Wysoki \(statki/pociski kapitałowe\)\n5=Bardzo wysoki \(Xenon/Khaak\)</t>
+    <t id="9156">Ręcznie odtwórz czarną listę unikania zagrożeń \(przydatne, jeśli została usunięta\)</t>
     <t id="9157">Ręcznie przypisz bieżącą dynamiczną czarną listę do wszystkich statków dowódców floty GT. Podwładni dziedziczą po swoim dowódcy.</t>
     <t id="9930">Alerty głosowe czarnej listy:</t>
-    <t id="9931">Gdy włączone, Betty odczytuje alerty o dodaniu/usunięciu z czarnej listy wraz z napisami. Gdy wyłączone, wyświetlane jest tylko krótkie powiadomienie na ekranie (bez głosu i napisów).</t>
+    <t id="9931">Gdy włączone, Betty odczytuje alerty o dodaniu/usunięciu z czarnej listy wraz z napisami. Gdy wyłączone, wyświetlane jest tylko krótkie powiadomienie na ekranie \(bez głosu i napisów\).</t>
     <t id="6001">Uczeń</t>
     <t id="6002">Kurier</t>
     <t id="6003">Dostawca</t>
@@ -447,10 +447,10 @@
     <t id="9051">Włącz unikanie zagrożeń:</t>
     <t id="9052">Próg wrogiej relacji:</t>
     <t id="9053">Użyj dynamicznej czarnej listy:</t>
-    <t id="9151">Handlarze poziomu 6+ wykrywają wrogie statki i unikają niebezpiecznych tras. Wyłączenie zatrzymuje całe skanowanie (poprawia wydajność).</t>
+    <t id="9151">Handlarze poziomu 6+ wykrywają wrogie statki i unikają niebezpiecznych tras. Wyłączenie zatrzymuje całe skanowanie \(poprawia wydajność\).</t>
     <t id="9152">Oznacz jako zagrożenie tylko frakcje, których relacja jest równa lub niższa od tej wartości. Domyślnie: -20%</t>
-    <t id="9153">Automatycznie umieszczaj na czarnej liście niebezpieczne sektory (poziom zagrożenia 3+), aby zmusić statki do omijania zagrożeń. Używa podstawowego wyszukiwania ścieżek dla alternatywnych tras.</t>
-    <t id="9060">Automatyczne uzupełnianie wyposażenia obronnego (poziom 15)</t>
+    <t id="9153">Automatycznie umieszczaj na czarnej liście niebezpieczne sektory \(poziom zagrożenia 3+\), aby zmusić statki do omijania zagrożeń. Używa podstawowego wyszukiwania ścieżek dla alternatywnych tras.</t>
+    <t id="9060">Automatyczne uzupełnianie wyposażenia obronnego \(poziom 15\)</t>
     <t id="9061">Włącz automatyczne uzupełnianie:</t>
     <t id="9062">Środki zaradcze dotyczące uzupełnienia zapasów:</t>
     <t id="9063">Uzupełnij zapasy dronów obronnych:</t>
@@ -460,20 +460,20 @@
     <t id="9067">Próg przeciwdziałania:</t>
     <t id="9068">Ujednolicony próg pojemności:</t>
     <t id="9069">Profil równowagi sprzętu:</t>
-    <t id="9161">Mistrzowie Handlowi (poziom 15) automatycznie uzupełniają sprzęt obronny po transakcjach. Dotyczy poziomu dowódcy dla podwładnych.</t>
-    <t id="9162">Wszystkie statki (S/M/L/XL). Oddzielna pojemność. Krytyczne dla obrony przeciwrakietowej.</t>
+    <t id="9161">Mistrzowie Handlowi \(poziom 15\) automatycznie uzupełniają sprzęt obronny po transakcjach. Dotyczy poziomu dowódcy dla podwładnych.</t>
+    <t id="9162">Wszystkie statki \(S/M/L/XL\). Oddzielna pojemność. Krytyczne dla obrony przeciwrakietowej.</t>
     <t id="9163">Tylko statki L/XL. Dzieli ujednoliconą pojemność z innymi urządzeniami do wdrożenia.</t>
     <t id="9164">Tylko statki L/XL. Niezbędne do operacji handlowych. Udostępnia ujednoliconą pojemność.</t>
     <t id="9165">Wszystkie statki. Statki L/XL mają wspólną pojemność, S/M korzystają z ładunku.</t>
     <t id="9166">Tylko statki L/XL. Współpracuje z systemem automatycznej naprawy. Udostępnia ujednoliconą pojemność.</t>
-    <t id="9167">Uzupełnij zapasy, gdy środki zaradcze będą mniejsze niż ten procent (wszystkie statki, osobna pojemność).</t>
-    <t id="9168">Uzupełnij zapasy, gdy łączna liczba jednostek do rozmieszczenia spadnie poniżej tego procentu (statki L/XL: drony i wieże mają tę samą pojemność).</t>
-    <t id="9169">Dystrybucja ujednoliconej pojemności (statki L/XL): Skupiona na handlu (20/50/20/10), Zrównoważona (35/35/20/10), Defensywna (50/20/20/10), Ciężka obrona (40/30/20/10), Wsparcie wieży (30/30/30/10). Stosunki: Obrona/Handel/Wieże/Naprawa. Kliknij, aby przełączać opcje.</t>
+    <t id="9167">Uzupełnij zapasy, gdy środki zaradcze będą mniejsze niż ten procent \(wszystkie statki, osobna pojemność\).</t>
+    <t id="9168">Uzupełnij zapasy, gdy łączna liczba jednostek do rozmieszczenia spadnie poniżej tego procentu \(statki L/XL: drony i wieże mają tę samą pojemność\).</t>
+    <t id="9169">Dystrybucja ujednoliconej pojemności \(statki L/XL\): Skupiona na handlu \(20/50/20/10\), Zrównoważona \(35/35/20/10\), Defensywna \(50/20/20/10\), Ciężka obrona \(40/30/20/10\), Wsparcie wieży \(30/30/30/10\). Stosunki: Obrona/Handel/Wieże/Naprawa. Kliknij, aby przełączać opcje.</t>
     <t id="9090">Modyfikacje statku</t>
     <t id="9091">Włącz modyfikacje statku</t>
-    <t id="9191">Automatycznie instaluje modyfikacje statku i silnika Consortium na podstawie poziomu pilota i klasy statku. Progi premii wg klasy: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Każdy próg premii wymaga odpowiednich badań Trade Consortium (Fleet Standard / Special Specification / Lost Consortium Ship Technology). Domyślnie wyłączone - włącz w ustawieniach globalnych. Po anulowaniu zlecenia usuwane są tylko modyfikacje zainstalowane przez GT.</t>
+    <t id="9191">Automatycznie instaluje modyfikacje statku i silnika Consortium na podstawie poziomu pilota i klasy statku. Progi premii wg klasy: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Każdy próg premii wymaga odpowiednich badań Trade Consortium \(Fleet Standard / Special Specification / Lost Consortium Ship Technology\). Domyślnie wyłączone - włącz w ustawieniach globalnych. Po anulowaniu zlecenia usuwane są tylko modyfikacje zainstalowane przez GT.</t>
     <t id="9192">Maks. objazd czarnej listy:</t>
-    <t id="9193">Dodatkowe skoki dozwolone przy omijaniu sektorów z czarnej listy względem najkrótszej trasy bez listy. 0 = bez objazdów (pomiń transakcje wymagające obejścia). Wyższe wartości pozwalają na dłuższe trasy alternatywne. Ucieczka z sektora z czarnej listy nie jest ograniczona tym ustawieniem. Domyślnie: 2.</t>
+    <t id="9193">Dodatkowe skoki dozwolone przy omijaniu sektorów z czarnej listy względem najkrótszej trasy bez listy. 0 = bez objazdów \(pomiń transakcje wymagające obejścia\). Wyższe wartości pozwalają na dłuższe trasy alternatywne. Ucieczka z sektora z czarnej listy nie jest ograniczona tym ustawieniem. Domyślnie: 2.</t>
     <t id="9606">Odblokowuje modyfikacje statku i silnika Trade Consortium Lost Consortium Ship Technology. Instalowane automatycznie na podstawie klasy statku i poziomu pilota, gdy włączone są Modyfikacje statku. Wymaga Trade Consortium Special Specification.</t>
     <t id="9605">Trade Consortium: Utracona Technologia Okr?towa Konsorcjum</t>
     <t id="9604">Odblokowuje modyfikacje statku i silnika Trade Consortium Special Specification. Instalowane automatycznie na podstawie klasy statku i poziomu pilota, gdy włączone są Modyfikacje statku. Wymaga Trade Consortium Fleet Standard.</t>
@@ -497,9 +497,9 @@
     <t id="9086">Klasyczny</t>
     <t id="9087">Wzorzec</t>
     <t id="9088">Wzorzec nazwy:</t>
-    <t id="9089">Znaczniki: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomowe: {RS} {CB} {BL} itp. Stan operacyjny w nawiasach: {[OPSTATE]} lub {-OPSTATE-} (obramowanie dla każdej flagi, stan bezczynny pomija obramowanie). Używa skrótów stanu podanych poniżej. Puste znaczniki są pomijane, spacje są scalane. Maksymalnie 128 znaków.</t>
-    <t id="9183">Pokaż skonfigurowany sektor macierzysty w nazwie statku (prefiks lub sufiks).</t>
-    <t id="9184">Niestandardowy format nazwy z tokenami {TOKEN} zamiast klasycznych przełączników. Wymaga XP GalaxyTrader (nie tryb vanilla XP).</t>
+    <t id="9089">Znaczniki: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomowe: {RS} {CB} {BL} itp. Stan operacyjny w nawiasach: {[OPSTATE]} lub {-OPSTATE-} \(obramowanie dla każdej flagi, stan bezczynny pomija obramowanie\). Używa skrótów stanu podanych poniżej. Puste znaczniki są pomijane, spacje są scalane. Maksymalnie 128 znaków.</t>
+    <t id="9183">Pokaż skonfigurowany sektor macierzysty w nazwie statku \(prefiks lub sufiks\).</t>
+    <t id="9184">Niestandardowy format nazwy z tokenami {TOKEN} zamiast klasycznych przełączników. Wymaga XP GalaxyTrader \(nie tryb vanilla XP\).</t>
     <t id="9092">Tokeny wzorca</t>
     <t id="9093">Statek: {MODEL} {MODELBASE} {TYPENAME} {BASE} {ID} {CLASS} {CLASSNAME}</t>
     <t id="9094">XP GT: {XP} {LVL} {LVL_LABEL} {RANK} {RANKNUM} {STARS}</t>
@@ -508,7 +508,7 @@
     <t id="9097">Załoga: {PILOT} {PILOTID} {FLEET} {COMMANDER} {COMMANDERID} {ORDER} {DORDER}</t>
     <t id="9098">Sektor: {SECTOR} | Statystyki: {PROFIT} {TRADES} {SHIPPROFIT} {SHIPTRADES}</t>
     <t id="9099">Tokeny statusu:</t>
-    <t id="9100">{OPSTATE}: wszystkie aktywne flagi oddzielone spacją (np. RR CL). W obramowaniu: {lewyOPSTATEprawy} powtarza się dla każdej flagi (np. {[OPSTATE]} -&gt; [RR][CL], stan bezczynny -&gt; pusto)</t>
+    <t id="9100">{OPSTATE}: wszystkie aktywne flagi oddzielone spacją \(np. RR CL\). W obramowaniu: {lewyOPSTATEprawy} powtarza się dla każdej flagi \(np. {[OPSTATE]} -&gt; [RR][CL], stan bezczynny -&gt; pusto\)</t>
     <t id="9101">{STATUS}: zablokowany, szkolenie, rezerwa lub odcięty</t>
     <t id="9102">{CB}: tylko własna blacklista; zawarte w {OPSTATE}; nie łączyć</t>
     <t id="9082">Wyświetl klasę statku:</t>
@@ -517,8 +517,8 @@
     <t id="9172">Pokaż tytuły rang w nazwach statków</t>
     <t id="9173">Pokaż numery poziomów w nazwach statków</t>
     <t id="9174">Pokaż status handlowy w nazwach statków</t>
-    <t id="9178">Wybierz źródło podstawowych nazw statków: Nazwa modelu (z wariantem), Nazwa typu (ogólna), Baza modelu (bez wariantu) lub Nazwa niestandardowa (nazwa przechowywana)</t>
-    <t id="9182">Pokaż klasę statku (S, M, L, XL) w nazwach statków</t>
+    <t id="9178">Wybierz źródło podstawowych nazw statków: Nazwa modelu \(z wariantem\), Nazwa typu \(ogólna\), Baza modelu \(bez wariantu\) lub Nazwa niestandardowa \(nazwa przechowywana\)</t>
+    <t id="9182">Pokaż klasę statku \(S, M, L, XL\) w nazwach statków</t>
     <t id="9200">Ustawienia debugowania</t>
     <t id="9201">Włącz rejestrowanie debugowania:</t>
     <t id="9202">Główny przełącznik dla wszystkich wyników debug_text. Gdy ta opcja jest wyłączona, wszelkie rejestrowanie debugowania jest pomijane. Po włączeniu komunikaty debugowania pojawiają się w dzienniku debugowania w oparciu o indywidualne wartości szans debug_text.</t>
@@ -530,7 +530,7 @@
     <t id="9225">Zresetuj wszystkie ustawienia do wartości domyślnych:</t>
     <t id="9226">ZRESETUJ WSZYSTKO</t>
     <t id="9323">Usuwa wszystkie sektory z czarnej listy analizy zagrożeń. Spowoduje to natychmiastowe wyczyszczenie wszystkich sektorów znajdujących się na czarnej liście i umożliwi Twoim statkom podróż do wcześniej zablokowanych obszarów. Użyj tej opcji, jeśli chcesz zresetować system unikania zagrożeń lub jeśli sektory zostały nieprawidłowo umieszczone na czarnej liście.</t>
-    <t id="9321">Resetuje wszystkie statystyki zysków do 0 dla wszystkich pilotów i statków. Użyj tej opcji po aktualizacji do wersji 0.6.0, aby wyczyścić zawyżone statystyki oparte na przychodach. Poprawka śledzi teraz rzeczywisty ZYSK (przychód - koszt zakupu). Liczby handlowe i XP zostają zachowane.</t>
+    <t id="9321">Resetuje wszystkie statystyki zysków do 0 dla wszystkich pilotów i statków. Użyj tej opcji po aktualizacji do wersji 0.6.0, aby wyczyścić zawyżone statystyki oparte na przychodach. Poprawka śledzi teraz rzeczywisty ZYSK \(przychód - koszt zakupu\). Liczby handlowe i XP zostają zachowane.</t>
     <t id="9325">Resetuje wszystkie ustawienia globalne do wartości domyślnych. Obejmuje to ustawienia XP, koordynację floty, powiadomienia, mobilne informacje wywiadowcze, unikanie zagrożeń, nazewnictwo statków, automatyczną naprawę, modyfikacje, wydajność i ustawienia formatu liczb. Ustawienie rejestrowania debugowania zostaje zachowane, aby umożliwić rejestrowanie operacji resetowania.</t>
     <t id="9227">Wyczyść pamięć podręczną handlu dla wszystkich sektorów domowych:</t>
     <t id="9228">WYCZYŚĆ PAMIĘĆ</t>
@@ -539,10 +539,10 @@
     <t id="9329">Zwalnia WSZYSTKIE trwające blokady wyszukiwania transakcji i czyści powiązany stan tymczasowy. Użyj tego, jeśli statki utknęły na "Wyszukiwanie transakcji" z powodu nieaktualnych blokad ze starych zapisów. Może to przerwać prawidłowe wyszukiwania.</t>
     <t id="9290">Wypisz status hubu handlowego:</t>
     <t id="9291">WYPISZ</t>
-    <t id="9390">Pokazuje jednorazową migawkę scentralizowanego centrum handlu (kolejki harmonogramu + status ostatniego statku, który zażądał) w dzienniku i jako powiadomienie.</t>
-    <t id="9292">Wypisz pamięć podręczną handlu (PEŁNA):</t>
+    <t id="9390">Pokazuje jednorazową migawkę scentralizowanego centrum handlu \(kolejki harmonogramu + status ostatniego statku, który zażądał\) w dzienniku i jako powiadomienie.</t>
+    <t id="9292">Wypisz pamięć podręczną handlu \(PEŁNA\):</t>
     <t id="9293">WYPISZ CACHE</t>
-    <t id="9392">PEŁNY zrzut pamięci podręcznej (może być ogromny). Zapisuje wszystkie wpisy pamięci podręcznej w DebugLog w fragmentach. Kliknij ponownie, aby anulować.</t>
+    <t id="9392">PEŁNY zrzut pamięci podręcznej \(może być ogromny\). Zapisuje wszystkie wpisy pamięci podręcznej w DebugLog w fragmentach. Kliknij ponownie, aby anulować.</t>
     <t id="9294">Wyczyść rezerwacje floty:</t>
     <t id="9296">Aktywacje awaryjne:</t>
     <t id="9394">Czyści wszystkie aktywne rezerwacje handlowe floty. Użyj tej opcji, jeśli statki wydają się utknąć w oczekiwaniu na wygaśnięcie zarezerwowanych transakcji lub jeśli tabela rezerwacji stała się nieaktualna po wczytaniu starego zapisu.</t>
@@ -563,8 +563,8 @@
     <t id="9240">Styl formatu:</t>
     <t id="9242">Użyj przyrostka M</t>
     <t id="9243">Próg przyrostka M:</t>
-    <t id="9244">Niemiecki (123.456,78)</t>
-    <t id="9245">angielski (123 456,78)</t>
+    <t id="9244">Niemiecki \(123.456,78\)</t>
+    <t id="9245">angielski \(123 456,78\)</t>
     <t id="9510">Powiadomienia o awansie poziomu:</t>
     <t id="9511">Alerty o wymaganym szkoleniu:</t>
     <t id="9512">Powiadomienia o ukończeniu szkolenia:</t>
@@ -575,7 +575,7 @@
     <t id="9610">Włącz lub wyłącz wyskakujące powiadomienia o awansie poziomu handlowca w interfejsie gracza.</t>
     <t id="9611">Alert, gdy piloci potrzebują szkolenia, aby awansować na następny poziom.</t>
     <t id="9612">Powiadomienie, gdy piloci ukończą szkolenie i awansują w randze.</t>
-    <t id="9613">Okresowe podsumowania zysków (raporty proste i kompleksowe).</t>
+    <t id="9613">Okresowe podsumowania zysków \(raporty proste i kompleksowe\).</t>
     <t id="9614">Wyjątkowe okazje rynkowe i alerty o wysokowartościowych transakcjach.</t>
     <t id="9615">Wiadomości koordynacji floty i aktualizacje statusu.</t>
     <t id="9616">Użyj pilota.skill.piloting i wyłącz GT XP progresję/ograniczenia.</t>
@@ -583,30 +583,30 @@
     <t id="9247">Częstotliwość raportów kompleksowych:</t>
     <t id="9248">Maksymalna liczba jednoczesnych wyszukiwań w pamięci podręcznej:</t>
     <t id="9249">Maksymalna liczba jednoczesnych wyszukiwań na żywo:</t>
-    <t id="9340">Wybierz format liczb: w języku niemieckim używa się "." dla tysięcy i "," dla miejsc dziesiętnych (123.456,78), w języku angielskim używa się "," dla tysięcy i "." dla miejsc dziesiętnych (123 456,78)</t>
-    <t id="9342">Włącz przyrostek M dla liczb większych niż próg (np. 1,0 M zamiast 1 000 000)</t>
-    <t id="9343">Próg dla przyrostka M. Liczby powyżej tej wartości będą wyświetlane z przyrostkiem M (domyślnie: 999,999)</t>
-    <t id="9346">Częstotliwość prostego raportu (powiadomienie wyskakujące): 0-30 minut (0 = wyłączone - proste raporty są wyłączone, domyślnie: 1 minuta)</t>
-    <t id="9347">Częstotliwość kompleksowego raportu (wpis do dziennika): 0-60 minut (0 = wyłączone - kompleksowe raporty są wyłączone, domyślnie: 30 minut)</t>
+    <t id="9340">Wybierz format liczb: w języku niemieckim używa się "." dla tysięcy i "," dla miejsc dziesiętnych \(123.456,78\), w języku angielskim używa się "," dla tysięcy i "." dla miejsc dziesiętnych \(123 456,78\)</t>
+    <t id="9342">Włącz przyrostek M dla liczb większych niż próg \(np. 1,0 M zamiast 1 000 000\)</t>
+    <t id="9343">Próg dla przyrostka M. Liczby powyżej tej wartości będą wyświetlane z przyrostkiem M \(domyślnie: 999,999\)</t>
+    <t id="9346">Częstotliwość prostego raportu \(powiadomienie wyskakujące\): 0-30 minut \(0 = wyłączone - proste raporty są wyłączone, domyślnie: 1 minuta\)</t>
+    <t id="9347">Częstotliwość kompleksowego raportu \(wpis do dziennika\): 0-60 minut \(0 = wyłączone - kompleksowe raporty są wyłączone, domyślnie: 30 minut\)</t>
     <t id="9398">Użyj należnego zastąpienia środków GT</t>
     <t id="9399">Zastąp lub uzupełnij zwykłą linię "CR z tytułu transakcji" przewidywaną wartością GT w tym samym miejscu interfejsu użytkownika.</t>
-    <t id="9331">Opóźnienie pomiędzy partiami podczas przetwarzania wyszukiwania transakcji (1-500ms). Wyższe wartości zmniejszają obciążenie procesora, ale spowalniają wyszukiwanie transakcji. Wartość domyślna: 120 ms. Używany w przetwarzaniu wsadowym i filtrowaniu list handlowych.</t>
-    <t id="9332">Opóźnienie między walidacjami transakcji w skrypcie AI (1-500ms). Wyższe wartości zmniejszają obciążenie procesora, ale spowalniają walidację transakcji. Wartość domyślna: 50 ms. Używane podczas sprawdzania listy transakcji z systemu MD.</t>
-    <t id="9333">Maksymalna liczba wyszukiwań branżowych, które mogą odbywać się jednocześnie (1-10). Niższe wartości zmniejszają obciążenie procesora, ale wydłużają czas oczekiwania w kolejce. Wyższe wartości przetwarzają wyszukiwania szybciej, ale mogą powodować skoki wydajności. Wartość domyślna: 1.</t>
-    <t id="9334">Maksymalna liczba transakcji zwracanych z wyszukiwania w pamięci podręcznej (1-100). Wyższe wartości zapewniają więcej opcji handlu, ale wydłużają czas sprawdzania poprawności pamięci podręcznej. Niższe wartości zmniejszają obciążenie procesora, ale mogą pomijać opłacalne transakcje. Wartość domyślna: 20.</t>
-    <t id="9335">Limit zbierania ofert na towar podczas wyszukiwania na żywo (5-200). Utrzymuj wyższy niż Maks. ofert na towar do dopasowania, aby lista top-K mogła zachować skrajnie tanie i drogie oferty przy otwartym przedziale cenowym. Domyślnie: 60. Ustawienia przedziału cenowego pozostają osobne i nadal mogą być zaostrzone.</t>
-    <t id="9336">Maksymalna liczba transakcji na towar podczas przetwarzania wsadowego (5-100). Wyższe wartości umożliwiają większą liczbę transakcji na towar, ale wydłużają czas przetwarzania. Niższe wartości zmniejszają obciążenie procesora, ale mogą pominąć zyskowne transakcje. Wartość domyślna: 20.</t>
-    <t id="9337">Liczba ofert top-K na towar zachowywanych do dopasowania transakcji (5-100). Po zbiórce na żywo dopasowanie zachowuje najtańsze oferty sprzedaży i najdroższe oferty kupna do tej wartości K. Domyślnie: 20. Przy otwartym przedziale cenowym utrzymuj Maks. ofert na towar na żywo powyżej tej wartości.</t>
-    <t id="9338">Próg wczesnego wyjścia dla przetwarzania wsadowego (100-10000). Po znalezieniu takiej liczby transakcji przetwarzanie wsadowe zatrzymuje się wcześniej, aby zaoszczędzić procesor. Wyższe wartości przetwarzają więcej transakcji, ale zwiększają obciążenie procesora. Niższe wartości wychodzą szybciej, ale mogą przegapić zyskowne transakcje. Wartość domyślna: 2000.</t>
-    <t id="9341">Interwał wycinka oferty na żywo w milisekundach (5-2000 ms). Kontroluje częstotliwość uruchamiania fragmentów oferty na żywo. Niższe wartości umożliwiają szybsze zbieranie ofert, ale zwiększają obciążenie procesora. Wyższe wartości zmniejszają obciążenie procesora, ale spowalniają przetwarzanie wyszukiwania na żywo. Wartość domyślna: 500 ms.</t>
-    <t id="9363">Rozmiar partii przetwarzania (5-20). Przetwarza kombinacje chunkSizexchunkSize na partię (np. 5x5 = 25 kombinacji). Większe partie zwiększają przepustowość, ale podnoszą obciążenie procesora na partię. Mniejsze partie ograniczają skoki obciążenia, ale wymagają więcej kontynuacji. Domyślnie: 5.</t>
-    <t id="9348">Maksymalna liczba przeszukiwań pamięci podręcznej, które można uruchomić jednocześnie (1-20). Wyszukiwanie pamięci podręcznej jest szybkie i tanie; niższe wartości mogą zmniejszyć ryzyko wybuchu w przypadku dużych flot. Wartość domyślna: 2.</t>
-    <t id="9349">Maksymalna liczba wyszukiwań na żywo, które mogą odbywać się jednocześnie (1-10). Wyszukiwania na żywo intensywnie obciążają procesor, więc niższe wartości zmniejszają obciążenie procesora, ale wydłużają czas oczekiwania w kolejce. Wyższe wartości przetwarzają wyszukiwania szybciej, ale mogą powodować skoki wydajności. Wartość domyślna: 1.</t>
+    <t id="9331">Opóźnienie pomiędzy partiami podczas przetwarzania wyszukiwania transakcji \(1-500ms\). Wyższe wartości zmniejszają obciążenie procesora, ale spowalniają wyszukiwanie transakcji. Wartość domyślna: 120 ms. Używany w przetwarzaniu wsadowym i filtrowaniu list handlowych.</t>
+    <t id="9332">Opóźnienie między walidacjami transakcji w skrypcie AI \(1-500ms\). Wyższe wartości zmniejszają obciążenie procesora, ale spowalniają walidację transakcji. Wartość domyślna: 50 ms. Używane podczas sprawdzania listy transakcji z systemu MD.</t>
+    <t id="9333">Maksymalna liczba wyszukiwań branżowych, które mogą odbywać się jednocześnie \(1-10\). Niższe wartości zmniejszają obciążenie procesora, ale wydłużają czas oczekiwania w kolejce. Wyższe wartości przetwarzają wyszukiwania szybciej, ale mogą powodować skoki wydajności. Wartość domyślna: 1.</t>
+    <t id="9334">Maksymalna liczba transakcji zwracanych z wyszukiwania w pamięci podręcznej \(1-100\). Wyższe wartości zapewniają więcej opcji handlu, ale wydłużają czas sprawdzania poprawności pamięci podręcznej. Niższe wartości zmniejszają obciążenie procesora, ale mogą pomijać opłacalne transakcje. Wartość domyślna: 20.</t>
+    <t id="9335">Limit zbierania ofert na towar podczas wyszukiwania na żywo \(5-200\). Utrzymuj wyższy niż Maks. ofert na towar do dopasowania, aby lista top-K mogła zachować skrajnie tanie i drogie oferty przy otwartym przedziale cenowym. Domyślnie: 60. Ustawienia przedziału cenowego pozostają osobne i nadal mogą być zaostrzone.</t>
+    <t id="9336">Maksymalna liczba transakcji na towar podczas przetwarzania wsadowego \(5-100\). Wyższe wartości umożliwiają większą liczbę transakcji na towar, ale wydłużają czas przetwarzania. Niższe wartości zmniejszają obciążenie procesora, ale mogą pominąć zyskowne transakcje. Wartość domyślna: 20.</t>
+    <t id="9337">Liczba ofert top-K na towar zachowywanych do dopasowania transakcji \(5-100\). Po zbiórce na żywo dopasowanie zachowuje najtańsze oferty sprzedaży i najdroższe oferty kupna do tej wartości K. Domyślnie: 20. Przy otwartym przedziale cenowym utrzymuj Maks. ofert na towar na żywo powyżej tej wartości.</t>
+    <t id="9338">Próg wczesnego wyjścia dla przetwarzania wsadowego \(100-10000\). Po znalezieniu takiej liczby transakcji przetwarzanie wsadowe zatrzymuje się wcześniej, aby zaoszczędzić procesor. Wyższe wartości przetwarzają więcej transakcji, ale zwiększają obciążenie procesora. Niższe wartości wychodzą szybciej, ale mogą przegapić zyskowne transakcje. Wartość domyślna: 2000.</t>
+    <t id="9341">Interwał wycinka oferty na żywo w milisekundach \(5-2000 ms\). Kontroluje częstotliwość uruchamiania fragmentów oferty na żywo. Niższe wartości umożliwiają szybsze zbieranie ofert, ale zwiększają obciążenie procesora. Wyższe wartości zmniejszają obciążenie procesora, ale spowalniają przetwarzanie wyszukiwania na żywo. Wartość domyślna: 500 ms.</t>
+    <t id="9363">Rozmiar partii przetwarzania \(5-20\). Przetwarza kombinacje chunkSizexchunkSize na partię \(np. 5x5 = 25 kombinacji\). Większe partie zwiększają przepustowość, ale podnoszą obciążenie procesora na partię. Mniejsze partie ograniczają skoki obciążenia, ale wymagają więcej kontynuacji. Domyślnie: 5.</t>
+    <t id="9348">Maksymalna liczba przeszukiwań pamięci podręcznej, które można uruchomić jednocześnie \(1-20\). Wyszukiwanie pamięci podręcznej jest szybkie i tanie; niższe wartości mogą zmniejszyć ryzyko wybuchu w przypadku dużych flot. Wartość domyślna: 2.</t>
+    <t id="9349">Maksymalna liczba wyszukiwań na żywo, które mogą odbywać się jednocześnie \(1-10\). Wyszukiwania na żywo intensywnie obciążają procesor, więc niższe wartości zmniejszają obciążenie procesora, ale wydłużają czas oczekiwania w kolejce. Wyższe wartości przetwarzają wyszukiwania szybciej, ale mogą powodować skoki wydajności. Wartość domyślna: 1.</t>
     <t id="9264">Rozmiar fragmentu zapytania o pamięć podręczną:</t>
     <t id="9265">Oferta na żywo Dołącz rozmiar fragmentu:</t>
-    <t id="9364">Wpisy w pamięci podręcznej sprawdzane według fragmentu (10-200). Mniejsze wartości rozkładają weryfikację pamięci podręcznej na więcej ramek (płynniej), ale mogą wydłużyć czas znalezienia transakcji w pamięci podręcznej. Wartość domyślna: 10.</t>
-    <t id="9365">Oferty dołączane na wycinek dołączania (50-2000). Mniejsze wartości ograniczają pracę związaną z dodawaniem list do poszczególnych klatek (płynniej), ale mogą spowolnić zakończenie wyszukiwania na żywo. Wartość domyślna: 200.</t>
-    <t id="9366">Wyszukaj czas życia blokady w sekundach (60-7200). Jeśli statek zostanie odrzucony, a "wyszukiwanie handlu jest już w toku" przez dłuższy czas, GT samoleczy się, usuwając nieaktualny stan wyszukiwania i zwalniając blokadę. Wartość domyślna: 600 s.</t>
+    <t id="9364">Wpisy w pamięci podręcznej sprawdzane według fragmentu \(10-200\). Mniejsze wartości rozkładają weryfikację pamięci podręcznej na więcej ramek \(płynniej\), ale mogą wydłużyć czas znalezienia transakcji w pamięci podręcznej. Wartość domyślna: 10.</t>
+    <t id="9365">Oferty dołączane na wycinek dołączania \(50-2000\). Mniejsze wartości ograniczają pracę związaną z dodawaniem list do poszczególnych klatek \(płynniej\), ale mogą spowolnić zakończenie wyszukiwania na żywo. Wartość domyślna: 200.</t>
+    <t id="9366">Wyszukaj czas życia blokady w sekundach \(60-7200\). Jeśli statek zostanie odrzucony, a "wyszukiwanie handlu jest już w toku" przez dłuższy czas, GT samoleczy się, usuwając nieaktualny stan wyszukiwania i zwalniając blokadę. Wartość domyślna: 600 s.</t>
     <t id="9370">Łagodny próg przeciwciśnienia wsadowego:</t>
     <t id="9371">Twardy próg przeciwciśnienia wsadowego:</t>
     <t id="9372">Sektory na plasterek:</t>
@@ -623,24 +623,24 @@
     <t id="9383">Próg nieaktualności kolejki w sekundach:</t>
     <t id="9384">Sekundy wygaśnięcia nieudanej transakcji:</t>
     <t id="9385">Maksymalna liczba jednoczesnych wyszukiwań zastępczych:</t>
-    <t id="9470">Miękki próg zaległości procesora wsadowego (5-50). Gdy zaległości osiągną tę wartość, rozpoczyna się stosowanie przeciwciśnienia w celu spowolnienia nowych żądań wyszukiwania. Niższe wartości powodują wcześniejsze wywołanie przeciwciśnienia (bardziej konserwatywne). Wartość domyślna: 10.</t>
-    <t id="9471">Twardy próg zaległości procesora wsadowego (10-100). Kiedy zaległości osiągną tę wartość, nowe wyszukiwania na żywo są blokowane do czasu zmniejszenia zaległości. Niższe wartości blokują wyszukiwanie wcześniej (bardziej konserwatywnie). Wartość domyślna: 25.</t>
-    <t id="9472">Sektory przetworzone na wycinek w kolekcji ofert na żywo (1-5). Mniejsze wartości rozkładają pracę na więcej klatek (płynniej), ale mogą spowolnić zbieranie ofert. Większe wartości są przetwarzane szybciej, ale mogą powodować skoki liczby klatek na sekundę. Wartość domyślna: 1.</t>
-    <t id="9473">Czas odnowienia po zakończeniu odświeżania sektora domowego (10-120 sekund). Zapobiega nadmiernym żądaniom odświeżenia. Niższe wartości umożliwiają częstsze odświeżanie, ale zwiększają obciążenie procesora. Wyższe wartości zmniejszają częstotliwość odświeżania, ale mogą opóźniać aktualizacje pamięci podręcznej. Wartość domyślna: 30 s.</t>
-    <t id="9474">Podstawowy czas odnowienia po ominięciu pamięci podręcznej przed ponowną próbą wyszukiwania na żywo (1-30 sekund). Zapobiega nadmiernej liczbie ponownych prób. Niższe wartości ponów próbę wcześniej, ale zwiększ obciążenie procesora. Wyższe wartości zmniejszają częstotliwość ponownych prób, ale mogą opóźnić znalezienie transakcji. Wartość domyślna: 10 s.</t>
-    <t id="9475">Odstęp między taktami harmonogramu w milisekundach (50-500 ms). Kontroluje, jak często program planujący przetwarza kolejkę roboczą. Niższe wartości przetwarzają częściej, ale zwiększają obciążenie procesora. Wyższe wartości zmniejszają obciążenie procesora, ale mogą wydłużyć czas oczekiwania w kolejce. Wartość domyślna: 100 ms.</t>
-    <t id="9476">Maksymalna liczba zapytań o pamięć podręczną rozpoczętych na takt harmonogramu (1-5). Ogranicza częstotliwość zapytań o pamięć podręczną, aby zapobiec blokowaniu ramek. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przeszukiwanie pamięci podręcznej. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 1.</t>
-    <t id="9477">Maksymalna liczba rozpoczętych kontynuacji wyszukiwania na znacznik harmonogramu (1-5). Ogranicza szybkość kontynuacji, aby zapobiec blokowaniu ramek. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przetwarzanie wyszukiwania. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 1.</t>
-    <t id="9478">Maksymalna liczba statków przetworzonych na znacznik harmonogramu (1-5). Ogranicza szybkość przetwarzania statku, aby zapobiec blokowaniu ramek. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przetwarzanie kolejki. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 1.</t>
-    <t id="9479">Maksymalna liczba elementów pracy przetworzonych na znacznik harmonogramu (1-5). Ogranicza szybkość przetwarzania elementu roboczego, aby zapobiec blokowaniu ramek. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przetwarzanie kolejki. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 1.</t>
-    <t id="9480">Maksymalna liczba obudzonych kelnerów na każdy znacznik harmonogramu (1-10). Ogranicza częstotliwość wybudzania, aby zapobiec skokom procesora, gdy w kolejce znajduje się wielu kelnerów. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przetwarzanie kelnerskie. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 2.</t>
-    <t id="9481">Maksymalna liczba transakcji w pamięci podręcznej na sektor bazowy (1-500). Ogranicza rozmiar puli pamięci podręcznej po zapisach z wyszukiwania na żywo oraz liczbę wpisów przeglądanych przy odczycie. Niższe wartości zmniejszają koszt weryfikacji, ale ograniczają różnorodność transakcji dla dużych flot dzielących jedną bazę. Domyślnie: 200.</t>
-    <t id="9482">Próg nieaktualnego stanu wyszukiwania na żywo w sekundach (60-600). Jeśli stan wyszukiwania na żywo jest starszy, jest uważany za nieaktualny i wyczyszczony. Niższe wartości szybciej usuwają nieaktualny stan, ale mogą zakłócać prawidłowe wyszukiwania. Wyższe wartości umożliwiają dłuższe wyszukiwania, ale mogą pozostawić nieaktualny stan. Wartość domyślna: 300 s.</t>
-    <t id="9483">Próg nieaktualnych elementów kolejki w sekundach (30-300). Jeśli elementy kolejki są starsze, są uznawane za nieaktualne i usuwane. Niższe wartości powodują szybsze usunięcie nieaktualnych elementów, ale mogą spowodować usunięcie prawidłowych elementów z kolejki. Wyższe wartości wydłużają czas oczekiwania w kolejce, ale mogą pozostawić nieaktualne elementy. Wartość domyślna: 60 s.</t>
-    <t id="9484">Nieudane wygaśnięcie pamięci podręcznej transakcji w sekundach (300-3600). Nieudane transakcje są buforowane, aby uniknąć natychmiastowego ponawiania transakcji. Niższe wartości szybciej wygasają nieudane transakcje (więcej ponownych prób), ale zmniejszają efektywność pamięci podręcznej. Wyższe wartości buforują dłużej (mniej ponownych prób), ale mogą opóźniać ponowne próby. Wartość domyślna: 1800 s (30 minut).</t>
-    <t id="9485">Maksymalna liczba jednoczesnych wyszukiwań awaryjnych na żywo (1-10). Wyszukiwania awaryjne omijają blokadę sektora macierzystego, umożliwiając jednoczesne przeszukiwanie wielu statków z tego samego sektora macierzystego. Niższe wartości zmniejszają obciążenie procesora, ale mogą spowolnić wyszukiwanie zastępcze. Wyższe wartości umożliwiają więcej równoległych wyszukiwań zastępczych, ale zwiększają użycie procesora. Wartość domyślna: 1.</t>
+    <t id="9470">Miękki próg zaległości procesora wsadowego \(5-50\). Gdy zaległości osiągną tę wartość, rozpoczyna się stosowanie przeciwciśnienia w celu spowolnienia nowych żądań wyszukiwania. Niższe wartości powodują wcześniejsze wywołanie przeciwciśnienia \(bardziej konserwatywne\). Wartość domyślna: 10.</t>
+    <t id="9471">Twardy próg zaległości procesora wsadowego \(10-100\). Kiedy zaległości osiągną tę wartość, nowe wyszukiwania na żywo są blokowane do czasu zmniejszenia zaległości. Niższe wartości blokują wyszukiwanie wcześniej \(bardziej konserwatywnie\). Wartość domyślna: 25.</t>
+    <t id="9472">Sektory przetworzone na wycinek w kolekcji ofert na żywo \(1-5\). Mniejsze wartości rozkładają pracę na więcej klatek \(płynniej\), ale mogą spowolnić zbieranie ofert. Większe wartości są przetwarzane szybciej, ale mogą powodować skoki liczby klatek na sekundę. Wartość domyślna: 1.</t>
+    <t id="9473">Czas odnowienia po zakończeniu odświeżania sektora domowego \(10-120 sekund\). Zapobiega nadmiernym żądaniom odświeżenia. Niższe wartości umożliwiają częstsze odświeżanie, ale zwiększają obciążenie procesora. Wyższe wartości zmniejszają częstotliwość odświeżania, ale mogą opóźniać aktualizacje pamięci podręcznej. Wartość domyślna: 30 s.</t>
+    <t id="9474">Podstawowy czas odnowienia po ominięciu pamięci podręcznej przed ponowną próbą wyszukiwania na żywo \(1-30 sekund\). Zapobiega nadmiernej liczbie ponownych prób. Niższe wartości ponów próbę wcześniej, ale zwiększ obciążenie procesora. Wyższe wartości zmniejszają częstotliwość ponownych prób, ale mogą opóźnić znalezienie transakcji. Wartość domyślna: 10 s.</t>
+    <t id="9475">Odstęp między taktami harmonogramu w milisekundach \(50-500 ms\). Kontroluje, jak często program planujący przetwarza kolejkę roboczą. Niższe wartości przetwarzają częściej, ale zwiększają obciążenie procesora. Wyższe wartości zmniejszają obciążenie procesora, ale mogą wydłużyć czas oczekiwania w kolejce. Wartość domyślna: 100 ms.</t>
+    <t id="9476">Maksymalna liczba zapytań o pamięć podręczną rozpoczętych na takt harmonogramu \(1-5\). Ogranicza częstotliwość zapytań o pamięć podręczną, aby zapobiec blokowaniu ramek. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przeszukiwanie pamięci podręcznej. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 1.</t>
+    <t id="9477">Maksymalna liczba rozpoczętych kontynuacji wyszukiwania na znacznik harmonogramu \(1-5\). Ogranicza szybkość kontynuacji, aby zapobiec blokowaniu ramek. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przetwarzanie wyszukiwania. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 1.</t>
+    <t id="9478">Maksymalna liczba statków przetworzonych na znacznik harmonogramu \(1-5\). Ogranicza szybkość przetwarzania statku, aby zapobiec blokowaniu ramek. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przetwarzanie kolejki. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 1.</t>
+    <t id="9479">Maksymalna liczba elementów pracy przetworzonych na znacznik harmonogramu \(1-5\). Ogranicza szybkość przetwarzania elementu roboczego, aby zapobiec blokowaniu ramek. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przetwarzanie kolejki. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 1.</t>
+    <t id="9480">Maksymalna liczba obudzonych kelnerów na każdy znacznik harmonogramu \(1-10\). Ogranicza częstotliwość wybudzania, aby zapobiec skokom procesora, gdy w kolejce znajduje się wielu kelnerów. Niższe wartości zmniejszają skoki wydajności procesora, ale spowalniają przetwarzanie kelnerskie. Wyższe wartości są przetwarzane szybciej, ale mogą powodować zacinanie się. Wartość domyślna: 2.</t>
+    <t id="9481">Maksymalna liczba transakcji w pamięci podręcznej na sektor bazowy \(1-500\). Ogranicza rozmiar puli pamięci podręcznej po zapisach z wyszukiwania na żywo oraz liczbę wpisów przeglądanych przy odczycie. Niższe wartości zmniejszają koszt weryfikacji, ale ograniczają różnorodność transakcji dla dużych flot dzielących jedną bazę. Domyślnie: 200.</t>
+    <t id="9482">Próg nieaktualnego stanu wyszukiwania na żywo w sekundach \(60-600\). Jeśli stan wyszukiwania na żywo jest starszy, jest uważany za nieaktualny i wyczyszczony. Niższe wartości szybciej usuwają nieaktualny stan, ale mogą zakłócać prawidłowe wyszukiwania. Wyższe wartości umożliwiają dłuższe wyszukiwania, ale mogą pozostawić nieaktualny stan. Wartość domyślna: 300 s.</t>
+    <t id="9483">Próg nieaktualnych elementów kolejki w sekundach \(30-300\). Jeśli elementy kolejki są starsze, są uznawane za nieaktualne i usuwane. Niższe wartości powodują szybsze usunięcie nieaktualnych elementów, ale mogą spowodować usunięcie prawidłowych elementów z kolejki. Wyższe wartości wydłużają czas oczekiwania w kolejce, ale mogą pozostawić nieaktualne elementy. Wartość domyślna: 60 s.</t>
+    <t id="9484">Nieudane wygaśnięcie pamięci podręcznej transakcji w sekundach \(300-3600\). Nieudane transakcje są buforowane, aby uniknąć natychmiastowego ponawiania transakcji. Niższe wartości szybciej wygasają nieudane transakcje \(więcej ponownych prób\), ale zmniejszają efektywność pamięci podręcznej. Wyższe wartości buforują dłużej \(mniej ponownych prób\), ale mogą opóźniać ponowne próby. Wartość domyślna: 1800 s \(30 minut\).</t>
+    <t id="9485">Maksymalna liczba jednoczesnych wyszukiwań awaryjnych na żywo \(1-10\). Wyszukiwania awaryjne omijają blokadę sektora macierzystego, umożliwiając jednoczesne przeszukiwanie wielu statków z tego samego sektora macierzystego. Niższe wartości zmniejszają obciążenie procesora, ale mogą spowolnić wyszukiwanie zastępcze. Wyższe wartości umożliwiają więcej równoległych wyszukiwań zastępczych, ale zwiększają użycie procesora. Wartość domyślna: 1.</t>
     <t id="9490">Opóźnienie sygnału znalezionego handlu:</t>
-    <t id="9590">Opóźnienie przed wysłaniem sygnału GT_Trade_Found do statków w milisekundach (10-1000ms). Statki zawsze czekają (skonfigurowane opóźnienie + bufor 5 ms) przed wysłaniem nowych żądań w celu przechwycenia opóźnionych sygnałów. Wyższe wartości rozkładają sygnały pomiędzy klatkami, zapewniając płynniejszą pracę. Wartość domyślna: 10 ms.</t>
+    <t id="9590">Opóźnienie przed wysłaniem sygnału GT_Trade_Found do statków w milisekundach \(10-1000ms\). Statki zawsze czekają \(skonfigurowane opóźnienie + bufor 5 ms\) przed wysłaniem nowych żądań w celu przechwycenia opóźnionych sygnałów. Wyższe wartości rozkładają sygnały pomiędzy klatkami, zapewniając płynniejszą pracę. Wartość domyślna: 10 ms.</t>
     <t id="8000">Flota GalaxyTraderów</t>
     <t id="8001">Zarządzanie flotą GalaxyTrader i statystyki pilotażowe</t>
     <t id="8002">Przeglądaj i zarządzaj wszystkimi pilotami GalaxyTrader</t>
@@ -668,9 +668,9 @@
     <t id="8302">Szkolenie</t>
     <t id="8303">Konserwacja</t>
     <t id="8304">Nagły wypadek</t>
-    <t id="8305">Początkujący (Poz. 1-5)</t>
-    <t id="8306">Zaawansowane (Poz. 6-11)</t>
-    <t id="8307">Eksperci (poz. 12+)</t>
+    <t id="8305">Początkujący \(Poz. 1-5\)</t>
+    <t id="8306">Zaawansowane \(Poz. 6-11\)</t>
+    <t id="8307">Eksperci \(poz. 12+\)</t>
     <t id="8308">10 najlepszych zarabiających</t>
     <t id="8350">Sortuj według:</t>
     <t id="8352">Imię pilota</t>
@@ -872,16 +872,16 @@
     <t id="9906">AutoTraining jest włączony - ręczna kolejka nie jest wymagana</t>
     <t id="9907">Pilot nie jest zablokowany podczas szkolenia</t>
     <t id="9910">Akademia Handlu</t>
-    <t id="9911">Uczeń (poziom 4) - %1 / %2</t>
-    <t id="9912">Handlarz (7 poziom) - %1 / %2</t>
-    <t id="9913">Mistrz Handlowy (poziom 13) - %1 / %2</t>
+    <t id="9911">Uczeń \(poziom 4\) - %1 / %2</t>
+    <t id="9912">Handlarz \(7 poziom\) - %1 / %2</t>
+    <t id="9913">Mistrz Handlowy \(poziom 13\) - %1 / %2</t>
     <t id="9920">Pilot %1 zapisał się na kurs Akademii na poziomie %2. Wyjazd do najbliższej stacji handlowej.</t>
-    <t id="9921">Niewystarczające środki na ten kurs (potrzebujesz %1, masz %2).</t>
+    <t id="9921">Niewystarczające środki na ten kurs \(potrzebujesz %1, masz %2\).</t>
     <t id="9922">Kurs niedostępny - pilot %1 jest już na tym poziomie lub powyżej.</t>
-    <t id="9923">Pilot %1 zapisał się na kurs Akademii Handlowej na poziomie %2 (koszt: %3 Cr, czas trwania: %4 min) na pokładzie %5.</t>
-    <t id="9924">Kurs Akademii Handlu został przerwany: pilota %1 nie stać na opłatę %2 Cr w stacji dokującej akademii (mam %3 Cr). Kurs odwołany, pilot wznawia handel.</t>
+    <t id="9923">Pilot %1 zapisał się na kurs Akademii Handlowej na poziomie %2 \(koszt: %3 Cr, czas trwania: %4 min\) na pokładzie %5.</t>
+    <t id="9924">Kurs Akademii Handlu został przerwany: pilota %1 nie stać na opłatę %2 Cr w stacji dokującej akademii \(mam %3 Cr\). Kurs odwołany, pilot wznawia handel.</t>
     <t id="9925">Wybrano statków: %1</t>
-    <t id="9926">(statki: %1)</t>
+    <t id="9926">\(statki: %1\)</t>
     <t id="9927">Zapisano %1 pilotów na kurs Akademii poziomu %2.</t>
     <t id="9928">Brak statków kwalifikujących się na ten kurs</t>
     <t id="9929">Anuluj szkolenie</t>
@@ -901,8 +901,55 @@
     <t id="9950">Pilot %1 zdobył dodatkowe poziomy umiejętności dzięki zablokowanemu XP!\nTeraz poziom %2, liczba gwiazdek: %3!</t>
     <t id="9951">Dodatkowy awans poziomu: %1</t>
     <t id="9952">Pilot %1 ukończył szkolenie na poziom %2!\nPrzyznane zablokowane XP: %3. Łączne XP: %4</t>
-    <t id="9932">Zmiana nazw pilotów (GT):</t>
-    <t id="9933">Przełącza znaczniki pilotów GT: (T:Poziom) NazwaPilota</t>
+    <t id="9953">Szkolenie pilota %1 przerwane!\nPilot nadal musi ukończyć szkolenie, aby odblokować postęp XP.</t>
+    <t id="9954">Pilot %1 rozpoczął szkolenie na poziom %2\nCzas trwania: %3 min\nKoszt: %4 Cr</t>
+    <t id="9955">Pilot %1 potrzebuje szkolenia, aby awansować na poziom umiejętności %2! Zadokuj przy stacji szkoleniowej, aby odblokować dalszy postęp.</t>
+    <t id="9956">%1 wymaga naprawy, ale brakuje środków!\nKoszt: %2 Cr, dostępne: %3 Cr\nPróba częściowej naprawy.</t>
+    <t id="9957">%1 wymaga naprawy, ale brakuje środków!\nKoszt: %2 Cr, dostępne: %3 Cr</t>
+    <t id="9958">Zagrożenie usunięte: w sektorze %1 zbudowano stację obronną gracza - sektor usunięty z czarnej listy GT</t>
+    <t id="9959">OSTRZEŻENIE DLA FLOTY: wykryto kilka sektorów o wysokim zagrożeniu \(%1\) - zachowaj najwyższą ostrożność</t>
+    <t id="9960">GalaxyTrader MK3: statek %1 zarejestrowany do zaawansowanego handlu</t>
+    <t id="9961">GalaxyTrader MK3 aktywowany</t>
+    <t id="9962">[GT] Awans niedostępny: nie znaleziono prawidłowego dowódcy.</t>
+    <t id="9963">Pilne ostrzeżenie o trasie: %1</t>
+    <t id="9964">Zmiana trasy: %1</t>
+    <t id="9965">Wrogi statek uciekł: %1</t>
+    <t id="9966">Bezpieczeństwo ładunku: %1</t>
+    <t id="9967">Wyszukiwanie zapasowe: %1</t>
+    <t id="9968">Trasa ucieczki: %1</t>
+    <t id="9969">Nieosiągalne trasy:</t>
+    <t id="9970">Nielegalna trasa zablokowana: %1</t>
+    <t id="9971">Zapasowa ucieczka: %1</t>
+    <t id="9972">Niewystarczające środki: %1</t>
+    <t id="9973">Nie udało się pozbyć ładunku: %1</t>
+    <t id="9974">Handel w izolacji: %1</t>
+    <t id="9975">Autonaprawa nieosiągalna: %1</t>
+    <t id="9976">Autouzupełnianie nieosiągalne: %1</t>
+    <t id="9977">Awans pilota przygotowany: %1</t>
+    <t id="9978">Nowy pilot: %1</t>
+    <t id="9979">Powrót pilota: %1</t>
+    <t id="9980">Przeniesienie pilota: %1</t>
+    <t id="9981">Status pilota: %1</t>
+    <t id="9982">Sektor na czarnej liście: %1</t>
+    <t id="9983">Wroga aktywność: %1</t>
+    <t id="9984">Handel nieudany - brak miejsca w ładowni: %1</t>
+    <t id="9985">Akademia Handlu przerwana: %1</t>
+    <t id="9986">Akademia Handlu: %1</t>
+    <t id="9987">Szkolenie zablokowane - niewystarczające środki: %1</t>
+    <t id="9988">Wymagane szkolenie: %1</t>
+    <t id="9989">Szkolenie rozpoczęte: %1</t>
+    <t id="9990">Nie znaleziono stacji szkoleniowej: %1</t>
+    <t id="9991">Szkolenie ukończone:</t>
+    <t id="9992">Aktualizacja szkolenia: %1</t>
+    <t id="9993">Awans poziomu: %1</t>
+    <t id="9994">Interwał przerw AI</t>
+    <t id="9995">Przerwa CPU między ciężkimi iteracjami pętli w skryptach AI, w ms. Wyższe wartości zmniejszają obciążenie CPU, ale spowalniają wyszukiwanie transakcji. Domyślnie: 1 ms. Na słabszych systemach zwiększ do 5-10 ms.</t>
+    <t id="9996">Rozmiar partii zapisu pamięci podręcznej</t>
+    <t id="9997">Liczba posortowanych wstawień między przerwami CPU podczas zapisu pamięci podręcznej \(1-20\). Wyżej = szybsze aktualizacje pamięci podręcznej, ale nieco wyższy koszt CPU na klatkę. Domyślnie: 1. Na mocnych systemach zwiększ do 5-10.</t>
+    <t id="9998">Rozmiar partii czyszczenia pamięci podręcznej</t>
+    <t id="9999">Liczba wpisów pamięci podręcznej przetwarzanych między przerwami CPU podczas czyszczenia przy zapisie \(10-200\). Wyżej = szybsze czyszczenie, ale nieco wyższy koszt CPU na klatkę. Domyślnie: 50.</t>
+    <t id="9932">Zmiana nazw pilotów \(GT\):</t>
+    <t id="9933">Przełącza znaczniki pilotów GT: \(T:Poziom\) NazwaPilota</t>
     <t id="9934">Wyczyść zmianę nazw pilotów:</t>
     <t id="9935">Przywraca wszystkim pilotom GT ich zapisane oryginalne nazwy</t>
     <t id="9936">[GT] Zastosowano zmianę nazw pilotów: %1</t>
@@ -942,18 +989,18 @@
     <t id="17002">Zaawansowana modyfikacja silnika dla okrętów wojennych z doświadczonymi pilotami. Używany przez system AI GalaxyTrader. +6% prędkości, ciągu i obrotu.</t>
     <t id="17003">Wzmacniacz podróży GT Expert Capital</t>
     <t id="17004">Zaawansowana modyfikacja silnika dla okrętów wojennych z doświadczonymi pilotami. Używany przez system AI GalaxyTrader. +6% szybkości podróży.</t>
-    <t id="18001">Poważne ograniczenie umiejętności (statek)</t>
-    <t id="18002">Poważne ograniczenie umiejętności (statek) - oznacza poważne kary za wydajność wynikające z braku doświadczenia pilota na dużych statkach. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zwiększa masę statku. (Tylko system GT - niedostępny w przypadku instalacji ręcznej)</t>
-    <t id="18003">Umiarkowane ograniczenie umiejętności (statek)</t>
-    <t id="18004">Umiarkowane ograniczenie umiejętności (statek) - oznacza umiarkowane kary za wydajność, gdy pilot dostosowuje się do złożoności statku. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zwiększa masę statku. (Tylko system GT - niedostępny w przypadku instalacji ręcznej)</t>
-    <t id="18005">Ograniczenie umiejętności światła (statek)</t>
-    <t id="18006">Ograniczenie umiejętności lekkich (statek) - reprezentuje niewielkie spadki wydajności podczas rozwoju umiejętności pilota. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zwiększa masę statku. (Tylko system GT - niedostępny w przypadku instalacji ręcznej)</t>
-    <t id="18007">Poważne ograniczenie umiejętności (silnik)</t>
-    <t id="18008">Poważne ograniczenie umiejętności (silnik) - oznacza poważne kary za wydajność wynikające z braku doświadczenia pilota na dużych statkach. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zmniejsza ciąg i obroty silnika. (Tylko system GT - niedostępny w przypadku instalacji ręcznej)</t>
-    <t id="18009">Umiarkowane ograniczenie umiejętności (silnik)</t>
-    <t id="18010">Umiarkowane ograniczenie umiejętności (silnik) - oznacza umiarkowane spadki wydajności w miarę dostosowywania się pilota do złożoności statku. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zmniejsza ciąg i obroty silnika. (Tylko system GT - niedostępny w przypadku instalacji ręcznej)</t>
-    <t id="18011">Ograniczenie umiejętności lekkich (silnik)</t>
-    <t id="18012">Ograniczenie lekkich umiejętności (silnik) - reprezentuje niewielkie spadki wydajności podczas rozwijania umiejętności pilota. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zmniejsza ciąg i obroty silnika. (Tylko system GT - niedostępny w przypadku instalacji ręcznej)</t>
+    <t id="18001">Poważne ograniczenie umiejętności \(statek\)</t>
+    <t id="18002">Poważne ograniczenie umiejętności \(statek\) - oznacza poważne kary za wydajność wynikające z braku doświadczenia pilota na dużych statkach. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zwiększa masę statku. \(Tylko system GT - niedostępny w przypadku instalacji ręcznej\)</t>
+    <t id="18003">Umiarkowane ograniczenie umiejętności \(statek\)</t>
+    <t id="18004">Umiarkowane ograniczenie umiejętności \(statek\) - oznacza umiarkowane kary za wydajność, gdy pilot dostosowuje się do złożoności statku. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zwiększa masę statku. \(Tylko system GT - niedostępny w przypadku instalacji ręcznej\)</t>
+    <t id="18005">Ograniczenie umiejętności światła \(statek\)</t>
+    <t id="18006">Ograniczenie umiejętności lekkich \(statek\) - reprezentuje niewielkie spadki wydajności podczas rozwoju umiejętności pilota. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zwiększa masę statku. \(Tylko system GT - niedostępny w przypadku instalacji ręcznej\)</t>
+    <t id="18007">Poważne ograniczenie umiejętności \(silnik\)</t>
+    <t id="18008">Poważne ograniczenie umiejętności \(silnik\) - oznacza poważne kary za wydajność wynikające z braku doświadczenia pilota na dużych statkach. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zmniejsza ciąg i obroty silnika. \(Tylko system GT - niedostępny w przypadku instalacji ręcznej\)</t>
+    <t id="18009">Umiarkowane ograniczenie umiejętności \(silnik\)</t>
+    <t id="18010">Umiarkowane ograniczenie umiejętności \(silnik\) - oznacza umiarkowane spadki wydajności w miarę dostosowywania się pilota do złożoności statku. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zmniejsza ciąg i obroty silnika. \(Tylko system GT - niedostępny w przypadku instalacji ręcznej\)</t>
+    <t id="18011">Ograniczenie umiejętności lekkich \(silnik\)</t>
+    <t id="18012">Ograniczenie lekkich umiejętności \(silnik\) - reprezentuje niewielkie spadki wydajności podczas rozwijania umiejętności pilota. Automatycznie stosowane przez system GalaxyTrader, gdy umiejętności pilota są niewystarczające w stosunku do wielkości statku. Zmniejsza ciąg i obroty silnika. \(Tylko system GT - niedostępny w przypadku instalacji ręcznej\)</t>
     <t id="9250">Nazewnictwo stanu statku</t>
     <t id="9350">Dostosuj skróty stanu statku. Wartości domyślne są wyświetlane w polach wejściowych i można je zastąpić. Maksymalnie 3 znaki. Wszystkie nazwy statków zostaną automatycznie zaktualizowane po zmianie.</t>
     <t id="9251">Skrót stanu zaopatrzenia:</t>
@@ -985,21 +1032,21 @@
     <t id="9707">Zmaksymalizowano</t>
     <t id="9708">XP max</t>
     <t id="9804">Ustawia poziom 15 i maksymalne XP dla kazdego pilota w rejestrze GT. Usuwa blokady treningu. Pomijane przy trybie tylko vanilla XP. Tylko do testow.</t>
-    <t id="9351">Skrót od stanu zaopatrzenia (domyślnie: RS)</t>
-    <t id="9352">Skrót od stanu naprawy (domyślnie: RP)</t>
-    <t id="9353">Skrót od stanu konserwacji (domyślnie: MT)</t>
-    <t id="9354">Skrót od stanu treningu (domyślnie: TR)</t>
-    <t id="9355">Skrót od stanu przekierowania (domyślnie: RR)</t>
-    <t id="9356">Skrót od stanu dopuszczenia (domyślnie: CL)</t>
-    <t id="9357">Skrót od stanu zablokowania (domyślnie: BL)</t>
-    <t id="9358">Skrót od stanu awaryjnego (domyślnie: FB)</t>
-    <t id="9359">Skrót od stanu izolowanego (domyślnie: IS)</t>
-    <t id="9360">Skrót oznaczający stan handlowy (domyślnie: TD)</t>
-    <t id="9361">Skrót oznaczający stan bezczynności (domyślnie: ID)</t>
-    <t id="9362">Skrót od stanu ucieczki (domyślnie: ES)</t>
-    <t id="9367">Skrót od stanu nieosiągalnego (domyślnie: UR)</t>
-    <t id="9368">Skrót od stanu wymiany pilotów (domyślnie: PE)</t>
-    <t id="9369">Wyświetlany jako przedrostek dla statków MK3, na które wpływa czarna lista niestandardowych frakcji (w tym podwładni). Wartość domyślna: CB</t>
+    <t id="9351">Skrót od stanu zaopatrzenia \(domyślnie: RS\)</t>
+    <t id="9352">Skrót od stanu naprawy \(domyślnie: RP\)</t>
+    <t id="9353">Skrót od stanu konserwacji \(domyślnie: MT\)</t>
+    <t id="9354">Skrót od stanu treningu \(domyślnie: TR\)</t>
+    <t id="9355">Skrót od stanu przekierowania \(domyślnie: RR\)</t>
+    <t id="9356">Skrót od stanu dopuszczenia \(domyślnie: CL\)</t>
+    <t id="9357">Skrót od stanu zablokowania \(domyślnie: BL\)</t>
+    <t id="9358">Skrót od stanu awaryjnego \(domyślnie: FB\)</t>
+    <t id="9359">Skrót od stanu izolowanego \(domyślnie: IS\)</t>
+    <t id="9360">Skrót oznaczający stan handlowy \(domyślnie: TD\)</t>
+    <t id="9361">Skrót oznaczający stan bezczynności \(domyślnie: ID\)</t>
+    <t id="9362">Skrót od stanu ucieczki \(domyślnie: ES\)</t>
+    <t id="9367">Skrót od stanu nieosiągalnego \(domyślnie: UR\)</t>
+    <t id="9368">Skrót od stanu wymiany pilotów \(domyślnie: PE\)</t>
+    <t id="9369">Wyświetlany jako przedrostek dla statków MK3, na które wpływa czarna lista niestandardowych frakcji \(w tym podwładni\). Wartość domyślna: CB</t>
     <t id="30002">GalaxyTrader MK1 Sprzedaż</t>
     <t id="30102">Sprzedawca stacji - sprzedaje produkty stacji frakcjom NPC</t>
     <t id="30010">Stacja domowa</t>
@@ -1014,27 +1061,27 @@
     <t id="30028">Ignoruj ustawienia ofert</t>
     <t id="30029">Zakres ceny kupującego</t>
     <t id="30027">Min. magazyn produktów %</t>
-    <t id="30110">Stacja gracza, z której można sprzedawać towary (wymagane przypisanie stacji)</t>
-    <t id="30111">Maksymalna odległość bramy do znalezienia kupców NPC (ograniczona umiejętnościami pilota)</t>
+    <t id="30110">Stacja gracza, z której można sprzedawać towary \(wymagane przypisanie stacji\)</t>
+    <t id="30111">Maksymalna odległość bramy do znalezienia kupców NPC \(ograniczona umiejętnościami pilota\)</t>
     <t id="30113">Opcjonalny filtr ware; pozostaw puste, aby sprzedawać wszystkie produkty stacji i towary handlowe</t>
     <t id="30114">Minimalny procent wypełnienia ładunku przed wyjazdem w podróż sprzedażową</t>
-    <t id="30115">Maksymalna liczba dodatkowych skoków dozwolonych przy dodawaniu drugiego towaru do wycieczki (0 = tylko kupujący bezpośrednio na trasie)</t>
+    <t id="30115">Maksymalna liczba dodatkowych skoków dozwolonych przy dodawaniu drugiego towaru do wycieczki \(0 = tylko kupujący bezpośrednio na trasie\)</t>
     <t id="30116">Minimalny procent wypełnienia ładowni przed wyruszeniem w kurs zaopatrzeniowy. Zapełnia ładownię do pełna, gdy pozwala na to popyt i podaż; mniejsze załadunki tylko wtedy, gdy pozostałe zapotrzebowanie stacji jest poniżej tego progu.</t>
     <t id="30121">Gdy ta opcja jest włączona, kupuj także zasoby dla stacji. Zaopatrzenie ma priorytet, gdy magazynowanie spadnie poniżej minimalnego progu</t>
     <t id="30122">Kiedy jakikolwiek zasób spadnie poniżej tego procentu celu, podaż ma pierwszeństwo przed sprzedażą. Ignorowane, jeśli stacja nie może sobie pozwolić na zasoby</t>
-    <t id="30124">Wybór sprzedaży: 1 = ładunek (preferuj najwyższe zapełnienie magazynu dla towaru; remisy według zysku), 2 = zysk (najlepszy wynik zysku)</t>
-    <t id="30125">Pozwala łączyć kilka sprzedaży w jednym cyklu (do 3 towarów lub celów). Wyłącz, aby wykonywać tylko jedną transakcję na cyklus</t>
-    <t id="30126">Po włączeniu wróć do stacji domowej i dokuj pomiędzy cyklami handlowymi. Gdy wyłączone, kontynuuj wyszukiwanie z bieżącej lokalizacji (starsze zachowanie)</t>
+    <t id="30124">Wybór sprzedaży: 1 = ładunek \(preferuj najwyższe zapełnienie magazynu dla towaru; remisy według zysku\), 2 = zysk \(najlepszy wynik zysku\)</t>
+    <t id="30125">Pozwala łączyć kilka sprzedaży w jednym cyklu \(do 3 towarów lub celów\). Wyłącz, aby wykonywać tylko jedną transakcję na cyklus</t>
+    <t id="30126">Po włączeniu wróć do stacji domowej i dokuj pomiędzy cyklami handlowymi. Gdy wyłączone, kontynuuj wyszukiwanie z bieżącej lokalizacji \(starsze zachowanie\)</t>
     <t id="30128">Zezwalaj na wewnętrzne transfery magazynowe bez ofert kupna/sprzedaży stacji. Używa wymiany towarów do odbioru i dostawy bufora. Zasady handlu stacji nadal obowiązują, gdy Ignoruj zasady handlu jest wyłączone.</t>
-    <t id="30129">Minimalna cena względna dla kupujących NPC przy sprzedaży produktów stacji. Suwak zlecenia 0-200 (100 = średnia, 0 = -100%, 200 = +100%), mapowany na -1,0..+1,0. Wyższy = tylko drodzy kupujący. Niższy = więcej opcji kupujących. Trasy załadunkowe używają odwróconej wartości dla limitów cen dostawców.</t>
-    <t id="30127">Minimalny procent zapełnienia magazynu stacji (w stosunku do skonfigurowanego maksimum na towar) wymagany przed sprzedażą produktu lub towaru. Towary poniżej tego progu są pomijane. 0 = brak minimum.</t>
+    <t id="30129">Minimalna cena względna dla kupujących NPC przy sprzedaży produktów stacji. Suwak zlecenia 0-200 \(100 = średnia, 0 = -100%, 200 = +100%\), mapowany na -1,0..+1,0. Wyższy = tylko drodzy kupujący. Niższy = więcej opcji kupujących. Trasy załadunkowe używają odwróconej wartości dla limitów cen dostawców.</t>
+    <t id="30127">Minimalny procent zapełnienia magazynu stacji \(w stosunku do skonfigurowanego maksimum na towar\) wymagany przed sprzedażą produktu lub towaru. Towary poniżej tego progu są pomijane. 0 = brak minimum.</t>
     <t id="30200">Sprzedaję %1 %2 od %3 do %4</t>
     <t id="30201">Nie znaleziono nabywców produktów stacji w obrębie %1 skoków</t>
     <t id="30202">Stacja domowa %1 zniszczona - zlecenie handlowca stacji anulowane</t>
     <t id="30203">Stacja domowa %1 nie jest już własnością gracza - zamówienie anulowane</t>
     <t id="30204">Wymagane przypisanie stacji - zamówienie anulowane</t>
     <t id="30205">MK1 Station Trader rozpoczął się o %1</t>
-    <t id="30206">Zakończona sprzedaż: %1 %2 sprzedana %3 za %4 Cr (zysk: %5 Cr)</t>
+    <t id="30206">Zakończona sprzedaż: %1 %2 sprzedana %3 za %4 Cr \(zysk: %5 Cr\)</t>
     <t id="30207">Podróż obejmująca wiele towarów: dostawa %1 towarów do %2 miejsc docelowych</t>
     <t id="30208">Dostarczanie %1 %2 do %3 z %4</t>
     <t id="30500">Ustawienia GalaxyTradera MK1</t>
@@ -1047,7 +1094,7 @@
     <t id="30507">Domyślny cel zakupu ładunku</t>
     <t id="31002">GalaxyMiner</t>
     <t id="31102">Autonomiczne wydobycie z zaopatrzeniem stacji i progresją XP</t>
-    <t id="31110">Stacja do wydobywania i dostarczania do (wzajemna wyłączność z sektorem domowym)</t>
+    <t id="31110">Stacja do wydobywania i dostarczania do \(wzajemna wyłączność z sektorem domowym\)</t>
     <t id="31011">Sektor domowy</t>
     <t id="31111">Sektor, w którym należy działać; używany, gdy nie ustawiono żadnej stacji domowej</t>
     <t id="31012">Kosz zasobów</t>
@@ -1065,8 +1112,8 @@
     <t id="31018">Automatyczne wdrażanie sond zasobów</t>
     <t id="31118">Automatycznie wdrażaj załadowane sondy zasobów i uwzględniaj sondy w ramach uzupełniania zapasów w ramach konserwacji</t>
     <t id="31019">Maksymalna odległość zbierania</t>
-    <t id="31119">Maksymalna odległość od bramy do gromadzenia (0 wykorzystuje limit umiejętności pilota/dowódcy)</t>
-    <t id="31120">Maksymalna odległość od bramy do sprzedaży (0 wykorzystuje limit umiejętności pilota/dowódcy)</t>
+    <t id="31119">Maksymalna odległość od bramy do gromadzenia \(0 wykorzystuje limit umiejętności pilota/dowódcy\)</t>
+    <t id="31120">Maksymalna odległość od bramy do sprzedaży \(0 wykorzystuje limit umiejętności pilota/dowódcy\)</t>
     <t id="31021">Równoważenie floty</t>
     <t id="31121">Włącz deterministyczną koordynację zamierzeń, aby zmniejszyć przepełnienie stacji</t>
     <t id="31022">Interwał ponownego sprawdzania zapotrzebowania</t>
@@ -1082,7 +1129,7 @@
     <t id="31028">Tylko stacje graczy</t>
     <t id="31128">Gdy ta opcja jest włączona, tylko stacje należące do gracza są uznawane za cele popytu.</t>
     <t id="31031">Sprawdź popyt najpierw</t>
-    <t id="31131">Gdy włączone, górnik wydobywa tylko towary z aktywną ofertą kupna na stacji (popyt zarządcy stacji). Cel magazynowy skaluje priorytet wśród oferowanych towarów. Gdy wyłączone, wydobywa z Koszyka zasobów bez sprawdzania popytu i gromadzi zapas do czasu pojawienia się kupca (zalecane dla flot jednosurowcowych).</t>
+    <t id="31131">Gdy włączone, górnik wydobywa tylko towary z aktywną ofertą kupna na stacji \(popyt zarządcy stacji\). Cel magazynowy skaluje priorytet wśród oferowanych towarów. Gdy wyłączone, wydobywa z Koszyka zasobów bez sprawdzania popytu i gromadzi zapas do czasu pojawienia się kupca \(zalecane dla flot jednosurowcowych\).</t>
     <t id="31032">Przerwanie przy magazynie fizycznym %</t>
     <t id="31132">Dla pilotów poziomu 6+: zatrzymuje wydobycie bieżącej surowiny, gdy fizyczny zapas stacji plus ładunek powiązanych górników przekroczy bieżący fizyczny zapas o ten procent. Używa rzeczywistych ilości ładunku, nie progu przepełnienia. 0 = wyłączone.</t>
     <t id="31029">Docelowy zapas sondy</t>
@@ -1090,8 +1137,8 @@
     <t id="31200">GalaxyMiner: brak dostępnych surowców do wydobycia. Statek %1 [%2], Flota: %3</t>
     <t id="31201">GalaxyMiner: ustaw stację macierzystą lub pozycję macierzystą.</t>
     <t id="31202">GalaxyMiner: ładownia pełna, oczekiwanie na miejsce na stacji. Statek %1 [%2], flota: %3</t>
-    <t id="31130">Ile dronów zbierających (górniczych) kupuje górnik, gdy zabraknie mu wymaganego typu (stały/ruda lub płynny/gaz). Zakup następuje TYLKO wtedy, gdy statek nie ma żadnych zbieraczy tego typu - górnik, który nadal ma co najmniej jednego, nigdy nie jest uzupełniany ani kupowany ponownie, a istniejące drony są zachowywane. Ograniczone pojemnością ładowni jednostek statku. Ustaw na 0, aby wyłączyć automatyczny zakup dronów zbierających i zarządzać dronami ręcznie. Wartość domyślna 5 to pełny zestaw dronów dla normalnej prędkości wydobycia.</t>
-    <t id="31129">Liczba sond zasobów, które górnik kupuje podczas jednej podróży uzupełniania zapasów. Zakup następuje TYLKO wtedy, gdy na statku skończą się sondy (liczba = 0), a nie przy każdym rozmieszczeniu - w ten sposób górnik przejeżdża przez pełny ładunek sondy pomiędzy dostawami, zamiast obierać objazd po każdym rozmieszczeniu. Ograniczone przez całkowitą możliwą do rozmieszczenia pojemność statku (współdzieloną z satelitami/minami/itp.); wartość suwaka większa niż wolna przestrzeń, którą można rozmieścić, z wdziękiem zmniejsza się, aby "wypełnić to, co pasuje". Działa tylko wtedy, gdy włączona jest opcja automatycznego wdrażania sond zasobów - to samo ustawienie steruje również oportunistycznym wdrażaniem sond w sektorach wydobywczych i gromadzeniem nieaktualnych sond (sond w sektorach bez zasobów istotnych dla koszyka).</t>
+    <t id="31130">Ile dronów zbierających \(górniczych\) kupuje górnik, gdy zabraknie mu wymaganego typu \(stały/ruda lub płynny/gaz\). Zakup następuje TYLKO wtedy, gdy statek nie ma żadnych zbieraczy tego typu - górnik, który nadal ma co najmniej jednego, nigdy nie jest uzupełniany ani kupowany ponownie, a istniejące drony są zachowywane. Ograniczone pojemnością ładowni jednostek statku. Ustaw na 0, aby wyłączyć automatyczny zakup dronów zbierających i zarządzać dronami ręcznie. Wartość domyślna 5 to pełny zestaw dronów dla normalnej prędkości wydobycia.</t>
+    <t id="31129">Liczba sond zasobów, które górnik kupuje podczas jednej podróży uzupełniania zapasów. Zakup następuje TYLKO wtedy, gdy na statku skończą się sondy \(liczba = 0\), a nie przy każdym rozmieszczeniu - w ten sposób górnik przejeżdża przez pełny ładunek sondy pomiędzy dostawami, zamiast obierać objazd po każdym rozmieszczeniu. Ograniczone przez całkowitą możliwą do rozmieszczenia pojemność statku \(współdzieloną z satelitami/minami/itp.\); wartość suwaka większa niż wolna przestrzeń, którą można rozmieścić, z wdziękiem zmniejsza się, aby "wypełnić to, co pasuje". Działa tylko wtedy, gdy włączona jest opcja automatycznego wdrażania sond zasobów - to samo ustawienie steruje również oportunistycznym wdrażaniem sond w sektorach wydobywczych i gromadzeniem nieaktualnych sond \(sond w sektorach bez zasobów istotnych dla koszyka\).</t>
     <t id="32110">Maksymalna odległość bramy od domu w celu wyszukiwania popytu na miejsce docelowe</t>
     <t id="32011">Kup Odległość</t>
     <t id="32111">Maksymalna odległość bramy od domu w celu wyszukiwania dostawców</t>
@@ -1116,7 +1163,7 @@
     <t id="33007">Maksymalna cena zakupu u dostawców NPC, w tym jawnie wskazanych stacji źródłowych i dostawców NPC w drodze powrotnej. Dostawcy należący do gracza nie korzystają z tego limitu ceny.</t>
     <t id="33008">Automatyczne pozyskiwanie: zakup od dostawców rynkowych dla wybranych miejsc docelowych. Limity magazynowe źródła i zbieranie w drodze powrotnej nie obowiązują.</t>
     <t id="33009">Używane, gdy Towary automatyczne są wyłączone. Pusta lista oznacza wszystkie odpowiednie towary; zapisane wybory są zachowywane, gdy Towary automatyczne są włączone.</t>
-    <t id="33010">Towary ręczne (puste = wszystkie)</t>
+    <t id="33010">Towary ręczne \(puste = wszystkie\)</t>
     <t id="33011">To preferowane priorytetowe jest poza ręcznym filtrem towarów i wykluczone przez bieżące ustawienia legalności dla nowych zakupów. Jest zachowane i nadal może wpływać na zbywanie istniejącego ładunku.</t>
     <t id="33012">To preferowane priorytetowe jest poza ręcznym filtrem towarów dla nowych zakupów. Jest zachowane i nadal może wpływać na zbywanie istniejącego ładunku.</t>
     <t id="33013">To preferowane priorytetowe jest wykluczone przez bieżące ustawienia legalności dla nowych zakupów. Jest zachowane i nadal może wpływać na zbywanie istniejącego ładunku.</t>
@@ -1127,7 +1174,7 @@
     <t id="33018">Odległość wyszukiwania dostawców</t>
     <t id="33019">Zasięg obsługi klientów. Pozostaje też zasięgiem sprzedaży przy zbywaniu i odzyskiwaniu ładunku, gdy włączona jest opcja "Zaopatruj tylko bazę domową".</t>
     <t id="33020">Pułap zapełnienia stacji dla każdego towaru przy zwykłym zaopatrzeniu stacji. Magazyny budowy nie korzystają z tego progu.</t>
-    <t id="33021">Premia za towar priorytetowy: 1 nie dodaje punktów; 2-10 dodaje (wartość minus 1) razy bazowa punktacja zaopatrzenia. Przy wartości 1 towary priorytetowe nadal mogą omijać odpowiednie kontrole minimalnego ładunku.</t>
+    <t id="33021">Premia za towar priorytetowy: 1 nie dodaje punktów; 2-10 dodaje \(wartość minus 1\) razy bazowa punktacja zaopatrzenia. Przy wartości 1 towary priorytetowe nadal mogą omijać odpowiednie kontrole minimalnego ładunku.</t>
     <t id="33022">Towary preferowane w punktacji. Zachowaj tę listę nawet przy neutralnej premii: towary priorytetowe mogą też omijać odpowiednie filtrowanie minimalnego ładunku.</t>
     <t id="33023">Uwzględnia towary surowcowe stacji. W trybie ręcznym łączy się z wybraną listą towarów.</t>
     <t id="33024">Uwzględnia towary pośrednie stacji. W trybie ręcznym łączy się z wybraną listą towarów.</t>
@@ -1157,7 +1204,7 @@
     <t id="33106">Wybierz co najmniej jedną prawidłową stację docelową. Puste źródła są dozwolone przy automatycznym pozyskiwaniu.</t>
     <t id="33107">Wybory źródła i miejsca docelowego zawierają tylko tę samą stację. Wybierz inny punkt końcowy.</t>
     <t id="33108">Magazynowanie dwukierunkowe wymaga Min &lt; Statyczne &lt; Maks. Rozkaz użyje %1% / %2% / %3%.</t>
-    <t id="33109">Minimum niskiej ilości (%1%) przekracza zwykłe minimalne wypełnienie (%2%), więc może wymagać większych ładunków zamiast mniejszych.</t>
+    <t id="33109">Minimum niskiej ilości \(%1%\) przekracza zwykłe minimalne wypełnienie \(%2%\), więc może wymagać większych ładunków zamiast mniejszych.</t>
     <t id="33110">Ten wybrany cel dostawy jest zablokowany i zostanie wykluczony.</t>
     <t id="33111">Opcja "Tylko stacje graczy" wyklucza ten cel dostawy NPC.</t>
     <t id="33112">To zablokowanie wyklucza wybrany cel dostawy.</t>
@@ -1186,7 +1233,7 @@
     <t id="33306">Zablokowana</t>
     <t id="33307">Dozwolona</t>
     <t id="33308">Zastosuj do planowanego rozkazu</t>
-    <t id="33309">%1 (obecnie niedostępna)</t>
+    <t id="33309">%1 \(obecnie niedostępna\)</t>
     <t id="33310">Zablokowane: %1 - Konfiguruj...</t>
     <t id="33311">Konfiguruj filtr frakcji...</t>
     <t id="33312">Odziedziczone po %1 - Edytuj dowódcę...</t>
@@ -1203,9 +1250,9 @@
     <t id="20014">Maksymalny% przechowywania</t>
     <t id="20015">Filtr towarów</t>
     <t id="20016">Tryb dwukierunkowy</t>
-    <t id="20017">Stacja domowa (opcjonalnie)</t>
+    <t id="20017">Stacja domowa \(opcjonalnie\)</t>
     <t id="20018">Maksymalna odległość</t>
-    <t id="20032">Sektor domowy (opcjonalnie)</t>
+    <t id="20032">Sektor domowy \(opcjonalnie\)</t>
     <t id="20033">Limit ceny dostawcy</t>
     <t id="20019">Czas oczekiwania na cykl</t>
     <t id="20030">Zezwalaj na niską głośność</t>
@@ -1218,12 +1265,12 @@
     <t id="20115">Opcjonalny filtr ware; pozostaw puste, aby dystrybuować wszystkie towary ze źródła</t>
     <t id="20116">Włącz odbiór w obie strony z miejsc docelowych z powrotem do źródła, gdy w miejscach docelowych jest nadmiar</t>
     <t id="20117">Opcjonalna stacja domowa do przypisania. Jeśli jest pusty, statek pozostaje nieprzypisany do stacji.</t>
-    <t id="20118">Maksymalna odległość bramki między źródłem a miejscem docelowym (0 = nieograniczona)</t>
+    <t id="20118">Maksymalna odległość bramki między źródłem a miejscem docelowym \(0 = nieograniczona\)</t>
     <t id="20132">Opcjonalny sektor domowy używany do postoju bezczynnego, gdy nie ustawiono stacji domowej.</t>
-    <t id="20133">Maksymalna cena względna przy zakupie od dostawców NPC. Obowiązuje w trybie automatycznego doboru źródła oraz gdy stacja NPC znajduje się na liście Stacje źródłowe. Suwak 0-200: 100 = średnia galaktyczna, 90 = do 10% powyżej średniej (domyślnie). Niżej = bardziej liberalny (dopuszcza wyższe ceny zakupu); wyżej = ostrzejszy. Dostawcy należący do gracza mają zawsze pierwszeństwo (limit ceny ich nie dotyczy). W każdej grupie wygrywa najtańsza oferta. Każda oferta poniżej limitu jest akceptowalna - MK2 nie porównuje ceny dostawcy z ceną zakupu w miejscu docelowym.</t>
+    <t id="20133">Maksymalna cena względna przy zakupie od dostawców NPC. Obowiązuje w trybie automatycznego doboru źródła oraz gdy stacja NPC znajduje się na liście Stacje źródłowe. Suwak 0-200: 100 = średnia galaktyczna, 90 = do 10% powyżej średniej \(domyślnie\). Niżej = bardziej liberalny \(dopuszcza wyższe ceny zakupu\); wyżej = ostrzejszy. Dostawcy należący do gracza mają zawsze pierwszeństwo \(limit ceny ich nie dotyczy\). W każdej grupie wygrywa najtańsza oferta. Każda oferta poniżej limitu jest akceptowalna - MK2 nie porównuje ceny dostawcy z ceną zakupu w miejscu docelowym.</t>
     <t id="20119">Czas oczekiwania pomiędzy cyklami dystrybucji</t>
     <t id="20130">Zezwalaj na mniejsze, uwzględniające pilność, dostawy poniżej normalnego minimalnego wypełnienia ładunkiem.</t>
-    <t id="20131">Minimalny % wypełnienia ładunku w trybie małej objętości. Używa tej wartości zlecenia bez zmian (1-50). Krytyczne cele mogą użyć połowy.</t>
+    <t id="20131">Minimalny % wypełnienia ładunku w trybie małej objętości. Używa tej wartości zlecenia bez zmian \(1-50\). Krytyczne cele mogą użyć połowy.</t>
     <t id="20200">Dystrybucja %1 %2 z %3 do %4</t>
     <t id="20201">Podróż powrotna: odbiór %1 %2 z %3 do %4</t>
     <t id="20202">Nie ma potrzeby dystrybucji - wszystkie miejsca docelowe są odpowiednio zaopatrzone</t>
@@ -1236,7 +1283,7 @@
     <t id="20510">Domyślny minimalny procent przechowywania</t>
     <t id="20511">Domyślny procent pamięci statycznej</t>
     <t id="20512">Domyślny maksymalny procent przechowywania</t>
-    <t id="20513">Domyślne oczekiwanie na cykl (y)</t>
+    <t id="20513">Domyślne oczekiwanie na cykl \(y\)</t>
     <t id="20514">Minimalny% wypełnienia ładunku</t>
     <t id="20520">Szczegółowość powiadomień</t>
     <t id="20521">Poziom debugowania</t>

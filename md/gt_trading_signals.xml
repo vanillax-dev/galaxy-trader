@@ -398,7 +398,7 @@
                 <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
                   $Message = $cargoFailLogbookMsg,
                   $Category = 'alerts',
-                  $Title = 'Trade Failed - Cargo Space: ' + $ship.knownname,
+                  $Title = {77000,9984}.[$ship.knownname],
                   $Object = $ship,
                   $Ship = $ship,
                   $Interaction = 'showonmap',

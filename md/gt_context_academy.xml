@@ -284,7 +284,7 @@
         <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
           <param name="Message"     value="{77000,9923}.[$pilot.name, $targetLevel, $lockedCost / 100, $lockedDuration / 60s, $ship.knownname]"/>
           <param name="Category"    value="'upkeep'"/>
-          <param name="Title"       value="'Trading Academy: ' + $pilot.name + ' (' + $ship.knownname + ')'"/>
+          <param name="Title"       value="{77000,9986}.[$pilot.name] + ' (' + $ship.knownname + ')'"/>
           <param name="Object"      value="$ship"/>
           <param name="Interaction" value="'showonmap'"/>
           <param name="CheckGlobalSettings" value="false"/>

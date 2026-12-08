@@ -2099,8 +2099,8 @@
             <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
               $col = 1,
               $colSpan = 4,
-              $text = 'AI Yield Interval',
-              $mouseOverText = 'CPU yield between heavy loop iterations in AI scripts (ms). Higher values reduce CPU load but slow down trade searches. Default: 1ms. Increase to 5-10ms on weaker systems.'
+              $text = {77000,9994},
+              $mouseOverText = {77000,9995}
             ]"/>
             <set_value name="$aiYieldInterval" exact="1"/>
             <do_if value="global.$GT_GlobalSettings.$Performance? and global.$GT_GlobalSettings.$Performance.$AIYieldInterval?">
@@ -2153,8 +2153,8 @@
             <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
               $col = 1,
               $colSpan = 4,
-              $text = 'Cache Write Batch Size',
-              $mouseOverText = 'Number of sorted insertions between CPU yields during cache writing (1-20). Higher = faster cache updates but slightly higher per-frame CPU cost. Default: 1. Increase to 5-10 on powerful systems.'
+              $text = {77000,9996},
+              $mouseOverText = {77000,9997}
             ]"/>
             <set_value name="$cacheWriteBatch" exact="1"/>
             <do_if value="global.$GT_GlobalSettings.$Performance? and global.$GT_GlobalSettings.$Performance.$CacheWriteBatchSize?">
@@ -2180,8 +2180,8 @@
             <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
               $col = 1,
               $colSpan = 4,
-              $text = 'Cache Cleanup Batch Size',
-              $mouseOverText = 'Number of cache entries processed between CPU yields during write-time cleanup (10-200). Higher = faster cleanup but slightly higher per-frame CPU cost. Default: 50.'
+              $text = {77000,9998},
+              $mouseOverText = {77000,9999}
             ]"/>
             <set_value name="$cacheCleanupBatch" exact="50"/>
             <do_if value="global.$GT_GlobalSettings.$Performance? and global.$GT_GlobalSettings.$Performance.$CacheCleanupBatchSize?">
