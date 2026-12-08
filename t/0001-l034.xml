@@ -900,10 +900,10 @@
     <t id="9949">Abreviatura del estado Varada. Por defecto: ST</t>
     <t id="9950">El piloto %1 ha ganado niveles de habilidad adicionales gracias a la XP bloqueada!\nAhora está en el nivel %2 con %3 estrellas!</t>
     <t id="9951">Subida de nivel adicional: %1</t>
-    <t id="9952">El piloto %1 ha completado el entrenamiento de nivel %2!\nXP bloqueada otorgada: %3. XP total: %4</t>
+    <t id="9952">El piloto %1 ha completado la formación de nivel %2!\nXP bloqueada otorgada: %3. XP total: %4</t>
     <t id="9953">Formación interrumpida para %1!\nEl piloto aún debe completar la formación para desbloquear el progreso de XP.</t>
     <t id="9954">El piloto %1 ha iniciado la formación de nivel %2\nDuración: %3 minutos\nCoste: %4 Cr</t>
-    <t id="9955">El piloto %1 necesita formación para avanzar al nivel de habilidad %2! Atraca en una estación de formación para desbloquear más progreso.</t>
+    <t id="9955">El piloto %1 necesita formación para avanzar al nivel de habilidad %2! Atraque en una estación de formación para desbloquear más progreso.</t>
     <t id="9956">%1 necesita reparaciones pero los fondos son insuficientes!\nCoste: %2 Cr, disponible: %3 Cr\nIntentando reparación parcial.</t>
     <t id="9957">%1 necesita reparaciones pero los fondos son insuficientes!\nCoste: %2 Cr, disponible: %3 Cr</t>
     <t id="9958">Amenaza eliminada: se ha construido una estación de defensa del jugador en %1 - sector eliminado de la lista negra de GT</t>
@@ -943,9 +943,9 @@
     <t id="9992">Actualización de formación: %1</t>
     <t id="9993">Subida de nivel: %1</t>
     <t id="9994">Intervalo de pausa de la IA</t>
-    <t id="9995">Pausa de CPU entre iteraciones de bucles pesados en los scripts de IA, en ms. Valores más altos reducen la carga de CPU pero ralentizan la búsqueda de comercio. Por defecto: 1 ms. Auméntalo a 5-10 ms en sistemas menos potentes.</t>
+    <t id="9995">Pausa de CPU entre iteraciones de bucles pesados en los scripts de IA, en ms. Valores más altos reducen la carga de CPU pero ralentizan la búsqueda de comercio. Por defecto: 1 ms. Auméntelo a 5-10 ms en sistemas menos potentes.</t>
     <t id="9996">Tamaño de lote de escritura de caché</t>
-    <t id="9997">Número de inserciones ordenadas entre pausas de CPU al escribir la caché \(1-20\). Más alto = actualizaciones de caché más rápidas pero algo más de coste de CPU por fotograma. Por defecto: 1. Auméntalo a 5-10 en sistemas potentes.</t>
+    <t id="9997">Número de inserciones ordenadas entre pausas de CPU al escribir la caché \(1-20\). Más alto = actualizaciones de caché más rápidas pero algo más de coste de CPU por fotograma. Por defecto: 1. Auméntelo a 5-10 en sistemas potentes.</t>
     <t id="9998">Tamaño de lote de limpieza de caché</t>
     <t id="9999">Número de entradas de caché procesadas entre pausas de CPU durante la limpieza al escribir \(10-200\). Más alto = limpieza más rápida pero algo más de coste de CPU por fotograma. Por defecto: 50.</t>
     <t id="9932">Renombrado de pilotos \(GT\):</t>

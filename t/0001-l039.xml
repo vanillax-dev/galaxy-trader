@@ -892,10 +892,10 @@
     <t id="9941">Solo notifica</t>
     <t id="9942">Torna a casa</t>
     <t id="9943">Nave bloccata: %1</t>
-    <t id="9944">Comandante,\n\nSono bloccato in %2. Tutte le rotte verso il mio settore domestico %3 passano per settori della lista nera, quindi ho smesso di cercare scambi.\n\nMi sposti fuori manualmente o modifichi la lista nera, e riprenderò a commerciare da solo.</t>
+    <t id="9944">Comandante,\n\nSono bloccato in %2. Tutte le rotte verso il mio settore domestico %3 passano per settori della lista nera, quindi ho smesso di cercare scambi.\n\nSpostami fuori manualmente o modifica la lista nera, e riprenderò a commerciare da solo.</t>
     <t id="9945">Comandante,\n\nSono bloccato in %2. Tutte le rotte verso il mio settore domestico %3 passano per settori della lista nera.\n\nCome impostato in Navi bloccate, sto tornando a casa ignorando la lista nera lungo il percorso, quindi la rotta può essere pericolosa. Riprenderò a commerciare una volta a casa.</t>
     <t id="9946">\n\nAttenzione: il mio settore domestico %3 è esso stesso nella lista nera.</t>
-    <t id="9947">Comandante,\n\nNon sono riuscito a raggiungere il mio settore domestico %3 da %2. Ho smesso di cercare scambi. Mi sposti fuori manualmente o modifichi la lista nera, e riprenderò a commerciare da solo.</t>
+    <t id="9947">Comandante,\n\nNon sono riuscito a raggiungere il mio settore domestico %3 da %2. Ho smesso di cercare scambi. Spostami fuori manualmente o modifica la lista nera, e riprenderò a commerciare da solo.</t>
     <t id="9948">Abbreviazione dello stato bloccato:</t>
     <t id="9949">Abbreviazione per lo stato Bloccata. Predefinito: ST</t>
     <t id="9950">Il pilota %1 ha ottenuto livelli di abilità aggiuntivi grazie agli XP bloccati!\nOra è al livello %2 con %3 stelle!</t>
@@ -921,7 +921,7 @@
     <t id="9970">Rotta illegale bloccata: %1</t>
     <t id="9971">Fuga di riserva: %1</t>
     <t id="9972">Fondi insufficienti: %1</t>
-    <t id="9973">Smaltimento del carico fallito: %1</t>
+    <t id="9973">Vendita del carico fallita: %1</t>
     <t id="9974">Commercio isolato: %1</t>
     <t id="9975">Riparazione automatica irraggiungibile: %1</t>
     <t id="9976">Rifornimento automatico irraggiungibile: %1</t>

@@ -892,10 +892,10 @@
     <t id="9941">Tylko powiadom</t>
     <t id="9942">Wróć do domu</t>
     <t id="9943">Uwięziony: %1</t>
-    <t id="9944">Komandorze,\n\nutknąłem w sektorze %2. Wszystkie trasy do mojego sektora domowego %3 prowadzą przez sektory z czarnej listy, więc przestałem szukać transakcji.\n\nProszę przenieść mnie ręcznie lub zmienić czarną listę, a sam wznowię handel.</t>
+    <t id="9944">Komandorze,\n\nutknąłem w sektorze %2. Wszystkie trasy do mojego sektora domowego %3 prowadzą przez sektory z czarnej listy, więc przestałem szukać transakcji.\n\nPrzenieś mnie ręcznie lub zmień czarną listę, a sam wznowię handel.</t>
     <t id="9945">Komandorze,\n\nutknąłem w sektorze %2. Wszystkie trasy do mojego sektora domowego %3 prowadzą przez sektory z czarnej listy.\n\nZgodnie z ustawieniem Uwięzione statki lecę teraz do domu, ignorując po drodze czarną listę, więc trasa może być niebezpieczna. Gdy dotrę do domu, wznowię handel.</t>
     <t id="9946">\n\nUwaga: mój sektor domowy %3 sam jest na czarnej liście.</t>
-    <t id="9947">Komandorze,\n\nnie udało mi się dotrzeć z sektora %2 do mojego sektora domowego %3. Przestałem szukać transakcji. Proszę przenieść mnie ręcznie lub zmienić czarną listę, a sam wznowię handel.</t>
+    <t id="9947">Komandorze,\n\nnie udało mi się dotrzeć z sektora %2 do mojego sektora domowego %3. Przestałem szukać transakcji. Przenieś mnie ręcznie lub zmień czarną listę, a sam wznowię handel.</t>
     <t id="9948">Skrót stanu uwięzienia:</t>
     <t id="9949">Skrót dla stanu Uwięziony. Domyślnie: ST</t>
     <t id="9950">Pilot %1 zdobył dodatkowe poziomy umiejętności dzięki zablokowanemu XP!\nTeraz poziom %2, liczba gwiazdek: %3!</t>
