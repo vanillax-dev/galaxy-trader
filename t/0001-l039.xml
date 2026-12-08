@@ -898,6 +898,9 @@
     <t id="9947">Comandante,\n\nNon sono riuscito a raggiungere il mio settore domestico %3 da %2. Ho smesso di cercare scambi. Mi sposti fuori manualmente o modifichi la lista nera, e riprenderò a commerciare da solo.</t>
     <t id="9948">Abbreviazione dello stato bloccato:</t>
     <t id="9949">Abbreviazione per lo stato Bloccata. Predefinito: ST</t>
+    <t id="9950">Il pilota %1 ha ottenuto livelli di abilità aggiuntivi grazie agli XP bloccati!\nOra è al livello %2 con %3 stelle!</t>
+    <t id="9951">Avanzamento di livello bonus: %1</t>
+    <t id="9952">Il pilota %1 ha completato l'addestramento di livello %2!\nXP bloccati assegnati: %3. XP totali: %4</t>
     <t id="9932">Rinomina piloti (GT):</t>
     <t id="9933">Attiva o disattiva le etichette pilota GT: (T:Livello) NomePilota</t>
     <t id="9934">Azzera la rinomina dei piloti:</t>

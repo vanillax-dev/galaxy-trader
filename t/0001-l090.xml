@@ -195,7 +195,7 @@
     <t id="31344">Pilot Değişimi (filo)</t>
     <t id="31345">Gemi değişikliği eşiğinin altında: %1 (%2, %3) seviye %4 pilot alıyor, gereken seviye %5</t>
     <t id="31339">Aktarım protokolü onaylandı. %1, aktarım kapsülü veya doğrudan mürettebat transferi yoluyla komuta koltuklarını değiştirecek.</t>
-    <t id="3200">Hello Commander %1,\n\nI have gained enough experience to take my certification exam for the title "%2". The examination will take approximately %3 minutes at %4.\n\nThis is an important milestone in my career development. The exam will test my knowledge of advanced trading protocols, market analysis, and fleet coordination procedures.\n\nI'm confident in my abilities and excited to prove myself worthy of this advancement. Wish me luck!\n\nRespectfully,\n%5\nAboard %6</t>
+    <t id="3200">Merhaba Komutan %1,\n\n"%2" unvanı için sertifikasyon sınavına girecek kadar deneyim kazandım. Sınav %4 konumunda yaklaşık %3 dakika sürecek.\n\nBu, kariyer gelişimimde önemli bir dönüm noktası. Sınav; gelişmiş ticaret protokolleri, pazar analizi ve filo koordinasyon prosedürleri konusundaki bilgimi ölçecek.\n\nYeteneklerime güveniyorum ve bu terfiyi hak ettiğimi kanıtlamak için heyecanlıyım. Bana şans dileyin!\n\nSaygılarımla,\n%5\n%6 gemisinden</t>
     <t id="3201">Komutan %1,\n\nMükemmel haber! Sertifikasyon sınavımı başarıyla tamamladım ve "%2" unvanını kazandım!\n\nSınav, gelişmiş ticaret stratejilerini, risk değerlendirme protokollerini ve filo koordinasyon prosedürlerini kapsıyordu. Üstün bir başarı ile geçtiğimi bildirmekten memnuniyet duyuyorum.\n\nArtık daha karmaşık ticaret operasyonlarını yönetebilecek yeterliliğe sahibim ve filomuzun başarısına daha da fazla katkıda bulunmayı sabırsızlıkla bekliyorum. Mesleki gelişimime yatırım yaptığınız için teşekkür ederim.\n\nYenilenen özveriyle,\n%3\nSertifikalı %2\nYerde %4</t>
     <t id="3202">Komutan %1,\n\nSertifika sınavımın operasyonel gereklilikler nedeniyle kesintiye uğradığını üzülerek bildiririm. Koşullar izin verdiğinde yeniden planlama yapmam gerekecek.\n\nBecerilerimi geliştirmeye kararlıyım ve sınav sürecine devam edebileceğim zaman sizi bilgilendireceğim.\n\nSaygılarımla,\n%2\nUçakta %3</t>
     <t id="3203">Komutan %1,\n\nŞu anda sertifika sınavım için %2 yolundayım. Yolculuk bana çalışmalarımı gözden geçirmem ve kariyerimdeki bu önemli adıma zihinsel olarak hazırlanmam için zaman veriyor.\n\nBeklenen varış: %3 dakika\nSınav süresi: %4 dakika\n\nYeteneklerime ve ilerleme fırsatına olan güveninizi takdir ediyorum.\n\nKararlılıkla,\n%5\nUçağa %6</t>
@@ -327,7 +327,7 @@
     <t id="3257">%1 istasyonunda ikmal emri verildi.%2</t>
     <t id="3258">%1 adet %2 satın al</t>
     <t id="3259">%1 adet %2 sat</t>
-    <t id="3220">Commander,\n\nENEMY SHIP ESCAPED\n\nOur threat intelligence system has lost track of enemy ship %3, which has escaped from blacklisted sector %1.\n\nDETAILS:\n- Escaped Ship: %3\n- Sector Left: %1\n- Destination Sector: %2\n- Status: Tracking lost - ship has left our monitored area\n\nWhile this ship is no longer a threat in sector %1, we have lost visual contact and cannot confirm its current status or intentions in sector %2.\n\nOur tracking systems will continue monitoring sector %1 for remaining threats. If all tracked enemies leave or are eliminated, the sector will be automatically cleared from the blacklist.\n\nWith vigilance,\nThreat Intelligence System</t>
+    <t id="3220">Komutan,\n\nDÜŞMAN GEMİSİ KAÇTI\n\nTehdit istihbarat sistemimiz, kara listedeki %1 sektöründen kaçan düşman gemisi %3 ile izini kaybetti.\n\nAYRINTILAR:\n- Kaçan gemi: %3\n- Ayrıldığı sektör: %1\n- Hedef sektör: %2\n- Durum: İz kaybedildi - gemi izlenen bölgemizden ayrıldı\n\nBu gemi artık %1 sektöründe bir tehdit oluşturmasa da görsel teması kaybettik ve %2 sektöründeki mevcut durumunu ya da niyetini doğrulayamıyoruz.\n\nİzleme sistemlerimiz kalan tehditler için %1 sektörünü izlemeye devam edecek. İzlenen tüm düşmanlar ayrılır veya yok edilirse sektör kara listeden otomatik olarak çıkarılacak.\n\nTetikte,\nTehdit İstihbarat Sistemi</t>
     <t id="3221">Komutan,\n\nDaha uzak mesafelerde (%3 sıçramaya kadar) karlı ticaret fırsatları bulamadım çünkü bu rotalara sektör seyahat kısıtlamaları (kara listedeki yollar) nedeniyle şu anda ulaşılamıyor.\n\nDURUM:\nMevcut Sektör: %2\nOrijinal Arama Aralığı: %3 atlamalar\nGeri Arama Araması Aralık: %4 atlamalar\n\nArtık aramamı %4 atlamalar içindeki, rotaların erişilebilir olma olasılığının daha yüksek olduğu yakındaki sektörlere odaklayacağım. Bu, fiili kârsızlık yerine mesafe kısıtlamaları nedeniyle daha önce filtrelenen kârlı işlemleri bulmama yardımcı olacaktır.\n\nYakındaki bölgede uygun ticaret fırsatları bulduğumda sizi bilgilendireceğim.\n\nSaygılarımla,\nYerde %1</t>
     <t id="3222">Komutan,\n\nSEKTÖR KARA LİSTELENDİ\n\nTehdit istihbarat sistemimiz %1 sektöründe düşmanca faaliyet tespit etti ve ticaret operasyonlarımızı korumak için bu sektörü otomatik olarak kara listeye aldı.\n\nDÜŞMAN GEMİLERİNİ TESPİT ETTİ:\n%2\n\nALGILANANLAR: %3\n\nGemilerimizin ve mürettebatımızın güvenliği için bu sektördeki tüm ticaret yolları engellendi. Tehdit ortadan kaldırılıncaya kadar gemilerimiz otomatik olarak bu sektörün etrafından dolaşacaktır.\n\nTakip edilen tüm düşman gemileri ortadan kaldırıldığında veya bölgeyi terk ettiğinde sektör kara listeden otomatik olarak temizlenecektir.\n\nTikkatli bir şekilde,\nTehdit İstihbarat Sistemi</t>
     <t id="3223">Komutan,\n\nSeviye %1 ilerleme sınavım için erişilebilir bir eğitim istasyonu bulamıyorum. Talimatlara göre alım satım işlemlerine devam edeceğim ancak gerekli eğitimi tamamlayana kadar deneyim puanı kazanamayacağımı anlıyorum. Bu takas sonrasında olası eğitim fırsatlarını tekrar araştıracağım.\n\nSaygılarımla,\nUçakta %2</t>
@@ -407,24 +407,24 @@
     <t id="9059">Atamak</t>
     <t id="9112">Pilotlar gerekli seviyeye ulaştıklarında otomatik olarak eğitime gönderilir. Eğitim zamanlamasını manuel olarak kontrol etmeyi devre dışı bırakın.</t>
     <t id="9113">Pilotların ne kadar hızlı deneyim kazanacağını ayarlar. Daha yüksek değerler daha hızlı ilerleme anlamına gelir.</t>
-    <t id="9115">Percentage of subordinate XP awarded to commander pilots. Set to 0% to disable commander bonus XP. Default: 10%.</t>
+    <t id="9115">Ast gemilerin kazandığı XP'nin komutan pilotlara verilen yüzdesi. Komutan bonus XP'sini kapatmak için 0 yapın. Varsayılan: yüzde 10.</t>
     <t id="9121">Rota optimizasyonu ve yük dengeleme dahil olmak üzere akıllı filo koordinasyon özelliklerini etkinleştirir.</t>
     <t id="9123">Daha iyi koordinasyon için filo üyeleri arasında karlı ticaret fırsatlarının paylaşılmasına olanak tanır.</t>
     <t id="9131">Kaç bildirimin gösterileceğini kontrol eder: 0=Sessiz, 1=Yalnızca önemli, 2=Tüm bildirimler</t>
     <t id="9141">Gövde eşiğin altına düştüğünde, ticaret tamamlandıktan sonra gemileri otomatik olarak onarıma gönderir. Yalnızca deneyimli pilotlar için (Seviye 12+). Gemiler uygun tesisi seçer: S/M Equipment Dock, L/XL Tersanesi.</t>
-    <t id="9142">Hull percentage below which auto-repair is triggered. Default: 95%. Ships will automatically go to nearest repair facility when damaged.</t>
+    <t id="9142">Otomatik onarımın tetiklendiği gövde yüzdesi. Varsayılan: yüzde 95. Hasar gören gemiler otomatik olarak en yakın onarım tesisine gider.</t>
     <t id="9411">Etkinleştirildiğinde madenciler, sektördeki fraksiyon kaynak sondalarını değerlendirirken bekler (birden fazla sonda başına +5 sn). GT pilot seviyesi bu beklemeyi 1. seviyede tam süreden 15. seviyede 5 saniyeye doğrusal olarak azaltır (yalnızca GT XP modu, bekleme 5 sn'yi aştığında). Devre dışı = bekleme yok (vanilla davranışı).</t>
     <t id="9412">Doğrulanmış ticaretler sıralanırken MK3/MK4 gemilerini daha yakın alım istasyonlarına yönlendirir. Seçim puanı = ticaret puanı / (1 + gemi-alım sıçraması x ağırlık). Kaydırıcı 0-100 (0 = kapalı; 4 = varsayılan 0,04). Önbellek sıralamasını veya bölgesel menzil sınırlarını etkilemez.</t>
     <t id="9143">Otomatik onarım özelliği için gereken minimum pilot seviyesi. Varsayılan: 12 (deneyimli yatırımcılar). Düşük seviyeli pilotlar manuel olarak tamir etmelidir.</t>
-    <t id="9104">Maximum relative price for sell offers (ship buys FROM stations). Range: -1.0 to +1.0. Default: 0.5 (50% above average). Higher = more expensive but more options.</t>
-    <t id="9105">Minimum relative price for buy offers (ship sells TO stations). Range: -1.0 to +1.0. Default: -0.5 (50% below average). Lower = cheaper buyers but more options.</t>
+    <t id="9104">Satış teklifleri için azami göreli fiyat; gemi istasyonlardan SATIN ALIR. Aralık: -1.0 ile +1.0. Varsayılan: 0.5, yani ortalamanın yüzde 50 üzerinde. Yüksek = daha pahalı ama daha fazla seçenek.</t>
+    <t id="9105">Alış teklifleri için asgari göreli fiyat; gemi istasyonlara SATAR. Aralık: -1.0 ile +1.0. Varsayılan: -0.5, yani ortalamanın yüzde 50 altında. Düşük = daha ucuz alıcılar ama daha fazla seçenek.</t>
     <t id="9106">İzole gemiler için maksimum satış fiyatı (tek sektörde sıkışıp kalmış). Aralık: -1,0 ila +1,0. Varsayılan: 0,5.</t>
     <t id="9107">İzole gemiler için minimum satın alma fiyatı (tek sektörde sıkışmış). Aralık: -1,0 ila +1,0. Varsayılan: -0,5.</t>
     <t id="9108">Geri dönüş araması için maksimum satış fiyatı (normal arama başarısız olduğunda son çare). Aralık: -1,0 ila +1,0. Varsayılan: 0,5. Geri dönüş araması MaxDistance=2 ve rahat kar eşiklerini kullanır.</t>
     <t id="9109">Geri dönüş araması için minimum satın alma fiyatı (normal arama başarısız olduğunda son çare). Aralık: -1,0 ila +1,0. Varsayılan: -0,5. Geri dönüş araması MaxDistance=2 ve rahat kar eşiklerini kullanır.</t>
-    <t id="9116">Base minimum profit at Level 15 for a medium trader (reference cargo 8200). Actual MinAbsoluteProfit is computed per pilot + scaled by cargo:\n\nbase(L) = Base * ((L-1)^2 / 14^2)\nscaled = base(L) * (cargo / 8200)\nfinal = max(scaled, 25% of base(L))\n\nSet to 0 to accept any profit (only ROI/distance/other filters apply).</t>
+    <t id="9116">Orta boy bir tüccar için Seviye 15'teki temel asgari kâr, referans kargo 8200. Gerçek MinAbsoluteProfit her pilot için hesaplanır ve kargoya göre ölçeklenir:\n\nbase(L) = Base * ((L-1)^2 / 14^2)\nscaled = base(L) * (cargo / 8200)\nfinal = max(scaled, 25% of base(L))\n\nHer kârı kabul etmek için 0 yapın; o zaman yalnızca ROI, mesafe ve diğer filtreler uygulanır.</t>
     <t id="9125">Gemilerin takas aramasından önce gereken minimum oyuncu parası (kredi). Oyuncu parası bu eşiğin altına düştüğünde, tüm gemiler ticaret aramalarını atlar ve bekler, böylece oyunda takılmalara neden olan pahalı önbellek taramasının önüne geçilir. Aralık: 1.000 - 100.000 Cr. Varsayılan: 1.000 Cr.</t>
-    <t id="9124">Maximum percentage ROI drop from cached value before rejecting trade. Example: 20% cached ROI with 15% tolerance accepts down to 17% ROI (14% drop).</t>
+    <t id="9124">Ticaret reddedilmeden önce önbellekteki değere göre izin verilen azami ROI düşüşü, yüzde olarak. Örnek: önbellekte yüzde 20 ROI ve yüzde 15 toleransla yüzde 17 ROI'ye kadar kabul edilir, yani yüzde 14 düşüş.</t>
     <t id="9126">Limanı boşaltmak için yanaşmadan ayrılmadan önceki dakika (0-60). 0 = yeni iş bulunana kadar yanaşmış kalır. Varsayılan: 1 dakika.</t>
     <t id="9154">Düşman gruplarının sahip olduğu tüm sektörleri otomatik olarak kara listeye alın (kara listedeki ilişki onay kutusu)</t>
     <t id="9155">Bir sektörü kara listeye almak için gereken minimum tehdit düzeyi (1-5):\n2=Orta (tek saldırı)\n3=Orta-Yüksek (düşman gruplar)\n4=Yüksek (ana gemiler/füzeler)\n5=Çok Yüksek (Xenon/Khaak)</t>
@@ -448,7 +448,7 @@
     <t id="9052">Düşmanca İlişki Eşiği:</t>
     <t id="9053">Dinamik Kara Listeyi Kullan:</t>
     <t id="9151">Seviye 6+ tüccarlar düşman gemilerini tespit eder ve tehlikeli rotalardan kaçınır. Devre dışı bırakmak tüm taramayı durdurur (performansı artırır).</t>
-    <t id="9152">Only flag factions with relation at or below this value as threats. Default: -20%</t>
+    <t id="9152">Yalnızca ilişkisi bu değerde veya altında olan grupları tehdit olarak işaretle. Varsayılan: yüzde -20</t>
     <t id="9153">Gemileri tehditlerin etrafından dolaşmaya zorlamak için tehlikeli sektörleri (tehdit seviyesi 3+) otomatik olarak kara listeye alın. Alternatif rotalar için standart yol bulmayı kullanır.</t>
     <t id="9060">Savunma Ekipmanı Otomatik Yenileme (Seviye 15)</t>
     <t id="9061">Otomatik Yenilemeyi Etkinleştir:</t>
@@ -898,47 +898,50 @@
     <t id="9947">Komutan,\n\n%2 sektöründen, ana sektörüm olan %3 sektörüne ulaşamadım. Ticaret aramayı bıraktım. Beni elle çıkarın ya da kara listeyi değiştirin, ticarete kendiliğimden yeniden başlarım.</t>
     <t id="9948">Mahsur Durum Kısaltması:</t>
     <t id="9949">Mahsur durumu için kısaltma. Varsayılan: ST</t>
+    <t id="9950">Pilot %1, bloke edilen XP sayesinde ek beceri seviyeleri kazandı!\nŞimdi Seviye %2, %3 yıldız!</t>
+    <t id="9951">Bonus seviye atlama: %1</t>
+    <t id="9952">Pilot %1, Seviye %2 eğitimini tamamladı!\nVerilen bloke XP: %3. Toplam XP: %4</t>
     <t id="9932">Pilot yeniden adlandırma (GT):</t>
     <t id="9933">GT pilot etiketlerini aç/kapat: (T:Seviye) PilotAdı</t>
     <t id="9934">Pilot yeniden adlandırmayı temizle:</t>
     <t id="9935">Tüm GT pilot adlarını saklanan özgün adlarına geri yükle</t>
     <t id="9936">[GT] Pilot yeniden adlandırma uygulandı: %1</t>
     <t id="11011">GT Çırak Orta Boy Gemi Redüktörü</t>
-    <t id="11012">Engine modification that slightly reduces performance for inexperienced pilots on medium ships. Used by GalaxyTrader AI system. -5% speed, thrust and rotation.</t>
+    <t id="11012">Deneyimsiz pilotlar için orta boy gemilerde performansı hafifçe düşüren motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş -5%.</t>
     <t id="11013">GT Çırak Orta Seyahat Düşürücü</t>
-    <t id="11014">Engine modification that slightly reduces travel performance for inexperienced pilots on medium ships. Used by GalaxyTrader AI system. -5% travel speed.</t>
+    <t id="11014">Deneyimsiz pilotlar için orta boy gemilerde seyir performansını hafifçe düşüren motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı -5%.</t>
     <t id="11021">GT Çırak Büyük Gemi Redüktörü</t>
-    <t id="11022">Engine modification that reduces performance for inexperienced pilots on large ships. Used by GalaxyTrader AI system. -15% speed, thrust and rotation.</t>
+    <t id="11022">Deneyimsiz pilotlar için büyük gemilerde performansı düşüren motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş -15%.</t>
     <t id="11023">GT Çırak Büyük Seyahat Redüktörü</t>
-    <t id="11024">Engine modification that reduces travel performance for inexperienced pilots on large ships. Used by GalaxyTrader AI system. -15% travel speed.</t>
+    <t id="11024">Deneyimsiz pilotlar için büyük gemilerde seyir performansını düşüren motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı -15%.</t>
     <t id="11031">GT Çırak Sermaye Gemi Redüktörü</t>
-    <t id="11032">Engine modification that significantly reduces performance for inexperienced pilots on capital ships. Used by GalaxyTrader AI system. -25% speed, thrust and rotation.</t>
+    <t id="11032">Deneyimsiz pilotlar için ana gemilerde performansı belirgin şekilde düşüren motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş -25%.</t>
     <t id="11033">GT Çırak Sermayesi Seyahat Düşürücü</t>
-    <t id="11034">Engine modification that significantly reduces travel performance for inexperienced pilots on capital ships. Used by GalaxyTrader AI system. -25% travel speed.</t>
+    <t id="11034">Deneyimsiz pilotlar için ana gemilerde seyir performansını belirgin şekilde düşüren motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı -25%.</t>
     <t id="12001">GT Temel Küçük Gemi Geliştirici</t>
-    <t id="12002">Specialized engine modification for small ships with basic certified pilots. Used by GalaxyTrader AI system. +3% speed, thrust and rotation.</t>
+    <t id="12002">Temel sertifikalı pilotlu küçük gemiler için özel motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş +3%.</t>
     <t id="12003">GT Temel Küçük Seyahat Geliştirici</t>
-    <t id="12004">Specialized engine modification for small ships with basic certified pilots. Used by GalaxyTrader AI system. +3% travel speed.</t>
+    <t id="12004">Temel sertifikalı pilotlu küçük gemiler için özel motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı +3%.</t>
     <t id="13001">GT Temel Büyük Gemi Redüktörü</t>
-    <t id="13002">Specialized engine modification for large ships with basic certified pilots. Used by GalaxyTrader AI system. -8% speed, thrust and rotation.</t>
+    <t id="13002">Temel sertifikalı pilotlu büyük gemiler için özel motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş -8%.</t>
     <t id="13003">GT Temel Büyük Seyahat Redüktörü</t>
-    <t id="13004">Specialized engine modification for large ships with basic certified pilots. Used by GalaxyTrader AI system. -8% travel speed.</t>
+    <t id="13004">Temel sertifikalı pilotlu büyük gemiler için özel motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı -8%.</t>
     <t id="14001">GT Temel Sermaye Gemi Redüktörü</t>
-    <t id="14002">Specialized engine modification for capital ships with basic certified pilots. Used by GalaxyTrader AI system. -15% speed, thrust and rotation.</t>
+    <t id="14002">Temel sertifikalı pilotlu ana gemiler için özel motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş -15%.</t>
     <t id="14003">GT Temel Sermaye Seyahat Redüktörü</t>
-    <t id="14004">Specialized engine modification for capital ships with basic certified pilots. Used by GalaxyTrader AI system. -15% travel speed.</t>
+    <t id="14004">Temel sertifikalı pilotlu ana gemiler için özel motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı -15%.</t>
     <t id="15001">GT Uzman Küçük Gemi Geliştirici</t>
-    <t id="15002">Advanced engine modification for small ships with expert pilots. Used by GalaxyTrader AI system. +25% speed, thrust and rotation.</t>
+    <t id="15002">Uzman pilotlu küçük gemiler için gelişmiş motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş +25%.</t>
     <t id="15003">GT Uzman Küçük Seyahat Geliştirici</t>
-    <t id="15004">Advanced engine modification for small ships with expert pilots. Used by GalaxyTrader AI system. +25% travel speed.</t>
+    <t id="15004">Uzman pilotlu küçük gemiler için gelişmiş motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı +25%.</t>
     <t id="16001">GT Uzman Büyük Gemi Geliştirici</t>
-    <t id="16002">Advanced engine modification for large ships with expert pilots. Used by GalaxyTrader AI system. +15% speed, thrust and rotation.</t>
+    <t id="16002">Uzman pilotlu büyük gemiler için gelişmiş motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş +15%.</t>
     <t id="16003">GT Uzman Büyük Seyahat Geliştirici</t>
-    <t id="16004">Advanced engine modification for large ships with expert pilots. Used by GalaxyTrader AI system. +15% travel speed.</t>
+    <t id="16004">Uzman pilotlu büyük gemiler için gelişmiş motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı +15%.</t>
     <t id="17001">GT Uzman Sermaye Gemi Arttırıcı</t>
-    <t id="17002">Advanced engine modification for capital ships with expert pilots. Used by GalaxyTrader AI system. +6% speed, thrust and rotation.</t>
+    <t id="17002">Uzman pilotlu ana gemiler için gelişmiş motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş +6%.</t>
     <t id="17003">GT Expert Capital Seyahat Geliştirici</t>
-    <t id="17004">Advanced engine modification for capital ships with expert pilots. Used by GalaxyTrader AI system. +6% travel speed.</t>
+    <t id="17004">Uzman pilotlu ana gemiler için gelişmiş motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı +6%.</t>
     <t id="18001">Ciddi Beceri Sınırlaması (Gemi)</t>
     <t id="18002">Şiddetli Beceri Sınırlaması (Gemi) - Pilotun büyük gemilerdeki deneyimsizliğinden kaynaklanan ciddi performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Gemi kütlesini arttırır. (GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz)</t>
     <t id="18003">Orta Seviye Beceri Sınırlaması (Gemi)</t>
@@ -1031,7 +1034,7 @@
     <t id="30203">Ana istasyon %1 artık oyuncuya ait değil - sipariş iptal edildi</t>
     <t id="30204">İstasyon ataması gerekli - sipariş iptal edildi</t>
     <t id="30205">MK1 İstasyon Tüccarı %1'da başladı</t>
-    <t id="30206">Completed sale: %1 %2 sold to %3 for %4 Cr (profit: %5 Cr)</t>
+    <t id="30206">Satış tamamlandı: %1 %2, %3 alıcısına %4 Cr karşılığında satıldı, kâr: %5 Cr</t>
     <t id="30207">Çoklu ürün gezisi: %1 ürünün %2 varış noktasına teslim edilmesi</t>
     <t id="30208">%1 %2, %3'ye %4 tarihinden itibaren sağlanıyor</t>
     <t id="30500">GalaxyTrader MK1 Ayarlar</t>
