@@ -56,7 +56,7 @@
     <t id="1066">Wares to favor in trade scoring. Their score is multiplied by Priority Score %.</t>
     <t id="1067">Score multiplier for Priority Wares: 125%=+25% min, 150%=+50%%, 200%=2x, 300%=3x. Applied last.</t>
     <t id="1068">-- Priority Ware Filter --</t>
-    <t id="1069">Wares (Manual)</t>
+    <t id="1069">Wares \(Manual\)</t>
     <t id="1070">Illegal Route Filter</t>
     <t id="1072">Serve Home Only</t>
     <t id="1073">Player Supplier Priority</t>
@@ -79,16 +79,16 @@
     <t id="1094">Blocked Stations</t>
     <t id="1095">Stations selected here are excluded from MK3 trading. The trader will neither buy from nor sell to them.</t>
     <t id="1096">Idle Parking</t>
-    <t id="1097">When enabled, ships that repeatedly fail to find work park at their home station or home sector. Sector parking prefers player stations, then friendly stations. Dock release time is set in Global Settings (0 = stay docked until work is found).</t>
+    <t id="1097">When enabled, ships that repeatedly fail to find work park at their home station or home sector. Sector parking prefers player stations, then friendly stations. Dock release time is set in Global Settings \(0 = stay docked until work is found\).</t>
     <t id="1098">Autoscale</t>
     <t id="1099">When enabled, jump-distance sliders are set to the pilot's maximum allowed range after mandatory training or Trading Academy completion. Untick to set distances manually.</t>
     <t id="1100">Allow small destination fills</t>
     <t id="1101">When Min Cargo Used is on, allow extra multitrade legs below the one-third volume floor if they fully cover remaining destination demand.</t>
-    <t id="1110">Distance impact on trade scoring: 0%=Ignore distance (pure profit), 50%=Balanced, 100%=Prefer close trades (2x distance penalty)</t>
+    <t id="1110">Distance impact on trade scoring: 0%=Ignore distance \(pure profit\), 50%=Balanced, 100%=Prefer close trades \(2x distance penalty\)</t>
     <t id="1111">When home is a station: assign ship as station trade subordinate</t>
     <t id="1112">Player supplier priority: 0 = exclude player-owned suppliers, 1-10 = preference vs faction suppliers</t>
     <t id="1113">Faction supplier priority: 0 = exclude non-player suppliers, 1-10 = preference vs player suppliers</t>
-    <t id="1114">Chained trade rounds per cycle (cap 3)</t>
+    <t id="1114">Chained trade rounds per cycle \(cap 3\)</t>
     <t id="1115">Enable Min Cargo Used</t>
     <t id="1116">Enable minimum cargo utilization filter for supply chunks</t>
     <t id="1117">Target cargo fill % per supply chunk</t>
@@ -96,14 +96,14 @@
     <t id="11002">Stations Priority</t>
     <t id="11003">Aux Ships Priority</t>
     <t id="11004">Carrier Ships Priority</t>
-    <t id="11005">0 = disabled. 1-10 = score multiplier (10 = strongest bias). Final score = supply score x multiplier.</t>
-    <t id="11006">1 = no extra score (priority ware list unchanged). 2-10 = add (multiplier-1)x base supply score when the trade ware is in the priority list. Applied on top of the type score.</t>
+    <t id="11005">0 = disabled. 1-10 = score multiplier \(10 = strongest bias\). Final score = supply score x multiplier.</t>
+    <t id="11006">1 = no extra score \(priority ware list unchanged\). 2-10 = add \(multiplier-1\)x base supply score when the trade ware is in the priority list. Applied on top of the type score.</t>
     <t id="11007">Priority Ware Bonus</t>
-    <t id="11008">%1: All delivery-target priority sliders are set to 0 - this order has no delivery targets. Enable at least one class (Build Storage, Stations, or Aux Ships) to resume supply runs.</t>
+    <t id="11008">%1: All delivery-target priority sliders are set to 0 - this order has no delivery targets. Enable at least one class \(Build Storage, Stations, or Aux Ships\) to resume supply runs.</t>
     <t id="11015">Station Whitelist</t>
     <t id="11016">Player stations: allow as customer and supplier. NPC stations: allow as supplier only. If no player station is listed, all customers are allowed. If no NPC station is listed, all suppliers are allowed. Empty = unrestricted.</t>
     <t id="11017">Station Blacklist</t>
-    <t id="11018">Player stations: block as customer and supplier. NPC stations: block as supplier only. Customer blocks activate when any player station is listed. Supplier blocks activate when any listed station (player or NPC) is present. Empty = unrestricted.</t>
+    <t id="11018">Player stations: block as customer and supplier. NPC stations: block as supplier only. Customer blocks activate when any player station is listed. Supplier blocks activate when any listed station \(player or NPC\) is present. Empty = unrestricted.</t>
     
     
     <t id="7001">[ADVANCE]</t>
@@ -120,8 +120,8 @@
     
     
     <t id="1020">Choose home sector or station where trader operates</t>
-    <t id="1021">Maximum jump gate distance when buying wares (limited by pilot skill)</t>
-    <t id="1022">Maximum jump gate distance when selling wares (limited by pilot skill)</t>
+    <t id="1021">Maximum jump gate distance when buying wares \(limited by pilot skill\)</t>
+    <t id="1022">Maximum jump gate distance when selling wares \(limited by pilot skill\)</t>
     <t id="1023">Automatic selection of suitable wares based on category</t>
     <t id="1024">Manual selection of specific trading wares</t>
     <t id="1025">Allow trading in contraband and illegal goods</t>
@@ -132,22 +132,22 @@
     <t id="1030">Ware focus: 0=Balanced, 1=Advanced, 2=Basic needs, 3=Illegal, 4=Bulk goods</t>
     <t id="1031">Trading area: 0=Balanced, 1=Home focus, 2=Free roam</t>
     <t id="1032">Notification level: 0=Minimal, 1=Normal, 2=Detailed messages</t>
-    <t id="1033">Minimum cargo fill % of hold required to accept a trade. 0 = disabled (accept any volume). Higher values skip small loads.</t>
+    <t id="1033">Minimum cargo fill % of hold required to accept a trade. 0 = disabled \(accept any volume\). Higher values skip small loads.</t>
     <t id="1034">How often market data and price information is updated</t>
     <t id="1035">Debug output level: 0=None, 1=Basic, 2=Verbose logging</t>
-    <t id="1036">Share profitable trade routes with fleet (cached for quick access)</t>
+    <t id="1036">Share profitable trade routes with fleet \(cached for quick access\)</t>
     <t id="1037">Minimum profit required to cache trade and share with fleet</t>
     <t id="1038">Maximum profit decline allowed before cached trade routes become invalid</t>
     <t id="1039">How long cached trade routes remain valid before expiring</t>
-    <t id="1040">Enable detailed logging of individual trade evaluations and rejections (can be very verbose)</t>
-    <t id="1041">Enable per-trade logbook entries and immersive training messages (TaterTrader style)</t>
-    <t id="1053">Sectors in this list are excluded from blacklists (always allowed)</t>
+    <t id="1040">Enable detailed logging of individual trade evaluations and rejections \(can be very verbose\)</t>
+    <t id="1041">Enable per-trade logbook entries and immersive training messages \(TaterTrader style\)</t>
+    <t id="1053">Sectors in this list are excluded from blacklists \(always allowed\)</t>
     <t id="1055">Exclude carriers and auxiliary ships from trading</t>
     <t id="1057">Exclude build storage ships from trading</t>
-    <t id="1059">Ignore station trade rules during offer search (advanced; may select offers normally blocked)</t>
+    <t id="1059">Ignore station trade rules during offer search \(advanced; may select offers normally blocked\)</t>
     <t id="1061">Skip player stations that have an MK1 trader with Supply mode assigned</t>
-    <t id="1062">Boost trade scores for routes involving your own stations (100% score bonus)</t>
-    <t id="1071">When Allow Illegal Wares is enabled, only trade illegal wares if legal in all sectors on the jump path (buy, sell, and intermediate sectors).</t>
+    <t id="1062">Boost trade scores for routes involving your own stations \(100% score bonus\)</t>
+    <t id="1071">When Allow Illegal Wares is enabled, only trade illegal wares if legal in all sectors on the jump path \(buy, sell, and intermediate sectors\).</t>
     <t id="1087">Maximum jump distance from home for supplier purchase search</t>
     <t id="1089">When disabled, ship can supply stations in coverage area by urgency priority instead of home-only mode</t>
     
@@ -173,49 +173,49 @@
     <t id="3102">Station Trader: Supplying %1 %2 from %3 at %5%% to %4 at %6%%.</t>
     <t id="3103">Station Trader: Selling %1 %2 to %3 at %4. Expected profit is %5.</t>
     <t id="3104">Trade completed successfully for %1 %2. Total profit: %3 Credits.</t>
-    <t id="3105">Trade route cached: %1 %2 from %3 to %4 (Profit: %5 Cr)</t>
+    <t id="3105">Trade route cached: %1 %2 from %3 to %4 \(Profit: %5 Cr\)</t>
     <t id="3106">\nTotal estimated lifetime profit before this trade: %1 Cr.</t>
     <t id="3107">Queuing up multitrade: %1. I should earn %2 in profit.</t>
     <t id="3108">Queuing up trade order for %1 %2. Buying from %3, selling to %4 at %5. I should earn %6 in profit.</t>
-    <t id="3110">Queuing supply run for %1 %2. Sourcing at %3 from %4, delivering to %5. Customer buy cap %6 - %7/unit under cap (%8 total).</t>
+    <t id="3110">Queuing supply run for %1 %2. Sourcing at %3 from %4, delivering to %5. Customer buy cap %6 - %7/unit under cap \(%8 total\).</t>
     <t id="3111">Queuing supply run for %1 %2 from %3 to %4.</t>
-    <t id="3112">Queuing supply run (%1 legs): %2. Total %3 under customer buy cap.</t>
+    <t id="3112">Queuing supply run \(%1 legs\): %2. Total %3 under customer buy cap.</t>
     <t id="3113">Station Trader: Queuing export multitrade: %1. Expected profit %2.</t>
     <t id="3120">Pilot Transfer Initiated</t>
-    <t id="3121">Transfer protocol acknowledged. %1 (%2) and %3 (%4) will exchange command seats via transfer pod or direct crew transfer.</t>
+    <t id="3121">Transfer protocol acknowledged. %1 \(%2\) and %3 \(%4\) will exchange command seats via transfer pod or direct crew transfer.</t>
     
     
     
-    <t id="31310">Exchange Pilots (selection)</t>
+    <t id="31310">Exchange Pilots \(selection\)</t>
     <t id="31311">Pilot exchange: select at least two GT ships.</t>
     <t id="31312">Pilot exchange: selection has only one ship class - no swaps needed.</t>
     <t id="31313">Pilot exchange: pilots already well matched.</t>
-    <t id="31314">Pilot exchange: %1 swap(s) queued.</t>
+    <t id="31314">Pilot exchange: %1 swap\(s\) queued.</t>
     <t id="31315">Pilot Exchange Plan</t>
     <t id="31316">Planned swaps:</t>
-    <t id="31317">%1 (%2, %3 L%4) &lt;-&gt; %5 (%6, %7 L%8)</t>
+    <t id="31317">%1 \(%2, %3 L%4\) &lt;-&gt; %5 \(%6, %7 L%8\)</t>
     <t id="31318">Rendezvous:</t>
-    <t id="31319">%1 -&gt; %2 (%3), %4</t>
-    <t id="31320">Cycle: %1 ships, %2 swap step(s) via transfer pod</t>
-    <t id="31321">%1 independent pair(s), each with its own station</t>
+    <t id="31319">%1 -&gt; %2 \(%3\), %4</t>
+    <t id="31320">Cycle: %1 ships, %2 swap step\(s\) via transfer pod</t>
+    <t id="31321">%1 independent pair\(s\), each with its own station</t>
     <t id="31323">%1 -&gt; no suitable station found</t>
     <t id="31324">Unchanged:</t>
-    <t id="31329">%1 (%2, %3, L%4): %5</t>
+    <t id="31329">%1 \(%2, %3, L%4\): %5</t>
     <t id="31330">Already optimal for this ship class</t>
     <t id="31331">Fleet commander - will not receive a lower-level pilot</t>
     <t id="31332">Cross-class swap would cause a pilot performance penalty</t>
     <t id="31333">No cross-class partner in selection</t>
     <t id="31334">No remaining beneficial swap in this plan</t>
     <t id="31335">... and %1 more not shown</t>
-    <t id="31336">Pilot swap executed: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31337">Pilot cycle swap executed: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31338">Exchange Pilots (all GT ships)</t>
+    <t id="31336">Pilot swap executed: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31337">Pilot cycle swap executed: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31338">Exchange Pilots \(all GT ships\)</t>
     <t id="31340">Already queued for pilot exchange</t>
     <t id="31341">Pilot currently in training</t>
     <t id="31342">Pilot blocked - training required</t>
     <t id="31343">Queued exchanges:</t>
-    <t id="31344">Exchange Pilots (fleet)</t>
-    <t id="31345">Below the ship modification threshold: %1 (%2, %3) gets a level %4 pilot, needs level %5</t>
+    <t id="31344">Exchange Pilots \(fleet\)</t>
+    <t id="31345">Below the ship modification threshold: %1 \(%2, %3\) gets a level %4 pilot, needs level %5</t>
     <t id="31339">Transfer protocol acknowledged. %1 will exchange command seats via transfer pod or direct crew transfer.</t>
 
     <t id="3200">Hello Commander %1,\n\nI have gained enough experience to take my certification exam for the title "%2". The examination will take approximately %3 minutes at %4.\n\nThis is an important milestone in my career development. The exam will test my knowledge of advanced trading protocols, market analysis, and fleet coordination procedures.\n\nI'm confident in my abilities and excited to prove myself worthy of this advancement. Wish me luck!\n\nRespectfully,\n%5\nAboard %6</t>
@@ -225,16 +225,16 @@
     
     
     <t id="3204">Commander,\n\nI've detected cargo in my hold during my systems check. Before I can begin normal trading operations, I need to sell this merchandise.\n\nI'm using our trade search to find the best buyer and safely offload this cargo. Once my hold is clear, I'll proceed with automated trading.\n\nStatus: Searching for optimal sale location\n\nWith diligence,\nAboard %1</t>
-    <t id="3205">Commander,\n\nMy hull integrity has dropped to %1%% (threshold: %2%%). As a Level %3 pilot, I'm authorized to request auto-repair services.\n\nI'm proceeding to %4 for repair work. The estimated cost is %5 Cr, which is within our budget.\n\nOnce repairs are complete, I'll resume trading operations with full structural integrity.\n\nRespectfully,\nAboard %6</t>
-    <t id="3206">Commander,\n\nURGENT FINANCIAL WARNING\n\nMy hull integrity is critical at %1%% (threshold: %2%%), but our available funds (%3 Cr) are insufficient for full repairs (estimated cost: %4 Cr).\n\nI'm proceeding to %5 for PARTIAL REPAIRS using our available funds. This isn't an ideal solution, but it's necessary to maintain operational capability.\n\nPlease consider allocating additional funds for future maintenance operations.\n\nConcerned but determined,\nAboard %6</t>
+    <t id="3205">Commander,\n\nMy hull integrity has dropped to %1%% \(threshold: %2%%\). As a Level %3 pilot, I'm authorized to request auto-repair services.\n\nI'm proceeding to %4 for repair work. The estimated cost is %5 Cr, which is within our budget.\n\nOnce repairs are complete, I'll resume trading operations with full structural integrity.\n\nRespectfully,\nAboard %6</t>
+    <t id="3206">Commander,\n\nURGENT FINANCIAL WARNING\n\nMy hull integrity is critical at %1%% \(threshold: %2%%\), but our available funds \(%3 Cr\) are insufficient for full repairs \(estimated cost: %4 Cr\).\n\nI'm proceeding to %5 for PARTIAL REPAIRS using our available funds. This isn't an ideal solution, but it's necessary to maintain operational capability.\n\nPlease consider allocating additional funds for future maintenance operations.\n\nConcerned but determined,\nAboard %6</t>
     <t id="3207">Commander,\n\nMy Level %1 certification authorizes automatic resupply of defensive equipment. After checking my systems, I've determined that my countermeasures and deployables are below recommended thresholds.\n\nI'm proceeding to %2 to restock my defensive equipment:\n- Countermeasures: Replenishing to optimal capacity\n- Defense drones, trade drones, laser towers: Applying balance profile\n\nThis resupply ensures I'm best protected against space threats while maintaining trading efficiency.\n\nWith vigilance,\nAboard %3</t>
-    <t id="3212">Commander,\n\nMy hull integrity has dropped to %1%% (threshold: %2%%), and I need repair services. However, the nearest repair station at %3 is currently unreachable due to sector travel restrictions (blacklisted routes).\n\nI will continue with trading operations despite this limitation. Once safe routes become available again, I will automatically seek repair services.\n\nI will monitor the situation and notify you when repairs become possible.\n\nRespectfully,\nAboard %4</t>
-    <t id="3213">Commander,\n\nMy defensive equipment requires resupply, but the nearest equipment station at %1 is currently unreachable due to sector travel restrictions (blacklisted routes).\n\nI will continue with trading operations despite this limitation. Once safe routes become available again, I will automatically seek resupply services.\n\nI will monitor the situation and notify you when resupply becomes possible.\n\nRespectfully,\nAboard %2</t>
-    <t id="3208">Commander,\n\nI've completed an exhaustive market analysis of %1 and surrounding sectors (within %2 jumps, minimum profit threshold: %3 Cr), but unfortunately found no profitable trading opportunities that meet our requirements.\n\nTRADE ANALYSIS REPORT:\nTotal opportunities evaluated: %4\n\nREJECTION BREAKDOWN:\n- Docking restrictions: %5 trades\n  (Station doesn't permit my ship class)\n- Insufficient profitability: %6 trades\n  (Below minimum profit threshold)\n- Insufficient volume: %7 trades\n  (Zero or negative tradeable amount)\n- Safety restrictions: %8 trades\n  (Blacklisted stations or dangerous sectors)\n\nRECOMMENDATIONS:\n- Consider adjusting profit thresholds\n- Expand maximum trading distance\n- Review sector blacklist settings\n- Wait for market conditions to improve\n\nI'll continue monitoring the market and will notify you when profitable opportunities become available.\n\nStanding by,\nAt your service</t>
-    <t id="3209">Commander,\n\nURGENT ROUTE ALERT\n\nMy threat intelligence system has detected that sector %1 (threat level %2) is now in my planned trade route. For the safety of the ship and crew, I am immediately aborting the current trade operation.\n\nACTIONS TAKEN:\n- All trade orders cancelled\n- Returning to safe operations mode\n- Will find alternative trade route that avoids dangerous sectors\n- Cargo handling: Automatic (will sell any cargo at safe location if needed)\n\nThe dynamic blacklist system will prevent future trades through this sector until the threat is cleared.\n\nSafety is my first priority.\n\nWith vigilance,\nAboard %3</t>
-    <t id="3210">Commander,\n\nESCAPE ROUTE INITIATED\n\nI'm currently in blacklisted sector %1 and have found a trade route that will allow me to escape safely.\n\nTRADE ROUTE:\nBuy: %2 (Sector: %3)\nSell: %4 (Sector: %5)\nWare: %6 (x%7)\nExpected Profit: %8 Cr\n\nThe ship will escape the blacklisted sector after completing this trade.\n\nRespectfully,\nAt your service</t>
-    <t id="3211">Commander,\n\nISOLATED TRADING MODE\n\nI'm currently in sector %2, but all routes to other sectors are blocked by blacklisted hub sectors. This means I can only trade within my current sector until the blacklist situation changes.\n\nSITUATION:\nCurrent Sector: %2\nStatus: Isolated (non-blacklisted sector with blocked routes)\nTrading Mode: Intra-sector trades only\n\nMy trading system has automatically adjusted profit thresholds to prioritize available intra-sector trading opportunities.\n\nI will continue monitoring the situation and notify you if routes become available again.\n\nRespectfully,\nAboard %1</t>
-    <t id="3218">Commander,\n\nROUTE PATH CHANGE DETECTED\n\nUpon entering sector %1, my navigation system detected that the route to my destination %2 (%3) has changed.\n\nPATH ANALYSIS:\n- Normal distance: %4 jumps\n- Blacklist-aware distance: %5\n- Status: %6\n\nMy navigation computer indicates that the preferred route is no longer viable due to sector travel restrictions. For the safety of the ship and crew, I am immediately aborting the current trade operation.\n\nACTIONS TAKEN:\n- All trade orders cancelled\n- Returning to safe operations mode\n- Will find alternative trade route that avoids blocked sectors\n- Cargo handling: Automatic (will sell any cargo at safe location if needed)\n\nMy navigation system will automatically avoid blocked sectors in future route planning.\n\nSafety is my first priority.\n\nWith vigilance,\nAboard %7</t>
+    <t id="3212">Commander,\n\nMy hull integrity has dropped to %1%% \(threshold: %2%%\), and I need repair services. However, the nearest repair station at %3 is currently unreachable due to sector travel restrictions \(blacklisted routes\).\n\nI will continue with trading operations despite this limitation. Once safe routes become available again, I will automatically seek repair services.\n\nI will monitor the situation and notify you when repairs become possible.\n\nRespectfully,\nAboard %4</t>
+    <t id="3213">Commander,\n\nMy defensive equipment requires resupply, but the nearest equipment station at %1 is currently unreachable due to sector travel restrictions \(blacklisted routes\).\n\nI will continue with trading operations despite this limitation. Once safe routes become available again, I will automatically seek resupply services.\n\nI will monitor the situation and notify you when resupply becomes possible.\n\nRespectfully,\nAboard %2</t>
+    <t id="3208">Commander,\n\nI've completed an exhaustive market analysis of %1 and surrounding sectors \(within %2 jumps, minimum profit threshold: %3 Cr\), but unfortunately found no profitable trading opportunities that meet our requirements.\n\nTRADE ANALYSIS REPORT:\nTotal opportunities evaluated: %4\n\nREJECTION BREAKDOWN:\n- Docking restrictions: %5 trades\n  \(Station doesn't permit my ship class\)\n- Insufficient profitability: %6 trades\n  \(Below minimum profit threshold\)\n- Insufficient volume: %7 trades\n  \(Zero or negative tradeable amount\)\n- Safety restrictions: %8 trades\n  \(Blacklisted stations or dangerous sectors\)\n\nRECOMMENDATIONS:\n- Consider adjusting profit thresholds\n- Expand maximum trading distance\n- Review sector blacklist settings\n- Wait for market conditions to improve\n\nI'll continue monitoring the market and will notify you when profitable opportunities become available.\n\nStanding by,\nAt your service</t>
+    <t id="3209">Commander,\n\nURGENT ROUTE ALERT\n\nMy threat intelligence system has detected that sector %1 \(threat level %2\) is now in my planned trade route. For the safety of the ship and crew, I am immediately aborting the current trade operation.\n\nACTIONS TAKEN:\n- All trade orders cancelled\n- Returning to safe operations mode\n- Will find alternative trade route that avoids dangerous sectors\n- Cargo handling: Automatic \(will sell any cargo at safe location if needed\)\n\nThe dynamic blacklist system will prevent future trades through this sector until the threat is cleared.\n\nSafety is my first priority.\n\nWith vigilance,\nAboard %3</t>
+    <t id="3210">Commander,\n\nESCAPE ROUTE INITIATED\n\nI'm currently in blacklisted sector %1 and have found a trade route that will allow me to escape safely.\n\nTRADE ROUTE:\nBuy: %2 \(Sector: %3\)\nSell: %4 \(Sector: %5\)\nWare: %6 \(x%7\)\nExpected Profit: %8 Cr\n\nThe ship will escape the blacklisted sector after completing this trade.\n\nRespectfully,\nAt your service</t>
+    <t id="3211">Commander,\n\nISOLATED TRADING MODE\n\nI'm currently in sector %2, but all routes to other sectors are blocked by blacklisted hub sectors. This means I can only trade within my current sector until the blacklist situation changes.\n\nSITUATION:\nCurrent Sector: %2\nStatus: Isolated \(non-blacklisted sector with blocked routes\)\nTrading Mode: Intra-sector trades only\n\nMy trading system has automatically adjusted profit thresholds to prioritize available intra-sector trading opportunities.\n\nI will continue monitoring the situation and notify you if routes become available again.\n\nRespectfully,\nAboard %1</t>
+    <t id="3218">Commander,\n\nROUTE PATH CHANGE DETECTED\n\nUpon entering sector %1, my navigation system detected that the route to my destination %2 \(%3\) has changed.\n\nPATH ANALYSIS:\n- Normal distance: %4 jumps\n- Blacklist-aware distance: %5\n- Status: %6\n\nMy navigation computer indicates that the preferred route is no longer viable due to sector travel restrictions. For the safety of the ship and crew, I am immediately aborting the current trade operation.\n\nACTIONS TAKEN:\n- All trade orders cancelled\n- Returning to safe operations mode\n- Will find alternative trade route that avoids blocked sectors\n- Cargo handling: Automatic \(will sell any cargo at safe location if needed\)\n\nMy navigation system will automatically avoid blocked sectors in future route planning.\n\nSafety is my first priority.\n\nWith vigilance,\nAboard %7</t>
     <t id="3219">Sector %1 cleared - All threats eliminated</t>
     <t id="3238">Sector %1 blacklisted - enemy threat detected</t>
     <t id="3240">Sector %1 - hostile threat detected</t>
@@ -248,11 +248,11 @@
     <t id="3301">Routes Blocked: %1</t>
     <t id="3302">All Trades Rejected: %1</t>
     <t id="3303">Trade Rules Violation: %1</t>
-    <t id="3304">Commander,\n\nTrading blocked - all viable routes pass through blacklisted sectors.\n\nShip: %1\nSector: %2\nRange: %3 jump(s)\nAttempts: %4\n\nAll trade routes within range are blocked by threat intelligence or blacklist settings. The ship cannot reach any profitable stations safely.\n\nSuggestions:\n- Review blacklist settings (GalaxyTrader Settings &gt; Trade)\n- Increase trading range to find routes around blocked sectors\n- Relocate this ship to a sector with better connectivity\n- Check if threat levels have changed recently</t>
-    <t id="3305">Commander,\n\nAll trade candidates were rejected after evaluation.\n\nShip: %1\nSector: %2\nRange: %3 jump(s)\nMin profit: %4 Cr\nAttempts: %5\n\nRejection breakdown (evaluated %6):\n  Profit too low: %7\n  Docking restricted: %8\n  Amount too small: %9\n  Out of range: %10\n  Blacklisted/path blocked: %11\n</t>
-    <t id="3306">Commander,\n\nTrade rules violation - target stations reject trades from this ship.\n\nShip: %1\nSector: %2\nAttempts: %3\n\nThis may be caused by:\n- Build storage restrictions (station is a build storage)\n- Carrier/auxiliary station trading restrictions\n- Trade rule changes after search started\n- Station ownership or faction restrictions\n\nSuggestions:\n- Check station trade rule settings\n- Review IgnoreCarrierAux / IgnoreBuildStorage in GT Settings\n- Increase trading range to find alternative stations</t>
-    <t id="3307">Commander,\n\nNo trades available - %1.\n\nShip: %2\nSector: %3\nRange: %4 jump(s)\nMin profit: %5 Cr\nAttempts: %6 (cooldown reached %7s)\n\nLatest rejection stats (evaluated %8):\n  Profit too low: %9\n  Docking restricted: %10\n  Amount too small: %11\n  Out of range: %12\n  Blacklisted/path blocked: %13%14\n\nRecent attempts (newest first):</t>
-    <t id="3308">\n  (no stats recorded for this attempt)</t>
+    <t id="3304">Commander,\n\nTrading blocked - all viable routes pass through blacklisted sectors.\n\nShip: %1\nSector: %2\nRange: %3 jump\(s\)\nAttempts: %4\n\nAll trade routes within range are blocked by threat intelligence or blacklist settings. The ship cannot reach any profitable stations safely.\n\nSuggestions:\n- Review blacklist settings \(GalaxyTrader Settings &gt; Trade\)\n- Increase trading range to find routes around blocked sectors\n- Relocate this ship to a sector with better connectivity\n- Check if threat levels have changed recently</t>
+    <t id="3305">Commander,\n\nAll trade candidates were rejected after evaluation.\n\nShip: %1\nSector: %2\nRange: %3 jump\(s\)\nMin profit: %4 Cr\nAttempts: %5\n\nRejection breakdown \(evaluated %6\):\n  Profit too low: %7\n  Docking restricted: %8\n  Amount too small: %9\n  Out of range: %10\n  Blacklisted/path blocked: %11\n</t>
+    <t id="3306">Commander,\n\nTrade rules violation - target stations reject trades from this ship.\n\nShip: %1\nSector: %2\nAttempts: %3\n\nThis may be caused by:\n- Build storage restrictions \(station is a build storage\)\n- Carrier/auxiliary station trading restrictions\n- Trade rule changes after search started\n- Station ownership or faction restrictions\n\nSuggestions:\n- Check station trade rule settings\n- Review IgnoreCarrierAux / IgnoreBuildStorage in GT Settings\n- Increase trading range to find alternative stations</t>
+    <t id="3307">Commander,\n\nNo trades available - %1.\n\nShip: %2\nSector: %3\nRange: %4 jump\(s\)\nMin profit: %5 Cr\nAttempts: %6 \(cooldown reached %7s\)\n\nLatest rejection stats \(evaluated %8\):\n  Profit too low: %9\n  Docking restricted: %10\n  Amount too small: %11\n  Out of range: %12\n  Blacklisted/path blocked: %13%14\n\nRecent attempts \(newest first\):</t>
+    <t id="3308">\n  \(no stats recorded for this attempt\)</t>
     <t id="3309">Hint: %1</t>
     <t id="3310">all trades reserved by fleet</t>
     <t id="3311">trade offers expired during validation</t>
@@ -263,16 +263,16 @@
     <t id="3316">Many candidates failed docking checks. Check docking restrictions at stations.</t>
     <t id="3317">Blacklist restrictions filtered many routes. Review threat settings.</t>
     <t id="3318">Many candidates were out of range. Increase max distance if appropriate.</t>
-    <t id="3319">No rejection stats were recorded yet (likely no evaluation completed for this ship).</t>
+    <t id="3319">No rejection stats were recorded yet \(likely no evaluation completed for this ship\).</t>
     <t id="3320">No offers were evaluated. Consider increasing range or checking if markets are visible/unblocked.</t>
     <t id="3321">Blacklist/path restrictions filtered many routes. Review blacklists/threat settings.</t>
-    <t id="3322">Many candidates were out of range. Increase max distance (buy/sell) if appropriate.</t>
+    <t id="3322">Many candidates were out of range. Increase max distance \(buy/sell\) if appropriate.</t>
     <t id="3323">%1 ago</t>
     <t id="3324">%1 | %2 | rej: %3</t>
     <t id="3325">busy</t>
-    <t id="3326">busy (batch)</t>
+    <t id="3326">busy \(batch\)</t>
     <t id="3327">home refresh</t>
-    <t id="3328">reserved (fleet)</t>
+    <t id="3328">reserved \(fleet\)</t>
     <t id="3329">BLACKLISTED</t>
     <t id="3330">all rejected</t>
     <t id="3331">trade rules</t>
@@ -299,34 +299,34 @@
     <t id="3405">Total Fleet Profit: %1\n</t>
     <t id="3406">Total Trades Completed: %1\n</t>
     <t id="3407">Average Profit per Trade: %1\n</t>
-    <t id="3408">\n=== INDIVIDUAL SHIP PERFORMANCE (TOP 15) ===\n</t>
+    <t id="3408">\n=== INDIVIDUAL SHIP PERFORMANCE \(TOP 15\) ===\n</t>
     <t id="3409">GalaxyTrader MK3 Fleet Report</t>
     <t id="3410">=== GALAXYTRADER MK3 TRADE ANALYTICS ===\n\n</t>
     <t id="3411">=== TRADE VOLUME ANALYSIS ===\n</t>
     <t id="3412">Total Unique Trade Routes: %1\n</t>
     <t id="3413">Active Trading Ships: %1\n</t>
     <t id="3414">\n=== PROFITABILITY ANALYSIS ===\n</t>
-    <t id="3415">Most Profitable Ship: %1 (%2)\n</t>
+    <t id="3415">Most Profitable Ship: %1 \(%2\)\n</t>
     <t id="3416">GalaxyTrader MK3 Training Progress</t>
     <t id="3417">N/A</t>
     <t id="3420">Queued sale: %1 %2 to %3. Expected value: %4.</t>
     <t id="3421">Queued delivery: %1 %2 to %3.</t>
-    <t id="3422">Trading Academy Enrollment: %1 (%2)</t>
-    <t id="3423">Training Notice: %1 (%2)</t>
-    <t id="3424">Training Interrupted: %1 (%2)</t>
-    <t id="3425">%1: %2 (%3)</t>
+    <t id="3422">Trading Academy Enrollment: %1 \(%2\)</t>
+    <t id="3423">Training Notice: %1 \(%2\)</t>
+    <t id="3424">Training Interrupted: %1 \(%2\)</t>
+    <t id="3425">%1: %2 \(%3\)</t>
     <t id="3418">Showing top %1 of %2 active ships\n</t>
     <t id="3419">#%1 %2: %3, %4 trades [%5]\n</t>
     <t id="3430">ACTIVE</t>
     <t id="3432">BLOCKED</t>
     <t id="3433">\n+%1 more ships not shown\n</t>
     <t id="3434">\n=== XP TRAINING SYSTEM STATUS ===\n</t>
-    <t id="3435">Ships Blocked (Need Training): %1\n</t>
+    <t id="3435">Ships Blocked \(Need Training\): %1\n</t>
     <t id="3436">Ships Currently Training: %1\n</t>
     <t id="3437">Training Required Levels: %1\n</t>
     <t id="3438">\n=== MARKET INTELLIGENCE SUMMARY ===\n</t>
     <t id="3439">Market Opportunities Found: %1\n</t>
-    <t id="3440">Best Opportunity: %1 %2 (%3%% potential)\n</t>
+    <t id="3440">Best Opportunity: %1 %2 \(%3%% potential\)\n</t>
     <t id="3441">\n=== FLEET COORDINATION STATUS ===\n</t>
     <t id="3442">Active Route Reservations: %1\n</t>
     <t id="3443">Max Ships per Route: %1\n</t>
@@ -339,23 +339,23 @@
     <t id="3450">=== TRAINING PROGRESS UPDATE ===\n\n</t>
     <t id="3451">Ships in training: %1\n\n</t>
     <t id="3452">%1: %2%% done, %3 min left\n</t>
-    <t id="3245">Add blacklist (permanent)</t>
-    <t id="3246">Add whitelist (permanent)</t>
-    <t id="3247">Ignore (this threat)</t>
+    <t id="3245">Add blacklist \(permanent\)</t>
+    <t id="3246">Add whitelist \(permanent\)</t>
+    <t id="3247">Ignore \(this threat\)</t>
     <t id="3248">Sector %1 permanently blacklisted</t>
     <t id="3249">Sector %1 removed from permanent blacklist</t>
     <t id="3250">Sector %1 permanently whitelisted - auto-threat exempt</t>
     <t id="3251">Sector %1 removed from permanent whitelist</t>
     <t id="3252">GT Sector BL: invalid sector target</t>
     <t id="3253">Sector %1 ignored for current threat</t>
-    <t id="3254">Remove blacklist (permanent)</t>
-    <t id="3255">Remove whitelist (permanent)</t>
+    <t id="3254">Remove blacklist \(permanent\)</t>
+    <t id="3255">Remove whitelist \(permanent\)</t>
     <t id="3256">Repair order issued at %1 for hull and components.\nCurrent hull: %2%%. Approved budget: %3 Cr.</t>
     <t id="3257">Resupply order issued at %1.%2</t>
     <t id="3258">Buy %1 %2</t>
     <t id="3259">Sell %1 %2</t>
     <t id="3220">Commander,\n\nENEMY SHIP ESCAPED\n\nOur threat intelligence system has lost track of enemy ship %3, which has escaped from blacklisted sector %1.\n\nDETAILS:\n- Escaped Ship: %3\n- Sector Left: %1\n- Destination Sector: %2\n- Status: Tracking lost - ship has left our monitored area\n\nWhile this ship is no longer a threat in sector %1, we have lost visual contact and cannot confirm its current status or intentions in sector %2.\n\nOur tracking systems will continue monitoring sector %1 for remaining threats. If all tracked enemies leave or are eliminated, the sector will be automatically cleared from the blacklist.\n\nWith vigilance,\nThreat Intelligence System</t>
-    <t id="3221">Commander,\n\nI was unable to find profitable trading opportunities at greater distances (up to %3 jumps) because these routes are currently unreachable due to sector travel restrictions (blacklisted paths).\n\nSITUATION:\nCurrent Sector: %2\nOriginal Search Range: %3 jumps\nFallback Search Range: %4 jumps\n\nI will now focus my search on nearby sectors within %4 jumps, where routes are more likely to be accessible. This should help me find profitable trades that were previously filtered out due to distance restrictions rather than actual unprofitability.\n\nI'll notify you when I find suitable trading opportunities in the nearby area.\n\nRespectfully,\nAboard %1</t>
+    <t id="3221">Commander,\n\nI was unable to find profitable trading opportunities at greater distances \(up to %3 jumps\) because these routes are currently unreachable due to sector travel restrictions \(blacklisted paths\).\n\nSITUATION:\nCurrent Sector: %2\nOriginal Search Range: %3 jumps\nFallback Search Range: %4 jumps\n\nI will now focus my search on nearby sectors within %4 jumps, where routes are more likely to be accessible. This should help me find profitable trades that were previously filtered out due to distance restrictions rather than actual unprofitability.\n\nI'll notify you when I find suitable trading opportunities in the nearby area.\n\nRespectfully,\nAboard %1</t>
     <t id="3222">Commander,\n\nSECTOR BLACKLISTED\n\nOur threat intelligence system has detected hostile activity in sector %1 and has automatically blacklisted this sector to protect our trading operations.\n\nDETECTED ENEMY SHIPS:\n%2\n\nDETECTED BY: %3\n\nFor the safety of our ships and crew, all trading routes through this sector have been blocked. Our ships will automatically route around this sector until the threat is eliminated.\n\nThe sector will be automatically cleared from the blacklist once all tracked enemy ships are eliminated or leave the area.\n\nWith vigilance,\nThreat Intelligence System</t>
     <t id="3223">Commander,\n\nI cannot find an accessible training station for my Level %1 advancement exam. I will proceed with trading operations as instructed, but I understand that I will not gain experience points until I can complete the required training. After this trade run, I will search again for any possible opportunity to train.\n\nRespectfully,\nAboard %2</t>
     <t id="3224">Training license fee: %1 Cr</t>
@@ -370,8 +370,8 @@
     <t id="3227">Hull Lost, Dignity Pending Pickup</t>
     <t id="3228">Commander %1,\n\n%2 reporting from %3. My ship exploded. I did not. I am now the fleet's most expensive floating cargo.\n\nMap marker attached. Please hurry - I was mid-invoice.\n\nFloating professionally,\n%2</t>
     <t id="3229">Pilot Retrieved - Oxygen Addiction Cured</t>
-    <t id="3230">Commander %1,\n\nFleet update: %2 has been scooped up by %3 (%4) and has stopped billing you for extended EVA training.\n\nRegistry rebind in progress. Recommend no questions about what happened to the old ship.\n\nSheepishly yours,\n%2</t>
-    <t id="3231">Commander,\n\nI could not complete the %2 of %1 (%4 units) at %3. The deal collapsed before anything transferred.\n\n%5 %6\n\nHold: %7. %8\n\nI will seek another route.\n\nRespectfully,\nAboard %9</t>
+    <t id="3230">Commander %1,\n\nFleet update: %2 has been scooped up by %3 \(%4\) and has stopped billing you for extended EVA training.\n\nRegistry rebind in progress. Recommend no questions about what happened to the old ship.\n\nSheepishly yours,\n%2</t>
+    <t id="3231">Commander,\n\nI could not complete the %2 of %1 \(%4 units\) at %3. The deal collapsed before anything transferred.\n\n%5 %6\n\nHold: %7. %8\n\nI will seek another route.\n\nRespectfully,\nAboard %9</t>
     <t id="3232">The partner could not receive the cargo - likely full receiving space, a changed buy offer, or the wrong receiver for this shipment.</t>
     <t id="3233">Our hold could not accept more of this ware.</t>
     <t id="3234">The seller did not have enough stock to honour the deal.</t>
@@ -394,7 +394,7 @@
     <t id="80001">Ware %s added to blacklist</t>
     <t id="80002">Ware %s removed from blacklist</t>
     <t id="80003">Ware %s added to whitelist</t>
-    <t id="80004">Automatically blacklisted (poor performance): %s</t>
+    <t id="80004">Automatically blacklisted \(poor performance\): %s</t>
     <t id="80005">Dangerous ware prioritized: %s</t>
     <t id="80006">Ware filter: %s active, %s trading blocked</t>
     <t id="80007">All ware filters cleared</t>
@@ -453,27 +453,27 @@
     <t id="9121">Enables intelligent fleet coordination features including route optimization and load balancing.</t>
     <t id="9123">Allows sharing profitable trade opportunities between fleet members for better coordination.</t>
     <t id="9131">Controls how many notifications are shown: 0=Quiet, 1=Important only, 2=All notifications</t>
-    <t id="9141">Automatically sends ships for repairs after completing trades when hull falls below threshold. Only for experienced pilots (Level 12+). Ships choose appropriate facility: S/M Equipment Dock, L/XL Shipyard.</t>
+    <t id="9141">Automatically sends ships for repairs after completing trades when hull falls below threshold. Only for experienced pilots \(Level 12+\). Ships choose appropriate facility: S/M Equipment Dock, L/XL Shipyard.</t>
     <t id="9142">Hull percentage below which auto-repair is triggered. Default: 95%. Ships will automatically go to nearest repair facility when damaged.</t>
-    <t id="9411">When enabled, miners wait while evaluating faction resource probes in the sector (+5s per probe above one). GT pilot level scales that wait linearly from full time at level 1 to 5 seconds at level 15 (GT XP mode only, when wait exceeds 5 seconds). When disabled, no wait is applied (vanilla behavior).</t>
-    <t id="9412">Nudge MK3/MK4 ships toward nearer buy stations when sorting validated trades. Selection score = trade score / (1 + ship-buy jumps x weight). Slider 0-100 (0 = off; 4 = default 0.04). Does not affect cache ranking or territorial range limits.</t>
-    <t id="9143">Minimum pilot level required for auto-repair feature. Default: 12 (experienced traders). Lower level pilots must repair manually.</t>
-    <t id="9104">Maximum relative price for sell offers (ship buys FROM stations). Range: -1.0 to +1.0. Default: 0.5 (50% above average). Higher = more expensive but more options.</t>
-    <t id="9105">Minimum relative price for buy offers (ship sells TO stations). Range: -1.0 to +1.0. Default: -0.5 (50% below average). Lower = cheaper buyers but more options.</t>
-    <t id="9106">Sell price max for isolated ships (stuck in single sector). Range: -1.0 to +1.0. Default: 0.5.</t>
-    <t id="9107">Buy price min for isolated ships (stuck in single sector). Range: -1.0 to +1.0. Default: -0.5.</t>
-    <t id="9108">Sell price max for fallback search (last resort when normal search fails). Range: -1.0 to +1.0. Default: 0.5. Fallback search uses MaxDistance=2 and relaxed profit thresholds.</t>
-    <t id="9109">Buy price min for fallback search (last resort when normal search fails). Range: -1.0 to +1.0. Default: -0.5. Fallback search uses MaxDistance=2 and relaxed profit thresholds.</t>
-    <t id="9116">Base minimum profit at Level 15 for a medium trader (reference cargo 8200). Actual MinAbsoluteProfit is computed per pilot + scaled by cargo:\n\nbase(L) = Base * ((L-1)^2 / 14^2)\nscaled = base(L) * (cargo / 8200)\nfinal = max(scaled, 25% of base(L))\n\nSet to 0 to accept any profit (only ROI/distance/other filters apply).</t>
-    <t id="9125">Minimum player money (credits) required before ships will search for trades. When player money falls below this threshold, all ships skip trade searches and wait, preventing expensive cache scanning that causes game stutter. Range: 1,000 - 100,000 Cr. Default: 1,000 Cr.</t>
-    <t id="9124">Maximum percentage ROI drop from cached value before rejecting trade. Example: 20% cached ROI with 15% tolerance accepts down to 17% ROI (14% drop).</t>
-    <t id="9126">Minutes docked before undocking to free the port (0-60). 0 = stay docked until new work is found. Default: 1 minute.</t>
-    <t id="9154">Automatically blacklist all sectors owned by enemy factions (relation checkbox in blacklist)</t>
-    <t id="9155">Minimum threat level (1-5) required to blacklist a sector:\n2=Medium (single attack)\n3=Medium-High (hostile factions)\n4=High (capital ships/missiles)\n5=Very High (Xenon/Khaak)</t>
-    <t id="9156">Manually recreate the threat avoidance blacklist (useful if it was deleted)</t>
+    <t id="9411">When enabled, miners wait while evaluating faction resource probes in the sector \(+5s per probe above one\). GT pilot level scales that wait linearly from full time at level 1 to 5 seconds at level 15 \(GT XP mode only, when wait exceeds 5 seconds\). When disabled, no wait is applied \(vanilla behavior\).</t>
+    <t id="9412">Nudge MK3/MK4 ships toward nearer buy stations when sorting validated trades. Selection score = trade score / \(1 + ship-buy jumps x weight\). Slider 0-100 \(0 = off; 4 = default 0.04\). Does not affect cache ranking or territorial range limits.</t>
+    <t id="9143">Minimum pilot level required for auto-repair feature. Default: 12 \(experienced traders\). Lower level pilots must repair manually.</t>
+    <t id="9104">Maximum relative price for sell offers \(ship buys FROM stations\). Range: -1.0 to +1.0. Default: 0.5 \(50% above average\). Higher = more expensive but more options.</t>
+    <t id="9105">Minimum relative price for buy offers \(ship sells TO stations\). Range: -1.0 to +1.0. Default: -0.5 \(50% below average\). Lower = cheaper buyers but more options.</t>
+    <t id="9106">Sell price max for isolated ships \(stuck in single sector\). Range: -1.0 to +1.0. Default: 0.5.</t>
+    <t id="9107">Buy price min for isolated ships \(stuck in single sector\). Range: -1.0 to +1.0. Default: -0.5.</t>
+    <t id="9108">Sell price max for fallback search \(last resort when normal search fails\). Range: -1.0 to +1.0. Default: 0.5. Fallback search uses MaxDistance=2 and relaxed profit thresholds.</t>
+    <t id="9109">Buy price min for fallback search \(last resort when normal search fails\). Range: -1.0 to +1.0. Default: -0.5. Fallback search uses MaxDistance=2 and relaxed profit thresholds.</t>
+    <t id="9116">Base minimum profit at Level 15 for a medium trader \(reference cargo 8200\). Actual MinAbsoluteProfit is computed per pilot + scaled by cargo:\n\nbase\(L\) = Base * \(\(L-1\)^2 / 14^2\)\nscaled = base\(L\) * \(cargo / 8200\)\nfinal = max\(scaled, 25% of base\(L\)\)\n\nSet to 0 to accept any profit \(only ROI/distance/other filters apply\).</t>
+    <t id="9125">Minimum player money \(credits\) required before ships will search for trades. When player money falls below this threshold, all ships skip trade searches and wait, preventing expensive cache scanning that causes game stutter. Range: 1,000 - 100,000 Cr. Default: 1,000 Cr.</t>
+    <t id="9124">Maximum percentage ROI drop from cached value before rejecting trade. Example: 20% cached ROI with 15% tolerance accepts down to 17% ROI \(14% drop\).</t>
+    <t id="9126">Minutes docked before undocking to free the port \(0-60\). 0 = stay docked until new work is found. Default: 1 minute.</t>
+    <t id="9154">Automatically blacklist all sectors owned by enemy factions \(relation checkbox in blacklist\)</t>
+    <t id="9155">Minimum threat level \(1-5\) required to blacklist a sector:\n2=Medium \(single attack\)\n3=Medium-High \(hostile factions\)\n4=High \(capital ships/missiles\)\n5=Very High \(Xenon/Khaak\)</t>
+    <t id="9156">Manually recreate the threat avoidance blacklist \(useful if it was deleted\)</t>
     <t id="9157">Manually assign the current dynamic blacklist to all GT fleet commander ships. Subordinates inherit from their commander.</t>
     <t id="9930">Blacklist Voice Alerts:</t>
-    <t id="9931">When enabled, Betty speaks blacklist add/clear alerts with subtitles. When disabled, only a short on-screen notification is shown (no voice, no subtitle).</t>
+    <t id="9931">When enabled, Betty speaks blacklist add/clear alerts with subtitles. When disabled, only a short on-screen notification is shown \(no voice, no subtitle\).</t>
     
     
     <t id="6001">Apprentice</t>
@@ -495,12 +495,12 @@
     <t id="9051">Enable Threat Avoidance:</t>
     <t id="9052">Hostile Relation Threshold:</t>
     <t id="9053">Use Dynamic Blacklist:</t>
-    <t id="9151">Level 6+ traders detect hostile ships and avoid dangerous routes. Disabling stops all scanning (improves performance).</t>
+    <t id="9151">Level 6+ traders detect hostile ships and avoid dangerous routes. Disabling stops all scanning \(improves performance\).</t>
     <t id="9152">Only flag factions with relation at or below this value as threats. Default: -20%</t>
-    <t id="9153">Automatically blacklist dangerous sectors (threat level 3+) to force ships to route around threats. Uses vanilla pathfinding for alternative routes.</t>
+    <t id="9153">Automatically blacklist dangerous sectors \(threat level 3+\) to force ships to route around threats. Uses vanilla pathfinding for alternative routes.</t>
     
     
-    <t id="9060">Defensive Equipment Auto-Replenishment (Level 15)</t>
+    <t id="9060">Defensive Equipment Auto-Replenishment \(Level 15\)</t>
     <t id="9061">Enable Auto-Replenishment:</t>
     <t id="9062">Restock Countermeasures:</t>
     <t id="9063">Restock Defense Drones:</t>
@@ -510,22 +510,22 @@
     <t id="9067">Countermeasure Threshold:</t>
     <t id="9068">Unified Capacity Threshold:</t>
     <t id="9069">Equipment Balance Profile:</t>
-    <t id="9161">Master Traders (Level 15) automatically restock defensive equipment after trades. Applies to commander level for subordinates.</t>
-    <t id="9162">All ships (S/M/L/XL). Separate capacity. Critical for missile defense.</t>
+    <t id="9161">Master Traders \(Level 15\) automatically restock defensive equipment after trades. Applies to commander level for subordinates.</t>
+    <t id="9162">All ships \(S/M/L/XL\). Separate capacity. Critical for missile defense.</t>
     <t id="9163">L/XL ships only. Shares unified capacity with other deployables.</t>
     <t id="9164">L/XL ships only. Essential for trading operations. Shares unified capacity.</t>
     <t id="9165">All ships. L/XL ships share unified capacity, S/M use cargo.</t>
     <t id="9166">L/XL ships only. Works with auto-repair system. Shares unified capacity.</t>
-    <t id="9167">Restock when countermeasures below this percentage (all ships, separate capacity).</t>
-    <t id="9168">Restock when total deployables below this percentage (L/XL ships: drones + towers share one capacity).</t>
-    <t id="9169">Distribution of unified capacity (L/XL ships): Trading-Focused (20/50/20/10), Balanced (35/35/20/10), Defensive (50/20/20/10), Heavy Defense (40/30/20/10), Tower Support (30/30/30/10). Ratios: Defense/Trade/Towers/Repair. Click to cycle through options.</t>
+    <t id="9167">Restock when countermeasures below this percentage \(all ships, separate capacity\).</t>
+    <t id="9168">Restock when total deployables below this percentage \(L/XL ships: drones + towers share one capacity\).</t>
+    <t id="9169">Distribution of unified capacity \(L/XL ships\): Trading-Focused \(20/50/20/10\), Balanced \(35/35/20/10\), Defensive \(50/20/20/10\), Heavy Defense \(40/30/20/10\), Tower Support \(30/30/30/10\). Ratios: Defense/Trade/Towers/Repair. Click to cycle through options.</t>
     
     
     <t id="9090">Ship Modifications</t>
     <t id="9091">Enable Ship Modifications</t>
-    <t id="9191">Automatically install Consortium ship and engine modifications based on pilot level and ship class. Bonus tiers by class: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Each bonus tier requires matching Trade Consortium research (Fleet Standard / Special Specification / Lost Consortium Ship Technology). Off by default - enable in Global Settings. Only GT-installed mods are removed when the order is cancelled.</t>
+    <t id="9191">Automatically install Consortium ship and engine modifications based on pilot level and ship class. Bonus tiers by class: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Each bonus tier requires matching Trade Consortium research \(Fleet Standard / Special Specification / Lost Consortium Ship Technology\). Off by default - enable in Global Settings. Only GT-installed mods are removed when the order is cancelled.</t>
     <t id="9192">Max Blacklist Detour Jumps:</t>
-    <t id="9193">Extra jumps allowed when routing around blacklisted sectors, compared to the shortest path without the blacklist. 0 = no detours (skip trades that need a bypass). Higher values allow longer alternate routes. Escape from a blacklisted sector is not limited by this setting. Default: 2.</t>
+    <t id="9193">Extra jumps allowed when routing around blacklisted sectors, compared to the shortest path without the blacklist. 0 = no detours \(skip trades that need a bypass\). Higher values allow longer alternate routes. Escape from a blacklisted sector is not limited by this setting. Default: 2.</t>
     <t id="9606">Unlocks Trade Consortium Lost Consortium Ship Technology ship and engine modifications. Automatically installed based on ship class and pilot level when Ship Modifications is enabled. Requires Trade Consortium Special Specification.</t>
     <t id="9605">Trade Consortium: Lost Consortium Ship Technology</t>
     <t id="9604">Unlocks Trade Consortium Special Specification ship and engine modifications. Automatically installed based on ship class and pilot level when Ship Modifications is enabled. Requires Trade Consortium Fleet Standard.</t>
@@ -551,9 +551,9 @@
     <t id="9086">Legacy</t>
     <t id="9087">Pattern</t>
     <t id="9088">Name Pattern:</t>
-    <t id="9089">Placeholders: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomic: {RS} {CB} {BL} etc. Wrapped op-state: {[OPSTATE]} or {-OPSTATE-} (per-flag surroundings, idle omits wrappers). Uses State Abbreviations below. Empty tokens are omitted; spaces collapse. Max 128 characters.</t>
-    <t id="9183">Show the ship's configured home sector in the ship name (prefix or suffix).</t>
-    <t id="9184">Custom name format using {TOKEN} placeholders instead of legacy layout toggles. Requires GalaxyTrader XP (not vanilla XP mode).</t>
+    <t id="9089">Placeholders: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomic: {RS} {CB} {BL} etc. Wrapped op-state: {[OPSTATE]} or {-OPSTATE-} \(per-flag surroundings, idle omits wrappers\). Uses State Abbreviations below. Empty tokens are omitted; spaces collapse. Max 128 characters.</t>
+    <t id="9183">Show the ship's configured home sector in the ship name \(prefix or suffix\).</t>
+    <t id="9184">Custom name format using {TOKEN} placeholders instead of legacy layout toggles. Requires GalaxyTrader XP \(not vanilla XP mode\).</t>
     <t id="9092">Pattern Placeholders</t>
     <t id="9093">Ship: {MODEL} {MODELBASE} {TYPENAME} {BASE} {ID} {CLASS} {CLASSNAME}</t>
     <t id="9094">GT XP: {XP} {LVL} {LVL_LABEL} {RANK} {RANKNUM} {STARS}</t>
@@ -562,7 +562,7 @@
     <t id="9097">Crew: {PILOT} {PILOTID} {FLEET} {COMMANDER} {COMMANDERID} {ORDER} {DORDER}</t>
     <t id="9098">Sector: {SECTOR} | Stats: {PROFIT} {TRADES} {SHIPPROFIT} {SHIPTRADES}</t>
     <t id="9099">Status tokens:</t>
-    <t id="9100">{OPSTATE}: all active flags, space-separated (e.g. RR CL). Wrapped: {leftOPSTATEright} repeats per flag (e.g. {[OPSTATE]} -&gt; [RR][CL], idle -&gt; empty)</t>
+    <t id="9100">{OPSTATE}: all active flags, space-separated \(e.g. RR CL\). Wrapped: {leftOPSTATEright} repeats per flag \(e.g. {[OPSTATE]} -&gt; [RR][CL], idle -&gt; empty\)</t>
     <t id="9101">{STATUS}: blocked, training, fallback, or isolated</t>
     <t id="9102">{CB}: custom blacklist only; included in {OPSTATE}; do not combine</t>
     <t id="9082">Display Ship Class:</t>
@@ -571,8 +571,8 @@
     <t id="9172">Show rank titles in ship names</t>
     <t id="9173">Show level numbers in ship names</t>
     <t id="9174">Show trading status in ship names</t>
-    <t id="9178">Choose the source for ship base names: Model Name (with variant), Type Name (generic), Model Base (without variant), or Custom Name (stored name)</t>
-    <t id="9182">Show ship class (S, M, L, XL) in ship names</t>
+    <t id="9178">Choose the source for ship base names: Model Name \(with variant\), Type Name \(generic\), Model Base \(without variant\), or Custom Name \(stored name\)</t>
+    <t id="9182">Show ship class \(S, M, L, XL\) in ship names</t>
     
     
     <t id="9200">Debug Settings</t>
@@ -588,7 +588,7 @@
     <t id="9225">Reset All Settings to Defaults:</t>
     <t id="9226">RESET ALL</t>
     <t id="9323">Removes all sectors from the threat intelligence blacklist. This will immediately clear all blacklisted sectors and allow your ships to travel to previously blocked areas. Use this if you want to reset the threat avoidance system or if sectors were incorrectly blacklisted.</t>
-    <t id="9321">Resets all profit statistics to 0 for all pilots and ships. Use this after upgrading to v0.6.0 to clear inflated revenue-based statistics. The fix now tracks actual PROFIT (revenue - purchase cost). Trade counts and XP are preserved.</t>
+    <t id="9321">Resets all profit statistics to 0 for all pilots and ships. Use this after upgrading to v0.6.0 to clear inflated revenue-based statistics. The fix now tracks actual PROFIT \(revenue - purchase cost\). Trade counts and XP are preserved.</t>
     <t id="9325">Resets all global settings to their default values. This includes XP settings, Fleet Coordination, Notifications, Mobile Intel, Threat Avoidance, Ship Naming, Auto-Repair, Modifications, Performance, and Number Format settings. Debug logging setting is preserved to allow logging of the reset operation.</t>
     <t id="9227">Clear Trade Cache for All Home Sectors:</t>
     <t id="9228">CLEAR CACHE</t>
@@ -597,10 +597,10 @@
     <t id="9329">Releases ALL in-flight trade-search locks and clears related transient state. Use this if ships are stuck on "Searching for trades" due to stale locks from old saves. This may interrupt legitimate searches.</t>
     <t id="9290">Dump Trade Hub Status:</t>
     <t id="9291">DUMP</t>
-    <t id="9390">Shows a one-shot snapshot of the centralized trade hub (scheduler queues + last requesting ship status) in the log and as a notification.</t>
-    <t id="9292">Dump Trade Cache (FULL):</t>
+    <t id="9390">Shows a one-shot snapshot of the centralized trade hub \(scheduler queues + last requesting ship status\) in the log and as a notification.</t>
+    <t id="9292">Dump Trade Cache \(FULL\):</t>
     <t id="9293">DUMP CACHE</t>
-    <t id="9392">FULL cache dump (can be huge). Writes all cache entries to DebugLog in chunks. Click again to cancel.</t>
+    <t id="9392">FULL cache dump \(can be huge\). Writes all cache entries to DebugLog in chunks. Click again to cancel.</t>
     <t id="9294">Clear Fleet Reservations:</t>
     <t id="9296">Fallback activations:</t>
     <t id="9394">Clears all active fleet trade reservations. Use this if ships appear stuck waiting for reserved trades to expire, or if the reservation table has become stale after loading an old save.</t>
@@ -623,8 +623,8 @@
     <t id="9240">Format Style:</t>
     <t id="9242">Use M Suffix</t>
     <t id="9243">M Suffix Threshold:</t>
-    <t id="9244">German (123.456,78)</t>
-    <t id="9245">English (123,456.78)</t>
+    <t id="9244">German \(123.456,78\)</t>
+    <t id="9245">English \(123,456.78\)</t>
     <t id="9510">Level-Up Popup Notifications:</t>
     <t id="9511">Training Required Alerts:</t>
     <t id="9512">Training Completed Notifications:</t>
@@ -635,7 +635,7 @@
     <t id="9610">Enable or disable trader level-up popup notifications in the player UI.</t>
     <t id="9611">Alert when pilots need training to advance to the next level.</t>
     <t id="9612">Notify when pilots complete training and advance in rank.</t>
-    <t id="9613">Periodic profit summaries (simple and comprehensive reports).</t>
+    <t id="9613">Periodic profit summaries \(simple and comprehensive reports\).</t>
     <t id="9614">Exceptional market opportunities and high-value trade alerts.</t>
     <t id="9615">Fleet coordination messages and status updates.</t>
     <t id="9616">Use pilot.skill.piloting and disable GT XP progression/caps.</t>
@@ -643,30 +643,30 @@
     <t id="9247">Comprehensive Report Frequency:</t>
     <t id="9248">Max Concurrent Cache Searches:</t>
     <t id="9249">Max Concurrent Live Searches:</t>
-    <t id="9340">Choose number format: German uses '.' for thousands and ',' for decimals (123.456,78), English uses ',' for thousands and '.' for decimals (123,456.78)</t>
-    <t id="9342">Enable M suffix for numbers greater than threshold (e.g., 1.0 M instead of 1,000,000)</t>
-    <t id="9343">Threshold for M suffix. Numbers above this value will be displayed with M suffix (default: 999,999)</t>
-    <t id="9346">Frequency of simple report (popup notification): 1-30 minutes (default: 1 minute). Use Profit Reports toggle to disable.</t>
-    <t id="9347">Frequency of comprehensive report (logbook entry): 1-60 minutes (default: 30 minutes). Use Profit Reports toggle to disable.</t>
+    <t id="9340">Choose number format: German uses '.' for thousands and ',' for decimals \(123.456,78\), English uses ',' for thousands and '.' for decimals \(123,456.78\)</t>
+    <t id="9342">Enable M suffix for numbers greater than threshold \(e.g., 1.0 M instead of 1,000,000\)</t>
+    <t id="9343">Threshold for M suffix. Numbers above this value will be displayed with M suffix \(default: 999,999\)</t>
+    <t id="9346">Frequency of simple report \(popup notification\): 1-30 minutes \(default: 1 minute\). Use Profit Reports toggle to disable.</t>
+    <t id="9347">Frequency of comprehensive report \(logbook entry\): 1-60 minutes \(default: 30 minutes\). Use Profit Reports toggle to disable.</t>
     <t id="9398">Use GT Credits Due Override</t>
     <t id="9399">Replace or augment the vanilla "CR due from trades" line with the GT projected value in the same UI slot.</t>
-    <t id="9331">Delay between batches during trade search processing (1-500ms). Higher values reduce CPU load but slow down trade searches. Default: 120ms. Used in batch processor and trade list filtering.</t>
-    <t id="9332">Delay between trade validations in AI script (1-500ms). Higher values reduce CPU load but slow down trade validation. Default: 50ms. Used when validating trade list from MD system.</t>
-    <t id="9333">Maximum number of trade searches that can run simultaneously (1-10). Lower values reduce CPU load but increase queue wait times. Higher values process searches faster but may cause performance spikes. Default: 1.</t>
-    <t id="9334">Maximum number of trades to return from cache search (1-100). Higher values provide more trade options but increase cache validation time. Lower values reduce CPU load but may miss viable trades. Default: 20.</t>
-    <t id="9335">Live-search collect cap per ware (5-200). Keep this higher than Max Offers Per Ware for Matching so top-K can keep cheap and dear extremes when the price band is opened. Default: 60. Price band settings stay separate and can still be tightened.</t>
-    <t id="9336">Maximum number of trades per ware during batch processing (5-100). Higher values allow more trades per ware but increase processing time. Lower values reduce CPU load but may miss profitable trades. Default: 20.</t>
-    <t id="9337">Top-K offers per ware kept for tradematch (5-100). After live collect, matching keeps the cheapest sells and dearest buys up to this K. Default: 20. Keep live Max Offers Per Ware higher than this when using an open price band.</t>
-    <t id="9338">Early exit threshold for batch processing (100-10000). When this many trades are found, batch processing stops early to save CPU. Higher values process more trades but increase CPU load. Lower values exit sooner but may miss profitable trades. Default: 2000.</t>
-    <t id="9341">Live offer slice interval in milliseconds (5-2000ms). Controls how often live offer slices can start. Lower values allow faster offer collection but increase CPU load. Higher values reduce CPU load but slow down live search processing. Default: 500ms.</t>
-    <t id="9363">Batch processing chunk size (5-20). Processes chunkSizexchunkSize combinations per chunk (e.g., 5x5 = 25 combinations). Larger chunks improve throughput but increase CPU load per chunk. Smaller chunks reduce CPU spikes but require more continuations. Default: 5.</t>
-    <t id="9348">Maximum number of cache searches that can run simultaneously (1-20). Cache searches are fast and cheap; lower values can reduce burstiness under huge fleets. Default: 2.</t>
-    <t id="9349">Maximum number of live searches that can run simultaneously (1-10). Live searches are CPU-intensive, so lower values reduce CPU load but increase queue wait times. Higher values process searches faster but may cause performance spikes. Default: 1.</t>
+    <t id="9331">Delay between batches during trade search processing \(1-500ms\). Higher values reduce CPU load but slow down trade searches. Default: 120ms. Used in batch processor and trade list filtering.</t>
+    <t id="9332">Delay between trade validations in AI script \(1-500ms\). Higher values reduce CPU load but slow down trade validation. Default: 50ms. Used when validating trade list from MD system.</t>
+    <t id="9333">Maximum number of trade searches that can run simultaneously \(1-10\). Lower values reduce CPU load but increase queue wait times. Higher values process searches faster but may cause performance spikes. Default: 1.</t>
+    <t id="9334">Maximum number of trades to return from cache search \(1-100\). Higher values provide more trade options but increase cache validation time. Lower values reduce CPU load but may miss viable trades. Default: 20.</t>
+    <t id="9335">Live-search collect cap per ware \(5-200\). Keep this higher than Max Offers Per Ware for Matching so top-K can keep cheap and dear extremes when the price band is opened. Default: 60. Price band settings stay separate and can still be tightened.</t>
+    <t id="9336">Maximum number of trades per ware during batch processing \(5-100\). Higher values allow more trades per ware but increase processing time. Lower values reduce CPU load but may miss profitable trades. Default: 20.</t>
+    <t id="9337">Top-K offers per ware kept for tradematch \(5-100\). After live collect, matching keeps the cheapest sells and dearest buys up to this K. Default: 20. Keep live Max Offers Per Ware higher than this when using an open price band.</t>
+    <t id="9338">Early exit threshold for batch processing \(100-10000\). When this many trades are found, batch processing stops early to save CPU. Higher values process more trades but increase CPU load. Lower values exit sooner but may miss profitable trades. Default: 2000.</t>
+    <t id="9341">Live offer slice interval in milliseconds \(5-2000ms\). Controls how often live offer slices can start. Lower values allow faster offer collection but increase CPU load. Higher values reduce CPU load but slow down live search processing. Default: 500ms.</t>
+    <t id="9363">Batch processing chunk size \(5-20\). Processes chunkSizexchunkSize combinations per chunk \(e.g., 5x5 = 25 combinations\). Larger chunks improve throughput but increase CPU load per chunk. Smaller chunks reduce CPU spikes but require more continuations. Default: 5.</t>
+    <t id="9348">Maximum number of cache searches that can run simultaneously \(1-20\). Cache searches are fast and cheap; lower values can reduce burstiness under huge fleets. Default: 2.</t>
+    <t id="9349">Maximum number of live searches that can run simultaneously \(1-10\). Live searches are CPU-intensive, so lower values reduce CPU load but increase queue wait times. Higher values process searches faster but may cause performance spikes. Default: 1.</t>
     <t id="9264">Cache Query Chunk Size:</t>
     <t id="9265">Live Offer Append Chunk Size:</t>
-    <t id="9364">Cache entries validated per chunk (10-200). Smaller values spread cache validation across more frames (smoother) but may increase time to find a cached trade. Default: 10.</t>
-    <t id="9365">Offers appended per append-slice (50-2000). Smaller values reduce per-frame list-append work (smoother) but may slow live search completion. Default: 200.</t>
-    <t id="9366">Search lock time-to-live in seconds (60-7200). If a ship is denied with "trade search already in progress" for longer than this, GT will self-heal by clearing stale search state and releasing the lock. Default: 600s.</t>
+    <t id="9364">Cache entries validated per chunk \(10-200\). Smaller values spread cache validation across more frames \(smoother\) but may increase time to find a cached trade. Default: 10.</t>
+    <t id="9365">Offers appended per append-slice \(50-2000\). Smaller values reduce per-frame list-append work \(smoother\) but may slow live search completion. Default: 200.</t>
+    <t id="9366">Search lock time-to-live in seconds \(60-7200\). If a ship is denied with "trade search already in progress" for longer than this, GT will self-heal by clearing stale search state and releasing the lock. Default: 600s.</t>
     <t id="9370">Batch Backpressure Soft Threshold:</t>
     <t id="9371">Batch Backpressure Hard Threshold:</t>
     <t id="9372">Sectors Per Slice:</t>
@@ -683,24 +683,24 @@
     <t id="9383">Queue Stale Threshold Seconds:</t>
     <t id="9384">Failed Trade Expiration Seconds:</t>
     <t id="9385">Max Concurrent Fallback Searches:</t>
-    <t id="9470">Soft threshold for batch processor backlog (5-50). When backlog reaches this value, backpressure starts being applied to slow down new search requests. Lower values trigger backpressure sooner (more conservative). Default: 10.</t>
-    <t id="9471">Hard threshold for batch processor backlog (10-100). When backlog reaches this value, new live searches are blocked until backlog decreases. Lower values block searches sooner (more conservative). Default: 25.</t>
-    <t id="9472">Sectors processed per slice in live offer collection (1-5). Smaller values spread work across more frames (smoother) but may slow down offer collection. Larger values process faster but may cause frame spikes. Default: 1.</t>
-    <t id="9473">Cooldown after home-sector refresh completes (10-120 seconds). Prevents excessive refresh requests. Lower values allow more frequent refreshes but increase CPU load. Higher values reduce refresh frequency but may delay cache updates. Default: 30s.</t>
-    <t id="9474">Base cooldown after cache miss before retrying live search (1-30 seconds). Prevents excessive retry attempts. Lower values retry sooner but increase CPU load. Higher values reduce retry frequency but may delay trade finding. Default: 10s.</t>
-    <t id="9475">Interval between scheduler ticks in milliseconds (50-500ms). Controls how often the scheduler processes work queue. Lower values process more frequently but increase CPU load. Higher values reduce CPU load but may increase queue wait times. Default: 100ms.</t>
-    <t id="9476">Maximum cache queries started per scheduler tick (1-5). Limits cache query rate to prevent frame blocking. Lower values reduce CPU spikes but slow down cache searches. Higher values process faster but may cause stutter. Default: 1.</t>
-    <t id="9477">Maximum search continuations started per scheduler tick (1-5). Limits continuation rate to prevent frame blocking. Lower values reduce CPU spikes but slow down search processing. Higher values process faster but may cause stutter. Default: 1.</t>
-    <t id="9478">Maximum ships processed per scheduler tick (1-5). Limits ship processing rate to prevent frame blocking. Lower values reduce CPU spikes but slow down queue processing. Higher values process faster but may cause stutter. Default: 1.</t>
-    <t id="9479">Maximum work items processed per scheduler tick (1-5). Limits work item processing rate to prevent frame blocking. Lower values reduce CPU spikes but slow down queue processing. Higher values process faster but may cause stutter. Default: 1.</t>
-    <t id="9480">Maximum waiters woken per scheduler tick (1-10). Limits wake rate to prevent CPU spikes when many waiters are queued. Lower values reduce CPU spikes but slow down waiter processing. Higher values process faster but may cause stutter. Default: 2.</t>
-    <t id="9481">Maximum cached trades kept per home sector (1-500). Limits cache pool size after live-search writes and how many entries cache reads scan. Lower values reduce validation cost but shrink trade variety for large fleets sharing one home. Default: 200.</t>
-    <t id="9482">Live search state stale threshold in seconds (60-600). When live search state is older than this, it's considered stale and cleared. Lower values clear stale state sooner but may interrupt legitimate searches. Higher values allow longer searches but may leave stale state. Default: 300s.</t>
-    <t id="9483">Queue item stale threshold in seconds (30-300). When queue items are older than this, they're considered stale and removed. Lower values clear stale items sooner but may remove legitimate queued items. Higher values allow longer queue times but may leave stale items. Default: 60s.</t>
-    <t id="9484">Failed trade cache expiration in seconds (300-3600). Failed trades are cached to avoid retrying immediately. Lower values expire failed trades sooner (more retries) but reduce cache effectiveness. Higher values cache longer (fewer retries) but may delay retry attempts. Default: 1800s (30 minutes).</t>
-    <t id="9485">Maximum concurrent fallback live searches (1-10). Fallback searches bypass home-sector lock, allowing multiple ships from the same home sector to search simultaneously. Lower values reduce CPU load but may slow down fallback searches. Higher values allow more parallel fallback searches but increase CPU usage. Default: 1.</t>
+    <t id="9470">Soft threshold for batch processor backlog \(5-50\). When backlog reaches this value, backpressure starts being applied to slow down new search requests. Lower values trigger backpressure sooner \(more conservative\). Default: 10.</t>
+    <t id="9471">Hard threshold for batch processor backlog \(10-100\). When backlog reaches this value, new live searches are blocked until backlog decreases. Lower values block searches sooner \(more conservative\). Default: 25.</t>
+    <t id="9472">Sectors processed per slice in live offer collection \(1-5\). Smaller values spread work across more frames \(smoother\) but may slow down offer collection. Larger values process faster but may cause frame spikes. Default: 1.</t>
+    <t id="9473">Cooldown after home-sector refresh completes \(10-120 seconds\). Prevents excessive refresh requests. Lower values allow more frequent refreshes but increase CPU load. Higher values reduce refresh frequency but may delay cache updates. Default: 30s.</t>
+    <t id="9474">Base cooldown after cache miss before retrying live search \(1-30 seconds\). Prevents excessive retry attempts. Lower values retry sooner but increase CPU load. Higher values reduce retry frequency but may delay trade finding. Default: 10s.</t>
+    <t id="9475">Interval between scheduler ticks in milliseconds \(50-500ms\). Controls how often the scheduler processes work queue. Lower values process more frequently but increase CPU load. Higher values reduce CPU load but may increase queue wait times. Default: 100ms.</t>
+    <t id="9476">Maximum cache queries started per scheduler tick \(1-5\). Limits cache query rate to prevent frame blocking. Lower values reduce CPU spikes but slow down cache searches. Higher values process faster but may cause stutter. Default: 1.</t>
+    <t id="9477">Maximum search continuations started per scheduler tick \(1-5\). Limits continuation rate to prevent frame blocking. Lower values reduce CPU spikes but slow down search processing. Higher values process faster but may cause stutter. Default: 1.</t>
+    <t id="9478">Maximum ships processed per scheduler tick \(1-5\). Limits ship processing rate to prevent frame blocking. Lower values reduce CPU spikes but slow down queue processing. Higher values process faster but may cause stutter. Default: 1.</t>
+    <t id="9479">Maximum work items processed per scheduler tick \(1-5\). Limits work item processing rate to prevent frame blocking. Lower values reduce CPU spikes but slow down queue processing. Higher values process faster but may cause stutter. Default: 1.</t>
+    <t id="9480">Maximum waiters woken per scheduler tick \(1-10\). Limits wake rate to prevent CPU spikes when many waiters are queued. Lower values reduce CPU spikes but slow down waiter processing. Higher values process faster but may cause stutter. Default: 2.</t>
+    <t id="9481">Maximum cached trades kept per home sector \(1-500\). Limits cache pool size after live-search writes and how many entries cache reads scan. Lower values reduce validation cost but shrink trade variety for large fleets sharing one home. Default: 200.</t>
+    <t id="9482">Live search state stale threshold in seconds \(60-600\). When live search state is older than this, it's considered stale and cleared. Lower values clear stale state sooner but may interrupt legitimate searches. Higher values allow longer searches but may leave stale state. Default: 300s.</t>
+    <t id="9483">Queue item stale threshold in seconds \(30-300\). When queue items are older than this, they're considered stale and removed. Lower values clear stale items sooner but may remove legitimate queued items. Higher values allow longer queue times but may leave stale items. Default: 60s.</t>
+    <t id="9484">Failed trade cache expiration in seconds \(300-3600\). Failed trades are cached to avoid retrying immediately. Lower values expire failed trades sooner \(more retries\) but reduce cache effectiveness. Higher values cache longer \(fewer retries\) but may delay retry attempts. Default: 1800s \(30 minutes\).</t>
+    <t id="9485">Maximum concurrent fallback live searches \(1-10\). Fallback searches bypass home-sector lock, allowing multiple ships from the same home sector to search simultaneously. Lower values reduce CPU load but may slow down fallback searches. Higher values allow more parallel fallback searches but increase CPU usage. Default: 1.</t>
     <t id="9490">Trade Found Signal Delay:</t>
-    <t id="9590">Delay before sending GT_Trade_Found signal to ships in milliseconds (10-1000ms). Ships always wait (configured delay + 5ms buffer) before sending new requests to catch delayed signals. Higher values spread signals across frames for smoother performance. Default: 10ms.</t>
+    <t id="9590">Delay before sending GT_Trade_Found signal to ships in milliseconds \(10-1000ms\). Ships always wait \(configured delay + 5ms buffer\) before sending new requests to catch delayed signals. Higher values spread signals across frames for smoother performance. Default: 10ms.</t>
     
     
     <t id="8000">GalaxyTrader Fleet</t>
@@ -736,9 +736,9 @@
     <t id="8302">Training</t>
     <t id="8303">Maintenance</t>
     <t id="8304">Emergency</t>
-    <t id="8305">Beginners (Lv 1-5)</t>
-    <t id="8306">Advanced (Lv 6-11)</t>
-    <t id="8307">Experts (Lv 12+)</t>
+    <t id="8305">Beginners \(Lv 1-5\)</t>
+    <t id="8306">Advanced \(Lv 6-11\)</t>
+    <t id="8307">Experts \(Lv 12+\)</t>
     <t id="8308">Top 10 Earners</t>
     
     
@@ -956,16 +956,16 @@
 
     
     <t id="9910">Trading Academy</t>
-    <t id="9911">Apprentice (Lvl 4) - %1 / %2</t>
-    <t id="9912">Trader (Lvl 7) - %1 / %2</t>
-    <t id="9913">Master Trader (Lvl 13) - %1 / %2</t>
+    <t id="9911">Apprentice \(Lvl 4\) - %1 / %2</t>
+    <t id="9912">Trader \(Lvl 7\) - %1 / %2</t>
+    <t id="9913">Master Trader \(Lvl 13\) - %1 / %2</t>
     <t id="9920">Pilot %1 enrolled in Academy course for Level %2. Departing for the nearest trade station.</t>
-    <t id="9921">Insufficient funds for this course (need %1, have %2).</t>
+    <t id="9921">Insufficient funds for this course \(need %1, have %2\).</t>
     <t id="9922">Course unavailable - pilot %1 is already at or above this level.</t>
-    <t id="9923">Pilot %1 enrolled in Trading Academy Level %2 course (cost: %3 Cr, duration: %4 min) aboard %5.</t>
-    <t id="9924">Trading Academy course aborted: pilot %1 cannot afford the %2 Cr fee at the academy dock (have %3 Cr). Course canceled, pilot resumes trading.</t>
+    <t id="9923">Pilot %1 enrolled in Trading Academy Level %2 course \(cost: %3 Cr, duration: %4 min\) aboard %5.</t>
+    <t id="9924">Trading Academy course aborted: pilot %1 cannot afford the %2 Cr fee at the academy dock \(have %3 Cr\). Course canceled, pilot resumes trading.</t>
     <t id="9925">%1 ships selected</t>
-    <t id="9926">(%1 ships)</t>
+    <t id="9926">\(%1 ships\)</t>
     <t id="9927">%1 pilots enrolled in Academy Level %2 course.</t>
     <t id="9928">No eligible ships for this course</t>
     <t id="9929">Cancel Training</t>
@@ -985,8 +985,55 @@
     <t id="9950">Pilot %1 gained additional skill levels from blocked XP!\nNow at Level %2 with %3 stars!</t>
     <t id="9951">Bonus Level Up: %1</t>
     <t id="9952">Pilot %1 completed Level %2 training!\nAwarded %3 blocked XP. Total XP: %4</t>
-    <t id="9932">Pilot renaming (GT):</t>
-    <t id="9933">Toggle GT pilot tags: (T:Level) PilotName</t>
+    <t id="9953">Training interrupted for %1!\nPilot still needs to complete training to unlock XP progression.</t>
+    <t id="9954">Pilot %1 started Level %2 training\nDuration: %3 minutes\nCost: %4 Cr</t>
+    <t id="9955">Pilot %1 needs training to advance to skill level %2! Dock at a training station to unlock further progression.</t>
+    <t id="9956">%1 needs repairs but insufficient funds!\nCost: %2 Cr, Available: %3 Cr\nAttempting partial repair.</t>
+    <t id="9957">%1 needs repairs but insufficient funds!\nCost: %2 Cr, Available: %3 Cr</t>
+    <t id="9958">Threat cleared: Player defense station established in %1 - removing sector from GT blacklist</t>
+    <t id="9959">FLEET WARNING: Multiple high-threat sectors detected \(%1\) - Exercise extreme caution</t>
+    <t id="9960">GalaxyTrader MK3: %1 registered for advanced trading</t>
+    <t id="9961">GalaxyTrader MK3 Activated</t>
+    <t id="9962">[GT] Promote unavailable: no valid commander found.</t>
+    <t id="9963">Urgent Route Alert: %1</t>
+    <t id="9964">Route Path Changed: %1</t>
+    <t id="9965">Enemy Ship Escaped: %1</t>
+    <t id="9966">Cargo Safety: %1</t>
+    <t id="9967">Fallback Search: %1</t>
+    <t id="9968">Escape Route: %1</t>
+    <t id="9969">Unreachable Routes:</t>
+    <t id="9970">Illegal Route Blocked: %1</t>
+    <t id="9971">Escape Fallback: %1</t>
+    <t id="9972">Insufficient Funds: %1</t>
+    <t id="9973">Cargo Disposal Failed: %1</t>
+    <t id="9974">Isolated Trading: %1</t>
+    <t id="9975">Auto-Repair Unreachable: %1</t>
+    <t id="9976">Auto-Resupply Unreachable: %1</t>
+    <t id="9977">Pilot Promotion Prepared: %1</t>
+    <t id="9978">New Pilot: %1</t>
+    <t id="9979">Pilot Return: %1</t>
+    <t id="9980">Pilot Transfer: %1</t>
+    <t id="9981">Pilot Status: %1</t>
+    <t id="9982">Sector Blacklisted: %1</t>
+    <t id="9983">Hostile Activity: %1</t>
+    <t id="9984">Trade Failed - Cargo Space: %1</t>
+    <t id="9985">Trading Academy Aborted: %1</t>
+    <t id="9986">Trading Academy: %1</t>
+    <t id="9987">Training Blocked - Insufficient Funds: %1</t>
+    <t id="9988">Training Required: %1</t>
+    <t id="9989">Training Started: %1</t>
+    <t id="9990">Training Station Search Failed: %1</t>
+    <t id="9991">Training Success:</t>
+    <t id="9992">Training Update: %1</t>
+    <t id="9993">Level Up: %1</t>
+    <t id="9994">AI Yield Interval</t>
+    <t id="9995">CPU yield between heavy loop iterations in AI scripts \(ms\). Higher values reduce CPU load but slow down trade searches. Default: 1ms. Increase to 5-10ms on weaker systems.</t>
+    <t id="9996">Cache Write Batch Size</t>
+    <t id="9997">Number of sorted insertions between CPU yields during cache writing \(1-20\). Higher = faster cache updates but slightly higher per-frame CPU cost. Default: 1. Increase to 5-10 on powerful systems.</t>
+    <t id="9998">Cache Cleanup Batch Size</t>
+    <t id="9999">Number of cache entries processed between CPU yields during write-time cleanup \(10-200\). Higher = faster cleanup but slightly higher per-frame CPU cost. Default: 50.</t>
+    <t id="9932">Pilot renaming \(GT\):</t>
+    <t id="9933">Toggle GT pilot tags: \(T:Level\) PilotName</t>
     <t id="9934">Clear pilot renaming:</t>
     <t id="9935">Restore all GT pilot names to their stored vanilla names</t>
     <t id="9936">[GT] Pilot renaming applied: %1</t>
@@ -1053,20 +1100,20 @@
     
     
     
-    <t id="18001">Severe Skill Limitation (Ship)</t>
-    <t id="18002">Severe Skill Limitation (Ship) - Represents severe performance penalties due to pilot inexperience with large vessels. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Increases ship mass. (GT System Only - Not Available for Manual Installation)</t>
-    <t id="18003">Moderate Skill Limitation (Ship)</t>
-    <t id="18004">Moderate Skill Limitation (Ship) - Represents moderate performance penalties as pilot adapts to vessel complexity. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Increases ship mass. (GT System Only - Not Available for Manual Installation)</t>
-    <t id="18005">Light Skill Limitation (Ship)</t>
-    <t id="18006">Light Skill Limitation (Ship) - Represents minor performance penalties during pilot skill development. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Increases ship mass. (GT System Only - Not Available for Manual Installation)</t>
+    <t id="18001">Severe Skill Limitation \(Ship\)</t>
+    <t id="18002">Severe Skill Limitation \(Ship\) - Represents severe performance penalties due to pilot inexperience with large vessels. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Increases ship mass. \(GT System Only - Not Available for Manual Installation\)</t>
+    <t id="18003">Moderate Skill Limitation \(Ship\)</t>
+    <t id="18004">Moderate Skill Limitation \(Ship\) - Represents moderate performance penalties as pilot adapts to vessel complexity. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Increases ship mass. \(GT System Only - Not Available for Manual Installation\)</t>
+    <t id="18005">Light Skill Limitation \(Ship\)</t>
+    <t id="18006">Light Skill Limitation \(Ship\) - Represents minor performance penalties during pilot skill development. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Increases ship mass. \(GT System Only - Not Available for Manual Installation\)</t>
     
     
-    <t id="18007">Severe Skill Limitation (Engine)</t>
-    <t id="18008">Severe Skill Limitation (Engine) - Represents severe performance penalties due to pilot inexperience with large vessels. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Reduces engine thrust and rotation. (GT System Only - Not Available for Manual Installation)</t>
-    <t id="18009">Moderate Skill Limitation (Engine)</t>
-    <t id="18010">Moderate Skill Limitation (Engine) - Represents moderate performance penalties as pilot adapts to vessel complexity. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Reduces engine thrust and rotation. (GT System Only - Not Available for Manual Installation)</t>
-    <t id="18011">Light Skill Limitation (Engine)</t>
-    <t id="18012">Light Skill Limitation (Engine) - Represents minor performance penalties during pilot skill development. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Reduces engine thrust and rotation. (GT System Only - Not Available for Manual Installation)</t>
+    <t id="18007">Severe Skill Limitation \(Engine\)</t>
+    <t id="18008">Severe Skill Limitation \(Engine\) - Represents severe performance penalties due to pilot inexperience with large vessels. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Reduces engine thrust and rotation. \(GT System Only - Not Available for Manual Installation\)</t>
+    <t id="18009">Moderate Skill Limitation \(Engine\)</t>
+    <t id="18010">Moderate Skill Limitation \(Engine\) - Represents moderate performance penalties as pilot adapts to vessel complexity. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Reduces engine thrust and rotation. \(GT System Only - Not Available for Manual Installation\)</t>
+    <t id="18011">Light Skill Limitation \(Engine\)</t>
+    <t id="18012">Light Skill Limitation \(Engine\) - Represents minor performance penalties during pilot skill development. Automatically applied by GalaxyTrader system when pilot skill is insufficient for ship size. Reduces engine thrust and rotation. \(GT System Only - Not Available for Manual Installation\)</t>
     
     
     <t id="9250">Ship State Naming</t>
@@ -1100,21 +1147,21 @@
     <t id="9707">Maxed</t>
     <t id="9708">Max XP</t>
     <t id="9804">Sets level 15 and max XP for every pilot in the GT registry. Clears training gates and blocks. Skipped while Use Vanilla XP Only is enabled. For testing only.</t>
-    <t id="9351">Abbreviation for Resupply state (default: RS)</t>
-    <t id="9352">Abbreviation for Repair state (default: RP)</t>
-    <t id="9353">Abbreviation for Maintenance state (default: MT)</t>
-    <t id="9354">Abbreviation for Training state (default: TR)</t>
-    <t id="9355">Abbreviation for Reroute state (default: RR)</t>
-    <t id="9356">Abbreviation for Clearance state (default: CL)</t>
-    <t id="9357">Abbreviation for Blocked state (default: BL)</t>
-    <t id="9358">Abbreviation for Fallback state (default: FB)</t>
-    <t id="9359">Abbreviation for Isolated state (default: IS)</t>
-    <t id="9360">Abbreviation for Trading state (default: TD)</t>
-    <t id="9361">Abbreviation for Idle state (default: ID)</t>
-    <t id="9362">Abbreviation for Escape state (default: ES)</t>
-    <t id="9367">Abbreviation for Unreachable state (default: UR)</t>
-    <t id="9368">Abbreviation for Pilot Exchange state (default: PE)</t>
-    <t id="9369">Shown as prefix for MK3 ships affected by a custom faction blacklist (including subordinates). Default: CB</t>
+    <t id="9351">Abbreviation for Resupply state \(default: RS\)</t>
+    <t id="9352">Abbreviation for Repair state \(default: RP\)</t>
+    <t id="9353">Abbreviation for Maintenance state \(default: MT\)</t>
+    <t id="9354">Abbreviation for Training state \(default: TR\)</t>
+    <t id="9355">Abbreviation for Reroute state \(default: RR\)</t>
+    <t id="9356">Abbreviation for Clearance state \(default: CL\)</t>
+    <t id="9357">Abbreviation for Blocked state \(default: BL\)</t>
+    <t id="9358">Abbreviation for Fallback state \(default: FB\)</t>
+    <t id="9359">Abbreviation for Isolated state \(default: IS\)</t>
+    <t id="9360">Abbreviation for Trading state \(default: TD\)</t>
+    <t id="9361">Abbreviation for Idle state \(default: ID\)</t>
+    <t id="9362">Abbreviation for Escape state \(default: ES\)</t>
+    <t id="9367">Abbreviation for Unreachable state \(default: UR\)</t>
+    <t id="9368">Abbreviation for Pilot Exchange state \(default: PE\)</t>
+    <t id="9369">Shown as prefix for MK3 ships affected by a custom faction blacklist \(including subordinates\). Default: CB</t>
     
     
     
@@ -1140,20 +1187,20 @@
     <t id="30027">Min Product Storage %</t>
     
     
-    <t id="30110">Player station to sell wares from (station assignment required)</t>
-    <t id="30111">Maximum gate distance for finding NPC buyers (limited by pilot skill)</t>
+    <t id="30110">Player station to sell wares from \(station assignment required\)</t>
+    <t id="30111">Maximum gate distance for finding NPC buyers \(limited by pilot skill\)</t>
     <t id="30113">Optional ware filter; leave empty to sell all station products and tradewares</t>
     <t id="30114">Minimum cargo fill percentage before departing on sell trips</t>
-    <t id="30115">Max extra jumps allowed when adding a second ware to a trip (0 = only buyers directly on the route)</t>
+    <t id="30115">Max extra jumps allowed when adding a second ware to a trip \(0 = only buyers directly on the route\)</t>
     <t id="30116">Minimum cargo fill percentage before departing on supply trips. Fills up to full hold when demand and supply allow; shorter loads only if remaining station need is below this floor.</t>
     <t id="30121">When enabled, also buy resources for the station. Supply takes priority when storage drops below minimum threshold</t>
     <t id="30122">When any resource drops below this percentage of its target, supply takes priority over selling. Ignored if station cannot afford resources</t>
-    <t id="30124">Sell selection: 1 = Cargo (prefer highest station storage fill % for that ware; ties broken by profit score), 2 = Profit (highest profit score)</t>
-    <t id="30125">Allow chaining multiple sell trades in one cycle (up to 3 wares/targets). Disable to run single-trade cycles only</t>
-    <t id="30126">When enabled, return to home station and dock between trade cycles. When disabled, continue searching from current location (legacy behavior)</t>
+    <t id="30124">Sell selection: 1 = Cargo \(prefer highest station storage fill % for that ware; ties broken by profit score\), 2 = Profit \(highest profit score\)</t>
+    <t id="30125">Allow chaining multiple sell trades in one cycle \(up to 3 wares/targets\). Disable to run single-trade cycles only</t>
+    <t id="30126">When enabled, return to home station and dock between trade cycles. When disabled, continue searching from current location \(legacy behavior\)</t>
     <t id="30128">Allow internal storage transfers without station buy/sell offers. Uses ware exchange for buffer pickup and delivery. Station trade rules still apply when Ignore Trade Rules is off.</t>
-    <t id="30129">Minimum relative price for NPC buyers when selling station products. Order slider 0-200 (100 = average, 0 = -100%, 200 = +100%) maps to normalized -1.0 to +1.0. Higher = only expensive buyers. Lower = more buyer options. Supply runs use the inverted value for supplier price caps.</t>
-    <t id="30127">Minimum station storage fill % (of configured per-ware max) required before a product or tradeware is sold. Wares below this threshold are skipped. 0 = no minimum.</t>
+    <t id="30129">Minimum relative price for NPC buyers when selling station products. Order slider 0-200 \(100 = average, 0 = -100%, 200 = +100%\) maps to normalized -1.0 to +1.0. Higher = only expensive buyers. Lower = more buyer options. Supply runs use the inverted value for supplier price caps.</t>
+    <t id="30127">Minimum station storage fill % \(of configured per-ware max\) required before a product or tradeware is sold. Wares below this threshold are skipped. 0 = no minimum.</t>
     
     
     <t id="30200">Selling %1 %2 from %3 to %4</t>
@@ -1162,7 +1209,7 @@
     <t id="30203">Home station %1 is no longer player-owned - order cancelled</t>
     <t id="30204">Station assignment required - order cancelled</t>
     <t id="30205">MK1 Station Trader started at %1</t>
-    <t id="30206">Completed sale: %1 %2 sold to %3 for %4 Cr (profit: %5 Cr)</t>
+    <t id="30206">Completed sale: %1 %2 sold to %3 for %4 Cr \(profit: %5 Cr\)</t>
     <t id="30207">Multi-ware trip: delivering %1 wares to %2 destinations</t>
     <t id="30208">Supplying %1 %2 to %3 from %4</t>
     
@@ -1182,7 +1229,7 @@
     
     <t id="31002">GalaxyMiner</t>
     <t id="31102">Autonomous mining with station supply and XP progression</t>
-    <t id="31110">Station to mine for and deliver to (mutually exclusive with Home Sector)</t>
+    <t id="31110">Station to mine for and deliver to \(mutually exclusive with Home Sector\)</t>
     <t id="31011">Home Sector</t>
     <t id="31111">Sector to operate in; used when no Home Station is set</t>
     <t id="31012">Resource Basket</t>
@@ -1200,8 +1247,8 @@
     <t id="31018">Auto Deploy Resource Probes</t>
     <t id="31118">Hybrid scout-and-mine: opportunistically deploys probes in mining sectors, collects stale probes from sectors that no longer match the basket, and - when find_closest_resource turns up nothing because the basket asteroids are undiscovered - flies to a sector that has the asteroid type, runs the vanilla resource-scout sweep there to drop a probe, then resumes normal mining the next loop iteration. The Probe Stock Target slider controls per-trip restock amount when the ship runs out.</t>
     <t id="31019">Max Gather Distance</t>
-    <t id="31119">Maximum gate distance for gathering (0 uses pilot/commander skill cap)</t>
-    <t id="31120">Maximum gate distance for selling (0 uses pilot/commander skill cap)</t>
+    <t id="31119">Maximum gate distance for gathering \(0 uses pilot/commander skill cap\)</t>
+    <t id="31120">Maximum gate distance for selling \(0 uses pilot/commander skill cap\)</t>
     <t id="31021">Fleet Balancing</t>
     <t id="31121">Enable deterministic intent coordination to reduce station overflow</t>
     <t id="31022">Demand Recheck Interval</t>
@@ -1217,7 +1264,7 @@
     <t id="31028">Player Stations Only</t>
     <t id="31128">When enabled, only player-owned stations are considered as demand targets.</t>
     <t id="31031">Check Demand First</t>
-    <t id="31131">When enabled, the miner only mines wares with a live station buy offer (station manager demand). Storage target scales priority among offered wares. When disabled, it mines from the Resource Basket without demand checks and stockpiles until a buyer is available (recommended for single-resource fleets).</t>
+    <t id="31131">When enabled, the miner only mines wares with a live station buy offer \(station manager demand\). Storage target scales priority among offered wares. When disabled, it mines from the Resource Basket without demand checks and stockpiles until a buyer is available \(recommended for single-resource fleets\).</t>
     <t id="31032">Physical storage abort %</t>
     <t id="31132">For pilots level 6+: stop mining the current ware when station physical stock plus all relevant miners' in-flight cargo would exceed current station stock by this percentage. Uses live cargo counts, not the overflow threshold. 0 = disabled.</t>
     <t id="31029">Probe Stock Target</t>
@@ -1226,8 +1273,8 @@
     <t id="31200">GalaxyMiner: no mineable wares available. Ship %1 [%2], Fleet: %3</t>
     <t id="31201">GalaxyMiner: set Home Station or Home Position.</t>
     <t id="31202">GalaxyMiner: cargo hold full, waiting for station capacity. Ship %1 [%2], Fleet: %3</t>
-    <t id="31130">How many collector (mining) drones the miner buys when it has run OUT of the needed type (solid ore / liquid gas). The buy is triggered ONLY when the ship has zero collectors of that type - a miner that still has at least one is never topped up or re-bought, so existing drones are kept. Capped by the ship's unit-bay capacity. Set to 0 to disable automatic collector-drone purchases and manage drones manually. Default 5 is a full drone set for normal mining speed.</t>
-    <t id="31129">Number of resource probes the miner buys per restock trip. The buy is triggered ONLY when the ship has run out of probes (count = 0), not on every deploy - that way the miner runs through its full probe load between supply runs instead of detouring after each deployment. Capped by the ship's total deployable capacity (shared with satellites/mines/etc); a slider value larger than free deployable space gracefully degrades to "fill what fits". Only takes effect when Auto Deploy Resource Probes is enabled - the same setting also drives opportunistic probe deployment in mining sectors and collection of stale probes (probes in sectors with no basket-relevant resources).</t>
+    <t id="31130">How many collector \(mining\) drones the miner buys when it has run OUT of the needed type \(solid ore / liquid gas\). The buy is triggered ONLY when the ship has zero collectors of that type - a miner that still has at least one is never topped up or re-bought, so existing drones are kept. Capped by the ship's unit-bay capacity. Set to 0 to disable automatic collector-drone purchases and manage drones manually. Default 5 is a full drone set for normal mining speed.</t>
+    <t id="31129">Number of resource probes the miner buys per restock trip. The buy is triggered ONLY when the ship has run out of probes \(count = 0\), not on every deploy - that way the miner runs through its full probe load between supply runs instead of detouring after each deployment. Capped by the ship's total deployable capacity \(shared with satellites/mines/etc\); a slider value larger than free deployable space gracefully degrades to "fill what fits". Only takes effect when Auto Deploy Resource Probes is enabled - the same setting also drives opportunistic probe deployment in mining sectors and collection of stale probes \(probes in sectors with no basket-relevant resources\).</t>
 
     
     
@@ -1257,7 +1304,7 @@
     <t id="33007">Maximum purchase price for NPC suppliers, including explicit source stations and reverse-trip NPC suppliers. Player-owned suppliers do not use this price cap.</t>
     <t id="33008">Automatic sourcing: buy from market suppliers for the selected destinations. Source storage limits and return-trip collection do not apply.</t>
     <t id="33009">Used when Auto Wares is off. Empty means all suitable wares; saved selections are retained while Auto Wares is on.</t>
-    <t id="33010">Manual Wares (empty = all)</t>
+    <t id="33010">Manual Wares \(empty = all\)</t>
     <t id="33011">This priority preference is outside the manual ware filter and excluded by current legality for new purchases. It is retained and may still affect disposal of existing cargo.</t>
     <t id="33012">This priority preference is outside the manual ware filter for new purchases. It is retained and may still affect disposal of existing cargo.</t>
     <t id="33013">This priority preference is excluded by current legality for new purchases. It is retained and may still affect disposal of existing cargo.</t>
@@ -1268,7 +1315,7 @@
     <t id="33018">Supplier Search Distance</t>
     <t id="33019">Customer coverage range. It also remains the selling range for cargo disposal and recovery when Serve Home Only is enabled.</t>
     <t id="33020">Per-ware station fill ceiling for ordinary station supply. Build storage does not use this threshold.</t>
-    <t id="33021">Priority ware bonus: 1 adds no score; 2-10 add (value minus 1) times the base supply score. Priority wares can still bypass applicable minimum-cargo checks at 1.</t>
+    <t id="33021">Priority ware bonus: 1 adds no score; 2-10 add \(value minus 1\) times the base supply score. Priority wares can still bypass applicable minimum-cargo checks at 1.</t>
     <t id="33022">Wares preferred in scoring. Keep this list even with a neutral score bonus: priority wares can also bypass applicable minimum-cargo filtering.</t>
     <t id="33023">Include station resource wares. In manual mode this is combined with the selected ware list.</t>
     <t id="33024">Include station intermediate wares. In manual mode this is combined with the selected ware list.</t>
@@ -1298,7 +1345,7 @@
     <t id="33106">Choose at least one valid Destination Station. Empty sources are allowed for automatic sourcing.</t>
     <t id="33107">Source and destination selections contain only the same station. Choose a different endpoint.</t>
     <t id="33108">Bidirectional storage needs Min &lt; Static &lt; Max. The order will use %1% / %2% / %3%.</t>
-    <t id="33109">Low Volume Floor (%1%) exceeds the normal minimum fill (%2%), so it can require larger loads instead of smaller ones.</t>
+    <t id="33109">Low Volume Floor \(%1%\) exceeds the normal minimum fill \(%2%\), so it can require larger loads instead of smaller ones.</t>
     <t id="33110">This selected delivery target is blocked and will be excluded.</t>
     <t id="33111">Player Stations Only excludes this NPC delivery target.</t>
     <t id="33112">This block excludes a selected delivery target.</t>
@@ -1327,7 +1374,7 @@
     <t id="33306">Blocked</t>
     <t id="33307">Allowed</t>
     <t id="33308">Apply to planned order</t>
-    <t id="33309">%1 (currently unavailable)</t>
+    <t id="33309">%1 \(currently unavailable\)</t>
     <t id="33310">%1 blocked - Configure...</t>
     <t id="33311">Configure faction filter...</t>
     <t id="33312">Inherited from %1 - Edit commander...</t>
@@ -1349,9 +1396,9 @@
     <t id="20014">Max Storage %</t>
     <t id="20015">Ware Filter</t>
     <t id="20016">Bidirectional Mode</t>
-    <t id="20017">Home Station (optional)</t>
+    <t id="20017">Home Station \(optional\)</t>
     <t id="20018">Max Distance</t>
-    <t id="20032">Home Sector (optional)</t>
+    <t id="20032">Home Sector \(optional\)</t>
     <t id="20033">Supplier Price Cap</t>
     <t id="20019">Cycle Wait Time</t>
     <t id="20030">Allow Low Volume</t>
@@ -1364,12 +1411,12 @@
     <t id="20115">Optional ware filter; leave empty to distribute all wares from the source</t>
     <t id="20116">Enable return-trip collection from destinations back to source when destinations have excess</t>
     <t id="20117">Optional home station for assignment. If empty, ship remains unassigned to stations.</t>
-    <t id="20118">Maximum gate distance between source and destinations (0 = unlimited)</t>
+    <t id="20118">Maximum gate distance between source and destinations \(0 = unlimited\)</t>
     <t id="20132">Optional home sector used for Idle Parking when no home station is set.</t>
-    <t id="20133">Maximum relative price when buying from NPC suppliers. Applies in auto-source mode and when an NPC station is in Source Stations. Slider 0-200: 100 = galaxy average, 90 = up to 10% above average (default). Lower = more lenient (allows higher buy prices); higher = stricter. Player-owned suppliers are always preferred first (price cap does not apply to them). Within each group, the cheapest offer wins. Any offer under the cap is acceptable - MK2 does not compare supplier price to destination buy price.</t>
+    <t id="20133">Maximum relative price when buying from NPC suppliers. Applies in auto-source mode and when an NPC station is in Source Stations. Slider 0-200: 100 = galaxy average, 90 = up to 10% above average \(default\). Lower = more lenient \(allows higher buy prices\); higher = stricter. Player-owned suppliers are always preferred first \(price cap does not apply to them\). Within each group, the cheapest offer wins. Any offer under the cap is acceptable - MK2 does not compare supplier price to destination buy price.</t>
     <t id="20119">Time to wait between distribution cycles</t>
     <t id="20130">Allow smaller urgency-aware delivery chunks below normal minimum cargo fill.</t>
-    <t id="20131">Minimum cargo fill % of hold when low-volume mode is active. Uses this order value as-is (1-50). Critical destinations may use half.</t>
+    <t id="20131">Minimum cargo fill % of hold when low-volume mode is active. Uses this order value as-is \(1-50\). Critical destinations may use half.</t>
     <t id="20200">Distributing %1 %2 from %3 to %4</t>
     <t id="20201">Return trip: collecting %1 %2 from %3 to %4</t>
     <t id="20202">No distribution needed - all destinations adequately supplied</t>
@@ -1382,7 +1429,7 @@
     <t id="20510">Default Min Storage %</t>
     <t id="20511">Default Static Storage %</t>
     <t id="20512">Default Max Storage %</t>
-    <t id="20513">Default Cycle Wait (s)</t>
+    <t id="20513">Default Cycle Wait \(s\)</t>
     <t id="20514">Minimum Cargo Fill %</t>
     <t id="20520">Notification Verbosity</t>
     <t id="20521">Debug Level</t>

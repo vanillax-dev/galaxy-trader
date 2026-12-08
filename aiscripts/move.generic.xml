@@ -327,7 +327,7 @@
                   <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
                     $Message = $logbookMessage,
                     $Category = 'alerts',
-                    $Title = 'Route Path Changed: ' + this.ship.knownname,
+                    $Title = {77000,9964}.[this.ship.knownname],
                     $Object = this.ship,
                     $Ship = this.ship,
                     $Interaction = 'showonmap',
@@ -482,7 +482,7 @@
                       <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
                         $Message = $logbookMessage,
                         $Category = 'alerts',
-                        $Title = 'Enemy Ship Escaped: ' + $leftSectorName,
+                        $Title = {77000,9965}.[$leftSectorName],
                         $Object = $trackedSector,
                         $Interaction = 'showonmap',
                         $Highlighted = false

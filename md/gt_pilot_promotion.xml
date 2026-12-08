@@ -452,7 +452,7 @@
         <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
           <param name="Message" value="'Pilot ' + $pilot.name + ' promotion prepared: GT order moved from ' + $sourceShip.knownname + ' to ' + $targetShip.knownname + '. Please assign pilot ' + $pilot.name + ' to ' + $targetShip.knownname + ' manually if needed.'"/>
           <param name="Category" value="'news'"/>
-          <param name="Title" value="'Pilot Promotion Prepared: ' + $pilot.name"/>
+          <param name="Title" value="{77000,9977}.[$pilot.name]"/>
           <param name="Object" value="$targetShip"/>
         </run_actions>
         

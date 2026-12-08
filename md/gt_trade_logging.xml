@@ -1053,7 +1053,7 @@
           <!-- Write to ship logbook -->
           <write_to_logbook 
             category="upkeep" 
-            title="'Training Update: ' + $pilot.name + ' (' + $ship.knownname + ')'" 
+            title="{77000,9992}.[$pilot.name] + ' (' + $ship.knownname + ')'" 
             interaction="showonmap" 
             object="$ship" 
             text="$message"
@@ -1142,7 +1142,7 @@
           <set_value name="$colorReset" exact="'\033X'"/>
           
           <!-- Apply green color to "Training Success:" prefix -->
-          <set_value name="$coloredTitle" exact="$greenColor + 'Training Success: ' + $colorReset + $pilot.name + ' (' + $ship.knownname + ')'"/>
+          <set_value name="$coloredTitle" exact="$greenColor + {77000,9991} + ' ' + $colorReset + $pilot.name + ' (' + $ship.knownname + ')'"/>
           
           <!-- Write to ship logbook with bonus indicator -->
           <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">

@@ -97,7 +97,7 @@
         </do_if>
         
         <!-- Show welcome notification -->
-        <show_notification text="'GalaxyTrader MK3 Activated'" timeout="5s"/>
+        <show_notification text="{77000,9961}" timeout="5s"/>
         <!-- Broadcast initialization signal for dependent modules -->
         <signal_cue cue="md.GT_CoreSystem.SystemInit"/>
         <!-- Legacy registration catch-up: seed original ship names for already-registered pilots -->
@@ -500,7 +500,7 @@
             
             <!-- Notify player (respect FleetUpdates setting) -->
             <do_if value="global.$GT_Config? and global.$GT_Config.$Notifications? and global.$GT_Config.$Notifications.$FleetUpdates">
-              <show_notification text="'GalaxyTrader MK3: ' + $ship.knownname + ' registered for advanced trading'" timeout="3s"/>
+              <show_notification text="{77000,9960}.[$ship.knownname]" timeout="3s"/>
             </do_if>
             <!-- Trigger XP system pilot registration for ship renaming -->
             <set_value name="global.$GT_RegisterPilot" exact="$ship.pilot"/>
@@ -5155,7 +5155,7 @@
                 <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                   <param name="Message" value="$logbookMessage"/>
                   <param name="Category" value="'general'"/>
-                  <param name="Title" value="'Pilot Status: ' + $pilot.name"/>
+                  <param name="Title" value="{77000,9981}.[$pilot.name]"/>
                   <param name="Object" value="$ship"/>
                   <param name="Interaction" value="'showonmap'"/>
                 </run_actions>
@@ -6366,7 +6366,7 @@
                   <set_value name="$message" exact="{77000,3215}.[player.name]"/>
                   <write_to_logbook
                     category="general"
-                    title="'Pilot Status: ' + $oldPilot.name"
+                    title="{77000,9981}.[$oldPilot.name]"
                     interaction="showonmap"
                     object="$ship"
                     text="$message"/>

@@ -49,7 +49,7 @@
     <t id="1066">Ticaret puanlamasında tercih edilen mallar. Puanları Öncelik Puanı %'si ile çarpılır.</t>
     <t id="1067">Score multiplier for Priority Wares: 100%=normal, 150%=+50%%, 200%=2x, 300%=3x. Applied last.</t>
     <t id="1068">-- Öncelikli Kargo Filtresi --</t>
-    <t id="1069">Mallar (manuel)</t>
+    <t id="1069">Mallar \(manuel\)</t>
     <t id="1070">Rota yasallığını kontrol et</t>
     <t id="1072">Yalnızca ana üssü tedarik et</t>
     <t id="1073">Oyuncu Tedarikçi Önceliği</t>
@@ -72,31 +72,31 @@
     <t id="1094">Engellenen İstasyonlar</t>
     <t id="1095">Burada seçilen istasyonlar MK3 ticaretinden hariç tutulur. Tüccar bu istasyonlardan ne alım yapar ne de satış yapar.</t>
     <t id="1096">Boşta Park Etme</t>
-    <t id="1097">Etkinleştirildiğinde, tekrar tekrar iş bulamayan gemiler ana istasyonlarında veya ana sektörlerinde park eder. Sektör parkı önce oyuncu istasyonlarını, sonra dost istasyonları tercih eder. Yanaşma bırakma süresi genel ayarlarda belirlenir (0 = iş bulunana kadar yanaşmış kalır).</t>
+    <t id="1097">Etkinleştirildiğinde, tekrar tekrar iş bulamayan gemiler ana istasyonlarında veya ana sektörlerinde park eder. Sektör parkı önce oyuncu istasyonlarını, sonra dost istasyonları tercih eder. Yanaşma bırakma süresi genel ayarlarda belirlenir \(0 = iş bulunana kadar yanaşmış kalır\).</t>
     <t id="1098">Otomatik ölçek</t>
     <t id="1099">Etkinleştirildiğinde, zorunlu eğitim veya Ticaret Akademisi tamamlandıktan sonra atlama mesafesi kaydırıcıları pilota izin verilen maksimum menzile ayarlanır. Mesafeleri elle ayarlamak için kapatın.</t>
     <t id="1100">Küçük hedef dolumlarına izin ver</t>
     <t id="1101">Min. Kargo Kullanımı açıkken, kalan hedef talebini tamamen karşılıyorsa üçte bir hacim tabanının altındaki ek çoklu ticaret ayaklarına izin ver.</t>
-    <t id="1110">Mesafenin ticaret puanlamasına etkisi: 0%=Mesafeyi yoksay (saf kâr), 50%=Dengeli, 100%=Yakın ticaretleri tercih et (2x mesafe cezası)</t>
+    <t id="1110">Mesafenin ticaret puanlamasına etkisi: 0%=Mesafeyi yoksay \(saf kâr\), 50%=Dengeli, 100%=Yakın ticaretleri tercih et \(2x mesafe cezası\)</t>
     <t id="1111">Üs bir istasyon olduğunda: gemiyi istasyon ticaret astı olarak ata</t>
     <t id="1112">Oyuncu tedarikçi önceliği: 0 = oyuncuya ait tedarikçileri hariç tut, 1-10 = hizip tedarikçilerine karşı tercih</t>
     <t id="1113">Hizip tedarikçi önceliği: 0 = oyuncuya ait olmayan tedarikçileri hariç tut, 1-10 = oyuncu tedarikçilerine karşı tercih</t>
-    <t id="1114">Döngü başına zincirleme ticaret turu (üst sınır 3)</t>
+    <t id="1114">Döngü başına zincirleme ticaret turu \(üst sınır 3\)</t>
     <t id="1115">Min. Kargo Kullanımını etkinleştir</t>
     <t id="1116">Tedarik parçaları için asgari kargo kullanım filtresini etkinleştir</t>
-    <t id="1117">Tedarik parçası başına hedef kargo doluluk oranı (%)</t>
+    <t id="1117">Tedarik parçası başına hedef kargo doluluk oranı \(%\)</t>
     <t id="11001">İnşa Deposu Önceliği</t>
     <t id="11002">İstasyon Önceliği</t>
     <t id="11003">Yardımcı Gemi Önceliği</t>
     <t id="11004">Taşıyıcı Önceliği</t>
-    <t id="11005">0 = devre dışı. 1-10 = puan çarpanı (10 = en güçlü yönelim). Nihai puan = tedarik puanı x çarpan.</t>
-    <t id="11006">1 = ek puan yok (öncelikli kargo listesi değişmez). 2-10 = ticaret kargosu öncelik listesindeyse (çarpan-1) x temel tedarik puanı ekler. Tür puanının üzerine uygulanır.</t>
+    <t id="11005">0 = devre dışı. 1-10 = puan çarpanı \(10 = en güçlü yönelim\). Nihai puan = tedarik puanı x çarpan.</t>
+    <t id="11006">1 = ek puan yok \(öncelikli kargo listesi değişmez\). 2-10 = ticaret kargosu öncelik listesindeyse \(çarpan-1\) x temel tedarik puanı ekler. Tür puanının üzerine uygulanır.</t>
     <t id="11007">Öncelikli mal bonusu</t>
-    <t id="11008">%1: Tüm teslimat hedefi öncelik kaydırıcıları 0 olarak ayarlı - bu emrin teslimat hedefi yok. Tedarik seferlerini sürdürmek için en az bir sınıfı (İnşaat Deposu, İstasyonlar veya Yardımcı Gemiler) etkinleştirin.</t>
+    <t id="11008">%1: Tüm teslimat hedefi öncelik kaydırıcıları 0 olarak ayarlı - bu emrin teslimat hedefi yok. Tedarik seferlerini sürdürmek için en az bir sınıfı \(İnşaat Deposu, İstasyonlar veya Yardımcı Gemiler\) etkinleştirin.</t>
     <t id="11015">İstasyon Beyaz Listesi</t>
     <t id="11016">Oyuncu istasyonları: müşteri ve tedarikçi olarak izin verilir. NPC istasyonları: yalnızca tedarikçi olarak izin verilir. Listede hiç oyuncu istasyonu yoksa tüm müşterilere izin verilir. Listede hiç NPC istasyonu yoksa tüm tedarikçilere izin verilir. Boş = kısıtlama yok.</t>
     <t id="11017">İstasyon Kara Listesi</t>
-    <t id="11018">Oyuncu istasyonları: müşteri ve tedarikçi olarak engellenir. NPC istasyonları: yalnızca tedarikçi olarak engellenir. Listede en az bir oyuncu istasyonu varsa müşteri engelleri etkinleşir. Listede herhangi bir istasyon (oyuncu veya NPC) varsa tedarikçi engelleri etkinleşir. Boş = kısıtlama yok.</t>
+    <t id="11018">Oyuncu istasyonları: müşteri ve tedarikçi olarak engellenir. NPC istasyonları: yalnızca tedarikçi olarak engellenir. Listede en az bir oyuncu istasyonu varsa müşteri engelleri etkinleşir. Listede herhangi bir istasyon \(oyuncu veya NPC\) varsa tedarikçi engelleri etkinleşir. Boş = kısıtlama yok.</t>
     <t id="7001">[İLERLEMEK]</t>
     <t id="7002">[EĞİTİM]</t>
     <t id="7008">[GERİ ÇEKİLMEK]</t>
@@ -107,8 +107,8 @@
     <t id="7006">[YENİ YÖNLENDİR]</t>
     <t id="7007">[TEMİZLİK]</t>
     <t id="1020">Tüccarın faaliyet gösterdiği ana sektörü veya istasyonu seçin</t>
-    <t id="1021">Mal satın alırken maksimum atlama kapısı mesafesi (pilot becerisiyle sınırlıdır)</t>
-    <t id="1022">Mal satarken maksimum atlama kapısı mesafesi (pilot becerisiyle sınırlıdır)</t>
+    <t id="1021">Mal satın alırken maksimum atlama kapısı mesafesi \(pilot becerisiyle sınırlıdır\)</t>
+    <t id="1022">Mal satarken maksimum atlama kapısı mesafesi \(pilot becerisiyle sınırlıdır\)</t>
     <t id="1023">Kategoriye göre uygun ürünlerin otomatik seçimi</t>
     <t id="1024">Belirli ticari malların manuel seçimi</t>
     <t id="1025">Kaçak ve yasadışı malların ticaretine izin ver</t>
@@ -119,22 +119,22 @@
     <t id="1030">Ürün odağı: 0=Dengeli, 1=Gelişmiş, 2=Temel ihtiyaçlar, 3=Yasadışı, 4=Toplu mallar</t>
     <t id="1031">Ticaret alanı: 0=Dengeli, 1=Ana odak, 2=Serbest dolaşım</t>
     <t id="1032">Bildirim düzeyi: 0=Minimum, 1=Normal, 2=Ayrıntılı mesajlar</t>
-    <t id="1033">Bir ticareti kabul etmek için gereken minimum kargo doluluk %. 0 = kapalı (her hacmi kabul et). Daha yüksek değerler küçük yükleri atlar.</t>
+    <t id="1033">Bir ticareti kabul etmek için gereken minimum kargo doluluk %. 0 = kapalı \(her hacmi kabul et\). Daha yüksek değerler küçük yükleri atlar.</t>
     <t id="1034">Piyasa verileri ve fiyat bilgileri ne sıklıkta güncellenir?</t>
     <t id="1035">Hata ayıklama çıktı düzeyi: 0=Yok, 1=Temel, 2=Ayrıntılı günlük kaydı</t>
-    <t id="1036">Filo ile karlı ticaret rotalarını paylaşın (hızlı erişim için önbelleğe alınır)</t>
+    <t id="1036">Filo ile karlı ticaret rotalarını paylaşın \(hızlı erişim için önbelleğe alınır\)</t>
     <t id="1037">Ticareti önbelleğe almak ve filoyla paylaşmak için gereken minimum kar</t>
     <t id="1038">Önbelleğe alınmış ticaret rotaları geçersiz hale gelmeden önce izin verilen maksimum kar düşüşü</t>
     <t id="1039">Önbelleğe alınmış ticaret rotalarının süresi dolmadan ne kadar süre geçerli kalır?</t>
-    <t id="1040">Bireysel ticari değerlendirmelerin ve retlerin ayrıntılı günlüğe kaydedilmesini etkinleştirin (çok ayrıntılı olabilir)</t>
-    <t id="1041">İşlem başına kayıt defteri girişlerini ve kapsamlı eğitim mesajlarını etkinleştirin (TaterTrader stili)</t>
-    <t id="1053">Bu listedeki sektörler kara listelerin dışında bırakılır (her zaman izin verilir)</t>
+    <t id="1040">Bireysel ticari değerlendirmelerin ve retlerin ayrıntılı günlüğe kaydedilmesini etkinleştirin \(çok ayrıntılı olabilir\)</t>
+    <t id="1041">İşlem başına kayıt defteri girişlerini ve kapsamlı eğitim mesajlarını etkinleştirin \(TaterTrader stili\)</t>
+    <t id="1053">Bu listedeki sektörler kara listelerin dışında bırakılır \(her zaman izin verilir\)</t>
     <t id="1055">Taşıyıcıları ve yardımcı gemileri ticaretin dışında tutun</t>
     <t id="1057">İnşa depolama gemilerini ticaretin dışında bırak</t>
-    <t id="1059">Teklif arama sırasında istasyon ticaret kurallarını göz ardı et (gelişmiş; normalde engellenen teklifleri seçebilir)</t>
+    <t id="1059">Teklif arama sırasında istasyon ticaret kurallarını göz ardı et \(gelişmiş; normalde engellenen teklifleri seçebilir\)</t>
     <t id="1061">Tedarik modundaki MK1 tüccarı olan oyuncu istasyonlarını atla</t>
-    <t id="1062">Kendi istasyonlarınızı içeren rotalarda ticaret puanını yükselt (100% puan bonusu)</t>
-    <t id="1071">Yasadışı Mallara İzin Ver etkinleştirildiğinde, yalnızca atlama yolundaki tüm sektörlerde (alış, satış ve ara sektörler) yasalsa yasa dışı malların ticaretini yapın.</t>
+    <t id="1062">Kendi istasyonlarınızı içeren rotalarda ticaret puanını yükselt \(100% puan bonusu\)</t>
+    <t id="1071">Yasadışı Mallara İzin Ver etkinleştirildiğinde, yalnızca atlama yolundaki tüm sektörlerde \(alış, satış ve ara sektörler\) yasalsa yasa dışı malların ticaretini yapın.</t>
     <t id="1087">Tedarikçi satın alma araması için evden maksimum atlama mesafesi</t>
     <t id="1089">Devre dışı bırakıldığında gemi, yalnızca ev modu yerine aciliyet önceliğine göre kapsama alanındaki istasyonlara tedarik sağlayabilir</t>
     <t id="2000">%s, %s XP kazandı!</t>
@@ -154,62 +154,62 @@
     <t id="3102">İstasyon Tüccarı: %1 %2 malzemesini %3 konumundan %5%% seviyesinde %4 konumuna %6%% seviyesinde tedarik ediyor.</t>
     <t id="3103">İstasyon Tüccarı: %1 %2 ürününü %3 konumuna %4 fiyatına satıyor. Beklenen kâr %5.</t>
     <t id="3104">%1 %2 için işlem başarıyla tamamlandı. Toplam kâr: %3 Kredi.</t>
-    <t id="3105">Ticaret yolu önbelleğe alındı: %1 %2, %3'den %4'e (Kar: %5 Cr)</t>
+    <t id="3105">Ticaret yolu önbelleğe alındı: %1 %2, %3'den %4'e \(Kar: %5 Cr\)</t>
     <t id="3106">\nBu işlemden önceki toplam tahmini ömür boyu kar: %1 Cr.</t>
     <t id="3107">Çoklu ticaret sıraya alınıyor: %1. %2 kar elde etmeliyim.</t>
     <t id="3108">%1 %2 için ticaret emri kuyruğa alınıyor. %3 konumundan alınıyor, %5 fiyatıyla %4 konumuna satılıyor. Yaklaşık %6 kâr elde etmeliyim.</t>
-    <t id="3110">%1 %2 tedarik görevi sıraya alınıyor. %4 konumundan %3 fiyatına tedarik, %5 konumuna teslimat. Müşteri alış üst limiti %6 - limitin %7/birim altında (%8 toplam).</t>
+    <t id="3110">%1 %2 tedarik görevi sıraya alınıyor. %4 konumundan %3 fiyatına tedarik, %5 konumuna teslimat. Müşteri alış üst limiti %6 - limitin %7/birim altında \(%8 toplam\).</t>
     <t id="3111">%1 %2 tedariki sıraya alınıyor: %3'ten %4'e.</t>
-    <t id="3112">Tedarik sıraya alındı (%1 bacak): %2. Müşteri alış limitinin toplam %3 altında.</t>
+    <t id="3112">Tedarik sıraya alındı \(%1 bacak\): %2. Müşteri alış limitinin toplam %3 altında.</t>
     <t id="3113">İstasyon Tüccarı: ihracat çoklu ticaret sıraya alınıyor: %1. Beklenen kâr %2.</t>
     <t id="3120">Pilot Transferi Başlatıldı</t>
-    <t id="3121">Aktarım protokolü onaylandı. %1 (%2) ve %3 (%4), aktarım kapsülü veya doğrudan mürettebat transferi yoluyla komuta koltuklarını değiştirecek.</t>
-    <t id="31310">Pilot Değişimi (seçim)</t>
+    <t id="3121">Aktarım protokolü onaylandı. %1 \(%2\) ve %3 \(%4\), aktarım kapsülü veya doğrudan mürettebat transferi yoluyla komuta koltuklarını değiştirecek.</t>
+    <t id="31310">Pilot Değişimi \(seçim\)</t>
     <t id="31311">Pilot değişimi: en az iki GT gemisi seçin.</t>
     <t id="31312">Pilot değişimi: seçimde yalnızca tek bir gemi sınıfı var - değişim gerekmiyor.</t>
     <t id="31313">Pilot değişimi: pilotlar zaten iyi eşleşmiş.</t>
     <t id="31314">Pilot değişimi: %1 değişim kuyruğa alındı.</t>
     <t id="31315">Pilot Değişim Planı</t>
     <t id="31316">Planlanan değişimler:</t>
-    <t id="31317">%1 (%2, %3 S%4) &lt;-&gt; %5 (%6, %7 S%8)</t>
+    <t id="31317">%1 \(%2, %3 S%4\) &lt;-&gt; %5 \(%6, %7 S%8\)</t>
     <t id="31318">Buluşma:</t>
-    <t id="31319">%1 -&gt; %2 (%3), %4</t>
+    <t id="31319">%1 -&gt; %2 \(%3\), %4</t>
     <t id="31320">Döngü: %1 gemi, aktarım kapsülüyle %2 değişim adımı</t>
     <t id="31321">%1 bağımsız çift, her biri kendi istasyonuyla</t>
     <t id="31323">%1 -&gt; uygun istasyon bulunamadı</t>
     <t id="31324">Değişmeyenler:</t>
-    <t id="31329">%1 (%2, %3, S%4): %5</t>
+    <t id="31329">%1 \(%2, %3, S%4\): %5</t>
     <t id="31330">Bu gemi sınıfı için zaten en uygun durumda</t>
     <t id="31331">Filo komutanı - daha düşük seviyeli bir pilot almaz</t>
     <t id="31332">Sınıflar arası değişim pilot performans cezasına yol açar</t>
     <t id="31333">Seçimde sınıflar arası eş yok</t>
     <t id="31334">Bu planda faydalı başka değişim kalmadı</t>
     <t id="31335">... ve gösterilmeyen %1 tane daha</t>
-    <t id="31336">Pilot değişimi yapıldı: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31337">Döngüsel pilot değişimi yapıldı: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31338">Pilot Değişimi (tüm GT gemileri)</t>
+    <t id="31336">Pilot değişimi yapıldı: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31337">Döngüsel pilot değişimi yapıldı: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31338">Pilot Değişimi \(tüm GT gemileri\)</t>
     <t id="31340">Zaten pilot değişimi için kuyrukta</t>
     <t id="31341">Pilot şu anda eğitimde</t>
     <t id="31342">Pilot engelli - eğitim gerekli</t>
     <t id="31343">Kuyruğa alınan değişimler:</t>
-    <t id="31344">Pilot Değişimi (filo)</t>
-    <t id="31345">Gemi değişikliği eşiğinin altında: %1 (%2, %3) seviye %4 pilot alıyor, gereken seviye %5</t>
+    <t id="31344">Pilot Değişimi \(filo\)</t>
+    <t id="31345">Gemi değişikliği eşiğinin altında: %1 \(%2, %3\) seviye %4 pilot alıyor, gereken seviye %5</t>
     <t id="31339">Aktarım protokolü onaylandı. %1, aktarım kapsülü veya doğrudan mürettebat transferi yoluyla komuta koltuklarını değiştirecek.</t>
     <t id="3200">Merhaba Komutan %1,\n\n"%2" unvanı için sertifikasyon sınavına girecek kadar deneyim kazandım. Sınav %4 konumunda yaklaşık %3 dakika sürecek.\n\nBu, kariyer gelişimimde önemli bir dönüm noktası. Sınav; gelişmiş ticaret protokolleri, pazar analizi ve filo koordinasyon prosedürleri konusundaki bilgimi ölçecek.\n\nYeteneklerime güveniyorum ve bu terfiyi hak ettiğimi kanıtlamak için heyecanlıyım. Bana şans dileyin!\n\nSaygılarımla,\n%5\n%6 gemisinden</t>
     <t id="3201">Komutan %1,\n\nMükemmel haber! Sertifikasyon sınavımı başarıyla tamamladım ve "%2" unvanını kazandım!\n\nSınav, gelişmiş ticaret stratejilerini, risk değerlendirme protokollerini ve filo koordinasyon prosedürlerini kapsıyordu. Üstün bir başarı ile geçtiğimi bildirmekten memnuniyet duyuyorum.\n\nArtık daha karmaşık ticaret operasyonlarını yönetebilecek yeterliliğe sahibim ve filomuzun başarısına daha da fazla katkıda bulunmayı sabırsızlıkla bekliyorum. Mesleki gelişimime yatırım yaptığınız için teşekkür ederim.\n\nYenilenen özveriyle,\n%3\nSertifikalı %2\nYerde %4</t>
     <t id="3202">Komutan %1,\n\nSertifika sınavımın operasyonel gereklilikler nedeniyle kesintiye uğradığını üzülerek bildiririm. Koşullar izin verdiğinde yeniden planlama yapmam gerekecek.\n\nBecerilerimi geliştirmeye kararlıyım ve sınav sürecine devam edebileceğim zaman sizi bilgilendireceğim.\n\nSaygılarımla,\n%2\nUçakta %3</t>
     <t id="3203">Komutan %1,\n\nŞu anda sertifika sınavım için %2 yolundayım. Yolculuk bana çalışmalarımı gözden geçirmem ve kariyerimdeki bu önemli adıma zihinsel olarak hazırlanmam için zaman veriyor.\n\nBeklenen varış: %3 dakika\nSınav süresi: %4 dakika\n\nYeteneklerime ve ilerleme fırsatına olan güveninizi takdir ediyorum.\n\nKararlılıkla,\n%5\nUçağa %6</t>
     <t id="3204">Komutan,\n\nSistem kontrolüm sırasında ambarımda kargo tespit ettim. Normal ticaret işlemlerine başlamadan önce bu ürünü satmam gerekiyor.\n\nEn iyi alıcıyı bulmak ve bu kargoyu güvenli bir şekilde boşaltmak için ticari aramamızı kullanıyorum. Bekletme durumum netleştiğinde, otomatik ticarete devam edeceğim.\n\nDurum: Optimum satış konumu aranıyor\n\nÖzenle,\nYerde %1</t>
-    <t id="3205">Komutan,\n\nGövde bütünlüğüm %%1%'ye düştü (eşik: %%2%). %3 Seviye bir pilot olarak, oto tamir hizmetleri talep etme yetkim var.\n\nOnarım işi için %4 şehrine gidiyorum. Tahmini maliyet %5 Cr olup, bütçemiz dahilindedir.\n\nOnarımlar tamamlandıktan sonra, ticari faaliyetlerime tam yapısal bütünlükle devam edeceğim.\n\nSaygılarımla,\nGemiye %6</t>
-    <t id="3206">Komutan,\n\nACİL MALİ UYARI\n\nGövde bütünlüğüm %1%% (eşik: %2%%) seviyesinde kritik, ancak mevcut paramız (%3 Cr) tam onarımlar için yetersiz (tahmini maliyet: %4 Cr).\n\nDevam ediyorum Mevcut fonlarımızı kullanarak KISMİ ONARIMLAR için %5. Bu ideal bir çözüm değil, ancak operasyonel kapasiteyi korumak için gerekli.\n\nLütfen gelecekteki bakım operasyonları için ek fon ayırmayı düşünün.\n\nEndişeli ama kararlı,\nYerde %6</t>
+    <t id="3205">Komutan,\n\nGövde bütünlüğüm yüzde %1 seviyesine düştü \(eşik: yüzde %2\). %3 Seviye bir pilot olarak, oto tamir hizmetleri talep etme yetkim var.\n\nOnarım işi için %4 şehrine gidiyorum. Tahmini maliyet %5 Cr olup, bütçemiz dahilindedir.\n\nOnarımlar tamamlandıktan sonra, ticari faaliyetlerime tam yapısal bütünlükle devam edeceğim.\n\nSaygılarımla,\nGemiye %6</t>
+    <t id="3206">Komutan,\n\nACİL MALİ UYARI\n\nGövde bütünlüğüm %1%% \(eşik: %2%%\) seviyesinde kritik, ancak mevcut paramız \(%3 Cr\) tam onarımlar için yetersiz \(tahmini maliyet: %4 Cr\).\n\nDevam ediyorum Mevcut fonlarımızı kullanarak KISMİ ONARIMLAR için %5. Bu ideal bir çözüm değil, ancak operasyonel kapasiteyi korumak için gerekli.\n\nLütfen gelecekteki bakım operasyonları için ek fon ayırmayı düşünün.\n\nEndişeli ama kararlı,\nYerde %6</t>
     <t id="3207">Komutan,\n\nSeviye %1 sertifikam, savunma ekipmanının otomatik ikmaline yetki veriyor. Sistemlerimi kontrol ettikten sonra karşı tedbirlerimin ve konuşlandırılabilir birimlerimin önerilen eşiklerin altında olduğunu tespit ettim.\n\nSavunma ekipmanımı yenilemek için %2 konumuna gidiyorum:\n- Karşı tedbirler: En uygun kapasiteye tamamlanıyor\n- Savunma dronları, ticaret dronları, lazer kuleleri: Denge profili uygulanıyor\n\nBu ikmal, ticaret verimliliğimi korurken uzay tehditlerine karşı en iyi şekilde korunmamı sağlar.\n\nTeyakkuzla,\n%3 gemisinden</t>
-    <t id="3212">Komutan,\n\nGövde bütünlüğüm %%1%'ye (eşik: %2%%) düştü ve onarım servislerine ihtiyacım var. Ancak, sektör seyahat kısıtlamaları (kara listedeki rotalar) nedeniyle %3 adresindeki en yakın tamir istasyonuna şu anda ulaşılamıyor.\n\nBu sınırlamaya rağmen ticari faaliyetlerime devam edeceğim. Güvenli rotalar tekrar kullanılabilir hale geldiğinde, otomatik olarak onarım hizmetleri arayacağım.\n\nDurumu izleyeceğim ve onarımlar mümkün olduğunda sizi bilgilendireceğim.\n\nSaygılarımla,\nUçakta %4</t>
-    <t id="3213">Komutan,\n\nSavunma ekipmanım ikmal gerektiriyor, ancak %1 adresindeki en yakın ekipman istasyonuna sektör seyahat kısıtlamaları (kara listedeki rotalar) nedeniyle şu anda ulaşılamıyor.\n\nBu sınırlamaya rağmen ticari operasyonlara devam edeceğim. Güvenli rotalar yeniden kullanılabilir hale geldiğinde, otomatik olarak ikmal hizmetlerini arayacağım.\n\nDurumu izleyeceğim ve ikmal mümkün olduğunda sizi bilgilendireceğim.\n\nSaygılarımla,\nUçakta %2</t>
-    <t id="3208">Komutan,\n\n%1 ve çevresindeki sektörlerin kapsamlı bir piyasa analizini tamamladım (%2 sıçramalar dahilinde, minimum kâr eşiği: %3 Cr), ancak ne yazık ki gereksinimlerimizi karşılayan hiçbir kârlı ticaret fırsatı bulamadım.\n\nTİCARET ANALİZİ RAPORU:\nDeğerlendirilen toplam fırsatlar: %4\n\nREDDETME DAĞILIMI:\n- Bağlantı kısıtlamaları: %5 esnaf\n (İstasyon gemi sınıfıma izin vermiyor)\n- Yetersiz karlılık: %6 esnaf\n (Minimum kar eşiğinin altında)\n- Yetersiz hacim: %7 işlemler\n (Sıfır veya negatif ticaret tutarı)\n- Güvenlik kısıtlamaları: %8 işlemler\n (Kara listeye alınmış istasyonlar veya tehlikeli sektörler)\n\nÖNERİLER:\n- Kâr eşiklerini ayarlamayı düşünün\n- Maksimum ticaret mesafesini genişletin\n- Sektör kara listesi ayarlarını inceleyin\n- Piyasa koşullarının düzelmesini bekleyin iyileştirme\n\nPiyasayı izlemeye devam edeceğim ve karlı fırsatlar ortaya çıktığında sizi bilgilendireceğim.\n\nBeklemeye hazırım,\nHizmetinizdeyiz</t>
-    <t id="3209">Komutan,\n\nACİL ROTA UYARISI\n\nTehdit istihbarat sistemim, %1 sektörünün (tehdit seviyesi %2) artık planladığım ticaret rotamda olduğunu tespit etti. Geminin ve mürettebatın güvenliği için, mevcut ticaret operasyonunu derhal iptal ediyorum.\n\nALINAN EYLEMLER:\n- Tüm ticari siparişler iptal edildi\n- Güvenli operasyonlar moduna dönülüyor\n- Tehlikeli sektörlerden kaçınan alternatif ticaret rotası bulacağım\n- Kargo elleçleme: Otomatik (gerekirse herhangi bir kargoyu güvenli yerde satacak)\n\nDinamik kara liste sistemi gelecekte tehdit ortadan kalkana kadar bu sektörde ticaret yapar.\n\nGüvenlik benim ilk önceliğimdir.\n\nTikkatli bir şekilde,\nGemiye %3</t>
-    <t id="3210">Komutan,\n\nKAÇIŞ YOLU BAŞLATILDI\n\nŞu anda kara listedeki %1 sektöründeyim ve güvenli bir şekilde kaçmamı sağlayacak bir ticaret yolu buldum.\n\nTİCARET ROTA:\nSatın Al: %2 (Sektör: %3)\nSat: %4 (Sektör: %5)\nÜrün: %6 (x%7)\nBeklenen Kâr: %8 Cr\n\nGemi, bu ticareti tamamladıktan sonra kara listedeki sektörden çıkacak.\n\nSaygılarımla,\nHizmetinizdeyiz</t>
-    <t id="3211">Komutan,\n\nİZOLASYONLU TİCARET MODU\n\nŞu anda %2 sektöründeyim, ancak diğer sektörlere giden tüm yollar kara listedeki merkez sektörleri tarafından engelleniyor. Bu, kara liste durumu değişene kadar yalnızca mevcut sektörümde işlem yapabileceğim anlamına gelir.\n\nDURUM:\nMevcut Sektör: %2\nDurum: İzole edilmiş (kara listede olmayan ve yolları engellenen sektör)\nTicaret Modu: Yalnızca sektör içi işlemler\n\nTicaret sistemim, mevcut sektör içi ticarete öncelik vermek için kar eşiklerini otomatik olarak ayarladı fırsatlar.\n\nDurumu izlemeye devam edeceğim ve rotalar tekrar kullanılabilir hale gelirse sizi bilgilendireceğim.\n\nSaygılarımla,\nUçakta %1</t>
-    <t id="3218">Komutan,\n\nROTA YOLU DEĞİŞİKLİĞİ TESPİT EDİLDİ\n\n%1 sektörüne girdikten sonra, navigasyon sistemim %2 (%3) hedefime giden rotanın değiştiğini tespit etti.\n\nYOL ANALİZİ:\n- Normal mesafe: %4 atlamalar\n- Kara listeye duyarlı mesafe: %5\n- Durum: %6\n\nNavigasyon bilgisayarım, sektör seyahat kısıtlamaları nedeniyle tercih edilen rotanın artık geçerli olmadığını gösteriyor. Geminin ve mürettebatın güvenliği için, mevcut ticaret operasyonunu derhal iptal ediyorum.\n\nALINAN EYLEMLER:\n- Tüm ticari siparişler iptal edildi\n- Güvenli operasyonlar moduna dönülüyor\n- Engellenen sektörlerden kaçınan alternatif ticaret rotası bulacağım\n- Kargo elleçleme: Otomatik (gerekirse herhangi bir kargoyu güvenli yerde satacak)\n\nNavigasyon sistemim, bölgedeki engellenen sektörlerden otomatik olarak kaçınacak gelecekteki rota planlaması.\n\nGüvenlik benim ilk önceliğimdir.\n\nTikkatli bir şekilde,\nUçakta %7</t>
+    <t id="3212">Komutan,\n\nGövde bütünlüğüm yüzde %1 seviyesine \(eşik: yüzde %2\) düştü ve onarım servislerine ihtiyacım var. Ancak, sektör seyahat kısıtlamaları \(kara listedeki rotalar\) nedeniyle %3 adresindeki en yakın tamir istasyonuna şu anda ulaşılamıyor.\n\nBu sınırlamaya rağmen ticari faaliyetlerime devam edeceğim. Güvenli rotalar tekrar kullanılabilir hale geldiğinde, otomatik olarak onarım hizmetleri arayacağım.\n\nDurumu izleyeceğim ve onarımlar mümkün olduğunda sizi bilgilendireceğim.\n\nSaygılarımla,\nUçakta %4</t>
+    <t id="3213">Komutan,\n\nSavunma ekipmanım ikmal gerektiriyor, ancak %1 adresindeki en yakın ekipman istasyonuna sektör seyahat kısıtlamaları \(kara listedeki rotalar\) nedeniyle şu anda ulaşılamıyor.\n\nBu sınırlamaya rağmen ticari operasyonlara devam edeceğim. Güvenli rotalar yeniden kullanılabilir hale geldiğinde, otomatik olarak ikmal hizmetlerini arayacağım.\n\nDurumu izleyeceğim ve ikmal mümkün olduğunda sizi bilgilendireceğim.\n\nSaygılarımla,\nUçakta %2</t>
+    <t id="3208">Komutan,\n\n%1 ve çevresindeki sektörlerin kapsamlı bir piyasa analizini tamamladım \(%2 sıçramalar dahilinde, minimum kâr eşiği: %3 Cr\), ancak ne yazık ki gereksinimlerimizi karşılayan hiçbir kârlı ticaret fırsatı bulamadım.\n\nTİCARET ANALİZİ RAPORU:\nDeğerlendirilen toplam fırsatlar: %4\n\nREDDETME DAĞILIMI:\n- Bağlantı kısıtlamaları: %5 esnaf\n \(İstasyon gemi sınıfıma izin vermiyor\)\n- Yetersiz karlılık: %6 esnaf\n \(Minimum kar eşiğinin altında\)\n- Yetersiz hacim: %7 işlemler\n \(Sıfır veya negatif ticaret tutarı\)\n- Güvenlik kısıtlamaları: %8 işlemler\n \(Kara listeye alınmış istasyonlar veya tehlikeli sektörler\)\n\nÖNERİLER:\n- Kâr eşiklerini ayarlamayı düşünün\n- Maksimum ticaret mesafesini genişletin\n- Sektör kara listesi ayarlarını inceleyin\n- Piyasa koşullarının düzelmesini bekleyin iyileştirme\n\nPiyasayı izlemeye devam edeceğim ve karlı fırsatlar ortaya çıktığında sizi bilgilendireceğim.\n\nBeklemeye hazırım,\nHizmetinizdeyiz</t>
+    <t id="3209">Komutan,\n\nACİL ROTA UYARISI\n\nTehdit istihbarat sistemim, %1 sektörünün \(tehdit seviyesi %2\) artık planladığım ticaret rotamda olduğunu tespit etti. Geminin ve mürettebatın güvenliği için, mevcut ticaret operasyonunu derhal iptal ediyorum.\n\nALINAN EYLEMLER:\n- Tüm ticari siparişler iptal edildi\n- Güvenli operasyonlar moduna dönülüyor\n- Tehlikeli sektörlerden kaçınan alternatif ticaret rotası bulacağım\n- Kargo elleçleme: Otomatik \(gerekirse herhangi bir kargoyu güvenli yerde satacak\)\n\nDinamik kara liste sistemi gelecekte tehdit ortadan kalkana kadar bu sektörde ticaret yapar.\n\nGüvenlik benim ilk önceliğimdir.\n\nTikkatli bir şekilde,\nGemiye %3</t>
+    <t id="3210">Komutan,\n\nKAÇIŞ YOLU BAŞLATILDI\n\nŞu anda kara listedeki %1 sektöründeyim ve güvenli bir şekilde kaçmamı sağlayacak bir ticaret yolu buldum.\n\nTİCARET ROTA:\nSatın Al: %2 \(Sektör: %3\)\nSat: %4 \(Sektör: %5\)\nÜrün: %6 \(x%7\)\nBeklenen Kâr: %8 Cr\n\nGemi, bu ticareti tamamladıktan sonra kara listedeki sektörden çıkacak.\n\nSaygılarımla,\nHizmetinizdeyiz</t>
+    <t id="3211">Komutan,\n\nİZOLASYONLU TİCARET MODU\n\nŞu anda %2 sektöründeyim, ancak diğer sektörlere giden tüm yollar kara listedeki merkez sektörleri tarafından engelleniyor. Bu, kara liste durumu değişene kadar yalnızca mevcut sektörümde işlem yapabileceğim anlamına gelir.\n\nDURUM:\nMevcut Sektör: %2\nDurum: İzole edilmiş \(kara listede olmayan ve yolları engellenen sektör\)\nTicaret Modu: Yalnızca sektör içi işlemler\n\nTicaret sistemim, mevcut sektör içi ticarete öncelik vermek için kar eşiklerini otomatik olarak ayarladı fırsatlar.\n\nDurumu izlemeye devam edeceğim ve rotalar tekrar kullanılabilir hale gelirse sizi bilgilendireceğim.\n\nSaygılarımla,\nUçakta %1</t>
+    <t id="3218">Komutan,\n\nROTA YOLU DEĞİŞİKLİĞİ TESPİT EDİLDİ\n\n%1 sektörüne girdikten sonra, navigasyon sistemim %2 \(%3\) hedefime giden rotanın değiştiğini tespit etti.\n\nYOL ANALİZİ:\n- Normal mesafe: %4 atlamalar\n- Kara listeye duyarlı mesafe: %5\n- Durum: %6\n\nNavigasyon bilgisayarım, sektör seyahat kısıtlamaları nedeniyle tercih edilen rotanın artık geçerli olmadığını gösteriyor. Geminin ve mürettebatın güvenliği için, mevcut ticaret operasyonunu derhal iptal ediyorum.\n\nALINAN EYLEMLER:\n- Tüm ticari siparişler iptal edildi\n- Güvenli operasyonlar moduna dönülüyor\n- Engellenen sektörlerden kaçınan alternatif ticaret rotası bulacağım\n- Kargo elleçleme: Otomatik \(gerekirse herhangi bir kargoyu güvenli yerde satacak\)\n\nNavigasyon sistemim, bölgedeki engellenen sektörlerden otomatik olarak kaçınacak gelecekteki rota planlaması.\n\nGüvenlik benim ilk önceliğimdir.\n\nTikkatli bir şekilde,\nUçakta %7</t>
     <t id="3219">%1 Sektörü temizlendi - Tüm tehditler ortadan kaldırıldı</t>
     <t id="3238">%1 sektörü kara listeye alındı - düşman tehdidi tespit edildi</t>
     <t id="3240">%1 sektörü - düşman tehdidi tespit edildi</t>
@@ -221,11 +221,11 @@
     <t id="3301">Rotalar Engelli: %1</t>
     <t id="3302">Tüm Ticaretler Reddedildi: %1</t>
     <t id="3303">Ticaret Kuralı İhlali: %1</t>
-    <t id="3304">Komutan,\n\nTicaret engellendi - uygun tüm rotalar kara listedeki sektörlerden geçiyor.\n\nGemi: %1\nSektör: %2\nMenzil: %3 sıçrama\nDeneme: %4\n\nMenzil içindeki tüm ticaret rotaları tehdit istihbaratı veya kara liste ayarları tarafından engelleniyor. Gemi hiçbir kârlı istasyona güvenle ulaşamıyor.\n\nÖneriler:\n- Kara liste ayarlarını gözden geçirin (GalaxyTrader Ayarları &gt; Ticaret)\n- Engelli sektörlerin etrafından rota bulmak için ticaret menzilini artırın\n- Bu gemiyi bağlantısı daha iyi bir sektöre kaydırın\n- Tehdit seviyelerinin son zamanlarda değişip değişmediğini kontrol edin</t>
-    <t id="3305">Komutan,\n\nDeğerlendirme sonrasında tüm ticaret adayları reddedildi.\n\nGemi: %1\nSektör: %2\nMenzil: %3 sıçrama\nMin. kâr: %4 Cr\nDeneme: %5\n\nRet dökümü (değerlendirilen %6):\n  Kâr çok düşük: %7\n  Yanaşma kısıtlı: %8\n  Miktar çok küçük: %9\n  Menzil dışı: %10\n  Kara listede/yol engelli: %11\n</t>
-    <t id="3306">Komutan,\n\nTicaret kuralı ihlali - hedef istasyonlar bu gemiyle ticareti reddediyor.\n\nGemi: %1\nSektör: %2\nDeneme: %3\n\nBunun olası nedenleri:\n- İnşaat deposu kısıtlamaları (istasyon bir inşaat deposu)\n- Taşıyıcı/yardımcı gemi istasyonu ticaret kısıtlamaları\n- Arama başladıktan sonra ticaret kurallarının değişmesi\n- İstasyon sahipliği veya hizip kısıtlamaları\n\nÖneriler:\n- İstasyonun ticaret kuralı ayarlarını kontrol edin\n- GT Ayarları içindeki IgnoreCarrierAux / IgnoreBuildStorage seçeneklerini gözden geçirin\n- Alternatif istasyonlar bulmak için ticaret menzilini artırın</t>
-    <t id="3307">Komutan,\n\nUygun ticaret yok - %1.\n\nGemi: %2\nSektör: %3\nMenzil: %4 sıçrama\nMin. kâr: %5 Cr\nDeneme: %6 (bekleme süresi %7 sn'ye ulaştı)\n\nEn son ret istatistikleri (değerlendirilen %8):\n  Kâr çok düşük: %9\n  Yanaşma kısıtlı: %10\n  Miktar çok küçük: %11\n  Menzil dışı: %12\n  Kara listede/yol engelli: %13%14\n\nSon denemeler (en yeniden eskiye):</t>
-    <t id="3308">\n  (bu deneme için istatistik kaydedilmedi)</t>
+    <t id="3304">Komutan,\n\nTicaret engellendi - uygun tüm rotalar kara listedeki sektörlerden geçiyor.\n\nGemi: %1\nSektör: %2\nMenzil: %3 sıçrama\nDeneme: %4\n\nMenzil içindeki tüm ticaret rotaları tehdit istihbaratı veya kara liste ayarları tarafından engelleniyor. Gemi hiçbir kârlı istasyona güvenle ulaşamıyor.\n\nÖneriler:\n- Kara liste ayarlarını gözden geçirin \(GalaxyTrader Ayarları &gt; Ticaret\)\n- Engelli sektörlerin etrafından rota bulmak için ticaret menzilini artırın\n- Bu gemiyi bağlantısı daha iyi bir sektöre kaydırın\n- Tehdit seviyelerinin son zamanlarda değişip değişmediğini kontrol edin</t>
+    <t id="3305">Komutan,\n\nDeğerlendirme sonrasında tüm ticaret adayları reddedildi.\n\nGemi: %1\nSektör: %2\nMenzil: %3 sıçrama\nMin. kâr: %4 Cr\nDeneme: %5\n\nRet dökümü \(değerlendirilen %6\):\n  Kâr çok düşük: %7\n  Yanaşma kısıtlı: %8\n  Miktar çok küçük: %9\n  Menzil dışı: %10\n  Kara listede/yol engelli: %11\n</t>
+    <t id="3306">Komutan,\n\nTicaret kuralı ihlali - hedef istasyonlar bu gemiyle ticareti reddediyor.\n\nGemi: %1\nSektör: %2\nDeneme: %3\n\nBunun olası nedenleri:\n- İnşaat deposu kısıtlamaları \(istasyon bir inşaat deposu\)\n- Taşıyıcı/yardımcı gemi istasyonu ticaret kısıtlamaları\n- Arama başladıktan sonra ticaret kurallarının değişmesi\n- İstasyon sahipliği veya hizip kısıtlamaları\n\nÖneriler:\n- İstasyonun ticaret kuralı ayarlarını kontrol edin\n- GT Ayarları içindeki IgnoreCarrierAux / IgnoreBuildStorage seçeneklerini gözden geçirin\n- Alternatif istasyonlar bulmak için ticaret menzilini artırın</t>
+    <t id="3307">Komutan,\n\nUygun ticaret yok - %1.\n\nGemi: %2\nSektör: %3\nMenzil: %4 sıçrama\nMin. kâr: %5 Cr\nDeneme: %6 \(bekleme süresi %7 sn'ye ulaştı\)\n\nEn son ret istatistikleri \(değerlendirilen %8\):\n  Kâr çok düşük: %9\n  Yanaşma kısıtlı: %10\n  Miktar çok küçük: %11\n  Menzil dışı: %12\n  Kara listede/yol engelli: %13%14\n\nSon denemeler \(en yeniden eskiye\):</t>
+    <t id="3308">\n  \(bu deneme için istatistik kaydedilmedi\)</t>
     <t id="3309">İpucu: %1</t>
     <t id="3310">tüm ticaretler filo tarafından rezerve edildi</t>
     <t id="3311">ticaret teklifleri doğrulama sırasında geçersizleşti</t>
@@ -236,16 +236,16 @@
     <t id="3316">Birçok aday yanaşma kontrollerinde elendi. İstasyonlardaki yanaşma kısıtlamalarını kontrol edin.</t>
     <t id="3317">Kara liste kısıtlamaları birçok rotayı eledi. Tehdit ayarlarını gözden geçirin.</t>
     <t id="3318">Birçok aday menzil dışındaydı. Uygunsa maksimum mesafeyi artırın.</t>
-    <t id="3319">Henüz ret istatistiği kaydedilmedi (bu gemi için muhtemelen hiç değerlendirme tamamlanmadı).</t>
+    <t id="3319">Henüz ret istatistiği kaydedilmedi \(bu gemi için muhtemelen hiç değerlendirme tamamlanmadı\).</t>
     <t id="3320">Hiçbir teklif değerlendirilmedi. Menzili artırmayı ya da pazarların görünür/engelsiz olup olmadığını denetlemeyi düşünün.</t>
     <t id="3321">Kara liste/yol kısıtlamaları birçok rotayı eledi. Kara liste ve tehdit ayarlarını gözden geçirin.</t>
-    <t id="3322">Birçok aday menzil dışındaydı. Uygunsa maksimum mesafeyi (alım/satım) artırın.</t>
+    <t id="3322">Birçok aday menzil dışındaydı. Uygunsa maksimum mesafeyi \(alım/satım\) artırın.</t>
     <t id="3323">%1 önce</t>
     <t id="3324">%1 | %2 | ret: %3</t>
     <t id="3325">meşgul</t>
-    <t id="3326">meşgul (toplu iş)</t>
+    <t id="3326">meşgul \(toplu iş\)</t>
     <t id="3327">üs yenileme</t>
-    <t id="3328">rezerve (filo)</t>
+    <t id="3328">rezerve \(filo\)</t>
     <t id="3329">KARA LİSTEDE</t>
     <t id="3330">tümü reddedildi</t>
     <t id="3331">ticaret kuralları</t>
@@ -272,34 +272,34 @@
     <t id="3405">Toplam Filo Kârı: %1\n</t>
     <t id="3406">Tamamlanan Toplam Ticaret: %1\n</t>
     <t id="3407">Ticaret Başına Ortalama Kâr: %1\n</t>
-    <t id="3408">\n=== GEMİ BAZINDA PERFORMANS (İLK 15) ===\n</t>
+    <t id="3408">\n=== GEMİ BAZINDA PERFORMANS \(İLK 15\) ===\n</t>
     <t id="3409">GalaxyTrader MK3 Filo Raporu</t>
     <t id="3410">=== GALAXYTRADER MK3 TİCARET ANALİTİĞİ ===\n\n</t>
     <t id="3411">=== TİCARET HACMİ ANALİZİ ===\n</t>
     <t id="3412">Toplam Benzersiz Ticaret Rotası: %1\n</t>
     <t id="3413">Etkin Ticaret Gemileri: %1\n</t>
     <t id="3414">\n=== KÂRLILIK ANALİZİ ===\n</t>
-    <t id="3415">En Kârlı Gemi: %1 (%2)\n</t>
+    <t id="3415">En Kârlı Gemi: %1 \(%2\)\n</t>
     <t id="3416">GalaxyTrader MK3 Eğitim İlerlemesi</t>
     <t id="3417">Yok</t>
     <t id="3420">Satış kuyruğa alındı: %3 alıcısına %1 %2. Beklenen değer: %4.</t>
     <t id="3421">Teslimat kuyruğa alındı: %3 hedefine %1 %2.</t>
-    <t id="3422">Ticaret Akademisi Kaydı: %1 (%2)</t>
-    <t id="3423">Eğitim Bildirimi: %1 (%2)</t>
-    <t id="3424">Eğitim Kesintiye Uğradı: %1 (%2)</t>
-    <t id="3425">%1: %2 (%3)</t>
+    <t id="3422">Ticaret Akademisi Kaydı: %1 \(%2\)</t>
+    <t id="3423">Eğitim Bildirimi: %1 \(%2\)</t>
+    <t id="3424">Eğitim Kesintiye Uğradı: %1 \(%2\)</t>
+    <t id="3425">%1: %2 \(%3\)</t>
     <t id="3418">%2 etkin geminin ilk %1 tanesi gösteriliyor\n</t>
     <t id="3419">#%1 %2: %3, %4 ticaret [%5]\n</t>
     <t id="3430">ETKİN</t>
     <t id="3432">ENGELLİ</t>
     <t id="3433">\n+%1 gemi daha gösterilmiyor\n</t>
     <t id="3434">\n=== XP EĞİTİM SİSTEMİ DURUMU ===\n</t>
-    <t id="3435">Engellenen Gemiler (Eğitim Gerekli): %1\n</t>
+    <t id="3435">Engellenen Gemiler \(Eğitim Gerekli\): %1\n</t>
     <t id="3436">Şu An Eğitimde Olan Gemiler: %1\n</t>
     <t id="3437">Gereken Eğitim Seviyeleri: %1\n</t>
     <t id="3438">\n=== PAZAR İSTİHBARATI ÖZETİ ===\n</t>
     <t id="3439">Bulunan Pazar Fırsatları: %1\n</t>
-    <t id="3440">En İyi Fırsat: %1 %2 (%3%% potansiyel)\n</t>
+    <t id="3440">En İyi Fırsat: %1 %2 \(%3%% potansiyel\)\n</t>
     <t id="3441">\n=== FİLO KOORDİNASYON DURUMU ===\n</t>
     <t id="3442">Etkin Rota Rezervasyonları: %1\n</t>
     <t id="3443">Rota Başına Maks. Gemi: %1\n</t>
@@ -312,23 +312,23 @@
     <t id="3450">=== EĞİTİM İLERLEME GÜNCELLEMESİ ===\n\n</t>
     <t id="3451">Eğitimdeki gemiler: %1\n\n</t>
     <t id="3452">%1: %2%% tamamlandı, %3 dk kaldı\n</t>
-    <t id="3245">Kara listeye ekle (kalıcı)</t>
-    <t id="3246">Beyaz listeye ekle (kalıcı)</t>
-    <t id="3247">Yoksay (bu tehdit)</t>
+    <t id="3245">Kara listeye ekle \(kalıcı\)</t>
+    <t id="3246">Beyaz listeye ekle \(kalıcı\)</t>
+    <t id="3247">Yoksay \(bu tehdit\)</t>
     <t id="3248">%1 sektörü kalıcı olarak kara listeye alındı</t>
     <t id="3249">%1 sektörü kalıcı kara listeden çıkarıldı</t>
     <t id="3250">%1 sektörü kalıcı olarak beyaz listeye alındı - otomatik tehditten muaf</t>
     <t id="3251">%1 sektörü kalıcı beyaz listeden çıkarıldı</t>
     <t id="3252">GT Sektör KL: geçersiz sektör hedefi</t>
     <t id="3253">%1 sektörü mevcut tehdit için yoksayıldı</t>
-    <t id="3254">Kara listeden çıkar (kalıcı)</t>
-    <t id="3255">Beyaz listeden çıkar (kalıcı)</t>
+    <t id="3254">Kara listeden çıkar \(kalıcı\)</t>
+    <t id="3255">Beyaz listeden çıkar \(kalıcı\)</t>
     <t id="3256">%1 istasyonunda gövde ve bileşen onarım emri verildi.\nMevcut gövde: %2%%. Onaylanan bütçe: %3 Cr.</t>
     <t id="3257">%1 istasyonunda ikmal emri verildi.%2</t>
     <t id="3258">%1 adet %2 satın al</t>
     <t id="3259">%1 adet %2 sat</t>
     <t id="3220">Komutan,\n\nDÜŞMAN GEMİSİ KAÇTI\n\nTehdit istihbarat sistemimiz, kara listedeki %1 sektöründen kaçan düşman gemisi %3 ile izini kaybetti.\n\nAYRINTILAR:\n- Kaçan gemi: %3\n- Ayrıldığı sektör: %1\n- Hedef sektör: %2\n- Durum: İz kaybedildi - gemi izlenen bölgemizden ayrıldı\n\nBu gemi artık %1 sektöründe bir tehdit oluşturmasa da görsel teması kaybettik ve %2 sektöründeki mevcut durumunu ya da niyetini doğrulayamıyoruz.\n\nİzleme sistemlerimiz kalan tehditler için %1 sektörünü izlemeye devam edecek. İzlenen tüm düşmanlar ayrılır veya yok edilirse sektör kara listeden otomatik olarak çıkarılacak.\n\nTetikte,\nTehdit İstihbarat Sistemi</t>
-    <t id="3221">Komutan,\n\nDaha uzak mesafelerde (%3 sıçramaya kadar) karlı ticaret fırsatları bulamadım çünkü bu rotalara sektör seyahat kısıtlamaları (kara listedeki yollar) nedeniyle şu anda ulaşılamıyor.\n\nDURUM:\nMevcut Sektör: %2\nOrijinal Arama Aralığı: %3 atlamalar\nGeri Arama Araması Aralık: %4 atlamalar\n\nArtık aramamı %4 atlamalar içindeki, rotaların erişilebilir olma olasılığının daha yüksek olduğu yakındaki sektörlere odaklayacağım. Bu, fiili kârsızlık yerine mesafe kısıtlamaları nedeniyle daha önce filtrelenen kârlı işlemleri bulmama yardımcı olacaktır.\n\nYakındaki bölgede uygun ticaret fırsatları bulduğumda sizi bilgilendireceğim.\n\nSaygılarımla,\nYerde %1</t>
+    <t id="3221">Komutan,\n\nDaha uzak mesafelerde \(%3 sıçramaya kadar\) karlı ticaret fırsatları bulamadım çünkü bu rotalara sektör seyahat kısıtlamaları \(kara listedeki yollar\) nedeniyle şu anda ulaşılamıyor.\n\nDURUM:\nMevcut Sektör: %2\nOrijinal Arama Aralığı: %3 atlamalar\nGeri Arama Araması Aralık: %4 atlamalar\n\nArtık aramamı %4 atlamalar içindeki, rotaların erişilebilir olma olasılığının daha yüksek olduğu yakındaki sektörlere odaklayacağım. Bu, fiili kârsızlık yerine mesafe kısıtlamaları nedeniyle daha önce filtrelenen kârlı işlemleri bulmama yardımcı olacaktır.\n\nYakındaki bölgede uygun ticaret fırsatları bulduğumda sizi bilgilendireceğim.\n\nSaygılarımla,\nYerde %1</t>
     <t id="3222">Komutan,\n\nSEKTÖR KARA LİSTELENDİ\n\nTehdit istihbarat sistemimiz %1 sektöründe düşmanca faaliyet tespit etti ve ticaret operasyonlarımızı korumak için bu sektörü otomatik olarak kara listeye aldı.\n\nDÜŞMAN GEMİLERİNİ TESPİT ETTİ:\n%2\n\nALGILANANLAR: %3\n\nGemilerimizin ve mürettebatımızın güvenliği için bu sektördeki tüm ticaret yolları engellendi. Tehdit ortadan kaldırılıncaya kadar gemilerimiz otomatik olarak bu sektörün etrafından dolaşacaktır.\n\nTakip edilen tüm düşman gemileri ortadan kaldırıldığında veya bölgeyi terk ettiğinde sektör kara listeden otomatik olarak temizlenecektir.\n\nTikkatli bir şekilde,\nTehdit İstihbarat Sistemi</t>
     <t id="3223">Komutan,\n\nSeviye %1 ilerleme sınavım için erişilebilir bir eğitim istasyonu bulamıyorum. Talimatlara göre alım satım işlemlerine devam edeceğim ancak gerekli eğitimi tamamlayana kadar deneyim puanı kazanamayacağımı anlıyorum. Bu takas sonrasında olası eğitim fırsatlarını tekrar araştıracağım.\n\nSaygılarımla,\nUçakta %2</t>
     <t id="3224">Eğitim lisans ücreti: %1 Cr</t>
@@ -341,8 +341,8 @@
     <t id="3227">Gövde kaybedildi, itibar alım bekliyor</t>
     <t id="3228">Komutan %1,\n\n%3'ten %2 rapor ediyor. Gemim patladı. Ben patlamadım. Artık filonun en pahalı yüzen yüküyüm.\n\nHarita işareti eklendi. Lütfen acele edin - fatura ortasındaydım.\n\nProfesyonelce süzülüyorum,\n%2</t>
     <t id="3229">Pilot kurtarıldı - Oksijen bağımlılığı tedavi edildi</t>
-    <t id="3230">Komutan %1,\n\nFilo güncellemesi: %2, %3 (%4) tarafından toplandı ve uzatılmış EVA eğitimi faturalandırmayı bıraktı.\n\nKayıt yeniden bağlanıyor. Eski gemi hakkında soru sormamanızı öneririm.\n\nUtançla,\n%2</t>
-    <t id="3231">Komutan,\n\n%3 konumunda %1 (%4 birim) için %2 işlemini tamamlayamadım. Anlaşma, hiçbir aktarım gerçekleşmeden çöktü.\n\n%5 %6\n\nAmbar: %7. %8\n\nBaşka bir rota arayacağım.\n\nSaygılarımla,\n%9 gemisinden</t>
+    <t id="3230">Komutan %1,\n\nFilo güncellemesi: %2, %3 \(%4\) tarafından toplandı ve uzatılmış EVA eğitimi faturalandırmayı bıraktı.\n\nKayıt yeniden bağlanıyor. Eski gemi hakkında soru sormamanızı öneririm.\n\nUtançla,\n%2</t>
+    <t id="3231">Komutan,\n\n%3 konumunda %1 \(%4 birim\) için %2 işlemini tamamlayamadım. Anlaşma, hiçbir aktarım gerçekleşmeden çöktü.\n\n%5 %6\n\nAmbar: %7. %8\n\nBaşka bir rota arayacağım.\n\nSaygılarımla,\n%9 gemisinden</t>
     <t id="3232">Karşı taraf kargoyu teslim alamadı - muhtemelen alım alanı dolu, alım teklifi değişmiş ya da bu sevkiyat için yanlış alıcı seçilmiş.</t>
     <t id="3233">Ambarımız bu kargodan daha fazlasını kabul edemedi.</t>
     <t id="3234">Satıcının anlaşmayı karşılayacak kadar stoğu yoktu.</t>
@@ -358,7 +358,7 @@
     <t id="80001">Ware %s kara listeye eklendi</t>
     <t id="80002">Ware %s kara listeden kaldırıldı</t>
     <t id="80003">Ware %s beyaz listeye eklendi</t>
-    <t id="80004">Otomatik olarak kara listeye alındı ​​(düşük performans): %s</t>
+    <t id="80004">Otomatik olarak kara listeye alındı ​​\(düşük performans\): %s</t>
     <t id="80005">Tehlikeli yazılımlara öncelik verildi: %s</t>
     <t id="80006">Ware filtresi: %s etkin, %s ticareti engellendi</t>
     <t id="80007">Tüm eşya filtreleri temizlendi</t>
@@ -411,27 +411,27 @@
     <t id="9121">Rota optimizasyonu ve yük dengeleme dahil olmak üzere akıllı filo koordinasyon özelliklerini etkinleştirir.</t>
     <t id="9123">Daha iyi koordinasyon için filo üyeleri arasında karlı ticaret fırsatlarının paylaşılmasına olanak tanır.</t>
     <t id="9131">Kaç bildirimin gösterileceğini kontrol eder: 0=Sessiz, 1=Yalnızca önemli, 2=Tüm bildirimler</t>
-    <t id="9141">Gövde eşiğin altına düştüğünde, ticaret tamamlandıktan sonra gemileri otomatik olarak onarıma gönderir. Yalnızca deneyimli pilotlar için (Seviye 12+). Gemiler uygun tesisi seçer: S/M Equipment Dock, L/XL Tersanesi.</t>
+    <t id="9141">Gövde eşiğin altına düştüğünde, ticaret tamamlandıktan sonra gemileri otomatik olarak onarıma gönderir. Yalnızca deneyimli pilotlar için \(Seviye 12+\). Gemiler uygun tesisi seçer: S/M Equipment Dock, L/XL Tersanesi.</t>
     <t id="9142">Otomatik onarımın tetiklendiği gövde yüzdesi. Varsayılan: yüzde 95. Hasar gören gemiler otomatik olarak en yakın onarım tesisine gider.</t>
-    <t id="9411">Etkinleştirildiğinde madenciler, sektördeki fraksiyon kaynak sondalarını değerlendirirken bekler (birden fazla sonda başına +5 sn). GT pilot seviyesi bu beklemeyi 1. seviyede tam süreden 15. seviyede 5 saniyeye doğrusal olarak azaltır (yalnızca GT XP modu, bekleme 5 sn'yi aştığında). Devre dışı = bekleme yok (vanilla davranışı).</t>
-    <t id="9412">Doğrulanmış ticaretler sıralanırken MK3/MK4 gemilerini daha yakın alım istasyonlarına yönlendirir. Seçim puanı = ticaret puanı / (1 + gemi-alım sıçraması x ağırlık). Kaydırıcı 0-100 (0 = kapalı; 4 = varsayılan 0,04). Önbellek sıralamasını veya bölgesel menzil sınırlarını etkilemez.</t>
-    <t id="9143">Otomatik onarım özelliği için gereken minimum pilot seviyesi. Varsayılan: 12 (deneyimli yatırımcılar). Düşük seviyeli pilotlar manuel olarak tamir etmelidir.</t>
+    <t id="9411">Etkinleştirildiğinde madenciler, sektördeki fraksiyon kaynak sondalarını değerlendirirken bekler \(birden fazla sonda başına +5 sn\). GT pilot seviyesi bu beklemeyi 1. seviyede tam süreden 15. seviyede 5 saniyeye doğrusal olarak azaltır \(yalnızca GT XP modu, bekleme 5 sn'yi aştığında\). Devre dışı = bekleme yok \(vanilla davranışı\).</t>
+    <t id="9412">Doğrulanmış ticaretler sıralanırken MK3/MK4 gemilerini daha yakın alım istasyonlarına yönlendirir. Seçim puanı = ticaret puanı / \(1 + gemi-alım sıçraması x ağırlık\). Kaydırıcı 0-100 \(0 = kapalı; 4 = varsayılan 0,04\). Önbellek sıralamasını veya bölgesel menzil sınırlarını etkilemez.</t>
+    <t id="9143">Otomatik onarım özelliği için gereken minimum pilot seviyesi. Varsayılan: 12 \(deneyimli yatırımcılar\). Düşük seviyeli pilotlar manuel olarak tamir etmelidir.</t>
     <t id="9104">Satış teklifleri için azami göreli fiyat; gemi istasyonlardan SATIN ALIR. Aralık: -1.0 ile +1.0. Varsayılan: 0.5, yani ortalamanın yüzde 50 üzerinde. Yüksek = daha pahalı ama daha fazla seçenek.</t>
     <t id="9105">Alış teklifleri için asgari göreli fiyat; gemi istasyonlara SATAR. Aralık: -1.0 ile +1.0. Varsayılan: -0.5, yani ortalamanın yüzde 50 altında. Düşük = daha ucuz alıcılar ama daha fazla seçenek.</t>
-    <t id="9106">İzole gemiler için maksimum satış fiyatı (tek sektörde sıkışıp kalmış). Aralık: -1,0 ila +1,0. Varsayılan: 0,5.</t>
-    <t id="9107">İzole gemiler için minimum satın alma fiyatı (tek sektörde sıkışmış). Aralık: -1,0 ila +1,0. Varsayılan: -0,5.</t>
-    <t id="9108">Geri dönüş araması için maksimum satış fiyatı (normal arama başarısız olduğunda son çare). Aralık: -1,0 ila +1,0. Varsayılan: 0,5. Geri dönüş araması MaxDistance=2 ve rahat kar eşiklerini kullanır.</t>
-    <t id="9109">Geri dönüş araması için minimum satın alma fiyatı (normal arama başarısız olduğunda son çare). Aralık: -1,0 ila +1,0. Varsayılan: -0,5. Geri dönüş araması MaxDistance=2 ve rahat kar eşiklerini kullanır.</t>
-    <t id="9116">Orta boy bir tüccar için Seviye 15'teki temel asgari kâr, referans kargo 8200. Gerçek MinAbsoluteProfit her pilot için hesaplanır ve kargoya göre ölçeklenir:\n\nbase(L) = Base * ((L-1)^2 / 14^2)\nscaled = base(L) * (cargo / 8200)\nfinal = max(scaled, 25% of base(L))\n\nHer kârı kabul etmek için 0 yapın; o zaman yalnızca ROI, mesafe ve diğer filtreler uygulanır.</t>
-    <t id="9125">Gemilerin takas aramasından önce gereken minimum oyuncu parası (kredi). Oyuncu parası bu eşiğin altına düştüğünde, tüm gemiler ticaret aramalarını atlar ve bekler, böylece oyunda takılmalara neden olan pahalı önbellek taramasının önüne geçilir. Aralık: 1.000 - 100.000 Cr. Varsayılan: 1.000 Cr.</t>
+    <t id="9106">İzole gemiler için maksimum satış fiyatı \(tek sektörde sıkışıp kalmış\). Aralık: -1,0 ila +1,0. Varsayılan: 0,5.</t>
+    <t id="9107">İzole gemiler için minimum satın alma fiyatı \(tek sektörde sıkışmış\). Aralık: -1,0 ila +1,0. Varsayılan: -0,5.</t>
+    <t id="9108">Geri dönüş araması için maksimum satış fiyatı \(normal arama başarısız olduğunda son çare\). Aralık: -1,0 ila +1,0. Varsayılan: 0,5. Geri dönüş araması MaxDistance=2 ve rahat kar eşiklerini kullanır.</t>
+    <t id="9109">Geri dönüş araması için minimum satın alma fiyatı \(normal arama başarısız olduğunda son çare\). Aralık: -1,0 ila +1,0. Varsayılan: -0,5. Geri dönüş araması MaxDistance=2 ve rahat kar eşiklerini kullanır.</t>
+    <t id="9116">Orta boy bir tüccar için Seviye 15'teki temel asgari kâr, referans kargo 8200. Gerçek MinAbsoluteProfit her pilot için hesaplanır ve kargoya göre ölçeklenir:\n\nbase\(L\) = Base * \(\(L-1\)^2 / 14^2\)\nscaled = base\(L\) * \(cargo / 8200\)\nfinal = max\(scaled, 25% of base\(L\)\)\n\nHer kârı kabul etmek için 0 yapın; o zaman yalnızca ROI, mesafe ve diğer filtreler uygulanır.</t>
+    <t id="9125">Gemilerin takas aramasından önce gereken minimum oyuncu parası \(kredi\). Oyuncu parası bu eşiğin altına düştüğünde, tüm gemiler ticaret aramalarını atlar ve bekler, böylece oyunda takılmalara neden olan pahalı önbellek taramasının önüne geçilir. Aralık: 1.000 - 100.000 Cr. Varsayılan: 1.000 Cr.</t>
     <t id="9124">Ticaret reddedilmeden önce önbellekteki değere göre izin verilen azami ROI düşüşü, yüzde olarak. Örnek: önbellekte yüzde 20 ROI ve yüzde 15 toleransla yüzde 17 ROI'ye kadar kabul edilir, yani yüzde 14 düşüş.</t>
-    <t id="9126">Limanı boşaltmak için yanaşmadan ayrılmadan önceki dakika (0-60). 0 = yeni iş bulunana kadar yanaşmış kalır. Varsayılan: 1 dakika.</t>
-    <t id="9154">Düşman gruplarının sahip olduğu tüm sektörleri otomatik olarak kara listeye alın (kara listedeki ilişki onay kutusu)</t>
-    <t id="9155">Bir sektörü kara listeye almak için gereken minimum tehdit düzeyi (1-5):\n2=Orta (tek saldırı)\n3=Orta-Yüksek (düşman gruplar)\n4=Yüksek (ana gemiler/füzeler)\n5=Çok Yüksek (Xenon/Khaak)</t>
-    <t id="9156">Tehditten kaçınma kara listesini manuel olarak yeniden oluşturun (silinmişse faydalıdır)</t>
+    <t id="9126">Limanı boşaltmak için yanaşmadan ayrılmadan önceki dakika \(0-60\). 0 = yeni iş bulunana kadar yanaşmış kalır. Varsayılan: 1 dakika.</t>
+    <t id="9154">Düşman gruplarının sahip olduğu tüm sektörleri otomatik olarak kara listeye alın \(kara listedeki ilişki onay kutusu\)</t>
+    <t id="9155">Bir sektörü kara listeye almak için gereken minimum tehdit düzeyi \(1-5\):\n2=Orta \(tek saldırı\)\n3=Orta-Yüksek \(düşman gruplar\)\n4=Yüksek \(ana gemiler/füzeler\)\n5=Çok Yüksek \(Xenon/Khaak\)</t>
+    <t id="9156">Tehditten kaçınma kara listesini manuel olarak yeniden oluşturun \(silinmişse faydalıdır\)</t>
     <t id="9157">Geçerli dinamik kara listeyi tüm GT filo komutan gemilerine manuel olarak atayın. Astlar komutanlarından miras alırlar.</t>
     <t id="9930">Kara Liste Sesli Uyarıları:</t>
-    <t id="9931">Etkinken Betty, kara liste ekleme/temizleme uyarılarını altyazılı olarak seslendirir. Devre dışıyken yalnızca kısa bir ekran bildirimi gösterilir (ses yok, altyazı yok).</t>
+    <t id="9931">Etkinken Betty, kara liste ekleme/temizleme uyarılarını altyazılı olarak seslendirir. Devre dışıyken yalnızca kısa bir ekran bildirimi gösterilir \(ses yok, altyazı yok\).</t>
     <t id="6001">Çırak</t>
     <t id="6002">Kurye</t>
     <t id="6003">Tedarikçi</t>
@@ -447,10 +447,10 @@
     <t id="9051">Tehditten Kaçınmayı Etkinleştir:</t>
     <t id="9052">Düşmanca İlişki Eşiği:</t>
     <t id="9053">Dinamik Kara Listeyi Kullan:</t>
-    <t id="9151">Seviye 6+ tüccarlar düşman gemilerini tespit eder ve tehlikeli rotalardan kaçınır. Devre dışı bırakmak tüm taramayı durdurur (performansı artırır).</t>
+    <t id="9151">Seviye 6+ tüccarlar düşman gemilerini tespit eder ve tehlikeli rotalardan kaçınır. Devre dışı bırakmak tüm taramayı durdurur \(performansı artırır\).</t>
     <t id="9152">Yalnızca ilişkisi bu değerde veya altında olan grupları tehdit olarak işaretle. Varsayılan: yüzde -20</t>
-    <t id="9153">Gemileri tehditlerin etrafından dolaşmaya zorlamak için tehlikeli sektörleri (tehdit seviyesi 3+) otomatik olarak kara listeye alın. Alternatif rotalar için standart yol bulmayı kullanır.</t>
-    <t id="9060">Savunma Ekipmanı Otomatik Yenileme (Seviye 15)</t>
+    <t id="9153">Gemileri tehditlerin etrafından dolaşmaya zorlamak için tehlikeli sektörleri \(tehdit seviyesi 3+\) otomatik olarak kara listeye alın. Alternatif rotalar için standart yol bulmayı kullanır.</t>
+    <t id="9060">Savunma Ekipmanı Otomatik Yenileme \(Seviye 15\)</t>
     <t id="9061">Otomatik Yenilemeyi Etkinleştir:</t>
     <t id="9062">Yeniden Stok Karşı Önlemleri:</t>
     <t id="9063">Savunma Drone'larını yeniden stoklayın:</t>
@@ -460,20 +460,20 @@
     <t id="9067">Karşı Tedbir Eşiği:</t>
     <t id="9068">Birleşik Kapasite Eşiği:</t>
     <t id="9069">Ekipman Denge Profili:</t>
-    <t id="9161">Usta Tüccarlar (Seviye 15) ticaretten sonra savunma ekipmanlarını otomatik olarak yeniden stoklar. Astlar için komutan seviyesinde geçerlidir.</t>
-    <t id="9162">Tüm gemiler (S/M/L/XL). Ayrı kapasite. Füze savunması için kritik.</t>
+    <t id="9161">Usta Tüccarlar \(Seviye 15\) ticaretten sonra savunma ekipmanlarını otomatik olarak yeniden stoklar. Astlar için komutan seviyesinde geçerlidir.</t>
+    <t id="9162">Tüm gemiler \(S/M/L/XL\). Ayrı kapasite. Füze savunması için kritik.</t>
     <t id="9163">Yalnızca L/XL gönderilir. Birleşik kapasiteyi diğer konuşlandırılabilir öğelerle paylaşır.</t>
     <t id="9164">Yalnızca L/XL gönderilir. Ticaret işlemleri için gereklidir. Birleşik kapasiteyi paylaşır.</t>
     <t id="9165">Bütün gemiler. L/XL gemileri birleşik kapasiteyi paylaşır, S/M kargo kullanır.</t>
     <t id="9166">Yalnızca L/XL gönderilir. Otomatik onarım sistemiyle çalışır. Birleşik kapasiteyi paylaşır.</t>
-    <t id="9167">Karşı önlemler bu yüzdenin altına düştüğünde stoku yeniden yapın (tüm gemiler, ayrı kapasite).</t>
-    <t id="9168">Toplam konuşlandırılabilirler bu yüzdenin altına düştüğünde yeniden stok yapın (L/XL gemiler: dronlar + kuleler aynı kapasiteyi paylaşır).</t>
-    <t id="9169">Birleşik kapasite dağılımı (L/XL gemiler): Ticaret Odaklı (20/50/20/10), Dengeli (35/35/20/10), Savunma (50/20/20/10), Ağır Savunma (40/30/20/10), Kule Desteği (30/30/30/10). Oranlar: Savunma/Ticaret/Kuleler/Onarım. Seçenekler arasında geçiş yapmak için tıklayın.</t>
+    <t id="9167">Karşı önlemler bu yüzdenin altına düştüğünde stoku yeniden yapın \(tüm gemiler, ayrı kapasite\).</t>
+    <t id="9168">Toplam konuşlandırılabilirler bu yüzdenin altına düştüğünde yeniden stok yapın \(L/XL gemiler: dronlar + kuleler aynı kapasiteyi paylaşır\).</t>
+    <t id="9169">Birleşik kapasite dağılımı \(L/XL gemiler\): Ticaret Odaklı \(20/50/20/10\), Dengeli \(35/35/20/10\), Savunma \(50/20/20/10\), Ağır Savunma \(40/30/20/10\), Kule Desteği \(30/30/30/10\). Oranlar: Savunma/Ticaret/Kuleler/Onarım. Seçenekler arasında geçiş yapmak için tıklayın.</t>
     <t id="9090">Gemi Değişiklikleri</t>
     <t id="9091">Gemi Değişikliklerini Etkinleştir</t>
-    <t id="9191">Pilot seviyesine ve gemi sınıfına göre Konsorsiyum gemi ve motor modifikasyonlarını otomatik kurar. Sınıfa göre bonus kademeleri: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Her bonus kademesi ilgili Trade Consortium araştırmasını gerektirir (Filo Standardı / Özel Spesifikasyon / Kayıp Konsorsiyum Gemi Teknolojisi). Varsayılan olarak kapalıdır - Genel Ayarlar'dan etkinleştirin. Emir iptal edildiğinde yalnızca GT tarafından kurulan modifikasyonlar sökülür.</t>
+    <t id="9191">Pilot seviyesine ve gemi sınıfına göre Konsorsiyum gemi ve motor modifikasyonlarını otomatik kurar. Sınıfa göre bonus kademeleri: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Her bonus kademesi ilgili Trade Consortium araştırmasını gerektirir \(Filo Standardı / Özel Spesifikasyon / Kayıp Konsorsiyum Gemi Teknolojisi\). Varsayılan olarak kapalıdır - Genel Ayarlar'dan etkinleştirin. Emir iptal edildiğinde yalnızca GT tarafından kurulan modifikasyonlar sökülür.</t>
     <t id="9192">Maks. kara liste sapması:</t>
-    <t id="9193">Kara listedeki sektörleri dolaşırken, kara liste olmadan en kısa yola göre izin verilen ekstra atlama. 0 = sapma yok (bypass gerektiren ticareti atla). Daha yüksek değerler daha uzun alternatif rotalara izin verir. Kara listedeki bir sektörden kaçış bu ayarla sınırlanmaz. Varsayılan: 2.</t>
+    <t id="9193">Kara listedeki sektörleri dolaşırken, kara liste olmadan en kısa yola göre izin verilen ekstra atlama. 0 = sapma yok \(bypass gerektiren ticareti atla\). Daha yüksek değerler daha uzun alternatif rotalara izin verir. Kara listedeki bir sektörden kaçış bu ayarla sınırlanmaz. Varsayılan: 2.</t>
     <t id="9606">Trade Consortium Kayıp Konsorsiyum Gemi Teknolojisi gemi ve motor modifikasyonlarının kilidini açar. Gemi Modifikasyonları etkinken gemi sınıfına ve pilot seviyesine göre otomatik kurulur. Trade Consortium Özel Spesifikasyon gerektirir.</t>
     <t id="9605">Trade Consortium: Kayıp Konsorsiyum Gemi Teknolojisi</t>
     <t id="9604">Trade Consortium Özel Spesifikasyon gemi ve motor modifikasyonlarının kilidini açar. Gemi Modifikasyonları etkinken gemi sınıfına ve pilot seviyesine göre otomatik kurulur. Trade Consortium Filo Standardı gerektirir.</t>
@@ -497,18 +497,18 @@
     <t id="9086">Klasik</t>
     <t id="9087">Kalıp</t>
     <t id="9088">Ad kalıbı:</t>
-    <t id="9089">Yer tutucular: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomik: {RS} {CB} {BL} vb. Sarmalanmış çalışma durumu: {[OPSTATE]} veya {-OPSTATE-} (bayrak başına çevreleme, boştayken sarmalayıcılar atlanır). Aşağıdaki Durum Kısaltmalarını kullanır. Boş belirteçler atlanır; boşluklar birleştirilir. En fazla 128 karakter.</t>
-    <t id="9183">Yapılandırılmış ana sektörü gemi adında göster (önek veya sonek).</t>
-    <t id="9184">Klasik düzen anahtarları yerine {TOKEN} yer tutucularıyla özel ad formatı. GalaxyTrader XP gerekir (vanilla XP modu değil).</t>
+    <t id="9089">Yer tutucular: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomik: {RS} {CB} {BL} vb. Sarmalanmış çalışma durumu: {[OPSTATE]} veya {-OPSTATE-} \(bayrak başına çevreleme, boştayken sarmalayıcılar atlanır\). Aşağıdaki Durum Kısaltmalarını kullanır. Boş belirteçler atlanır; boşluklar birleştirilir. En fazla 128 karakter.</t>
+    <t id="9183">Yapılandırılmış ana sektörü gemi adında göster \(önek veya sonek\).</t>
+    <t id="9184">Klasik düzen anahtarları yerine {TOKEN} yer tutucularıyla özel ad formatı. GalaxyTrader XP gerekir \(vanilla XP modu değil\).</t>
     <t id="9092">Desen yer tutucuları</t>
     <t id="9093">Gemi: {MODEL} {MODELBASE} {TYPENAME} {BASE} {ID} {CLASS} {CLASSNAME}</t>
-    <t id="9094">GT XP (mod): {XP} {LVL} {LVL_LABEL} {RANK} {RANKNUM} {STARS}</t>
+    <t id="9094">GT XP \(mod\): {XP} {LVL} {LVL_LABEL} {RANK} {RANKNUM} {STARS}</t>
     <t id="9095">Vanilla XP: {MGMT} {PILOTSKILL}</t>
     <t id="9096">Üs: {HOME} {HOMESTATION} {HOMESTATIONID}</t>
     <t id="9097">Mürettebat: {PILOT} {PILOTID} {FLEET} {COMMANDER} {COMMANDERID} {ORDER} {DORDER}</t>
     <t id="9098">Sektör: {SECTOR} | İstatistik: {PROFIT} {TRADES} {SHIPPROFIT} {SHIPTRADES}</t>
     <t id="9099">Durum belirteçleri:</t>
-    <t id="9100">{OPSTATE}: etkin tüm bayraklar, boşlukla ayrılmış (örn. RR CL). Sarmalanmış: {solOPSTATEsağ} her bayrak için tekrarlanır (örn. {[OPSTATE]} -&gt; [RR][CL], boştayken -&gt; boş)</t>
+    <t id="9100">{OPSTATE}: etkin tüm bayraklar, boşlukla ayrılmış \(örn. RR CL\). Sarmalanmış: {solOPSTATEsağ} her bayrak için tekrarlanır \(örn. {[OPSTATE]} -&gt; [RR][CL], boştayken -&gt; boş\)</t>
     <t id="9101">{STATUS}: engelli, eğitim, yedek veya izole</t>
     <t id="9102">{CB}: yalnızca özel kara liste, {OPSTATE} içinde, birlikte kullanmayın</t>
     <t id="9082">Gemi Sınıfını Görüntüle:</t>
@@ -517,8 +517,8 @@
     <t id="9172">Gemi adlarında rütbe unvanlarını göster</t>
     <t id="9173">Gemi adlarında seviye numaralarını göster</t>
     <t id="9174">Gemi adlarında ticaret durumunu göster</t>
-    <t id="9178">Gemi üssü adları için kaynağı seçin: Model Adı (varyant ile), Tip Adı (jenerik), Model Tabanı (varyant olmadan) veya Özel Ad (kaydedilen ad)</t>
-    <t id="9182">Gemi adlarında gemi sınıfını (S, M, L, XL) göster</t>
+    <t id="9178">Gemi üssü adları için kaynağı seçin: Model Adı \(varyant ile\), Tip Adı \(jenerik\), Model Tabanı \(varyant olmadan\) veya Özel Ad \(kaydedilen ad\)</t>
+    <t id="9182">Gemi adlarında gemi sınıfını \(S, M, L, XL\) göster</t>
     <t id="9200">Hata Ayıklama Ayarları</t>
     <t id="9201">Hata Ayıklama Günlüğünü Etkinleştir:</t>
     <t id="9202">Tüm debug_text çıktıları için ana geçiş. Devre dışı bırakıldığında tüm hata ayıklama günlükleri bastırılır. Etkinleştirildiğinde, bireysel debug_text olasılık değerlerine dayalı olarak DebugLog'da hata ayıklama mesajları görünür.</t>
@@ -530,7 +530,7 @@
     <t id="9225">Tüm Ayarları Varsayılanlara Sıfırla:</t>
     <t id="9226">TÜMÜNÜ SIFIRLA</t>
     <t id="9323">Tüm sektörleri tehdit istihbaratı kara listesinden kaldırır. Bu, kara listeye alınan tüm sektörleri anında temizleyecek ve gemilerinizin daha önce engellenen bölgelere seyahat etmesine olanak tanıyacaktır. Tehdit önleme sistemini sıfırlamak istiyorsanız veya sektörler yanlışlıkla kara listeye alınmışsa bunu kullanın.</t>
-    <t id="9321">Tüm pilotlar ve gemiler için tüm kar istatistiklerini 0'a sıfırlar. Şişirilmiş gelire dayalı istatistikleri temizlemek için v0.6.0'a yükselttikten sonra bunu kullanın. Düzeltme artık gerçek KÂRI (gelir - satın alma maliyeti) izliyor. İşlem sayıları ve XP korunur.</t>
+    <t id="9321">Tüm pilotlar ve gemiler için tüm kar istatistiklerini 0'a sıfırlar. Şişirilmiş gelire dayalı istatistikleri temizlemek için v0.6.0'a yükselttikten sonra bunu kullanın. Düzeltme artık gerçek KÂRI \(gelir - satın alma maliyeti\) izliyor. İşlem sayıları ve XP korunur.</t>
     <t id="9325">Tüm genel ayarları varsayılan değerlerine sıfırlar. Buna XP ayarları, Filo Koordinasyonu, Bildirimler, Mobil Bilgi, Tehditten Kaçınma, Gemi Adlandırma, Otomatik Onarım, Değişiklikler, Performans ve Numara Formatı ayarları dahildir. Hata ayıklama günlüğü ayarı, sıfırlama işleminin günlüğe kaydedilmesine izin vermek için korunur.</t>
     <t id="9227">Tüm Ev Sektörleri için Ticaret Önbelleğini Temizle:</t>
     <t id="9228">ÖNBELLEĞİ TEMİZLE</t>
@@ -539,10 +539,10 @@
     <t id="9329">Uçuş sırasındaki TÜM ticaret arama kilitlerini serbest bırakır ve ilgili geçici durumu temizler. Eski kayıtlardan kalan bayat kilitler yüzünden gemiler "Ticaret aranıyor" durumunda takılı kalıyorsa bunu kullanın. Bu işlem geçerli aramaları da kesebilir.</t>
     <t id="9290">Ticaret merkezi durumunu yazdır:</t>
     <t id="9291">YAZDIR</t>
-    <t id="9390">Günlükte ve bildirim olarak merkezi ticaret merkezinin (zamanlayıcı kuyrukları + son talep eden gemi durumu) tek seferlik anlık görüntüsünü gösterir.</t>
-    <t id="9292">Ticaret önbelleğini yazdır (TAM):</t>
+    <t id="9390">Günlükte ve bildirim olarak merkezi ticaret merkezinin \(zamanlayıcı kuyrukları + son talep eden gemi durumu\) tek seferlik anlık görüntüsünü gösterir.</t>
+    <t id="9292">Ticaret önbelleğini yazdır \(TAM\):</t>
     <t id="9293">ÖNBELLEĞİ YAZDIR</t>
-    <t id="9392">TAM önbellek dökümü (çok büyük olabilir). Tüm önbellek girişlerini parçalar halinde DebugLog'a yazar. İptal etmek için tekrar tıklayın.</t>
+    <t id="9392">TAM önbellek dökümü \(çok büyük olabilir\). Tüm önbellek girişlerini parçalar halinde DebugLog'a yazar. İptal etmek için tekrar tıklayın.</t>
     <t id="9294">Filo Rezervasyonlarını Temizle:</t>
     <t id="9296">Yedek mekanizma devreye girmeleri:</t>
     <t id="9394">Tüm aktif filo ticaret rezervasyonlarını temizler. Gemiler ayrılmış işlemlerin süresinin dolmasını beklerken takılıp kalmışsa veya eski bir kayıt yüklendikten sonra rezervasyon tablosu eskimişse bunu kullanın.</t>
@@ -563,8 +563,8 @@
     <t id="9240">Biçim Stili:</t>
     <t id="9242">M Sonekini Kullan</t>
     <t id="9243">M Sonek Eşiği:</t>
-    <t id="9244">Almanca (123.456,78)</t>
-    <t id="9245">İngilizce (123.456,78)</t>
+    <t id="9244">Almanca \(123.456,78\)</t>
+    <t id="9245">İngilizce \(123.456,78\)</t>
     <t id="9510">Seviye Yükseltme Açılır Bildirimleri:</t>
     <t id="9511">Eğitim Gerekli Uyarıları:</t>
     <t id="9512">Eğitim Tamamlandı Bildirimleri:</t>
@@ -575,7 +575,7 @@
     <t id="9610">Oyuncu arayüzünde tüccar seviye yükseltme açılır bildirimlerini etkinleştirin veya devre dışı bırakın.</t>
     <t id="9611">Pilotların bir sonraki seviyeye geçmek için eğitime ihtiyaç duyduğunda uyarı verir.</t>
     <t id="9612">Pilotlar eğitimi tamamlayıp rütbe atladığında bildirir.</t>
-    <t id="9613">Periyodik kâr özetleri (basit ve kapsamlı raporlar).</t>
+    <t id="9613">Periyodik kâr özetleri \(basit ve kapsamlı raporlar\).</t>
     <t id="9614">Olağanüstü piyasa fırsatları ve yüksek değerli ticaret uyarıları.</t>
     <t id="9615">Filo koordinasyon mesajları ve durum güncellemeleri.</t>
     <t id="9616">pilot.skill.piloting'i kullanın ve GT XP ilerlemeyi/sınırları devre dışı bırakın.</t>
@@ -583,30 +583,30 @@
     <t id="9247">Kapsamlı Rapor Sıklığı:</t>
     <t id="9248">Maksimum Eşzamanlı Önbellek Araması:</t>
     <t id="9249">Maksimum Eşzamanlı Canlı Arama Sayısı:</t>
-    <t id="9340">Sayı biçimini seçin: Almanca '.' kullanır. binler için ',' ondalık sayılar için (123.456,78), İngilizce binler için ',' ve '.' kullanır. ondalık sayılar için (123.456,78)</t>
-    <t id="9342">Eşiğin üzerindeki sayılar için M son ekini etkinleştirin (ör. 1.000.000 yerine 1,0 M)</t>
-    <t id="9343">M son eki için eşik. Bu değerin üzerindeki sayılar M sonekiyle görüntülenecektir (varsayılan: 999,999)</t>
-    <t id="9346">Basit raporun sıklığı (açılır pencere bildirimi): 0-30 dakika (0 = devre dışı - basit raporlar devre dışıdır, varsayılan: 1 dakika)</t>
-    <t id="9347">Kapsamlı raporun sıklığı (kayıt defteri girişi): 0-60 dakika (0 = devre dışı - kapsamlı raporlar devre dışı, varsayılan: 30 dakika)</t>
+    <t id="9340">Sayı biçimini seçin: Almanca '.' kullanır. binler için ',' ondalık sayılar için \(123.456,78\), İngilizce binler için ',' ve '.' kullanır. ondalık sayılar için \(123.456,78\)</t>
+    <t id="9342">Eşiğin üzerindeki sayılar için M son ekini etkinleştirin \(ör. 1.000.000 yerine 1,0 M\)</t>
+    <t id="9343">M son eki için eşik. Bu değerin üzerindeki sayılar M sonekiyle görüntülenecektir \(varsayılan: 999,999\)</t>
+    <t id="9346">Basit raporun sıklığı \(açılır pencere bildirimi\): 0-30 dakika \(0 = devre dışı - basit raporlar devre dışıdır, varsayılan: 1 dakika\)</t>
+    <t id="9347">Kapsamlı raporun sıklığı \(kayıt defteri girişi\): 0-60 dakika \(0 = devre dışı - kapsamlı raporlar devre dışı, varsayılan: 30 dakika\)</t>
     <t id="9398">GT Kredi Vadesi Geçersiz Kılma'yı kullanın</t>
     <t id="9399">Aynı kullanıcı arayüzü yuvasındaki vanilya "İşlemlerden kaynaklanan CR" satırını GT öngörülen değerle değiştirin veya artırın.</t>
-    <t id="9331">Ticari arama işlemi sırasında gruplar arasındaki gecikme (1-500ms). Daha yüksek değerler CPU yükünü azaltır ancak ticari aramaları yavaşlatır. Varsayılan: 120ms. Toplu işlemci ve ticari liste filtrelemede kullanılır.</t>
-    <t id="9332">AI komut dosyasındaki ticari doğrulamalar arasındaki gecikme (1-500 ms). Daha yüksek değerler CPU yükünü azaltır ancak ticaret doğrulamasını yavaşlatır. Varsayılan: 50 ms. MD sisteminden ticaret listesini doğrularken kullanılır.</t>
-    <t id="9333">Aynı anda yürütülebilecek maksimum ticari arama sayısı (1-10). Daha düşük değerler CPU yükünü azaltır ancak kuyrukta bekleme sürelerini artırır. Daha yüksek değerler, aramaları daha hızlı işler ancak performansta artışlara neden olabilir. Varsayılan: 1.</t>
-    <t id="9334">Önbellek aramasından döndürülecek maksimum işlem sayısı (1-100). Daha yüksek değerler daha fazla ticaret seçeneği sunar ancak önbellek doğrulama süresini artırır. Daha düşük değerler CPU yükünü azaltır ancak geçerli işlemleri kaçırabilir. Varsayılan: 20.</t>
-    <t id="9335">Kargo başına canlı arama toplama üst sınırı (5-200). Fiyat bandı genişletildiğinde ilk K listesinin ucuz ve pahalı uçları tutabilmesi için bunu Eşleştirme için Kargo Başına Maks. Teklif değerinden yüksek tutun. Varsayılan: 60. Fiyat bandı ayarları ayrıdır ve yine de daraltılabilir.</t>
-    <t id="9336">Toplu işleme sırasında eşya başına maksimum işlem sayısı (5-100). Daha yüksek değerler eşya başına daha fazla işleme izin verir ancak işlem süresini artırır. Daha düşük değerler CPU yükünü azaltır ancak karlı işlemleri kaçırabilir. Varsayılan: 20.</t>
-    <t id="9337">Ticaret eşleştirmesi için kargo başına tutulan ilk K teklif (5-100). Canlı toplamanın ardından eşleştirme, bu K sayısına kadar en ucuz satışları ve en pahalı alımları tutar. Varsayılan: 20. Açık bir fiyat bandı kullanırken canlı Kargo Başına Maks. Teklif değerini bundan yüksek tutun.</t>
-    <t id="9338">Toplu işleme için erken çıkış eşiği (100-10000). Bu kadar çok işlem bulunduğunda toplu işleme, CPU'dan tasarruf etmek için erken durdurulur. Daha yüksek değerler daha fazla işlem gerçekleştirir ancak CPU yükünü artırır. Daha düşük değerler daha erken çıkar ancak karlı işlemleri kaçırabilir. Varsayılan: 2000.</t>
-    <t id="9341">Milisaniye cinsinden canlı teklif dilim aralığı (5-2000 ms). Canlı teklif dilimlerinin ne sıklıkta başlayabileceğini kontrol eder. Daha düşük değerler daha hızlı teklif toplamaya olanak tanır ancak CPU yükünü artırır. Daha yüksek değerler CPU yükünü azaltır ancak canlı arama işlemini yavaşlatır. Varsayılan: 500ms.</t>
-    <t id="9363">Toplu işlem parça boyutu (5-20). Parça başına parçaBoyutu x parçaBoyutu kombinasyon işler (örn. 5x5 = 25 kombinasyon). Büyük parçalar iş hacmini artırır ama parça başına CPU yükünü yükseltir. Küçük parçalar CPU sıçramalarını azaltır ama daha fazla devam adımı gerektirir. Varsayılan: 5.</t>
-    <t id="9348">Aynı anda çalıştırılabilecek maksimum önbellek arama sayısı (1-20). Önbellek aramaları hızlı ve ucuzdur; daha düşük değerler büyük filolarda patlamayı azaltabilir. Varsayılan: 2.</t>
-    <t id="9349">Aynı anda yürütülebilecek maksimum canlı arama sayısı (1-10). Canlı aramalar CPU yoğun olduğundan düşük değerler CPU yükünü azaltır ancak kuyrukta bekleme sürelerini artırır. Daha yüksek değerler, aramaları daha hızlı işler ancak performansta artışlara neden olabilir. Varsayılan: 1.</t>
+    <t id="9331">Ticari arama işlemi sırasında gruplar arasındaki gecikme \(1-500ms\). Daha yüksek değerler CPU yükünü azaltır ancak ticari aramaları yavaşlatır. Varsayılan: 120ms. Toplu işlemci ve ticari liste filtrelemede kullanılır.</t>
+    <t id="9332">AI komut dosyasındaki ticari doğrulamalar arasındaki gecikme \(1-500 ms\). Daha yüksek değerler CPU yükünü azaltır ancak ticaret doğrulamasını yavaşlatır. Varsayılan: 50 ms. MD sisteminden ticaret listesini doğrularken kullanılır.</t>
+    <t id="9333">Aynı anda yürütülebilecek maksimum ticari arama sayısı \(1-10\). Daha düşük değerler CPU yükünü azaltır ancak kuyrukta bekleme sürelerini artırır. Daha yüksek değerler, aramaları daha hızlı işler ancak performansta artışlara neden olabilir. Varsayılan: 1.</t>
+    <t id="9334">Önbellek aramasından döndürülecek maksimum işlem sayısı \(1-100\). Daha yüksek değerler daha fazla ticaret seçeneği sunar ancak önbellek doğrulama süresini artırır. Daha düşük değerler CPU yükünü azaltır ancak geçerli işlemleri kaçırabilir. Varsayılan: 20.</t>
+    <t id="9335">Kargo başına canlı arama toplama üst sınırı \(5-200\). Fiyat bandı genişletildiğinde ilk K listesinin ucuz ve pahalı uçları tutabilmesi için bunu Eşleştirme için Kargo Başına Maks. Teklif değerinden yüksek tutun. Varsayılan: 60. Fiyat bandı ayarları ayrıdır ve yine de daraltılabilir.</t>
+    <t id="9336">Toplu işleme sırasında eşya başına maksimum işlem sayısı \(5-100\). Daha yüksek değerler eşya başına daha fazla işleme izin verir ancak işlem süresini artırır. Daha düşük değerler CPU yükünü azaltır ancak karlı işlemleri kaçırabilir. Varsayılan: 20.</t>
+    <t id="9337">Ticaret eşleştirmesi için kargo başına tutulan ilk K teklif \(5-100\). Canlı toplamanın ardından eşleştirme, bu K sayısına kadar en ucuz satışları ve en pahalı alımları tutar. Varsayılan: 20. Açık bir fiyat bandı kullanırken canlı Kargo Başına Maks. Teklif değerini bundan yüksek tutun.</t>
+    <t id="9338">Toplu işleme için erken çıkış eşiği \(100-10000\). Bu kadar çok işlem bulunduğunda toplu işleme, CPU'dan tasarruf etmek için erken durdurulur. Daha yüksek değerler daha fazla işlem gerçekleştirir ancak CPU yükünü artırır. Daha düşük değerler daha erken çıkar ancak karlı işlemleri kaçırabilir. Varsayılan: 2000.</t>
+    <t id="9341">Milisaniye cinsinden canlı teklif dilim aralığı \(5-2000 ms\). Canlı teklif dilimlerinin ne sıklıkta başlayabileceğini kontrol eder. Daha düşük değerler daha hızlı teklif toplamaya olanak tanır ancak CPU yükünü artırır. Daha yüksek değerler CPU yükünü azaltır ancak canlı arama işlemini yavaşlatır. Varsayılan: 500ms.</t>
+    <t id="9363">Toplu işlem parça boyutu \(5-20\). Parça başına parçaBoyutu x parçaBoyutu kombinasyon işler \(örn. 5x5 = 25 kombinasyon\). Büyük parçalar iş hacmini artırır ama parça başına CPU yükünü yükseltir. Küçük parçalar CPU sıçramalarını azaltır ama daha fazla devam adımı gerektirir. Varsayılan: 5.</t>
+    <t id="9348">Aynı anda çalıştırılabilecek maksimum önbellek arama sayısı \(1-20\). Önbellek aramaları hızlı ve ucuzdur; daha düşük değerler büyük filolarda patlamayı azaltabilir. Varsayılan: 2.</t>
+    <t id="9349">Aynı anda yürütülebilecek maksimum canlı arama sayısı \(1-10\). Canlı aramalar CPU yoğun olduğundan düşük değerler CPU yükünü azaltır ancak kuyrukta bekleme sürelerini artırır. Daha yüksek değerler, aramaları daha hızlı işler ancak performansta artışlara neden olabilir. Varsayılan: 1.</t>
     <t id="9264">Önbellek Sorgu Öbeği Boyutu:</t>
     <t id="9265">Canlı Teklif Parça Boyutu Ekle:</t>
-    <t id="9364">Parça başına doğrulanan önbellek girişleri (10-200). Daha küçük değerler, önbellek doğrulamasını daha fazla çerçeveye yayar (daha sorunsuz), ancak önbelleğe alınmış bir işlemi bulma süresini artırabilir. Varsayılan: 10.</t>
-    <t id="9365">Ek dilim başına eklenen teklifler (50-2000). Daha küçük değerler, kare başına liste ekleme işini azaltır (daha düzgün), ancak canlı aramanın tamamlanmasını yavaşlatabilir. Varsayılan: 200.</t>
-    <t id="9366">Kilitlenme süresini saniye cinsinden arayın (60-7200). Bir gemi "ticaret araştırması zaten devam ediyor" nedeniyle bundan daha uzun bir süre reddedilirse, GT eski arama durumunu temizleyerek ve kilidi serbest bırakarak kendi kendini iyileştirecektir. Varsayılan: 600s.</t>
+    <t id="9364">Parça başına doğrulanan önbellek girişleri \(10-200\). Daha küçük değerler, önbellek doğrulamasını daha fazla çerçeveye yayar \(daha sorunsuz\), ancak önbelleğe alınmış bir işlemi bulma süresini artırabilir. Varsayılan: 10.</t>
+    <t id="9365">Ek dilim başına eklenen teklifler \(50-2000\). Daha küçük değerler, kare başına liste ekleme işini azaltır \(daha düzgün\), ancak canlı aramanın tamamlanmasını yavaşlatabilir. Varsayılan: 200.</t>
+    <t id="9366">Kilitlenme süresini saniye cinsinden arayın \(60-7200\). Bir gemi "ticaret araştırması zaten devam ediyor" nedeniyle bundan daha uzun bir süre reddedilirse, GT eski arama durumunu temizleyerek ve kilidi serbest bırakarak kendi kendini iyileştirecektir. Varsayılan: 600s.</t>
     <t id="9370">Toplu Geri Basınç Yumuşak Eşiği:</t>
     <t id="9371">Toplu Geri Basınç Sert Eşiği:</t>
     <t id="9372">Dilim Başına Sektörler:</t>
@@ -623,24 +623,24 @@
     <t id="9383">Kuyruk Eski Eşiği Saniye:</t>
     <t id="9384">Başarısız İşlem Sona Erme Saniyeleri:</t>
     <t id="9385">Maksimum Eşzamanlı Geri Dönme Aramaları:</t>
-    <t id="9470">Toplu işlemci biriktirme listesi için yumuşak eşik (5-50). Birikmiş iş bu değere ulaştığında, yeni arama isteklerini yavaşlatmak için karşı basınç uygulanmaya başlar. Daha düşük değerler karşı basıncı daha erken tetikler (daha ihtiyatlı). Varsayılan: 10.</t>
-    <t id="9471">Toplu işlemci biriktirme listesi için sabit eşik (10-100). Biriktirme listesi bu değere ulaştığında, birikme miktarı azalıncaya kadar yeni canlı aramalar engellenir. Daha düşük değerler aramaları daha erken engeller (daha ihtiyatlı). Varsayılan: 25.</t>
-    <t id="9472">Canlı teklif koleksiyonunda dilim başına işlenen sektörler (1-5). Daha küçük değerler çalışmayı daha fazla kareye yayar (daha düzgün) ancak teklif toplamayı yavaşlatabilir. Daha büyük değerler daha hızlı işlenir ancak kare ani artışlarına neden olabilir. Varsayılan: 1.</t>
-    <t id="9473">Ana sektör yenilemesi tamamlandıktan sonra bekleme süresi (10-120 saniye). Aşırı yenileme isteklerini önler. Daha düşük değerler daha sık yenilemeye izin verir ancak CPU yükünü artırır. Daha yüksek değerler yenileme sıklığını azaltır ancak önbellek güncellemelerini geciktirebilir. Varsayılan: 30s.</t>
-    <t id="9474">Canlı aramayı yeniden denemeden önce önbellek kaçırıldıktan sonra temel bekleme süresi (1-30 saniye). Aşırı yeniden deneme girişimlerini önler. Daha düşük değerler daha erken yeniden deneyin ancak CPU yükünü artırın. Daha yüksek değerler yeniden deneme sıklığını azaltır ancak ticari bulmayı geciktirebilir. Varsayılan: 10s.</t>
-    <t id="9475">Zamanlayıcı tıklamaları arasındaki aralık milisaniye cinsinden (50-500ms). Zamanlayıcının iş kuyruğunu ne sıklıkta işlediğini kontrol eder. Daha düşük değerler daha sık işlenir ancak CPU yükünü artırır. Daha yüksek değerler CPU yükünü azaltır ancak sıra bekleme sürelerini artırabilir. Varsayılan: 100ms.</t>
-    <t id="9476">Zamanlayıcı işareti başına başlatılan maksimum önbellek sorgusu (1-5). Çerçeve engellemeyi önlemek için önbellek sorgu hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak önbellek aramalarını yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 1.</t>
-    <t id="9477">Zamanlayıcı işareti başına maksimum arama devamlılığı başlatıldı (1-5). Çerçeve engellemesini önlemek için devam hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak arama işlemini yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 1.</t>
-    <t id="9478">Zamanlayıcı işareti başına işlenen maksimum gemi (1-5). Çerçeve engellemesini önlemek için gemi işleme hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak kuyruk işlemeyi yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 1.</t>
-    <t id="9479">Zamanlayıcı işareti başına işlenen maksimum iş öğesi (1-5). Çerçeve engellemesini önlemek için iş öğesi işleme hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak kuyruk işlemeyi yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 1.</t>
-    <t id="9480">Zamanlayıcı işareti başına uyandırılan maksimum garson sayısı (1-10). Çok sayıda garson sıraya girdiğinde CPU artışlarını önlemek için uyanma hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak garsonun işlemlerini yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 2.</t>
-    <t id="9481">Üs sektörü başına tutulan maksimum önbellek ticareti (1-500). Canlı arama yazımlarından sonra önbellek havuzunun boyutunu ve önbellek okumalarının tarayacağı kayıt sayısını sınırlar. Düşük değerler doğrulama maliyetini azaltır ama tek bir üssü paylaşan büyük filolarda ticaret çeşitliliğini daraltır. Varsayılan: 200.</t>
-    <t id="9482">Saniye cinsinden canlı arama durumu eski eşiği (60-600). Canlı arama durumu bundan daha eski olduğunda eski ve temiz olarak kabul edilir. Daha düşük değerler eski durumu daha çabuk temizler ancak meşru aramaları kesintiye uğratabilir. Daha yüksek değerler daha uzun aramalara izin verir ancak eski durumu bırakabilir. Varsayılan: 300s.</t>
-    <t id="9483">Saniye cinsinden kuyruk öğesi eskime eşiği (30-300). Kuyruk öğeleri bundan daha eski olduğunda eski kabul edilir ve kaldırılır. Daha düşük değerler eski öğeleri daha çabuk temizler ancak sıraya alınmış meşru öğeleri kaldırabilir. Daha yüksek değerler daha uzun kuyruk sürelerine izin verir ancak öğelerin eskimesine neden olabilir. Varsayılan: 60s.</t>
-    <t id="9484">Ticaret önbelleğinin saniye cinsinden sona ermesi başarısız oldu (300-3600). Başarısız olan işlemler, hemen yeniden denemeyi önlemek için önbelleğe alınır. Daha düşük değerler başarısız işlemleri daha çabuk sona erdirir (daha fazla yeniden deneme), ancak önbellek etkinliğini azaltır. Daha yüksek değerler daha uzun süre önbelleğe alınır (daha az yeniden deneme) ancak yeniden deneme girişimlerini geciktirebilir. Varsayılan: 1800s (30 dakika).</t>
-    <t id="9485">Maksimum eşzamanlı yedek canlı aramalar (1-10). Geri dönüş aramaları, ana sektör kilidini atlayarak aynı ana sektörden birden fazla geminin aynı anda arama yapmasına olanak tanır. Daha düşük değerler CPU yükünü azaltır ancak geri dönüş aramalarını yavaşlatabilir. Daha yüksek değerler daha fazla paralel geri dönüş aramasına izin verir ancak CPU kullanımını artırır. Varsayılan: 1.</t>
+    <t id="9470">Toplu işlemci biriktirme listesi için yumuşak eşik \(5-50\). Birikmiş iş bu değere ulaştığında, yeni arama isteklerini yavaşlatmak için karşı basınç uygulanmaya başlar. Daha düşük değerler karşı basıncı daha erken tetikler \(daha ihtiyatlı\). Varsayılan: 10.</t>
+    <t id="9471">Toplu işlemci biriktirme listesi için sabit eşik \(10-100\). Biriktirme listesi bu değere ulaştığında, birikme miktarı azalıncaya kadar yeni canlı aramalar engellenir. Daha düşük değerler aramaları daha erken engeller \(daha ihtiyatlı\). Varsayılan: 25.</t>
+    <t id="9472">Canlı teklif koleksiyonunda dilim başına işlenen sektörler \(1-5\). Daha küçük değerler çalışmayı daha fazla kareye yayar \(daha düzgün\) ancak teklif toplamayı yavaşlatabilir. Daha büyük değerler daha hızlı işlenir ancak kare ani artışlarına neden olabilir. Varsayılan: 1.</t>
+    <t id="9473">Ana sektör yenilemesi tamamlandıktan sonra bekleme süresi \(10-120 saniye\). Aşırı yenileme isteklerini önler. Daha düşük değerler daha sık yenilemeye izin verir ancak CPU yükünü artırır. Daha yüksek değerler yenileme sıklığını azaltır ancak önbellek güncellemelerini geciktirebilir. Varsayılan: 30s.</t>
+    <t id="9474">Canlı aramayı yeniden denemeden önce önbellek kaçırıldıktan sonra temel bekleme süresi \(1-30 saniye\). Aşırı yeniden deneme girişimlerini önler. Daha düşük değerler daha erken yeniden deneyin ancak CPU yükünü artırın. Daha yüksek değerler yeniden deneme sıklığını azaltır ancak ticari bulmayı geciktirebilir. Varsayılan: 10s.</t>
+    <t id="9475">Zamanlayıcı tıklamaları arasındaki aralık milisaniye cinsinden \(50-500ms\). Zamanlayıcının iş kuyruğunu ne sıklıkta işlediğini kontrol eder. Daha düşük değerler daha sık işlenir ancak CPU yükünü artırır. Daha yüksek değerler CPU yükünü azaltır ancak sıra bekleme sürelerini artırabilir. Varsayılan: 100ms.</t>
+    <t id="9476">Zamanlayıcı işareti başına başlatılan maksimum önbellek sorgusu \(1-5\). Çerçeve engellemeyi önlemek için önbellek sorgu hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak önbellek aramalarını yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 1.</t>
+    <t id="9477">Zamanlayıcı işareti başına maksimum arama devamlılığı başlatıldı \(1-5\). Çerçeve engellemesini önlemek için devam hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak arama işlemini yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 1.</t>
+    <t id="9478">Zamanlayıcı işareti başına işlenen maksimum gemi \(1-5\). Çerçeve engellemesini önlemek için gemi işleme hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak kuyruk işlemeyi yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 1.</t>
+    <t id="9479">Zamanlayıcı işareti başına işlenen maksimum iş öğesi \(1-5\). Çerçeve engellemesini önlemek için iş öğesi işleme hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak kuyruk işlemeyi yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 1.</t>
+    <t id="9480">Zamanlayıcı işareti başına uyandırılan maksimum garson sayısı \(1-10\). Çok sayıda garson sıraya girdiğinde CPU artışlarını önlemek için uyanma hızını sınırlar. Daha düşük değerler CPU artışlarını azaltır ancak garsonun işlemlerini yavaşlatır. Daha yüksek değerler daha hızlı işlenir ancak takılmaya neden olabilir. Varsayılan: 2.</t>
+    <t id="9481">Üs sektörü başına tutulan maksimum önbellek ticareti \(1-500\). Canlı arama yazımlarından sonra önbellek havuzunun boyutunu ve önbellek okumalarının tarayacağı kayıt sayısını sınırlar. Düşük değerler doğrulama maliyetini azaltır ama tek bir üssü paylaşan büyük filolarda ticaret çeşitliliğini daraltır. Varsayılan: 200.</t>
+    <t id="9482">Saniye cinsinden canlı arama durumu eski eşiği \(60-600\). Canlı arama durumu bundan daha eski olduğunda eski ve temiz olarak kabul edilir. Daha düşük değerler eski durumu daha çabuk temizler ancak meşru aramaları kesintiye uğratabilir. Daha yüksek değerler daha uzun aramalara izin verir ancak eski durumu bırakabilir. Varsayılan: 300s.</t>
+    <t id="9483">Saniye cinsinden kuyruk öğesi eskime eşiği \(30-300\). Kuyruk öğeleri bundan daha eski olduğunda eski kabul edilir ve kaldırılır. Daha düşük değerler eski öğeleri daha çabuk temizler ancak sıraya alınmış meşru öğeleri kaldırabilir. Daha yüksek değerler daha uzun kuyruk sürelerine izin verir ancak öğelerin eskimesine neden olabilir. Varsayılan: 60s.</t>
+    <t id="9484">Ticaret önbelleğinin saniye cinsinden sona ermesi başarısız oldu \(300-3600\). Başarısız olan işlemler, hemen yeniden denemeyi önlemek için önbelleğe alınır. Daha düşük değerler başarısız işlemleri daha çabuk sona erdirir \(daha fazla yeniden deneme\), ancak önbellek etkinliğini azaltır. Daha yüksek değerler daha uzun süre önbelleğe alınır \(daha az yeniden deneme\) ancak yeniden deneme girişimlerini geciktirebilir. Varsayılan: 1800s \(30 dakika\).</t>
+    <t id="9485">Maksimum eşzamanlı yedek canlı aramalar \(1-10\). Geri dönüş aramaları, ana sektör kilidini atlayarak aynı ana sektörden birden fazla geminin aynı anda arama yapmasına olanak tanır. Daha düşük değerler CPU yükünü azaltır ancak geri dönüş aramalarını yavaşlatabilir. Daha yüksek değerler daha fazla paralel geri dönüş aramasına izin verir ancak CPU kullanımını artırır. Varsayılan: 1.</t>
     <t id="9490">Takas Bulundu Sinyal Gecikmesi:</t>
-    <t id="9590">Milisaniye cinsinden (10-1000ms) GTTrade_Found sinyalinin gemilere gönderilmesinden önceki gecikme. Gemiler, gecikmiş sinyalleri yakalamak için yeni istekler göndermeden önce her zaman bekler (yapılandırılmış gecikme + 5 ms arabellek). Daha yüksek değerler, daha düzgün performans için sinyalleri çerçevelere yayar. Varsayılan: 10ms.</t>
+    <t id="9590">Milisaniye cinsinden \(10-1000ms\) GTTrade_Found sinyalinin gemilere gönderilmesinden önceki gecikme. Gemiler, gecikmiş sinyalleri yakalamak için yeni istekler göndermeden önce her zaman bekler \(yapılandırılmış gecikme + 5 ms arabellek\). Daha yüksek değerler, daha düzgün performans için sinyalleri çerçevelere yayar. Varsayılan: 10ms.</t>
     <t id="8000">GalaxyTrader Filo</t>
     <t id="8001">GalaxyTrader filo yönetimi ve pilot istatistikleri</t>
     <t id="8002">Tüm GalaxyTrader pilot programlarını görüntüleyin ve yönetin</t>
@@ -668,9 +668,9 @@
     <t id="8302">Eğitim</t>
     <t id="8303">Bakım</t>
     <t id="8304">Acil durum</t>
-    <t id="8305">Yeni Başlayanlar (Sv 1-5)</t>
-    <t id="8306">İleri Düzey (Sv 6-11)</t>
-    <t id="8307">Uzmanlar (Sv 12+)</t>
+    <t id="8305">Yeni Başlayanlar \(Sv 1-5\)</t>
+    <t id="8306">İleri Düzey \(Sv 6-11\)</t>
+    <t id="8307">Uzmanlar \(Sv 12+\)</t>
     <t id="8308">İlk 10 Kazanan</t>
     <t id="8350">Göre sırala:</t>
     <t id="8352">Pilot Adı</t>
@@ -872,16 +872,16 @@
     <t id="9906">Otomatik Eğitim etkinleştirildi - manuel sıraya gerek yok</t>
     <t id="9907">Pilotun eğitimi engellenmiyor</t>
     <t id="9910">Ticaret Akademisi</t>
-    <t id="9911">Çırak (Lvl 4) - %1 / %2</t>
-    <t id="9912">Tüccar (Lvl 7) - %1 / %2</t>
-    <t id="9913">Usta Tüccar (Lvl 13) - %1 / %2</t>
+    <t id="9911">Çırak \(Lvl 4\) - %1 / %2</t>
+    <t id="9912">Tüccar \(Lvl 7\) - %1 / %2</t>
+    <t id="9913">Usta Tüccar \(Lvl 13\) - %1 / %2</t>
     <t id="9920">Pilot %1, %2 Seviyesi için Akademi kursuna kaydoldu. En yakın ticaret istasyonuna doğru yola çıkıyoruz.</t>
-    <t id="9921">Bu kurs için yeterli fon yok (%1 gerekiyor, %2 var).</t>
+    <t id="9921">Bu kurs için yeterli fon yok \(%1 gerekiyor, %2 var\).</t>
     <t id="9922">Kurs kullanılamıyor - %1 pilotu zaten bu seviyede veya bu seviyede.</t>
-    <t id="9923">Pilot %1, %5 gemisinde Ticaret Akademisi Seviye %2 kursuna (ücret: %3 Cr, süre: %4 dakika) kaydoldu.</t>
-    <t id="9924">Ticaret Akademisi kursu iptal edildi: %1 pilotu, akademi iskelesindeki %2 Cr ücretini karşılayamıyor (%3 Cr'ye sahip). Kurs iptal edildi, pilot ticarete devam etti.</t>
+    <t id="9923">Pilot %1, %5 gemisinde Ticaret Akademisi Seviye %2 kursuna \(ücret: %3 Cr, süre: %4 dakika\) kaydoldu.</t>
+    <t id="9924">Ticaret Akademisi kursu iptal edildi: %1 pilotu, akademi iskelesindeki %2 Cr ücretini karşılayamıyor \(%3 Cr'ye sahip\). Kurs iptal edildi, pilot ticarete devam etti.</t>
     <t id="9925">%1 gemi seçildi</t>
-    <t id="9926">(%1 gemi)</t>
+    <t id="9926">\(%1 gemi\)</t>
     <t id="9927">%1 pilot, Akademi Seviye %2 kursuna kaydedildi.</t>
     <t id="9928">Bu kurs için uygun gemi yok</t>
     <t id="9929">Eğitimi İptal Et</t>
@@ -901,8 +901,55 @@
     <t id="9950">Pilot %1, bloke edilen XP sayesinde ek beceri seviyeleri kazandı!\nŞimdi Seviye %2, %3 yıldız!</t>
     <t id="9951">Bonus seviye atlama: %1</t>
     <t id="9952">Pilot %1, Seviye %2 eğitimini tamamladı!\nVerilen bloke XP: %3. Toplam XP: %4</t>
-    <t id="9932">Pilot yeniden adlandırma (GT):</t>
-    <t id="9933">GT pilot etiketlerini aç/kapat: (T:Seviye) PilotAdı</t>
+    <t id="9953">%1 için eğitim yarıda kesildi!\nPilotun XP ilerlemesini açmak için eğitimi yine de tamamlaması gerekiyor.</t>
+    <t id="9954">Pilot %1, Seviye %2 eğitimine başladı\nSüre: %3 dakika\nMaliyet: %4 Cr</t>
+    <t id="9955">Pilot %1, beceri seviyesi %2 için eğitim almalı! Daha fazla ilerlemeyi açmak için bir eğitim istasyonuna yanaşın.</t>
+    <t id="9956">%1 onarım gerektiriyor ama bakiye yetersiz!\nMaliyet: %2 Cr, mevcut: %3 Cr\nKısmi onarım deneniyor.</t>
+    <t id="9957">%1 onarım gerektiriyor ama bakiye yetersiz!\nMaliyet: %2 Cr, mevcut: %3 Cr</t>
+    <t id="9958">Tehdit giderildi: %1 sektöründe oyuncu savunma istasyonu kuruldu - sektör GT kara listesinden çıkarıldı</t>
+    <t id="9959">FİLO UYARISI: Birden fazla yüksek tehditli sektör tespit edildi \(%1\) - son derece dikkatli olun</t>
+    <t id="9960">GalaxyTrader MK3: %1 gelişmiş ticaret için kaydedildi</t>
+    <t id="9961">GalaxyTrader MK3 etkinleştirildi</t>
+    <t id="9962">[GT] Terfi kullanılamıyor: geçerli bir komutan bulunamadı.</t>
+    <t id="9963">Acil Rota Uyarısı: %1</t>
+    <t id="9964">Rota Değişti: %1</t>
+    <t id="9965">Düşman Gemisi Kaçtı: %1</t>
+    <t id="9966">Kargo Güvenliği: %1</t>
+    <t id="9967">Yedek Arama: %1</t>
+    <t id="9968">Kaçış Rotası: %1</t>
+    <t id="9969">Ulaşılamayan Rotalar:</t>
+    <t id="9970">Yasa Dışı Rota Engellendi: %1</t>
+    <t id="9971">Yedek Kaçış: %1</t>
+    <t id="9972">Yetersiz Bakiye: %1</t>
+    <t id="9973">Kargo Elden Çıkarılamadı: %1</t>
+    <t id="9974">İzole Ticaret: %1</t>
+    <t id="9975">Otomatik Onarıma Ulaşılamıyor: %1</t>
+    <t id="9976">Otomatik İkmale Ulaşılamıyor: %1</t>
+    <t id="9977">Pilot Terfisi Hazırlandı: %1</t>
+    <t id="9978">Yeni Pilot: %1</t>
+    <t id="9979">Pilot Dönüşü: %1</t>
+    <t id="9980">Pilot Nakli: %1</t>
+    <t id="9981">Pilot Durumu: %1</t>
+    <t id="9982">Sektör Kara Listede: %1</t>
+    <t id="9983">Düşman Faaliyeti: %1</t>
+    <t id="9984">Ticaret Başarısız - Kargo Alanı: %1</t>
+    <t id="9985">Ticaret Akademisi İptal Edildi: %1</t>
+    <t id="9986">Ticaret Akademisi: %1</t>
+    <t id="9987">Eğitim Engellendi - Yetersiz Bakiye: %1</t>
+    <t id="9988">Eğitim Gerekli: %1</t>
+    <t id="9989">Eğitim Başladı: %1</t>
+    <t id="9990">Eğitim İstasyonu Bulunamadı: %1</t>
+    <t id="9991">Eğitim Başarılı:</t>
+    <t id="9992">Eğitim Güncellemesi: %1</t>
+    <t id="9993">Seviye Atlama: %1</t>
+    <t id="9994">Yapay Zeka Bekleme Aralığı</t>
+    <t id="9995">Yapay zeka betiklerinde ağır döngü yinelemeleri arasında CPU'ya verilen ara, ms cinsinden. Yüksek değerler CPU yükünü azaltır ama ticaret aramalarını yavaşlatır. Varsayılan: 1 ms. Zayıf sistemlerde 5-10 ms'ye çıkarın.</t>
+    <t id="9996">Önbellek Yazma Toplu Boyutu</t>
+    <t id="9997">Önbellek yazılırken CPU araları arasındaki sıralı ekleme sayısı \(1-20\). Yüksek = daha hızlı önbellek güncellemeleri ama kare başına biraz daha fazla CPU maliyeti. Varsayılan: 1. Güçlü sistemlerde 5-10'a çıkarın.</t>
+    <t id="9998">Önbellek Temizleme Toplu Boyutu</t>
+    <t id="9999">Yazma sırasında temizlikte CPU araları arasında işlenen önbellek girdisi sayısı \(10-200\). Yüksek = daha hızlı temizlik ama kare başına biraz daha fazla CPU maliyeti. Varsayılan: 50.</t>
+    <t id="9932">Pilot yeniden adlandırma \(GT\):</t>
+    <t id="9933">GT pilot etiketlerini aç/kapat: \(T:Seviye\) PilotAdı</t>
     <t id="9934">Pilot yeniden adlandırmayı temizle:</t>
     <t id="9935">Tüm GT pilot adlarını saklanan özgün adlarına geri yükle</t>
     <t id="9936">[GT] Pilot yeniden adlandırma uygulandı: %1</t>
@@ -942,18 +989,18 @@
     <t id="17002">Uzman pilotlu ana gemiler için gelişmiş motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Hız, itki ve dönüş +6%.</t>
     <t id="17003">GT Expert Capital Seyahat Geliştirici</t>
     <t id="17004">Uzman pilotlu ana gemiler için gelişmiş motor modifikasyonu. GalaxyTrader AI sistemi tarafından kullanılır. Seyir hızı +6%.</t>
-    <t id="18001">Ciddi Beceri Sınırlaması (Gemi)</t>
-    <t id="18002">Şiddetli Beceri Sınırlaması (Gemi) - Pilotun büyük gemilerdeki deneyimsizliğinden kaynaklanan ciddi performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Gemi kütlesini arttırır. (GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz)</t>
-    <t id="18003">Orta Seviye Beceri Sınırlaması (Gemi)</t>
-    <t id="18004">Orta Düzeyde Beceri Sınırlaması (Gemi) - Pilotun geminin karmaşıklığına uyum sağlaması nedeniyle orta düzeyde performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Gemi kütlesini arttırır. (GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz)</t>
-    <t id="18005">Hafif Beceri Sınırlaması (Gemi)</t>
-    <t id="18006">Hafif Beceri Sınırlaması (Gemi) - Pilot beceri gelişimi sırasındaki küçük performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Gemi kütlesini arttırır. (GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz)</t>
-    <t id="18007">Ciddi Beceri Sınırlaması (Motor)</t>
-    <t id="18008">Ciddi Beceri Sınırlaması (Motor) - Pilotun büyük gemilerdeki deneyimsizliğinden kaynaklanan ciddi performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Motor itişini ve dönüşünü azaltır. (GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz)</t>
-    <t id="18009">Orta Derecede Beceri Sınırlaması (Motor)</t>
-    <t id="18010">Orta Düzeyde Beceri Sınırlaması (Motor) - Pilotun geminin karmaşıklığına uyum sağlaması nedeniyle orta düzeyde performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Motor itişini ve dönüşünü azaltır. (GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz)</t>
-    <t id="18011">Hafif Beceri Sınırlaması (Motor)</t>
-    <t id="18012">Hafif Beceri Sınırlaması (Motor) - Pilot beceri gelişimi sırasındaki küçük performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Motor itişini ve dönüşünü azaltır. (GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz)</t>
+    <t id="18001">Ciddi Beceri Sınırlaması \(Gemi\)</t>
+    <t id="18002">Şiddetli Beceri Sınırlaması \(Gemi\) - Pilotun büyük gemilerdeki deneyimsizliğinden kaynaklanan ciddi performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Gemi kütlesini arttırır. \(GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz\)</t>
+    <t id="18003">Orta Seviye Beceri Sınırlaması \(Gemi\)</t>
+    <t id="18004">Orta Düzeyde Beceri Sınırlaması \(Gemi\) - Pilotun geminin karmaşıklığına uyum sağlaması nedeniyle orta düzeyde performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Gemi kütlesini arttırır. \(GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz\)</t>
+    <t id="18005">Hafif Beceri Sınırlaması \(Gemi\)</t>
+    <t id="18006">Hafif Beceri Sınırlaması \(Gemi\) - Pilot beceri gelişimi sırasındaki küçük performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Gemi kütlesini arttırır. \(GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz\)</t>
+    <t id="18007">Ciddi Beceri Sınırlaması \(Motor\)</t>
+    <t id="18008">Ciddi Beceri Sınırlaması \(Motor\) - Pilotun büyük gemilerdeki deneyimsizliğinden kaynaklanan ciddi performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Motor itişini ve dönüşünü azaltır. \(GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz\)</t>
+    <t id="18009">Orta Derecede Beceri Sınırlaması \(Motor\)</t>
+    <t id="18010">Orta Düzeyde Beceri Sınırlaması \(Motor\) - Pilotun geminin karmaşıklığına uyum sağlaması nedeniyle orta düzeyde performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Motor itişini ve dönüşünü azaltır. \(GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz\)</t>
+    <t id="18011">Hafif Beceri Sınırlaması \(Motor\)</t>
+    <t id="18012">Hafif Beceri Sınırlaması \(Motor\) - Pilot beceri gelişimi sırasındaki küçük performans cezalarını temsil eder. Pilot becerisinin gemi boyutuna göre yetersiz olduğu durumlarda GalaxyTrader sistemi tarafından otomatik olarak uygulanır. Motor itişini ve dönüşünü azaltır. \(GT Yalnızca Sistem - Manuel Kurulum İçin Kullanılamaz\)</t>
     <t id="9250">Gemi Durumu Adlandırması</t>
     <t id="9350">Gemi durumu kısaltmalarını özelleştirin. Varsayılan değerler giriş kutularında gösterilir ve geçersiz kılınabilir. Maksimum 3 karakter. Tüm gemi adları değiştirildiğinde otomatik olarak güncellenecektir.</t>
     <t id="9251">İkmal Durumu Kısaltması:</t>
@@ -975,8 +1022,8 @@
     <t id="9701">GT gemileri yenilmez</t>
     <t id="9702">Tum oyuncu gemileri yenilmez</t>
     <t id="9800">Yoluna devam et, pilot. Bunlar bozuk gelistirici test araclari, eglenceli bir dugme menusu degil. Burada bir sey yok. Gercekten. Uyarildin. Muhtemelen.</t>
-    <t id="9801">GalaxyTrader emrindeki gemilerin govde ve kalkanlari %100 altina dusmez. Kapatmak icin tekrar tiklayin.</t>
-    <t id="9802">Tum oyuncu gemilerinin govde ve kalkanlari %100 altina dusmez. Kapatmak icin tekrar tiklayin. Istasyonlar etkilenmez.</t>
+    <t id="9801">GalaxyTrader emrindeki gemilerin govde ve kalkanlari yuzde 100 altina dusmez. Kapatmak icin tekrar tiklayin.</t>
+    <t id="9802">Tum oyuncu gemilerinin govde ve kalkanlari yuzde 100 altina dusmez. Kapatmak icin tekrar tiklayin. Istasyonlar etkilenmez.</t>
     <t id="9703">GT testi icin evreni ac</t>
     <t id="9704">Acildi</t>
     <t id="9705">Ac</t>
@@ -985,21 +1032,21 @@
     <t id="9707">Maksimize edildi</t>
     <t id="9708">XP max</t>
     <t id="9804">GT kayitindaki her pilotu 15. seviye ve maks XP yapar. Egitim engellerini kaldirir. Yalnizca vanilla XP acikken atlanir. Yalnizca test icin.</t>
-    <t id="9351">İkmal durumunun kısaltması (varsayılan: RS)</t>
-    <t id="9352">Onarım durumunun kısaltması (varsayılan: RP)</t>
-    <t id="9353">Bakım durumunun kısaltması (varsayılan: MT)</t>
-    <t id="9354">Eğitim durumunun kısaltması (varsayılan: TR)</t>
-    <t id="9355">Yeniden Yönlendirme durumunun kısaltması (varsayılan: RR)</t>
-    <t id="9356">Açıklık durumunun kısaltması (varsayılan: CL)</t>
-    <t id="9357">Engellenmiş durumun kısaltması (varsayılan: BL)</t>
-    <t id="9358">Geri dönüş durumunun kısaltması (varsayılan: FB)</t>
-    <t id="9359">Yalıtılmış durumun kısaltması (varsayılan: IS)</t>
-    <t id="9360">Ticaret durumunun kısaltması (varsayılan: TD)</t>
-    <t id="9361">Boşta durumunun kısaltması (varsayılan: ID)</t>
-    <t id="9362">Kaçış durumunun kısaltması (varsayılan: ES)</t>
-    <t id="9367">Ulaşılamaz durumun kısaltması (varsayılan: UR)</t>
-    <t id="9368">Pilot değişim durumunun kısaltması (varsayılan: PE)</t>
-    <t id="9369">Özel bir grup kara listesinden (astlar dahil) etkilenen MK3 gemiler için önek olarak gösterilir. Varsayılan: CB</t>
+    <t id="9351">İkmal durumunun kısaltması \(varsayılan: RS\)</t>
+    <t id="9352">Onarım durumunun kısaltması \(varsayılan: RP\)</t>
+    <t id="9353">Bakım durumunun kısaltması \(varsayılan: MT\)</t>
+    <t id="9354">Eğitim durumunun kısaltması \(varsayılan: TR\)</t>
+    <t id="9355">Yeniden Yönlendirme durumunun kısaltması \(varsayılan: RR\)</t>
+    <t id="9356">Açıklık durumunun kısaltması \(varsayılan: CL\)</t>
+    <t id="9357">Engellenmiş durumun kısaltması \(varsayılan: BL\)</t>
+    <t id="9358">Geri dönüş durumunun kısaltması \(varsayılan: FB\)</t>
+    <t id="9359">Yalıtılmış durumun kısaltması \(varsayılan: IS\)</t>
+    <t id="9360">Ticaret durumunun kısaltması \(varsayılan: TD\)</t>
+    <t id="9361">Boşta durumunun kısaltması \(varsayılan: ID\)</t>
+    <t id="9362">Kaçış durumunun kısaltması \(varsayılan: ES\)</t>
+    <t id="9367">Ulaşılamaz durumun kısaltması \(varsayılan: UR\)</t>
+    <t id="9368">Pilot değişim durumunun kısaltması \(varsayılan: PE\)</t>
+    <t id="9369">Özel bir grup kara listesinden \(astlar dahil\) etkilenen MK3 gemiler için önek olarak gösterilir. Varsayılan: CB</t>
     <t id="30002">GalaxyTrader MK1 Satış</t>
     <t id="30102">İstasyon tüccarı - istasyon ürünlerini NPC gruplarına satar</t>
     <t id="30010">Ana İstasyon</t>
@@ -1014,20 +1061,20 @@
     <t id="30028">Teklif ayarlarını yoksay</t>
     <t id="30029">Alıcı fiyat aralığı</t>
     <t id="30027">Min. Ürün Depolama %</t>
-    <t id="30110">Malların satılacağı oyuncu istasyonu (istasyon ataması gereklidir)</t>
-    <t id="30111">NPC alıcılarını bulmak için maksimum kapı mesafesi (pilot becerisiyle sınırlıdır)</t>
+    <t id="30110">Malların satılacağı oyuncu istasyonu \(istasyon ataması gereklidir\)</t>
+    <t id="30111">NPC alıcılarını bulmak için maksimum kapı mesafesi \(pilot becerisiyle sınırlıdır\)</t>
     <t id="30113">İsteğe bağlı eşya filtresi; tüm istasyon ürünlerini ve ticari ürünlerini satmak için boş bırakın</t>
     <t id="30114">Satış gezilerine çıkmadan önce minimum kargo dolum yüzdesi</t>
-    <t id="30115">Bir yolculuğa ikinci bir eşya eklerken izin verilen maksimum ekstra atlamalar (0 = yalnızca doğrudan rotadaki alıcılar)</t>
+    <t id="30115">Bir yolculuğa ikinci bir eşya eklerken izin verilen maksimum ekstra atlamalar \(0 = yalnızca doğrudan rotadaki alıcılar\)</t>
     <t id="30116">Tedarik seferine çıkmadan önceki asgari kargo doluluk yüzdesi. Talep ve arz elverdiğinde ambar dolana kadar yükleme yapar; yalnızca kalan istasyon ihtiyacı bu tabanın altındaysa daha az yükler.</t>
     <t id="30121">Etkinleştirildiğinde istasyon için kaynakları da satın alın. Depolama minimum eşiğin altına düştüğünde tedarik öncelikli hale gelir</t>
     <t id="30122">Herhangi bir kaynak hedefin bu yüzdesinin altına düştüğünde arz, satışa göre öncelikli hale gelir. İstasyonun kaynakları karşılayamaması durumunda göz ardı edilir</t>
-    <t id="30124">Satış seçimi: 1 = Kargo (o mal için en yüksek depo doluluğu; eşitlikte kâr), 2 = Kâr (en iyi kâr skoru)</t>
-    <t id="30125">Bir döngüde birden fazla satışı zincirlemeye izin verir (en fazla 3 mal veya hedef). Kapatırsanız döngü başına yalnızca tek işlem</t>
-    <t id="30126">Etkinleştirildiğinde, ana istasyona dönün ve ticaret döngüleri arasında yanaşın. Devre dışı bırakıldığında, mevcut konumdan aramaya devam edin (eski davranış)</t>
+    <t id="30124">Satış seçimi: 1 = Kargo \(o mal için en yüksek depo doluluğu; eşitlikte kâr\), 2 = Kâr \(en iyi kâr skoru\)</t>
+    <t id="30125">Bir döngüde birden fazla satışı zincirlemeye izin verir \(en fazla 3 mal veya hedef\). Kapatırsanız döngü başına yalnızca tek işlem</t>
+    <t id="30126">Etkinleştirildiğinde, ana istasyona dönün ve ticaret döngüleri arasında yanaşın. Devre dışı bırakıldığında, mevcut konumdan aramaya devam edin \(eski davranış\)</t>
     <t id="30128">İstasyon alım/satış teklifleri olmadan dahili depo transferlerine izin ver. Tampon alım ve teslimat için mal değişimi kullanır. Ticaret kurallarını yoksay kapalıyken istasyon ticaret kuralları geçerlidir.</t>
-    <t id="30129">İstasyon ürünleri satılırken NPC alıcılar için minimum göreli fiyat. Emir kaydırıcısı 0-200 (100 = ortalama, 0 = -100%, 200 = +100%), -1,0..+1,0 ile eşlenir. Daha yüksek = yalnızca pahalı alıcılar. Daha düşük = daha fazla alıcı seçeneği. Tedarik koşuları tedarikçi fiyat üst sınırları için ters değeri kullanır.</t>
-    <t id="30127">Bir ürün veya ticari mal satılmadan önce gereken minimum istasyon depolama doluluk yüzdesi (mal başına yapılandırılmış maksimuma göre). Bu eşiğin altındaki mallar atlanır. 0 = minimum yok.</t>
+    <t id="30129">İstasyon ürünleri satılırken NPC alıcılar için minimum göreli fiyat. Emir kaydırıcısı 0-200 \(100 = ortalama, 0 = -100%, 200 = +100%\), -1,0..+1,0 ile eşlenir. Daha yüksek = yalnızca pahalı alıcılar. Daha düşük = daha fazla alıcı seçeneği. Tedarik koşuları tedarikçi fiyat üst sınırları için ters değeri kullanır.</t>
+    <t id="30127">Bir ürün veya ticari mal satılmadan önce gereken minimum istasyon depolama doluluk yüzdesi \(mal başına yapılandırılmış maksimuma göre\). Bu eşiğin altındaki mallar atlanır. 0 = minimum yok.</t>
     <t id="30200">%1 %2, %3'den %4'e satılıyor</t>
     <t id="30201">%1 atlama aralığında istasyon ürünleri için alıcı bulunamadı</t>
     <t id="30202">%1 ana istasyonu yok edildi - istasyon tüccarının siparişi iptal edildi</t>
@@ -1047,7 +1094,7 @@
     <t id="30507">Varsayılan Satın Alma Kargo Doldurma Hedefi</t>
     <t id="31002">GalaxyMiner</t>
     <t id="31102">İstasyon tedariği ve XP ilerlemeyle otonom madencilik</t>
-    <t id="31110">Madencilik yapılacak ve teslim edilecek istasyon (İç Sektör ile karşılıklı olarak özel)</t>
+    <t id="31110">Madencilik yapılacak ve teslim edilecek istasyon \(İç Sektör ile karşılıklı olarak özel\)</t>
     <t id="31011">Ev Sektörü</t>
     <t id="31111">Faaliyet gösterilecek sektör; Hiçbir Ana İstasyon ayarlanmadığında kullanılır</t>
     <t id="31012">Kaynak Sepeti</t>
@@ -1065,8 +1112,8 @@
     <t id="31018">Kaynak Araştırmalarını Otomatik Olarak Dağıt</t>
     <t id="31118">Yüklenen kaynak araştırmalarını otomatik olarak dağıtın ve araştırmaları bakım stokuna dahil edin</t>
     <t id="31019">Maksimum Toplama Mesafesi</t>
-    <t id="31119">Toplama için maksimum geçit mesafesi (0, pilot/komutan beceri sınırını kullanır)</t>
-    <t id="31120">Satış için maksimum kapı mesafesi (0, pilot/komutan beceri sınırını kullanır)</t>
+    <t id="31119">Toplama için maksimum geçit mesafesi \(0, pilot/komutan beceri sınırını kullanır\)</t>
+    <t id="31120">Satış için maksimum kapı mesafesi \(0, pilot/komutan beceri sınırını kullanır\)</t>
     <t id="31021">Filo Dengeleme</t>
     <t id="31121">İstasyon taşmasını azaltmak için deterministik amaç koordinasyonunu etkinleştirin</t>
     <t id="31022">Talep Yeniden Kontrol Aralığı</t>
@@ -1082,7 +1129,7 @@
     <t id="31028">Yalnızca Oyuncu İstasyonları</t>
     <t id="31128">Etkinleştirildiğinde yalnızca oyuncunun sahip olduğu istasyonlar talep hedefleri olarak kabul edilir.</t>
     <t id="31031">Önce talebi kontrol et</t>
-    <t id="31131">Etkinken madenci yalnızca canlı bir istasyon alım teklifi (istasyon yöneticisi talebi) bulunan kargoları çıkarır. Depolama hedefi, teklif edilen kargolar arasındaki önceliği ölçekler. Devre dışıyken talep denetimi yapmadan Kaynak Sepeti'nden madencilik yapar ve bir alıcı çıkana kadar stoklar (tek kaynaklı filolar için önerilir).</t>
+    <t id="31131">Etkinken madenci yalnızca canlı bir istasyon alım teklifi \(istasyon yöneticisi talebi\) bulunan kargoları çıkarır. Depolama hedefi, teklif edilen kargolar arasındaki önceliği ölçekler. Devre dışıyken talep denetimi yapmadan Kaynak Sepeti'nden madencilik yapar ve bir alıcı çıkana kadar stoklar \(tek kaynaklı filolar için önerilir\).</t>
     <t id="31032">Fiziksel depo durdurma %</t>
     <t id="31132">Seviye 6+ pilotlar için: istasyon fiziksel stoğu ile ilgili madencilerin yoldaki kargosu toplamı, mevcut fiziksel stoğu bu yüzde kadar aşacaksa mevcut kaynağı çıkarmayı durdurur. Canlı kargo sayıları kullanılır, taşma eşiği değil. 0 = devre dışı.</t>
     <t id="31029">Prob Stok Hedefi</t>
@@ -1090,8 +1137,8 @@
     <t id="31200">GalaxyMiner: madenciliğe uygun kaynak yok. Gemi %1 [%2], Filo: %3</t>
     <t id="31201">GalaxyMiner: Ana İstasyon veya ev konumunu ayarlayın.</t>
     <t id="31202">GalaxyMiner: kargo ambarı dolu, istasyon kapasitesi bekleniyor. Gemi %1 [%2], Filo: %3</t>
-    <t id="31130">Madenci, ihtiyaç duyduğu tür (katı/cevher veya sıvı/gaz) tükendiğinde kaç toplayıcı (madencilik) dronu satın alır. Satın alma YALNIZCA gemide o türden toplayıcı kalmadığında (sayı = 0) tetiklenir; hâlâ en az bir tane bulunan bir madenci asla yeniden doldurulmaz veya yeniden satın alınmaz, mevcut dronlar korunur. Geminin birim yuvası kapasitesiyle sınırlıdır. Toplayıcı dron otomatik satın almayı kapatmak ve dronları elle yönetmek için 0 olarak ayarlayın. Varsayılan 5, normal madencilik hızı için tam bir dron setidir.</t>
-    <t id="31129">Madencinin yeniden stoklama gezisi başına satın aldığı kaynak araştırmalarının sayısı. Satın alma, her konuşlandırmada değil, YALNIZCA gemideki sondalar bittiğinde (sayı = 0) tetiklenir; bu şekilde madenci, her konuşlandırmadan sonra yoldan sapmak yerine tedarik çalışmaları arasında tüm sonda yükünü tamamlar. Geminin toplam konuşlandırılabilir kapasitesiyle sınırlıdır (uydular/mayınlar/vb. ile paylaşılır); boş konuşlandırılabilir alandan daha büyük bir kaydırıcı değeri, "uygun olanı dolduracak" şekilde zarif bir şekilde bozulur. Yalnızca Kaynak Araştırmalarını Otomatik Olarak Dağıt etkinleştirildiğinde etkili olur; aynı ayar aynı zamanda madencilik sektörlerinde fırsatçı araştırma dağıtımını ve eski araştırmaların (sepetle ilgili kaynaklara sahip olmayan sektörlerdeki araştırmaların) toplanmasını da sağlar.</t>
+    <t id="31130">Madenci, ihtiyaç duyduğu tür \(katı/cevher veya sıvı/gaz\) tükendiğinde kaç toplayıcı \(madencilik\) dronu satın alır. Satın alma YALNIZCA gemide o türden toplayıcı kalmadığında \(sayı = 0\) tetiklenir; hâlâ en az bir tane bulunan bir madenci asla yeniden doldurulmaz veya yeniden satın alınmaz, mevcut dronlar korunur. Geminin birim yuvası kapasitesiyle sınırlıdır. Toplayıcı dron otomatik satın almayı kapatmak ve dronları elle yönetmek için 0 olarak ayarlayın. Varsayılan 5, normal madencilik hızı için tam bir dron setidir.</t>
+    <t id="31129">Madencinin yeniden stoklama gezisi başına satın aldığı kaynak araştırmalarının sayısı. Satın alma, her konuşlandırmada değil, YALNIZCA gemideki sondalar bittiğinde \(sayı = 0\) tetiklenir; bu şekilde madenci, her konuşlandırmadan sonra yoldan sapmak yerine tedarik çalışmaları arasında tüm sonda yükünü tamamlar. Geminin toplam konuşlandırılabilir kapasitesiyle sınırlıdır \(uydular/mayınlar/vb. ile paylaşılır\); boş konuşlandırılabilir alandan daha büyük bir kaydırıcı değeri, "uygun olanı dolduracak" şekilde zarif bir şekilde bozulur. Yalnızca Kaynak Araştırmalarını Otomatik Olarak Dağıt etkinleştirildiğinde etkili olur; aynı ayar aynı zamanda madencilik sektörlerinde fırsatçı araştırma dağıtımını ve eski araştırmaların \(sepetle ilgili kaynaklara sahip olmayan sektörlerdeki araştırmaların\) toplanmasını da sağlar.</t>
     <t id="32110">Hedef talep araması için evden maksimum kapı mesafesi</t>
     <t id="32011">Mesafe Satın Al</t>
     <t id="32111">Tedarikçi araması için evden maksimum kapı mesafesi</t>
@@ -1116,7 +1163,7 @@
     <t id="33007">NPC tedarikçilerinden azami satın alma fiyatı; açıkça belirtilen kaynak istasyonları ve dönüş yolculuğundaki NPC tedarikçilerini de kapsar. Oyuncuya ait tedarikçiler bu fiyat sınırını kullanmaz.</t>
     <t id="33008">Otomatik tedarik: seçilen hedefler için pazar tedarikçilerinden satın alır. Kaynak depolama sınırları ve dönüş yolculuğunda toplama uygulanmaz.</t>
     <t id="33009">Otomatik Ürünler kapalıyken kullanılır. Boş olması tüm uygun ürünler anlamına gelir; kayıtlı seçimler Otomatik Ürünler açıkken korunur.</t>
-    <t id="33010">Elle Seçilen Ürünler (boş = tümü)</t>
+    <t id="33010">Elle Seçilen Ürünler \(boş = tümü\)</t>
     <t id="33011">Bu öncelik tercihi elle ürün filtresinin dışındadır ve yeni alımlar için mevcut yasallık ayarı nedeniyle hariç tutulur. Korunur ve mevcut kargonun elden çıkarılmasını yine de etkileyebilir.</t>
     <t id="33012">Bu öncelik tercihi, yeni alımlar için elle ürün filtresinin dışındadır. Korunur ve mevcut kargonun elden çıkarılmasını yine de etkileyebilir.</t>
     <t id="33013">Bu öncelik tercihi, yeni alımlar için mevcut yasallık ayarı nedeniyle hariç tutulur. Korunur ve mevcut kargonun elden çıkarılmasını yine de etkileyebilir.</t>
@@ -1127,7 +1174,7 @@
     <t id="33018">Tedarikçi Arama Mesafesi</t>
     <t id="33019">Müşteri kapsama aralığı. Yalnızca ana üssü tedarik et etkinken kargo elden çıkarma ve geri alma için satış aralığı olarak da kalır.</t>
     <t id="33020">Olağan istasyon tedariki için ürün başına istasyon doluluk üst sınırı. Yapı depolama bu eşiği kullanmaz.</t>
-    <t id="33021">Öncelikli ürün bonusu: 1 puan eklemez; 2-10 (değer eksi 1) çarpı temel tedarik puanı ekler. 1 değerinde bile öncelikli ürünler geçerli asgari kargo denetimlerini atlayabilir.</t>
+    <t id="33021">Öncelikli ürün bonusu: 1 puan eklemez; 2-10 \(değer eksi 1\) çarpı temel tedarik puanı ekler. 1 değerinde bile öncelikli ürünler geçerli asgari kargo denetimlerini atlayabilir.</t>
     <t id="33022">Puanlamada tercih edilen ürünler. Puan bonusu nötr olsa bile bu listeyi koruyun: öncelikli ürünler geçerli asgari kargo filtrelemesini de atlayabilir.</t>
     <t id="33023">İstasyon kaynak ürünlerini dahil eder. Elle modda seçilen ürün listesiyle birleştirilir.</t>
     <t id="33024">İstasyon ara ürünlerini dahil eder. Elle modda seçilen ürün listesiyle birleştirilir.</t>
@@ -1157,7 +1204,7 @@
     <t id="33106">En az bir geçerli Hedef İstasyon seçin. Otomatik tedarik için kaynakların boş olmasına izin verilir.</t>
     <t id="33107">Kaynak ve hedef seçimleri yalnızca aynı istasyonu içeriyor. Farklı bir uç nokta seçin.</t>
     <t id="33108">Çift yönlü depolama için Min &lt; Statik &lt; Maks gerekir. Emir %1% / %2% / %3% değerlerini kullanacak.</t>
-    <t id="33109">Düşük Hacim Tabanı (%1%) normal asgari doluluğu (%2%) aşıyor; bu nedenle daha küçük yükler yerine daha büyük yükler gerektirebilir.</t>
+    <t id="33109">Düşük Hacim Tabanı \(%1%\) normal asgari doluluğu \(%2%\) aşıyor; bu nedenle daha küçük yükler yerine daha büyük yükler gerektirebilir.</t>
     <t id="33110">Seçilen bu teslimat hedefi engellenmiş ve hariç tutulacak.</t>
     <t id="33111">Yalnızca Oyuncu İstasyonları bu NPC teslimat hedefini hariç tutar.</t>
     <t id="33112">Bu engelleme seçilen bir teslimat hedefini hariç tutar.</t>
@@ -1186,7 +1233,7 @@
     <t id="33306">Engelli</t>
     <t id="33307">İzinli</t>
     <t id="33308">Planlanan emre uygula</t>
-    <t id="33309">%1 (şu anda kullanılamıyor)</t>
+    <t id="33309">%1 \(şu anda kullanılamıyor\)</t>
     <t id="33310">%1 engelli - Yapılandır...</t>
     <t id="33311">Hizip filtresini yapılandır...</t>
     <t id="33312">%1 tarafından devralındı - Komutanı düzenle...</t>
@@ -1203,9 +1250,9 @@
     <t id="20014">Maksimum Depolama Yüzdesi</t>
     <t id="20015">Eşya Filtresi</t>
     <t id="20016">Çift Yönlü Mod</t>
-    <t id="20017">Ana İstasyon (isteğe bağlı)</t>
+    <t id="20017">Ana İstasyon \(isteğe bağlı\)</t>
     <t id="20018">Maksimum Mesafe</t>
-    <t id="20032">Ana Sektör (isteğe bağlı)</t>
+    <t id="20032">Ana Sektör \(isteğe bağlı\)</t>
     <t id="20033">Tedarikçi Fiyat Tavanı</t>
     <t id="20019">Döngü Bekleme Süresi</t>
     <t id="20030">Düşük Hacme İzin Ver</t>
@@ -1218,12 +1265,12 @@
     <t id="20115">İsteğe bağlı eşya filtresi; Tüm malları kaynaktan dağıtmak için boş bırakın</t>
     <t id="20116">Hedeflerde fazlalık olduğunda, destinasyonlardan kaynağa dönüş yolculuğu toplamayı etkinleştirin</t>
     <t id="20117">Atama için isteğe bağlı ana istasyon. Boşsa gemi istasyonlara atanmamış olarak kalır.</t>
-    <t id="20118">Kaynak ve hedefler arasındaki maksimum kapı mesafesi (0 = sınırsız)</t>
+    <t id="20118">Kaynak ve hedefler arasındaki maksimum kapı mesafesi \(0 = sınırsız\)</t>
     <t id="20132">Ana istasyon ayarlanmadığında Boşta Park Etme için kullanılan isteğe bağlı ana sektör.</t>
-    <t id="20133">NPC tedarikçilerden alım yaparken izin verilen azami göreli fiyat. Otomatik kaynak modunda ve Kaynak İstasyonları listesinde bir NPC istasyonu bulunduğunda geçerlidir. Kaydırıcı 0-200: 100 = galaksi ortalaması, 90 = ortalamanın en fazla 10% üzerinde (varsayılan). Düşük değer = daha esnek (daha yüksek alım fiyatlarına izin verir); yüksek değer = daha sıkı. Oyuncuya ait tedarikçiler her zaman önce tercih edilir (fiyat tavanı onlara uygulanmaz). Her grup içinde en ucuz teklif kazanır. Tavanın altındaki her teklif kabul edilebilir - MK2, tedarikçi fiyatını hedefteki alım fiyatıyla karşılaştırmaz.</t>
+    <t id="20133">NPC tedarikçilerden alım yaparken izin verilen azami göreli fiyat. Otomatik kaynak modunda ve Kaynak İstasyonları listesinde bir NPC istasyonu bulunduğunda geçerlidir. Kaydırıcı 0-200: 100 = galaksi ortalaması, 90 = ortalamanın en fazla 10% üzerinde \(varsayılan\). Düşük değer = daha esnek \(daha yüksek alım fiyatlarına izin verir\); yüksek değer = daha sıkı. Oyuncuya ait tedarikçiler her zaman önce tercih edilir \(fiyat tavanı onlara uygulanmaz\). Her grup içinde en ucuz teklif kazanır. Tavanın altındaki her teklif kabul edilebilir - MK2, tedarikçi fiyatını hedefteki alım fiyatıyla karşılaştırmaz.</t>
     <t id="20119">Dağıtım döngüleri arasında bekleme süresi</t>
     <t id="20130">Aciliyete duyarlı teslimat parçalarının normal minimum kargo dolumunun altında olmasına izin verin.</t>
-    <t id="20131">Düşük hacimli mod etkin olduğunda kullanılan minimum kargo dolumu %. Bu emir değerini olduğu gibi kullanır (1-50). Kritik hedefler yarısını kullanabilir.</t>
+    <t id="20131">Düşük hacimli mod etkin olduğunda kullanılan minimum kargo dolumu %. Bu emir değerini olduğu gibi kullanır \(1-50\). Kritik hedefler yarısını kullanabilir.</t>
     <t id="20200">%1 %2 %3'den %4'e dağıtılıyor</t>
     <t id="20201">Dönüş yolculuğu: %1 %2 toplu taşıma ile %3'den %4'e</t>
     <t id="20202">Dağıtıma gerek yok; tüm destinasyonlara yeterli düzeyde tedarik sağlanıyor</t>
@@ -1236,7 +1283,7 @@
     <t id="20510">Varsayılan Minimum Depolama Yüzdesi</t>
     <t id="20511">Varsayılan Statik Depolama Yüzdesi</t>
     <t id="20512">Varsayılan Maksimum Depolama Yüzdesi</t>
-    <t id="20513">Varsayılan Döngü Bekleme(ler)i</t>
+    <t id="20513">Varsayılan Döngü Bekleme\(ler\)i</t>
     <t id="20514">Minimum Kargo Doldurma Yüzdesi</t>
     <t id="20520">Bildirim Ayrıntıları</t>
     <t id="20521">Hata Ayıklama Düzeyi</t>
