@@ -5,6 +5,7 @@ Give your traders a brain. GalaxyTrader MK3 turns your freighters into intellige
 self-managing traders that search for profitable routes, earn XP, attend training,
 and handle repairs and equipment automatically.
 
+Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=<WORKSHOP_ITEM>
 Releases: https://github.com/vanillax-dev/galaxy-trader/releases/latest
 Documentation: https://vanillax.dev
 Support: Vanilla X Discord, https://discord.gg/xQAZjBNrJg
@@ -27,9 +28,15 @@ REQUIREMENTS
 INSTALL
 =======
 
-Extract the release zip into the X4 "extensions" folder, so that you get
+Steam Workshop: subscribe to Galaxy Trader (link above).
+
+Without Steam: extract the release zip into the X4 "extensions" folder, so that you get
 extensions/galaxy_trader/content.xml. Then start X4 and check that Galaxy Trader is
 enabled under Settings > Extensions.
+
+Both use the same folder, extensions/galaxy_trader. If you installed GT by hand, delete
+that folder before you subscribe; your saves keep their traders, pilots and settings.
+Unsubscribing does not remove the folder; delete it yourself if you want GT gone.
 
 
 Modders: API reference at https://vanillax.dev/galaxy-trader/api/xp-api/
