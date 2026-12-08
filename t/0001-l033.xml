@@ -47,7 +47,7 @@
     <t id="1064">Marchandises prioritaires</t>
     <t id="1065">Score priorité %</t>
     <t id="1066">Marchandises à privilégier dans la notation commerciale. Leur score est multiplié par le % de score de priorité.</t>
-    <t id="1067">Multiplicateur de score pour les marchandises prioritaires : 100 %=normal, 150 %=+50 % %, 200 %=2x, 300 %=3x. Appliqué en dernier.</t>
+    <t id="1067">Multiplicateur de score pour les marchandises prioritaires : 125%=+25% min, 150%=+50%%, 200%=2x, 300%=3x. Appliqué en dernier.</t>
     <t id="1068">-- Filtre des marchandises prioritaires --</t>
     <t id="1069">Marchandises \(manuel\)</t>
     <t id="1070">Contrôler la légalité de l'itinéraire</t>
@@ -900,7 +900,7 @@
     <t id="9949">Abréviation de l'état Bloqué. Par défaut : ST</t>
     <t id="9950">Le pilote %1 a gagné des niveaux de compétence supplémentaires grâce à l'XP bloquée !\nIl est maintenant au niveau %2 avec %3 étoiles !</t>
     <t id="9951">Montée de niveau bonus : %1</t>
-    <t id="9952">Le pilote %1 a terminé l'entraînement de niveau %2 !\nXP bloquée attribuée : %3. XP totale : %4</t>
+    <t id="9952">Le pilote %1 a terminé la formation de niveau %2 !\nXP bloquée attribuée : %3. XP totale : %4</t>
     <t id="9953">Formation interrompue pour %1 !\nLe pilote doit encore terminer la formation pour débloquer la progression XP.</t>
     <t id="9954">Le pilote %1 a commencé la formation de niveau %2\nDurée : %3 minutes\nCoût : %4 Cr</t>
     <t id="9955">Le pilote %1 a besoin d'une formation pour passer au niveau de compétence %2 ! Amarrez-vous à une station de formation pour débloquer la suite de la progression.</t>

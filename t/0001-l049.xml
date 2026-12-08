@@ -891,7 +891,7 @@
     <t id="9940">Was ein Schiff tut, wenn Sektoren auf der Sperrliste jeden Weg zu seinem Heimatsektor abschneiden. Nur melden: Es sucht keine Handelsgeschäfte mehr und meldet sich einmal im Logbuch. Heimkehren: Es fliegt nach Hause, ohne die Sperrliste zu beachten, und handelt danach normal weiter. Standard: Nur melden.</t>
     <t id="9941">Nur melden</t>
     <t id="9942">Heimkehren</t>
-    <t id="9943">Festgesessen: %1</t>
+    <t id="9943">Sitzt fest: %1</t>
     <t id="9944">Kommandant,\n\nich sitze in %2 fest. Jeder Weg zu meinem Heimatsektor %3 führt durch Sektoren auf der Sperrliste, deshalb suche ich keine Handelsgeschäfte mehr.\n\nHolen Sie mich von Hand heraus oder ändern Sie die Sperrliste, dann handle ich von selbst weiter.</t>
     <t id="9945">Kommandant,\n\nich sitze in %2 fest. Jeder Weg zu meinem Heimatsektor %3 führt durch Sektoren auf der Sperrliste.\n\nWie unter Festsitzende Schiffe eingestellt, fliege ich jetzt nach Hause und beachte die Sperrliste dabei nicht. Der Weg kann gefährlich sein. Zu Hause handle ich wieder normal.</t>
     <t id="9946">\n\nWarnung: Mein Heimatsektor %3 steht selbst auf der Sperrliste.</t>
@@ -921,7 +921,7 @@
     <t id="9970">Illegale Route blockiert: %1</t>
     <t id="9971">Flucht-Notlösung: %1</t>
     <t id="9972">Unzureichende Mittel: %1</t>
-    <t id="9973">Frachtentsorgung fehlgeschlagen: %1</t>
+    <t id="9973">Frachtverkauf fehlgeschlagen: %1</t>
     <t id="9974">Isolierter Handel: %1</t>
     <t id="9975">Auto-Reparatur unerreichbar: %1</t>
     <t id="9976">Auto-Nachschub unerreichbar: %1</t>
