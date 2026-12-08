@@ -976,10 +976,10 @@
     <t id="9941">Notify only</t>
     <t id="9942">Return home</t>
     <t id="9943">Stranded: %1</t>
-    <t id="9944">Commander,\n\nI am stranded in %2. Every route to my home sector %3 passes through blacklisted sectors, so I have stopped searching for trades.\n\nMove me out by hand or change the blacklist, and I will start trading again on my own.</t>
+    <t id="9944">Commander,\n\nI am stranded in %2. Every route to my home sector %3 passes through blacklisted sectors, so I have stopped searching for trades.\n\nI need your orders: send me somewhere with a clear route home, or change the blacklist. I will start trading again on my own once the way is clear.</t>
     <t id="9945">Commander,\n\nI am stranded in %2. Every route to my home sector %3 passes through blacklisted sectors.\n\nAs set under Stranded Ships, I am flying home now and ignoring the blacklist on the way, so the route may be dangerous. I will trade again once I am home.</t>
     <t id="9946">\n\nWarning: my home sector %3 is itself blacklisted.</t>
-    <t id="9947">Commander,\n\nI could not reach my home sector %3 from %2. I have stopped searching for trades. Move me out by hand or change the blacklist, and I will start trading again on my own.</t>
+    <t id="9947">Commander,\n\nI could not reach my home sector %3 from %2. I have stopped searching for trades. I need your orders: send me somewhere with a clear route home, or change the blacklist. I will start trading again on my own once the way is clear.</t>
     <t id="9948">Stranded State Abbreviation:</t>
     <t id="9949">Abbreviation for the Stranded state. Default: ST</t>
     <t id="9950">Pilot %1 gained additional skill levels from blocked XP!\nNow at Level %2 with %3 stars!</t>
