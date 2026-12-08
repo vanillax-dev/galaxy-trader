@@ -898,9 +898,9 @@
     <t id="9947">Comandante,\n\nNo he podido llegar a mi sector base %3 desde %2. He dejado de buscar comercios. Sáqueme de aquí manualmente o cambie la lista negra, y volveré a comerciar por mi cuenta.</t>
     <t id="9948">Abreviatura de estado varado:</t>
     <t id="9949">Abreviatura del estado Varada. Por defecto: ST</t>
-    <t id="9950">¡El piloto %1 ha ganado niveles de habilidad adicionales gracias a la XP bloqueada!\n¡Ahora está en el nivel %2 con %3 estrellas!</t>
+    <t id="9950">El piloto %1 ha ganado niveles de habilidad adicionales gracias a la XP bloqueada!\nAhora está en el nivel %2 con %3 estrellas!</t>
     <t id="9951">Subida de nivel adicional: %1</t>
-    <t id="9952">¡El piloto %1 ha completado el entrenamiento de nivel %2!\nXP bloqueada otorgada: %3. XP total: %4</t>
+    <t id="9952">El piloto %1 ha completado el entrenamiento de nivel %2!\nXP bloqueada otorgada: %3. XP total: %4</t>
     <t id="9932">Renombrado de pilotos (GT):</t>
     <t id="9933">Alternar etiquetas de piloto GT: (T:Nivel) NombreDelPiloto</t>
     <t id="9934">Borrar el renombrado de pilotos:</t>
