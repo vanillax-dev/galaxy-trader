@@ -10,7 +10,7 @@
   -->
   <params>
     <param name="ship" default="this.ship"/>
-    <param name="opState" comment="Registry field: Rerouting, CargoDisposal, Escaping, NeedsRepair, Unreachable, PilotExchange"/>
+    <param name="opState" comment="Registry field: Rerouting, CargoDisposal, Escaping, NeedsRepair, Unreachable, Stranded, PilotExchange"/>
     <param name="active" default="true" comment="true=set flag, false=clear flag"/>
     <param name="refreshName" default="true" comment="Re-render ship name after a real state change"/>
     <param name="reason" default="''" comment="Optional debug tag"/>

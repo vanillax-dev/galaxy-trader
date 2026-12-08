@@ -671,6 +671,11 @@
           <set_value name="$pipelineResult" exact="'WARN'"/>
           <set_value name="$pipelineDesc" exact="'Ship is isolated (all connected sectors blacklisted or unreachable). Using isolated price ranges (no filter) and searching only within current sector.'"/>
         </do_if>
+        <do_elseif value="$shipData? and $shipData.$Stranded? and $shipData.$Stranded">
+          <set_value name="$pipelineState" exact="'STRANDED'"/>
+          <set_value name="$pipelineResult" exact="'FAIL'"/>
+          <set_value name="$pipelineDesc" exact="'Every route to the home sector passes through blacklisted sectors. The ship has stopped searching (Global Settings: Stranded ships). See Home Reachable below.'"/>
+        </do_elseif>
         <do_elseif value="global.$GT_FallbackTradeActive? and global.$GT_FallbackTradeActive.{$ship}?">
           <set_value name="$pipelineState" exact="'FALLBACK'"/>
           <set_value name="$pipelineResult" exact="'WARN'"/>
@@ -1008,6 +1013,45 @@
             </do_all>
             <append_to_list name="$sec1.$Rows" exact="table[$Check = 'Accessible Neighbors', $Status = 'PASS', $Detail = $okSectorNames]"/>
           </do_if>
+        </do_if>
+
+        <!-- Home reachability (GT 1.0.7 stranded ships, MK3 + MK4): same check as the orders'
+             lib.gt.stranded.check, measured from the ship's position like runtime validation. -->
+        <do_if value="($diagOrderId == 'GalaxyTraderMK3' or $diagOrderId == 'GalaxyTraderMK4Supply') and $ship.sector? and $diagBlacklistGroup?">
+          <run_actions ref="md.GT_Libraries_Blacklist.GT_GetStrandedStatus" result="$diagStranded">
+            <param name="ship" value="$ship"/>
+            <param name="homeSector" value="if $homeSector? and @$homeSector.exists then $homeSector else null"/>
+            <param name="blacklistgroup" value="$diagBlacklistGroup"/>
+          </run_actions>
+          <set_value name="$diagStrandedMode" exact="if @global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips == 'returnhome' then 'Return home' else 'Notify only'"/>
+          <set_value name="$diagStrandedHome" exact="if @$diagStranded.$HomeSector.exists then $diagStranded.$HomeSector.knownname else 'NONE'"/>
+          <set_value name="$diagStrandedResult" exact="'INFO'"/>
+          <set_value name="$diagStrandedDetail" exact="'No home sector'"/>
+          <do_if value="$diagStranded.$Status == 'stranded'">
+            <set_value name="$diagStrandedResult" exact="'FAIL'"/>
+            <set_value name="$diagStrandedDetail" exact="'STRANDED - no route to ' + $diagStrandedHome + ' avoids blacklisted sectors (' + $diagStranded.$AnyJumps + ' jumps ignoring the blacklist). The ship stops searching. Setting Stranded ships: ' + $diagStrandedMode + (if $diagStranded.$HomeBlacklisted then '. The home sector itself is blacklisted' else '')"/>
+          </do_if>
+          <do_elseif value="$diagStranded.$Status == 'ok'">
+            <set_value name="$diagStrandedResult" exact="'PASS'"/>
+            <set_value name="$diagStrandedDetail" exact="'' + $diagStranded.$CleanJumps + ' jumps to ' + $diagStrandedHome + ' avoiding blacklisted sectors'"/>
+          </do_elseif>
+          <do_elseif value="$diagStranded.$Status == 'at_home'">
+            <set_value name="$diagStrandedResult" exact="'PASS'"/>
+            <set_value name="$diagStrandedDetail" exact="'In home sector ' + $diagStrandedHome"/>
+          </do_elseif>
+          <do_elseif value="$diagStranded.$Status == 'in_blacklisted'">
+            <set_value name="$diagStrandedResult" exact="'WARN'"/>
+            <set_value name="$diagStrandedDetail" exact="'Ship is in a blacklisted sector - escape mode moves it out first'"/>
+          </do_elseif>
+          <do_elseif value="$diagStranded.$Status == 'isolated'">
+            <set_value name="$diagStrandedResult" exact="'WARN'"/>
+            <set_value name="$diagStrandedDetail" exact="'Isolated mode - trades only inside its current sector'"/>
+          </do_elseif>
+          <do_elseif value="$diagStranded.$Status == 'no_route'">
+            <set_value name="$diagStrandedResult" exact="'WARN'"/>
+            <set_value name="$diagStrandedDetail" exact="'No route to ' + $diagStrandedHome + ' at all, blacklist or not'"/>
+          </do_elseif>
+          <append_to_list name="$sec1.$Rows" exact="table[$Check = 'Home Reachable', $Status = $diagStrandedResult, $Detail = $diagStrandedDetail]"/>
         </do_if>
 
         <append_to_list name="$report.$Sections" exact="$sec1"/>
@@ -7700,19 +7744,26 @@
                    Budget-limited: only the first $diagPathfindBudget passing pairs get full path checks. -->
               <do_if value="$diagPathfindBudget gt 0">
                 <set_value name="$diagPathfindBudget" operation="subtract" exact="1"/>
+              <!-- MK3/MK4 runtime validation measures the buy leg from the ship's current sector, with
+                   plain (escape) paths while that sector is blacklisted (lib.gt.mk4.validate.reach,
+                   order.trade.galaxytrader). Diagnose does the same for them (GT 1.0.7); other orders
+                   keep the home sector. -->
+              <set_value name="$diagPathFromShip" exact="$orderId == 'GalaxyTraderMK3' or $orderId == 'GalaxyTraderMK4Supply'"/>
+              <set_value name="$diagPathFrom" exact="if $diagPathFromShip then $ship.sector else (if $homeSector? and $homeSector.exists then $homeSector else $ship.sector)"/>
+              <set_value name="$diagPathEscape" exact="$diagPathFromShip and @$currentSectorBL.$IsBlacklisted"/>
               <run_actions ref="md.GT_Libraries_Pathfinding.GT_CalculatePathDistance" result="$buyDist">
                 <param name="ship" value="$ship"/>
-                <param name="fromSector" value="if $homeSector? and $homeSector.exists then $homeSector else $ship.sector"/>
+                <param name="fromSector" value="$diagPathFrom"/>
                 <param name="toSector" value="$buyStation.sector"/>
                 <param name="blacklistgroup" value="$blacklistgroup"/>
-                <param name="useEscapeMode" value="false"/>
+                <param name="useEscapeMode" value="$diagPathEscape"/>
               </run_actions>
               <run_actions ref="md.GT_Libraries_Pathfinding.GT_CalculatePathDistance" result="$sellDist">
                 <param name="ship" value="$ship"/>
                 <param name="fromSector" value="$buyStation.sector"/>
                 <param name="toSector" value="$sellStation.sector"/>
                 <param name="blacklistgroup" value="$blacklistgroup"/>
-                <param name="useEscapeMode" value="false"/>
+                <param name="useEscapeMode" value="$diagPathEscape and $buyStation.sector == $ship.sector"/>
               </run_actions>
               <set_value name="$pairHasDistances" exact="true"/>
               <set_value name="$diagHomeForDist" exact="if $homeSector? and $homeSector.exists then $homeSector else $ship.sector"/>
@@ -7732,7 +7783,7 @@
                    The blacklist-aware path may not exceed the plain shortest path by more than
                    MaxBlacklistDetourJumps. Escape from a blacklisted current sector is exempt. -->
               <do_elseif value="not @$currentSectorBL.$IsBlacklisted">
-                <set_value name="$diagDetourFrom" exact="if $homeSector? and $homeSector.exists then $homeSector else $ship.sector"/>
+                <set_value name="$diagDetourFrom" exact="$diagPathFrom"/>
                 <set_value name="$diagBuyNormalDist" exact="if $diagDetourFrom == $buyStation.sector then 0 else $diagDetourFrom.gatedistance.{$buyStation.sector}"/>
                 <set_value name="$diagSellNormalDist" exact="if $buyStation.sector == $sellStation.sector then 0 else $buyStation.sector.gatedistance.{$sellStation.sector}"/>
                 <set_value name="$diagDetourBuyExtra" exact="if $diagBuyNormalDist ge 0 then $buyDist - $diagBuyNormalDist else 0"/>

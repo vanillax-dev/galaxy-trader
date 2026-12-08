@@ -58,7 +58,7 @@
       <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
         $Message = $logbookMessage,
         $Category = 'alerts',
-        $Title = 'Urgent Route Alert: ' + $ship.knownname,
+        $Title = {77000,9963}.[$ship.knownname],
         $Object = $ship,
         $Ship = $ship,
         $Interaction = 'showonmap',

@@ -49,7 +49,7 @@
     <t id="1066">Mercancías a favorecer en la puntuación comercial. Su puntuación se multiplica por el % de puntuación de prioridad.</t>
     <t id="1067">Multiplicador de puntuación para productos prioritarios: 100%=normal, 150%=+50%%, 200%=2x, 300%=3x. Aplicado por último.</t>
     <t id="1068">-- Filtro de mercancías prioritarias --</t>
-    <t id="1069">Mercancías (manual)</t>
+    <t id="1069">Mercancías \(manual\)</t>
     <t id="1070">Comprobar legalidad de la ruta</t>
     <t id="1072">Abastecer solo la base</t>
     <t id="1073">Prioridad proveedor jugador</t>
@@ -72,16 +72,16 @@
     <t id="1094">Estaciones bloqueadas</t>
     <t id="1095">Las estaciones seleccionadas aquí se excluyen del comercio MK3. El comerciante no comprará ni venderá en ellas.</t>
     <t id="1096">Estacionamiento en inactividad</t>
-    <t id="1097">Si está activado, las naves que no encuentran trabajo repetidamente se estacionan en su estación base o sector base. El estacionamiento en sector prefiere estaciones del jugador, luego estaciones amistosas. El tiempo de liberación del muelle se configura en Ajustes globales (0 = permanece amarrado hasta encontrar trabajo).</t>
+    <t id="1097">Si está activado, las naves que no encuentran trabajo repetidamente se estacionan en su estación base o sector base. El estacionamiento en sector prefiere estaciones del jugador, luego estaciones amistosas. El tiempo de liberación del muelle se configura en Ajustes globales \(0 = permanece amarrado hasta encontrar trabajo\).</t>
     <t id="1098">Autoescala</t>
     <t id="1099">Si está activado, los controles de distancia de salto se ajustan al alcance máximo permitido del piloto tras completar la formación obligatoria o la Academia de Comercio. Desactívelo para establecer las distancias manualmente.</t>
     <t id="1100">Permitir cargas pequeñas de destino</t>
     <t id="1101">Con Uso mínimo de bodega activado, permitir tramos adicionales de comercio múltiple por debajo del límite de un tercio del volumen si cubren por completo la demanda restante del destino.</t>
-    <t id="1110">Influencia de la distancia en la puntuación comercial: 0% = ignorar distancia (beneficio puro), 50% = equilibrado, 100% = preferir operaciones cercanas (penalización de distancia x2)</t>
+    <t id="1110">Influencia de la distancia en la puntuación comercial: 0% = ignorar distancia \(beneficio puro\), 50% = equilibrado, 100% = preferir operaciones cercanas \(penalización de distancia x2\)</t>
     <t id="1111">Si la base es una estación: asignar la nave como subordinada comercial de la estación</t>
     <t id="1112">Prioridad de proveedores del jugador: 0 = excluir proveedores propios, 1-10 = preferencia frente a proveedores de facción</t>
     <t id="1113">Prioridad de proveedores de facción: 0 = excluir proveedores ajenos, 1-10 = preferencia frente a proveedores del jugador</t>
-    <t id="1114">Rondas comerciales encadenadas por ciclo (máx. 3)</t>
+    <t id="1114">Rondas comerciales encadenadas por ciclo \(máx. 3\)</t>
     <t id="1115">Activar Uso mínimo de bodega</t>
     <t id="1116">Activar el filtro de uso mínimo de bodega para los lotes de suministro</t>
     <t id="1117">Porcentaje de llenado de bodega objetivo por lote de suministro</t>
@@ -89,14 +89,14 @@
     <t id="11002">Prioridad estaciones</t>
     <t id="11003">Prioridad naves auxiliares</t>
     <t id="11004">Prioridad portadores</t>
-    <t id="11005">0 = desactivado. 1-10 = multiplicador de puntuación (10 = sesgo más fuerte). Puntuación final = puntuación de suministro x multiplicador.</t>
-    <t id="11006">1 = sin puntuación adicional (lista de mercancías prioritarias sin cambios). 2-10 = añade (multiplicador-1) x la puntuación base de suministro cuando la mercancía negociada está en la lista de prioridad. Se aplica sobre la puntuación de tipo.</t>
+    <t id="11005">0 = desactivado. 1-10 = multiplicador de puntuación \(10 = sesgo más fuerte\). Puntuación final = puntuación de suministro x multiplicador.</t>
+    <t id="11006">1 = sin puntuación adicional \(lista de mercancías prioritarias sin cambios\). 2-10 = añade \(multiplicador-1\) x la puntuación base de suministro cuando la mercancía negociada está en la lista de prioridad. Se aplica sobre la puntuación de tipo.</t>
     <t id="11007">Bonus de mercancías prioritarias</t>
-    <t id="11008">%1: todos los controles de prioridad de destinos de entrega están a 0 - esta orden no tiene destinos de entrega. Active al menos una clase (almacén de construcción, estaciones o naves auxiliares) para reanudar los viajes de suministro.</t>
+    <t id="11008">%1: todos los controles de prioridad de destinos de entrega están a 0 - esta orden no tiene destinos de entrega. Active al menos una clase \(almacén de construcción, estaciones o naves auxiliares\) para reanudar los viajes de suministro.</t>
     <t id="11015">Lista blanca de estaciones</t>
     <t id="11016">Estaciones del jugador: permitidas como cliente y como proveedor. Estaciones NPC: permitidas solo como proveedor. Si no hay ninguna estación del jugador en la lista, se permiten todos los clientes. Si no hay ninguna estación NPC en la lista, se permiten todos los proveedores. Vacío = sin restricciones.</t>
     <t id="11017">Lista negra de estaciones</t>
-    <t id="11018">Estaciones del jugador: bloqueadas como cliente y como proveedor. Estaciones NPC: bloqueadas solo como proveedor. Los bloqueos de cliente se activan si hay alguna estación del jugador listada. Los bloqueos de proveedor se activan si hay alguna estación listada (jugador o NPC). Vacío = sin restricciones.</t>
+    <t id="11018">Estaciones del jugador: bloqueadas como cliente y como proveedor. Estaciones NPC: bloqueadas solo como proveedor. Los bloqueos de cliente se activan si hay alguna estación del jugador listada. Los bloqueos de proveedor se activan si hay alguna estación listada \(jugador o NPC\). Vacío = sin restricciones.</t>
     <t id="7001">[AVANCE]</t>
     <t id="7002">[CAPACITACIÓN]</t>
     <t id="7008">[RETROCEDER]</t>
@@ -107,8 +107,8 @@
     <t id="7006">[REDIRECCIÓN]</t>
     <t id="7007">[AUTORIZACIÓN]</t>
     <t id="1020">Elegir sector o estación base donde opera el comerciante</t>
-    <t id="1021">Distancia máxima de portal de salto al comprar mercancías (limitada por la habilidad del piloto)</t>
-    <t id="1022">Distancia máxima de portal de salto al vender mercancías (limitada por la habilidad del piloto)</t>
+    <t id="1021">Distancia máxima de portal de salto al comprar mercancías \(limitada por la habilidad del piloto\)</t>
+    <t id="1022">Distancia máxima de portal de salto al vender mercancías \(limitada por la habilidad del piloto\)</t>
     <t id="1023">Selección automática de mercancías adecuadas basada en categoría</t>
     <t id="1024">Selección manual de mercancías comerciales específicas</t>
     <t id="1025">Permitir el comercio de contrabando y bienes ilegales.</t>
@@ -119,22 +119,22 @@
     <t id="1030">Enfoque de mercancías: 0=Equilibrado, 1=Avanzado, 2=Necesidades básicas, 3=Ilegal, 4=Mercancías a granel</t>
     <t id="1031">Área comercial: 0=Equilibrado, 1=Enfoque base, 2=Errancia libre</t>
     <t id="1032">Nivel de notificación: 0=Mínimo, 1=Normal, 2=Mensajes detallados</t>
-    <t id="1033">Porcentaje mínimo de llenado de bodega requerido para aceptar un intercambio. 0 = desactivado (aceptar cualquier volumen). Valores más altos omiten cargas pequeñas.</t>
+    <t id="1033">Porcentaje mínimo de llenado de bodega requerido para aceptar un intercambio. 0 = desactivado \(aceptar cualquier volumen\). Valores más altos omiten cargas pequeñas.</t>
     <t id="1034">Frecuencia de actualización de datos de mercado e información de precios</t>
     <t id="1035">Nivel de salida de depuración: 0=Ninguno, 1=Básico, 2=Registro detallado</t>
-    <t id="1036">Compartir rutas comerciales rentables con la flota (en caché para acceso rápido)</t>
+    <t id="1036">Compartir rutas comerciales rentables con la flota \(en caché para acceso rápido\)</t>
     <t id="1037">Beneficio mínimo requerido para almacenar comercio en caché y compartir con la flota</t>
     <t id="1038">Declive máximo de beneficio permitido antes de que las rutas comerciales en caché se vuelvan inválidas</t>
     <t id="1039">Duración de validez de las rutas comerciales en caché antes de expirar</t>
-    <t id="1040">Habilite el registro detallado de evaluaciones y rechazos comerciales individuales (puede ser muy detallado)</t>
-    <t id="1041">Activar entradas de diario de navegación por comercio y mensajes de entrenamiento inmersivos (estilo TaterTrader)</t>
-    <t id="1053">Los sectores en esta lista están excluidos de las listas negras (siempre permitidos)</t>
+    <t id="1040">Habilite el registro detallado de evaluaciones y rechazos comerciales individuales \(puede ser muy detallado\)</t>
+    <t id="1041">Activar entradas de diario de navegación por comercio y mensajes de entrenamiento inmersivos \(estilo TaterTrader\)</t>
+    <t id="1053">Los sectores en esta lista están excluidos de las listas negras \(siempre permitidos\)</t>
     <t id="1055">Excluir del comercio a los transportistas y buques auxiliares.</t>
     <t id="1057">Excluir naves de almacén de construcción del comercio</t>
-    <t id="1059">Ignorar las reglas comerciales de la estación durante la búsqueda de ofertas (avanzado; puede seleccionar ofertas normalmente bloqueadas)</t>
+    <t id="1059">Ignorar las reglas comerciales de la estación durante la búsqueda de ofertas \(avanzado; puede seleccionar ofertas normalmente bloqueadas\)</t>
     <t id="1061">Omite estaciones de jugador con un comerciante MK1 en modo abastecimiento</t>
-    <t id="1062">Aumentar la puntuación comercial de las rutas con estaciones propias (bonificación del 100%)</t>
-    <t id="1071">Cuando Permitir mercancías ilegales está habilitado, solo intercambie mercancías ilegales si son legales en todos los sectores en la ruta de salto (compra, venta y sectores intermedios).</t>
+    <t id="1062">Aumentar la puntuación comercial de las rutas con estaciones propias \(bonificación del 100%\)</t>
+    <t id="1071">Cuando Permitir mercancías ilegales está habilitado, solo intercambie mercancías ilegales si son legales en todos los sectores en la ruta de salto \(compra, venta y sectores intermedios\).</t>
     <t id="1087">Distancia máxima de salto desde casa para búsqueda de compra de proveedores</t>
     <t id="1089">Cuando está deshabilitado, el barco puede suministrar estaciones en el área de cobertura mediante prioridad de urgencia en lugar del modo de solo hogar.</t>
     <t id="2000">%s ha ganado %s XP!</t>
@@ -154,62 +154,62 @@
     <t id="3102">Comerciante de Estación: Suministrando %1 %2 de %3 al %5%% a %4 al %6%%.</t>
     <t id="3103">Comerciante de Estación: Vendiendo %1 %2 a %3 a %4. El beneficio esperado es %5.</t>
     <t id="3104">Comercio completado con éxito para %1 %2. Beneficio total: %3 Créditos.</t>
-    <t id="3105">Ruta comercial en caché: %1 %2 de %3 a %4 (Beneficio: %5 Cr)</t>
+    <t id="3105">Ruta comercial en caché: %1 %2 de %3 a %4 \(Beneficio: %5 Cr\)</t>
     <t id="3106">\nBeneficio total estimado de por vida antes de esta operación: %1 Cr.</t>
     <t id="3107">Cola de operaciones múltiples: %1. Debería obtener %2 de ganancias.</t>
     <t id="3108">Poniendo en cola la orden comercial de %1 %2. Compra en %3, venta a %4 por %5. Debería obtener %6 de beneficio.</t>
-    <t id="3110">Encolando suministro de %1 %2. Abastecimiento a %3 desde %4, entrega a %5. Tope de compra del cliente %6 - %7/unidad por debajo del tope (%8 en total).</t>
+    <t id="3110">Encolando suministro de %1 %2. Abastecimiento a %3 desde %4, entrega a %5. Tope de compra del cliente %6 - %7/unidad por debajo del tope \(%8 en total\).</t>
     <t id="3111">Encolando suministro de %1 %2 desde %3 a %4.</t>
-    <t id="3112">Suministro en cola (%1 tramos): %2. Total %3 por debajo del tope de compra del cliente.</t>
+    <t id="3112">Suministro en cola \(%1 tramos\): %2. Total %3 por debajo del tope de compra del cliente.</t>
     <t id="3113">Comerciante de estación: exportación multitrade en cola: %1. Beneficio esperado %2.</t>
     <t id="3120">Transferencia piloto iniciada</t>
-    <t id="3121">Protocolo de transferencia confirmado. %1 (%2) y %3 (%4) intercambiarán sus puestos de mando mediante cápsula de transferencia o traslado directo de tripulación.</t>
-    <t id="31310">Intercambiar pilotos (selección)</t>
+    <t id="3121">Protocolo de transferencia confirmado. %1 \(%2\) y %3 \(%4\) intercambiarán sus puestos de mando mediante cápsula de transferencia o traslado directo de tripulación.</t>
+    <t id="31310">Intercambiar pilotos \(selección\)</t>
     <t id="31311">Intercambio de pilotos: seleccione al menos dos naves GT.</t>
     <t id="31312">Intercambio de pilotos: la selección solo tiene una clase de nave - no hacen falta intercambios.</t>
     <t id="31313">Intercambio de pilotos: los pilotos ya están bien asignados.</t>
-    <t id="31314">Intercambio de pilotos: %1 intercambio(s) en cola.</t>
+    <t id="31314">Intercambio de pilotos: %1 intercambio\(s\) en cola.</t>
     <t id="31315">Plan de intercambio de pilotos</t>
     <t id="31316">Intercambios previstos:</t>
-    <t id="31317">%1 (%2, %3 N%4) &lt;-&gt; %5 (%6, %7 N%8)</t>
+    <t id="31317">%1 \(%2, %3 N%4\) &lt;-&gt; %5 \(%6, %7 N%8\)</t>
     <t id="31318">Punto de encuentro:</t>
-    <t id="31319">%1 -&gt; %2 (%3), %4</t>
-    <t id="31320">Ciclo: %1 naves, %2 paso(s) de intercambio mediante cápsula de transferencia</t>
-    <t id="31321">%1 pareja(s) independiente(s), cada una con su propia estación</t>
+    <t id="31319">%1 -&gt; %2 \(%3\), %4</t>
+    <t id="31320">Ciclo: %1 naves, %2 paso\(s\) de intercambio mediante cápsula de transferencia</t>
+    <t id="31321">%1 pareja\(s\) independiente\(s\), cada una con su propia estación</t>
     <t id="31323">%1 -&gt; no se encontró ninguna estación adecuada</t>
     <t id="31324">Sin cambios:</t>
-    <t id="31329">%1 (%2, %3, N%4): %5</t>
+    <t id="31329">%1 \(%2, %3, N%4\): %5</t>
     <t id="31330">Ya es óptimo para esta clase de nave</t>
     <t id="31331">Comandante de flota - no recibirá un piloto de nivel inferior</t>
     <t id="31332">Un intercambio entre clases causaría una penalización de rendimiento al piloto</t>
     <t id="31333">No hay ningún compañero de otra clase en la selección</t>
     <t id="31334">No queda ningún intercambio ventajoso en este plan</t>
     <t id="31335">... y %1 más no mostrados</t>
-    <t id="31336">Intercambio de pilotos ejecutado: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31337">Intercambio cíclico de pilotos ejecutado: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31338">Intercambiar pilotos (todas las naves GT)</t>
+    <t id="31336">Intercambio de pilotos ejecutado: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31337">Intercambio cíclico de pilotos ejecutado: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31338">Intercambiar pilotos \(todas las naves GT\)</t>
     <t id="31340">Ya está en cola para el intercambio de pilotos</t>
     <t id="31341">El piloto está actualmente en formación</t>
     <t id="31342">Piloto bloqueado - se requiere formación</t>
     <t id="31343">Intercambios en cola:</t>
-    <t id="31344">Intercambiar pilotos (flota)</t>
-    <t id="31345">Por debajo del umbral de modificaciones del barco: %1 (%2, %3) recibe un piloto de nivel %4, requiere nivel %5</t>
+    <t id="31344">Intercambiar pilotos \(flota\)</t>
+    <t id="31345">Por debajo del umbral de modificaciones del barco: %1 \(%2, %3\) recibe un piloto de nivel %4, requiere nivel %5</t>
     <t id="31339">Protocolo de transferencia confirmado. %1 intercambiará su puesto de mando mediante cápsula de transferencia o traslado directo de tripulación.</t>
     <t id="3200">Hola Comandante %1,\n\nHe adquirido suficiente experiencia para realizar mi examen de certificación para el título "%2". El examen tomará aproximadamente %3 minutos en %4.\n\nEste es un hito importante en mi desarrollo profesional. El examen probará mis conocimientos de protocolos comerciales avanzados, análisis de mercado y procedimientos de coordinación de flota.\n\nTengo confianza en mis habilidades y estoy emocionado de demostrar que soy digno de este avance. Deseame suerte!\n\nRespetuosamente,\n%5\nA bordo de %6</t>
     <t id="3201">Comandante %1,\n\nExcelentes noticias! He completado exitosamente mi examen de certificación y obtuve el título "%2"!\n\nEl examen cubrió estrategias comerciales avanzadas, protocolos de evaluación de riesgos y procedimientos de coordinación de flota. Me complace informar que aprobé con distinción.\n\nAhora estoy calificado para manejar operaciones comerciales más complejas y espero contribuir aún más al éxito de nuestra flota. Gracias por invertir en mi desarrollo profesional.\n\nCon dedicación renovada,\n%3\nCertificado %2\nA bordo de %4</t>
     <t id="3202">Comandante %1,\n\nLamento informarle que mi examen de certificación fue interrumpido debido a requisitos operativos. Necesitaré reprogramarlo cuando las circunstancias lo permitan.\n\nPermanezco comprometido a avanzar mis habilidades y le notificaré cuando pueda reanudar el proceso de examen.\n\nRespetuosamente,\n%2\nA bordo de %3</t>
     <t id="3203">Comandante %1,\n\nActualmente estoy en ruta hacia %2 para mi examen de certificación. El viaje me da tiempo para revisar mis estudios y prepararme mentalmente para este paso importante en mi carrera.\n\nLlegada esperada: %3 minutos\nDuración del examen: %4 minutos\n\nAprecio su confianza en mis habilidades y la oportunidad de avance.\n\nCon determinación,\n%5\nA bordo de %6</t>
     <t id="3204">Comandante,\n\nHe detectado carga en mi bodega durante mi verificación de sistemas. Antes de poder comenzar operaciones comerciales normales, necesito vender esta mercancía.\n\nEstoy usando nuestra búsqueda comercial para encontrar el mejor comprador y descargar esta carga de forma segura. Una vez que mi bodega esté vacía, procederé con el comercio automatizado.\n\nEstado: Buscando ubicación de venta óptima\n\nCon diligencia,\nA bordo de %1</t>
-    <t id="3205">Comandante,\n\nLa integridad de mi casco ha caído al %1%% (umbral: %2%%). Como piloto de Nivel %3, estoy autorizado a solicitar servicios de reparación automática.\n\nMe dirijo a %4 para trabajos de reparación. El costo estimado es de %5 Cr, que está dentro de nuestro presupuesto.\n\nUna vez que las reparaciones estén completas, reanudaré las operaciones comerciales con integridad estructural completa.\n\nRespetuosamente,\nA bordo de %6</t>
-    <t id="3206">Comandante,\n\nADVERTENCIA FINANCIERA URGENTE\n\nLa integridad de mi casco es crítica al %1%% (umbral: %2%%), pero nuestros fondos disponibles (%3 Cr) son insuficientes para reparaciones completas (costo estimado: %4 Cr).\n\nMe dirijo a %5 para REPARACIONES PARCIALES usando nuestros fondos disponibles. Esta no es una solución ideal, pero es necesaria para mantener la capacidad operativa.\n\nPor favor, considere asignar fondos adicionales para futuras operaciones de mantenimiento.\n\nPreocupado pero determinado,\nA bordo de %6</t>
+    <t id="3205">Comandante,\n\nLa integridad de mi casco ha caído al %1%% \(umbral: %2%%\). Como piloto de Nivel %3, estoy autorizado a solicitar servicios de reparación automática.\n\nMe dirijo a %4 para trabajos de reparación. El costo estimado es de %5 Cr, que está dentro de nuestro presupuesto.\n\nUna vez que las reparaciones estén completas, reanudaré las operaciones comerciales con integridad estructural completa.\n\nRespetuosamente,\nA bordo de %6</t>
+    <t id="3206">Comandante,\n\nADVERTENCIA FINANCIERA URGENTE\n\nLa integridad de mi casco es crítica al %1%% \(umbral: %2%%\), pero nuestros fondos disponibles \(%3 Cr\) son insuficientes para reparaciones completas \(costo estimado: %4 Cr\).\n\nMe dirijo a %5 para REPARACIONES PARCIALES usando nuestros fondos disponibles. Esta no es una solución ideal, pero es necesaria para mantener la capacidad operativa.\n\nPor favor, considere asignar fondos adicionales para futuras operaciones de mantenimiento.\n\nPreocupado pero determinado,\nA bordo de %6</t>
     <t id="3207">Comandante:\n\nmi certificación de nivel %1 autoriza el reabastecimiento automático de equipo defensivo. Tras revisar mis sistemas, he determinado que mis contramedidas y drones desplegables están por debajo de los umbrales recomendados.\n\nMe dirijo a %2 para reponer mi equipo defensivo:\n- Contramedidas: reposición hasta la capacidad óptima\n- Drones de defensa, drones comerciales, torretas láser: aplicando perfil equilibrado\n\nEste reabastecimiento garantiza la mejor protección frente a las amenazas del espacio sin perder eficiencia comercial.\n\nCon vigilancia,\nA bordo de %3</t>
-    <t id="3212">Comandante,\n\nLa integridad de mi casco ha caído al %1%% (umbral: %2%%), y necesito servicios de reparación. Sin embargo, la estación de reparación más cercana en %3 está actualmente inaccesible debido a restricciones de viaje sectorial (rutas en lista negra).\n\nContinuaré con operaciones comerciales a pesar de esta limitación. Una vez que las rutas seguras vuelvan a estar disponibles, buscaré automáticamente servicios de reparación.\n\nMonitorearé la situación y le notificaré cuando las reparaciones sean posibles.\n\nRespetuosamente,\nA bordo de %4</t>
-    <t id="3213">Comandante,\n\nMi equipo defensivo requiere reabastecimiento, pero la estación de equipo más cercana en %1 está actualmente inaccesible debido a restricciones de viaje sectorial (rutas en lista negra).\n\nContinuaré con operaciones comerciales a pesar de esta limitación. Una vez que las rutas seguras vuelvan a estar disponibles, buscaré automáticamente servicios de reabastecimiento.\n\nMonitorearé la situación y le notificaré cuando el reabastecimiento sea posible.\n\nRespetuosamente,\nA bordo de %2</t>
-    <t id="3208">Comandante,\n\nHe completado un análisis exhaustivo del mercado de %1 y sectores circundantes (dentro de %2 saltos, umbral de beneficio mínimo: %3 Cr), pero desafortunadamente no encontré oportunidades comerciales rentables que cumplan con nuestros requisitos.\n\nINFORME DE ANÁLISIS COMERCIAL:\nTotal de oportunidades evaluadas: %4\n\nDESGLOSE DE RECHAZOS:\n- Restricciones de atraque: %5 comercios\n  (La estación no permite mi clase de nave)\n- Rentabilidad insuficiente: %6 comercios\n  (Por debajo del umbral de beneficio mínimo)\n- Volumen insuficiente: %7 comercios\n  (Cantidad comercializable cero o negativa)\n- Restricciones de seguridad: %8 comercios\n  (Estaciones en lista negra o sectores peligrosos)\n\nRECOMENDACIONES:\n- Considere ajustar los umbrales de beneficio\n- Expanda la distancia comercial máxima\n- Revise la configuración de lista negra sectorial\n- Espere a que las condiciones del mercado mejoren\n\nContinuaré monitoreando el mercado y le notificaré cuando las oportunidades rentables estén disponibles.\n\nEn espera,\nA su servicio</t>
-    <t id="3209">Comandante,\n\nALERTA DE RUTA URGENTE\n\nMi sistema de inteligencia de amenazas ha detectado que el sector %1 (nivel de amenaza %2) ahora está en mi ruta comercial planificada. Por la seguridad de la nave y la tripulación, estoy abortando inmediatamente la operación comercial actual.\n\nACCIONES TOMADAS:\n- Todas las órdenes comerciales canceladas\n- Regresando al modo de operaciones seguras\n- Encontrará una ruta comercial alternativa que evita sectores peligrosos\n- Manejo de carga: Automático (venderá cualquier carga en ubicación segura si es necesario)\n\nEl sistema de lista negra dinámica impedirá futuros comercios a través de este sector hasta que la amenaza sea eliminada.\n\nLa seguridad es mi primera prioridad.\n\nCon vigilancia,\nA bordo de %3</t>
-    <t id="3210">Comandante,\n\nRUTA DE ESCAPE INICIADA\n\nActualmente estoy en el sector en lista negra %1 y he encontrado una ruta comercial que me permitirá escapar de forma segura.\n\nRUTA COMERCIAL:\nComprar: %2 (Sector: %3)\nVender: %4 (Sector: %5)\nMercancía: %6 (x%7)\nBeneficio Esperado: %8 Cr\n\nLa nave escapará del sector en lista negra después de completar este comercio.\n\nRespetuosamente,\nA su servicio</t>
-    <t id="3211">Comandante,\n\nMODO DE COMERCIO AISLADO\n\nActualmente estoy en el sector %2, pero todas las rutas hacia otros sectores están bloqueadas por sectores hub en lista negra. Esto significa que solo puedo comerciar dentro de mi sector actual hasta que la situación de lista negra cambie.\n\nSITUACIÓN:\nSector Actual: %2\nEstado: Aislado (sector no en lista negra con rutas bloqueadas)\nModo Comercial: Solo comercios intra-sectoriales\n\nMi sistema comercial ha ajustado automáticamente los umbrales de beneficio para priorizar oportunidades comerciales intra-sectoriales disponibles.\n\nContinuaré monitoreando la situación y le notificaré si las rutas vuelven a estar disponibles.\n\nRespetuosamente,\nA bordo de %1</t>
-    <t id="3218">Comandante,\n\nCAMBIO DE TRAYECTO DE RUTA DETECTADO\n\nAl entrar en el sector %1, mi sistema de navegación detectó que la ruta hacia mi destino %2 (%3) ha cambiado.\n\nANÁLISIS DE TRAYECTO:\n- Distancia normal: %4 saltos\n- Distancia con lista negra: %5\n- Estado: %6\n\nMi computadora de navegación indica que la ruta preferida ya no es viable debido a restricciones de viaje sectorial. Por la seguridad de la nave y la tripulación, estoy abortando inmediatamente la operación comercial actual.\n\nACCIONES TOMADAS:\n- Todas las órdenes comerciales canceladas\n- Regresando al modo de operaciones seguras\n- Encontrará una ruta comercial alternativa que evita sectores bloqueados\n- Manejo de carga: Automático (venderá cualquier carga en ubicación segura si es necesario)\n\nMi sistema de navegación evitará automáticamente sectores bloqueados en la planificación futura de rutas.\n\nLa seguridad es mi primera prioridad.\n\nCon vigilancia,\nA bordo de %7</t>
+    <t id="3212">Comandante,\n\nLa integridad de mi casco ha caído al %1%% \(umbral: %2%%\), y necesito servicios de reparación. Sin embargo, la estación de reparación más cercana en %3 está actualmente inaccesible debido a restricciones de viaje sectorial \(rutas en lista negra\).\n\nContinuaré con operaciones comerciales a pesar de esta limitación. Una vez que las rutas seguras vuelvan a estar disponibles, buscaré automáticamente servicios de reparación.\n\nMonitorearé la situación y le notificaré cuando las reparaciones sean posibles.\n\nRespetuosamente,\nA bordo de %4</t>
+    <t id="3213">Comandante,\n\nMi equipo defensivo requiere reabastecimiento, pero la estación de equipo más cercana en %1 está actualmente inaccesible debido a restricciones de viaje sectorial \(rutas en lista negra\).\n\nContinuaré con operaciones comerciales a pesar de esta limitación. Una vez que las rutas seguras vuelvan a estar disponibles, buscaré automáticamente servicios de reabastecimiento.\n\nMonitorearé la situación y le notificaré cuando el reabastecimiento sea posible.\n\nRespetuosamente,\nA bordo de %2</t>
+    <t id="3208">Comandante,\n\nHe completado un análisis exhaustivo del mercado de %1 y sectores circundantes \(dentro de %2 saltos, umbral de beneficio mínimo: %3 Cr\), pero desafortunadamente no encontré oportunidades comerciales rentables que cumplan con nuestros requisitos.\n\nINFORME DE ANÁLISIS COMERCIAL:\nTotal de oportunidades evaluadas: %4\n\nDESGLOSE DE RECHAZOS:\n- Restricciones de atraque: %5 comercios\n  \(La estación no permite mi clase de nave\)\n- Rentabilidad insuficiente: %6 comercios\n  \(Por debajo del umbral de beneficio mínimo\)\n- Volumen insuficiente: %7 comercios\n  \(Cantidad comercializable cero o negativa\)\n- Restricciones de seguridad: %8 comercios\n  \(Estaciones en lista negra o sectores peligrosos\)\n\nRECOMENDACIONES:\n- Considere ajustar los umbrales de beneficio\n- Expanda la distancia comercial máxima\n- Revise la configuración de lista negra sectorial\n- Espere a que las condiciones del mercado mejoren\n\nContinuaré monitoreando el mercado y le notificaré cuando las oportunidades rentables estén disponibles.\n\nEn espera,\nA su servicio</t>
+    <t id="3209">Comandante,\n\nALERTA DE RUTA URGENTE\n\nMi sistema de inteligencia de amenazas ha detectado que el sector %1 \(nivel de amenaza %2\) ahora está en mi ruta comercial planificada. Por la seguridad de la nave y la tripulación, estoy abortando inmediatamente la operación comercial actual.\n\nACCIONES TOMADAS:\n- Todas las órdenes comerciales canceladas\n- Regresando al modo de operaciones seguras\n- Encontrará una ruta comercial alternativa que evita sectores peligrosos\n- Manejo de carga: Automático \(venderá cualquier carga en ubicación segura si es necesario\)\n\nEl sistema de lista negra dinámica impedirá futuros comercios a través de este sector hasta que la amenaza sea eliminada.\n\nLa seguridad es mi primera prioridad.\n\nCon vigilancia,\nA bordo de %3</t>
+    <t id="3210">Comandante,\n\nRUTA DE ESCAPE INICIADA\n\nActualmente estoy en el sector en lista negra %1 y he encontrado una ruta comercial que me permitirá escapar de forma segura.\n\nRUTA COMERCIAL:\nComprar: %2 \(Sector: %3\)\nVender: %4 \(Sector: %5\)\nMercancía: %6 \(x%7\)\nBeneficio Esperado: %8 Cr\n\nLa nave escapará del sector en lista negra después de completar este comercio.\n\nRespetuosamente,\nA su servicio</t>
+    <t id="3211">Comandante,\n\nMODO DE COMERCIO AISLADO\n\nActualmente estoy en el sector %2, pero todas las rutas hacia otros sectores están bloqueadas por sectores hub en lista negra. Esto significa que solo puedo comerciar dentro de mi sector actual hasta que la situación de lista negra cambie.\n\nSITUACIÓN:\nSector Actual: %2\nEstado: Aislado \(sector no en lista negra con rutas bloqueadas\)\nModo Comercial: Solo comercios intra-sectoriales\n\nMi sistema comercial ha ajustado automáticamente los umbrales de beneficio para priorizar oportunidades comerciales intra-sectoriales disponibles.\n\nContinuaré monitoreando la situación y le notificaré si las rutas vuelven a estar disponibles.\n\nRespetuosamente,\nA bordo de %1</t>
+    <t id="3218">Comandante,\n\nCAMBIO DE TRAYECTO DE RUTA DETECTADO\n\nAl entrar en el sector %1, mi sistema de navegación detectó que la ruta hacia mi destino %2 \(%3\) ha cambiado.\n\nANÁLISIS DE TRAYECTO:\n- Distancia normal: %4 saltos\n- Distancia con lista negra: %5\n- Estado: %6\n\nMi computadora de navegación indica que la ruta preferida ya no es viable debido a restricciones de viaje sectorial. Por la seguridad de la nave y la tripulación, estoy abortando inmediatamente la operación comercial actual.\n\nACCIONES TOMADAS:\n- Todas las órdenes comerciales canceladas\n- Regresando al modo de operaciones seguras\n- Encontrará una ruta comercial alternativa que evita sectores bloqueados\n- Manejo de carga: Automático \(venderá cualquier carga en ubicación segura si es necesario\)\n\nMi sistema de navegación evitará automáticamente sectores bloqueados en la planificación futura de rutas.\n\nLa seguridad es mi primera prioridad.\n\nCon vigilancia,\nA bordo de %7</t>
     <t id="3219">Sector %1 despejado: todas las amenazas eliminadas</t>
     <t id="3238">Sector %1 en lista negra - amenaza enemiga detectada</t>
     <t id="3240">Sector %1 - amenaza hostil detectada</t>
@@ -221,11 +221,11 @@
     <t id="3301">Rutas bloqueadas: %1</t>
     <t id="3302">Todas las operaciones rechazadas: %1</t>
     <t id="3303">Infracción de las reglas comerciales: %1</t>
-    <t id="3304">Comandante:\n\ncomercio bloqueado - todas las rutas viables pasan por sectores en lista negra.\n\nNave: %1\nSector: %2\nAlcance: %3 salto(s)\nIntentos: %4\n\nTodas las rutas comerciales dentro del alcance están bloqueadas por la inteligencia de amenazas o por los ajustes de lista negra. La nave no puede llegar con seguridad a ninguna estación rentable.\n\nSugerencias:\n- Revisar los ajustes de lista negra (Ajustes de GalaxyTrader &gt; Comercio)\n- Aumentar el alcance comercial para encontrar rutas que rodeen los sectores bloqueados\n- Trasladar esta nave a un sector con mejor conectividad\n- Comprobar si los niveles de amenaza han cambiado recientemente</t>
-    <t id="3305">Comandante:\n\ntodos los candidatos comerciales fueron rechazados tras la evaluación.\n\nNave: %1\nSector: %2\nAlcance: %3 salto(s)\nBeneficio mín.: %4 Cr\nIntentos: %5\n\nDesglose de rechazos (evaluados %6):\n  Beneficio demasiado bajo: %7\n  Atraque restringido: %8\n  Cantidad demasiado pequeña: %9\n  Fuera de alcance: %10\n  En lista negra/ruta bloqueada: %11\n</t>
-    <t id="3306">Comandante:\n\ninfracción de las reglas comerciales - las estaciones de destino rechazan operar con esta nave.\n\nNave: %1\nSector: %2\nIntentos: %3\n\nPosibles causas:\n- Restricciones de almacén de construcción (la estación es un almacén de construcción)\n- Restricciones comerciales de portanaves y naves auxiliares\n- Cambio de las reglas comerciales tras iniciar la búsqueda\n- Restricciones por propiedad de la estación o por facción\n\nSugerencias:\n- Revisar los ajustes de reglas comerciales de la estación\n- Revisar IgnoreCarrierAux / IgnoreBuildStorage en los ajustes de GT\n- Aumentar el alcance comercial para encontrar estaciones alternativas</t>
-    <t id="3307">Comandante:\n\nno hay operaciones disponibles - %1.\n\nNave: %2\nSector: %3\nAlcance: %4 salto(s)\nBeneficio mín.: %5 Cr\nIntentos: %6 (tiempo de espera alcanzado %7s)\n\nÚltimas estadísticas de rechazo (evaluados %8):\n  Beneficio demasiado bajo: %9\n  Atraque restringido: %10\n  Cantidad demasiado pequeña: %11\n  Fuera de alcance: %12\n  En lista negra/ruta bloqueada: %13%14\n\nIntentos recientes (más recientes primero):</t>
-    <t id="3308">\n  (no se registraron estadísticas para este intento)</t>
+    <t id="3304">Comandante:\n\ncomercio bloqueado - todas las rutas viables pasan por sectores en lista negra.\n\nNave: %1\nSector: %2\nAlcance: %3 salto\(s\)\nIntentos: %4\n\nTodas las rutas comerciales dentro del alcance están bloqueadas por la inteligencia de amenazas o por los ajustes de lista negra. La nave no puede llegar con seguridad a ninguna estación rentable.\n\nSugerencias:\n- Revisar los ajustes de lista negra \(Ajustes de GalaxyTrader &gt; Comercio\)\n- Aumentar el alcance comercial para encontrar rutas que rodeen los sectores bloqueados\n- Trasladar esta nave a un sector con mejor conectividad\n- Comprobar si los niveles de amenaza han cambiado recientemente</t>
+    <t id="3305">Comandante:\n\ntodos los candidatos comerciales fueron rechazados tras la evaluación.\n\nNave: %1\nSector: %2\nAlcance: %3 salto\(s\)\nBeneficio mín.: %4 Cr\nIntentos: %5\n\nDesglose de rechazos \(evaluados %6\):\n  Beneficio demasiado bajo: %7\n  Atraque restringido: %8\n  Cantidad demasiado pequeña: %9\n  Fuera de alcance: %10\n  En lista negra/ruta bloqueada: %11\n</t>
+    <t id="3306">Comandante:\n\ninfracción de las reglas comerciales - las estaciones de destino rechazan operar con esta nave.\n\nNave: %1\nSector: %2\nIntentos: %3\n\nPosibles causas:\n- Restricciones de almacén de construcción \(la estación es un almacén de construcción\)\n- Restricciones comerciales de portanaves y naves auxiliares\n- Cambio de las reglas comerciales tras iniciar la búsqueda\n- Restricciones por propiedad de la estación o por facción\n\nSugerencias:\n- Revisar los ajustes de reglas comerciales de la estación\n- Revisar IgnoreCarrierAux / IgnoreBuildStorage en los ajustes de GT\n- Aumentar el alcance comercial para encontrar estaciones alternativas</t>
+    <t id="3307">Comandante:\n\nno hay operaciones disponibles - %1.\n\nNave: %2\nSector: %3\nAlcance: %4 salto\(s\)\nBeneficio mín.: %5 Cr\nIntentos: %6 \(tiempo de espera alcanzado %7s\)\n\nÚltimas estadísticas de rechazo \(evaluados %8\):\n  Beneficio demasiado bajo: %9\n  Atraque restringido: %10\n  Cantidad demasiado pequeña: %11\n  Fuera de alcance: %12\n  En lista negra/ruta bloqueada: %13%14\n\nIntentos recientes \(más recientes primero\):</t>
+    <t id="3308">\n  \(no se registraron estadísticas para este intento\)</t>
     <t id="3309">Sugerencia: %1</t>
     <t id="3310">todas las operaciones reservadas por la flota</t>
     <t id="3311">las ofertas comerciales caducaron durante la validación</t>
@@ -236,16 +236,16 @@
     <t id="3316">Muchos candidatos no superaron las comprobaciones de atraque. Revise las restricciones de atraque de las estaciones.</t>
     <t id="3317">Las restricciones de lista negra filtraron muchas rutas. Revise los ajustes de amenazas.</t>
     <t id="3318">Muchos candidatos quedaron fuera de alcance. Aumente la distancia máxima si procede.</t>
-    <t id="3319">Todavía no se han registrado estadísticas de rechazo (probablemente no se completó ninguna evaluación para esta nave).</t>
+    <t id="3319">Todavía no se han registrado estadísticas de rechazo \(probablemente no se completó ninguna evaluación para esta nave\).</t>
     <t id="3320">No se evaluó ninguna oferta. Considere aumentar el alcance o comprobar si los mercados están visibles y desbloqueados.</t>
     <t id="3321">Las restricciones de lista negra y de ruta filtraron muchas rutas. Revise las listas negras y los ajustes de amenazas.</t>
-    <t id="3322">Muchos candidatos quedaron fuera de alcance. Aumente la distancia máxima (compra/venta) si procede.</t>
+    <t id="3322">Muchos candidatos quedaron fuera de alcance. Aumente la distancia máxima \(compra/venta\) si procede.</t>
     <t id="3323">hace %1</t>
     <t id="3324">%1 | %2 | rech.: %3</t>
     <t id="3325">ocupada</t>
-    <t id="3326">ocupada (lote)</t>
+    <t id="3326">ocupada \(lote\)</t>
     <t id="3327">actualización de base</t>
-    <t id="3328">reservada (flota)</t>
+    <t id="3328">reservada \(flota\)</t>
     <t id="3329">EN LISTA NEGRA</t>
     <t id="3330">todas rechazadas</t>
     <t id="3331">reglas comerciales</t>
@@ -272,34 +272,34 @@
     <t id="3405">Beneficio total de la flota: %1\n</t>
     <t id="3406">Operaciones completadas en total: %1\n</t>
     <t id="3407">Beneficio medio por operación: %1\n</t>
-    <t id="3408">\n=== RENDIMIENTO POR NAVE (TOP 15) ===\n</t>
+    <t id="3408">\n=== RENDIMIENTO POR NAVE \(TOP 15\) ===\n</t>
     <t id="3409">Informe de flota GalaxyTrader MK3</t>
     <t id="3410">=== ANÁLISIS COMERCIAL DE GALAXYTRADER MK3 ===\n\n</t>
     <t id="3411">=== ANÁLISIS DEL VOLUMEN COMERCIAL ===\n</t>
     <t id="3412">Rutas comerciales únicas en total: %1\n</t>
     <t id="3413">Naves comerciales activas: %1\n</t>
     <t id="3414">\n=== ANÁLISIS DE RENTABILIDAD ===\n</t>
-    <t id="3415">Nave más rentable: %1 (%2)\n</t>
+    <t id="3415">Nave más rentable: %1 \(%2\)\n</t>
     <t id="3416">Progreso de formación de GalaxyTrader MK3</t>
     <t id="3417">N/D</t>
     <t id="3420">Venta en cola: %1 %2 a %3. Valor esperado: %4.</t>
     <t id="3421">Entrega en cola: %1 %2 a %3.</t>
-    <t id="3422">Matrícula en la Academia Comercial: %1 (%2)</t>
-    <t id="3423">Aviso de formación: %1 (%2)</t>
-    <t id="3424">Formación interrumpida: %1 (%2)</t>
-    <t id="3425">%1: %2 (%3)</t>
+    <t id="3422">Matrícula en la Academia Comercial: %1 \(%2\)</t>
+    <t id="3423">Aviso de formación: %1 \(%2\)</t>
+    <t id="3424">Formación interrumpida: %1 \(%2\)</t>
+    <t id="3425">%1: %2 \(%3\)</t>
     <t id="3418">Mostrando las %1 mejores de %2 naves activas\n</t>
     <t id="3419">#%1 %2: %3, %4 operaciones [%5]\n</t>
     <t id="3430">ACTIVA</t>
     <t id="3432">BLOQUEADA</t>
     <t id="3433">\n+%1 naves más no mostradas\n</t>
     <t id="3434">\n=== ESTADO DEL SISTEMA DE FORMACIÓN XP ===\n</t>
-    <t id="3435">Naves bloqueadas (necesitan formación): %1\n</t>
+    <t id="3435">Naves bloqueadas \(necesitan formación\): %1\n</t>
     <t id="3436">Naves actualmente en formación: %1\n</t>
     <t id="3437">Niveles de formación requeridos: %1\n</t>
     <t id="3438">\n=== RESUMEN DE INTELIGENCIA DE MERCADO ===\n</t>
     <t id="3439">Oportunidades de mercado encontradas: %1\n</t>
-    <t id="3440">Mejor oportunidad: %1 %2 (%3%% de potencial)\n</t>
+    <t id="3440">Mejor oportunidad: %1 %2 \(%3%% de potencial\)\n</t>
     <t id="3441">\n=== ESTADO DE LA COORDINACIÓN DE FLOTA ===\n</t>
     <t id="3442">Reservas de ruta activas: %1\n</t>
     <t id="3443">Naves máx. por ruta: %1\n</t>
@@ -312,23 +312,23 @@
     <t id="3450">=== ACTUALIZACIÓN DEL PROGRESO DE FORMACIÓN ===\n\n</t>
     <t id="3451">Naves en formación: %1\n\n</t>
     <t id="3452">%1: %2%% completado, %3 min restantes\n</t>
-    <t id="3245">Añadir a la lista negra (permanente)</t>
-    <t id="3246">Añadir a la lista blanca (permanente)</t>
-    <t id="3247">Ignorar (esta amenaza)</t>
+    <t id="3245">Añadir a la lista negra \(permanente\)</t>
+    <t id="3246">Añadir a la lista blanca \(permanente\)</t>
+    <t id="3247">Ignorar \(esta amenaza\)</t>
     <t id="3248">Sector %1 añadido permanentemente a la lista negra</t>
     <t id="3249">Sector %1 eliminado de la lista negra permanente</t>
     <t id="3250">Sector %1 en lista blanca permanente - exento de amenazas automáticas</t>
     <t id="3251">Sector %1 eliminado de la lista blanca permanente</t>
     <t id="3252">Lista negra de sectores GT: objetivo de sector no válido</t>
     <t id="3253">Sector %1 ignorado para la amenaza actual</t>
-    <t id="3254">Quitar de la lista negra (permanente)</t>
-    <t id="3255">Quitar de la lista blanca (permanente)</t>
+    <t id="3254">Quitar de la lista negra \(permanente\)</t>
+    <t id="3255">Quitar de la lista blanca \(permanente\)</t>
     <t id="3256">Orden de reparación del casco y los componentes emitida en %1.\nCasco actual: %2%%. Presupuesto aprobado: %3 Cr.</t>
     <t id="3257">Orden de reabastecimiento emitida en %1.%2</t>
     <t id="3258">Comprar %1 %2</t>
     <t id="3259">Vender %1 %2</t>
     <t id="3220">Comandante,\n\nNAVE ENEMIGA ESCAPÓ\n\nNuestro sistema de inteligencia de amenazas ha perdido el rastro de la nave enemiga %3, que ha escapado del sector en lista negra %1.\n\nDETALLES:\n- Nave Escapada: %3\n- Sector Abandonado: %1\n- Sector de Destino: %2\n- Estado: Rastreo perdido - la nave ha dejado nuestra área monitoreada\n\nAunque esta nave ya no es una amenaza en el sector %1, hemos perdido contacto visual y no podemos confirmar su estado actual o intenciones en el sector %2.\n\nNuestros sistemas de rastreo continuarán monitoreando el sector %1 para amenazas restantes. Si todos los enemigos rastreados se van o son eliminados, el sector será automáticamente eliminado de la lista negra.\n\nCon vigilancia,\nSistema de Inteligencia de Amenazas</t>
-    <t id="3221">Comandante,\n\nNo pude encontrar oportunidades comerciales rentables a mayores distancias (hasta %3 saltos) porque estas rutas están actualmente inaccesibles debido a restricciones de viaje sectorial (trayectos en lista negra).\n\nSITUACIÓN:\nSector Actual: %2\nRango de Búsqueda Original: %3 saltos\nRango de Búsqueda Alternativo: %4 saltos\n\nAhora me enfocaré en buscar sectores cercanos dentro de %4 saltos, donde las rutas tienen más probabilidades de estar accesibles. Esto debería ayudarme a encontrar comercios rentables que fueron previamente filtrados debido a restricciones de distancia en lugar de falta real de rentabilidad.\n\nLe notificaré cuando encuentre oportunidades comerciales adecuadas en el área cercana.\n\nRespetuosamente,\nA bordo de %1</t>
+    <t id="3221">Comandante,\n\nNo pude encontrar oportunidades comerciales rentables a mayores distancias \(hasta %3 saltos\) porque estas rutas están actualmente inaccesibles debido a restricciones de viaje sectorial \(trayectos en lista negra\).\n\nSITUACIÓN:\nSector Actual: %2\nRango de Búsqueda Original: %3 saltos\nRango de Búsqueda Alternativo: %4 saltos\n\nAhora me enfocaré en buscar sectores cercanos dentro de %4 saltos, donde las rutas tienen más probabilidades de estar accesibles. Esto debería ayudarme a encontrar comercios rentables que fueron previamente filtrados debido a restricciones de distancia en lugar de falta real de rentabilidad.\n\nLe notificaré cuando encuentre oportunidades comerciales adecuadas en el área cercana.\n\nRespetuosamente,\nA bordo de %1</t>
     <t id="3222">Comandante,\n\nSECTOR EN LISTA NEGRA\n\nNuestro sistema de inteligencia de amenazas ha detectado actividad hostil en el sector %1 y ha puesto automáticamente este sector en lista negra para proteger nuestras operaciones comerciales.\n\nNAVES ENEMIGAS DETECTADAS:\n%2\n\nDETECTADO POR: %3\n\nPor la seguridad de nuestras naves y tripulación, todas las rutas comerciales a través de este sector han sido bloqueadas. Nuestras naves automáticamente rodearán este sector hasta que la amenaza sea eliminada.\n\nEl sector será automáticamente eliminado de la lista negra una vez que todas las naves enemigas rastreadas sean eliminadas o abandonen el área.\n\nCon vigilancia,\nSistema de Inteligencia de Amenazas</t>
     <t id="3223">Comandante,\n\nNo puedo encontrar una estación de entrenamiento accesible para mi examen de nivel %1. Procederé con las operaciones comerciales según las instrucciones, pero entiendo que no ganaré puntos de experiencia hasta que pueda completar el entrenamiento requerido. Después de esta carrera comercial, buscaré nuevamente cualquier oportunidad posible de entrenamiento.\n\nRespetuosamente,\nA bordo de %2</t>
     <t id="3224">Tasa de licencia de formación: %1 Cr</t>
@@ -341,8 +341,8 @@
     <t id="3227">Casco perdido, dignidad pendiente de recogida</t>
     <t id="3228">Comandante %1,\n\n%2 informando desde %3. Mi nave explotó. Yo no. Ahora soy la carga flotante más cara de la flota.\n\nMarcador en el mapa adjunto. Por favor, apresúrese - estaba en medio de una factura.\n\nFlotando profesionalmente,\n%2</t>
     <t id="3229">Piloto recuperado - Adicción al oxígeno curada</t>
-    <t id="3230">Comandante %1,\n\nActualización de flota: %2 ha sido recogido por %3 (%4) y ha dejado de facturarle el entrenamiento EVA extendido.\n\nReenlace del registro en curso. Recomendación: no hacer preguntas sobre la nave anterior.\n\nAtentamente avergonzado,\n%2</t>
-    <t id="3231">Comandante:\n\nno he podido completar %2 de %1 (%4 unidades) en %3. El trato se vino abajo antes de transferir nada.\n\n%5 %6\n\nBodega: %7. %8\n\nBuscaré otra ruta.\n\nRespetuosamente,\nA bordo de %9</t>
+    <t id="3230">Comandante %1,\n\nActualización de flota: %2 ha sido recogido por %3 \(%4\) y ha dejado de facturarle el entrenamiento EVA extendido.\n\nReenlace del registro en curso. Recomendación: no hacer preguntas sobre la nave anterior.\n\nAtentamente avergonzado,\n%2</t>
+    <t id="3231">Comandante:\n\nno he podido completar %2 de %1 \(%4 unidades\) en %3. El trato se vino abajo antes de transferir nada.\n\n%5 %6\n\nBodega: %7. %8\n\nBuscaré otra ruta.\n\nRespetuosamente,\nA bordo de %9</t>
     <t id="3232">El socio no pudo recibir la carga - probablemente por falta de espacio de recepción, un cambio en la oferta de compra o un receptor equivocado para este envío.</t>
     <t id="3233">Nuestra bodega no pudo admitir más cantidad de esta mercancía.</t>
     <t id="3234">El vendedor no tenía existencias suficientes para cumplir el trato.</t>
@@ -358,7 +358,7 @@
     <t id="80001">Mercancía %s añadida a la lista negra</t>
     <t id="80002">Mercancía %s eliminada de la lista negra</t>
     <t id="80003">Mercancía %s añadida a la lista blanca</t>
-    <t id="80004">Automáticamente en lista negra (mal rendimiento): %s</t>
+    <t id="80004">Automáticamente en lista negra \(mal rendimiento\): %s</t>
     <t id="80005">Mercancía peligrosa priorizada: %s</t>
     <t id="80006">Filtro de mercancías: %s activo, %s comercios bloqueados</t>
     <t id="80007">Todos los filtros de mercancías limpiados</t>
@@ -411,27 +411,27 @@
     <t id="9121">Activa características inteligentes de coordinación de flota incluyendo optimización de rutas y equilibrio de carga.</t>
     <t id="9123">Permite compartir oportunidades comerciales rentables entre miembros de la flota para mejor coordinación.</t>
     <t id="9131">Controla cuántas notificaciones se muestran: 0=Silencioso, 1=Solo importantes, 2=Todas las notificaciones</t>
-    <t id="9141">Envía automáticamente naves para reparación después de completar comercios cuando el casco cae por debajo del umbral. Solo para pilotos experimentados (Nivel 12+). Las naves eligen la instalación apropiada: S/M Estación de Equipamiento, L/XL Astillero.</t>
+    <t id="9141">Envía automáticamente naves para reparación después de completar comercios cuando el casco cae por debajo del umbral. Solo para pilotos experimentados \(Nivel 12+\). Las naves eligen la instalación apropiada: S/M Estación de Equipamiento, L/XL Astillero.</t>
     <t id="9142">Porcentaje de casco por debajo del cual se activa la reparación automática. Predeterminado: 95%. Las naves irán automáticamente a la instalación de reparación más cercana cuando estén dañadas.</t>
-    <t id="9411">Si está activado, los mineros esperan al evaluar sondas de recursos de la facción en el sector (+5 s por sonda por encima de una). El nivel GT del piloto reduce esa espera linealmente, del tiempo completo en nivel 1 a 5 segundos en nivel 15 (solo modo XP GT, si la espera supera 5 s). Desactivado = sin espera (comportamiento vanilla).</t>
-    <t id="9412">Orienta a las naves MK3/MK4 hacia estaciones de compra más cercanas al ordenar las operaciones validadas. Puntuación de selección = puntuación comercial / (1 + saltos nave-compra x peso). Control deslizante 0-100 (0 = desactivado; 4 = predeterminado 0,04). No afecta a la clasificación de la caché ni a los límites de alcance territorial.</t>
-    <t id="9143">Nivel mínimo del piloto requerido para la característica de reparación automática. Predeterminado: 12 (comerciantes experimentados). Los pilotos de nivel inferior deben reparar manualmente.</t>
-    <t id="9104">Precio relativo máximo para ofertas de venta (la nave compra DE las estaciones). Rango: -1.0 a +1.0. Predeterminado: 0.5 (50% por encima del promedio). Más alto = más caro pero más opciones.</t>
-    <t id="9105">Precio relativo mínimo para ofertas de compra (la nave vende A las estaciones). Rango: -1.0 a +1.0. Predeterminado: -0.5 (50% por debajo del promedio). Más bajo = compradores más baratos pero más opciones.</t>
-    <t id="9106">Precio máximo de venta para naves aisladas (atrapadas en un solo sector). Rango: -1.0 a +1.0. Predeterminado: 0.5.</t>
-    <t id="9107">Precio mínimo de compra para naves aisladas (atrapadas en un solo sector). Rango: -1.0 a +1.0. Predeterminado: -0.5.</t>
-    <t id="9108">Precio máximo de venta para búsqueda de respaldo (último recurso cuando la búsqueda normal falla). Rango: -1.0 a +1.0. Predeterminado: 0.5. La búsqueda de respaldo usa MaxDistance=2 y umbrales de beneficio relajados.</t>
-    <t id="9109">Precio mínimo de compra para búsqueda de respaldo (último recurso cuando la búsqueda normal falla). Rango: -1.0 a +1.0. Predeterminado: -0.5. La búsqueda de respaldo usa MaxDistance=2 y umbrales de beneficio relajados.</t>
-    <t id="9116">El beneficio mínimo base en el nivel 15 para un comerciante medio (carga de referencia 8200).El beneficio real de MinAbsolute se calcula por piloto + escalado por carga:\n\nbase(L) = Base * ((L-1)^2 / 14^2)\nscaled = base(L) * (cargo / 8200)\nfinal = max(escalado, 25% de base(L))\n\nConfigurar a 0 para aceptar cualquier beneficio (solo se aplican ROI/distancia/otros filtros).</t>
+    <t id="9411">Si está activado, los mineros esperan al evaluar sondas de recursos de la facción en el sector \(+5 s por sonda por encima de una\). El nivel GT del piloto reduce esa espera linealmente, del tiempo completo en nivel 1 a 5 segundos en nivel 15 \(solo modo XP GT, si la espera supera 5 s\). Desactivado = sin espera \(comportamiento vanilla\).</t>
+    <t id="9412">Orienta a las naves MK3/MK4 hacia estaciones de compra más cercanas al ordenar las operaciones validadas. Puntuación de selección = puntuación comercial / \(1 + saltos nave-compra x peso\). Control deslizante 0-100 \(0 = desactivado; 4 = predeterminado 0,04\). No afecta a la clasificación de la caché ni a los límites de alcance territorial.</t>
+    <t id="9143">Nivel mínimo del piloto requerido para la característica de reparación automática. Predeterminado: 12 \(comerciantes experimentados\). Los pilotos de nivel inferior deben reparar manualmente.</t>
+    <t id="9104">Precio relativo máximo para ofertas de venta \(la nave compra DE las estaciones\). Rango: -1.0 a +1.0. Predeterminado: 0.5 \(50% por encima del promedio\). Más alto = más caro pero más opciones.</t>
+    <t id="9105">Precio relativo mínimo para ofertas de compra \(la nave vende A las estaciones\). Rango: -1.0 a +1.0. Predeterminado: -0.5 \(50% por debajo del promedio\). Más bajo = compradores más baratos pero más opciones.</t>
+    <t id="9106">Precio máximo de venta para naves aisladas \(atrapadas en un solo sector\). Rango: -1.0 a +1.0. Predeterminado: 0.5.</t>
+    <t id="9107">Precio mínimo de compra para naves aisladas \(atrapadas en un solo sector\). Rango: -1.0 a +1.0. Predeterminado: -0.5.</t>
+    <t id="9108">Precio máximo de venta para búsqueda de respaldo \(último recurso cuando la búsqueda normal falla\). Rango: -1.0 a +1.0. Predeterminado: 0.5. La búsqueda de respaldo usa MaxDistance=2 y umbrales de beneficio relajados.</t>
+    <t id="9109">Precio mínimo de compra para búsqueda de respaldo \(último recurso cuando la búsqueda normal falla\). Rango: -1.0 a +1.0. Predeterminado: -0.5. La búsqueda de respaldo usa MaxDistance=2 y umbrales de beneficio relajados.</t>
+    <t id="9116">El beneficio mínimo base en el nivel 15 para un comerciante medio \(carga de referencia 8200\).El beneficio real de MinAbsolute se calcula por piloto + escalado por carga:\n\nbase\(L\) = Base * \(\(L-1\)^2 / 14^2\)\nscaled = base\(L\) * \(cargo / 8200\)\nfinal = max\(escalado, 25% de base\(L\)\)\n\nConfigurar a 0 para aceptar cualquier beneficio \(solo se aplican ROI/distancia/otros filtros\).</t>
     <t id="9125">Cuando el dinero del jugador cae por debajo de este umbral, todas las naves omiten las búsquedas comerciales y esperen, evitando el escaneo de caché costoso que causa tartamudeo del juego. Rango: 1.000 - 100.000 Cr. Por defecto: 1.000 Cr.</t>
-    <t id="9124">Caída de porcentaje ROI máximo desde el valor en caché antes de rechazar el comercio. Ejemplo: 20% ROI en caché con 15% de tolerancia acepta hasta 17% ROI (caída del 14%).</t>
-    <t id="9126">Minutos amarrados antes de desacoplar para liberar el puerto (0-60). 0 = permanece amarrado hasta encontrar nuevo trabajo. Predeterminado: 1 minuto.</t>
-    <t id="9154">Pone automáticamente en lista negra todos los sectores propiedad de facciones enemigas (casilla de relación en la lista negra)</t>
-    <t id="9155">Nivel de amenaza mínimo (1-5) requerido para poner un sector en lista negra:\n2=Medio (ataque único)\n3=Medio-Alto (facciones hostiles)\n4=Alto (naves capitales/misiles)\n5=Muy Alto (Xenon/Khaak)</t>
-    <t id="9156">Recrear manualmente la lista negra de evitación de amenazas (útil si fue eliminada)</t>
+    <t id="9124">Caída de porcentaje ROI máximo desde el valor en caché antes de rechazar el comercio. Ejemplo: 20% ROI en caché con 15% de tolerancia acepta hasta 17% ROI \(caída del 14%\).</t>
+    <t id="9126">Minutos amarrados antes de desacoplar para liberar el puerto \(0-60\). 0 = permanece amarrado hasta encontrar nuevo trabajo. Predeterminado: 1 minuto.</t>
+    <t id="9154">Pone automáticamente en lista negra todos los sectores propiedad de facciones enemigas \(casilla de relación en la lista negra\)</t>
+    <t id="9155">Nivel de amenaza mínimo \(1-5\) requerido para poner un sector en lista negra:\n2=Medio \(ataque único\)\n3=Medio-Alto \(facciones hostiles\)\n4=Alto \(naves capitales/misiles\)\n5=Muy Alto \(Xenon/Khaak\)</t>
+    <t id="9156">Recrear manualmente la lista negra de evitación de amenazas \(útil si fue eliminada\)</t>
     <t id="9157">Asigne manualmente la lista negra dinámica actual a todos los GT barcos comandantes de flota. Los subordinados heredan de su comandante.</t>
     <t id="9930">Avisos de voz de lista negra:</t>
-    <t id="9931">Si está activado, Betty anuncia con subtítulos las altas y bajas de la lista negra. Si está desactivado, solo se muestra una breve notificación en pantalla (sin voz ni subtítulos).</t>
+    <t id="9931">Si está activado, Betty anuncia con subtítulos las altas y bajas de la lista negra. Si está desactivado, solo se muestra una breve notificación en pantalla \(sin voz ni subtítulos\).</t>
     <t id="6001">Aprendiz</t>
     <t id="6002">Mensajero</t>
     <t id="6003">Proveedor</t>
@@ -447,10 +447,10 @@
     <t id="9051">Activar Evitación de Amenazas:</t>
     <t id="9052">Umbral de Relación Hostil:</t>
     <t id="9053">Usar Lista Negra Dinámica:</t>
-    <t id="9151">Los comerciantes de nivel 6+ detectan naves hostiles y evitan rutas peligrosas. Desactivar detiene todos los escaneos (mejora el rendimiento).</t>
+    <t id="9151">Los comerciantes de nivel 6+ detectan naves hostiles y evitan rutas peligrosas. Desactivar detiene todos los escaneos \(mejora el rendimiento\).</t>
     <t id="9152">Solo marca facciones con relación igual o inferior a este valor como amenazas. Predeterminado: -20%</t>
-    <t id="9153">Pone automáticamente en lista negra sectores peligrosos (nivel de amenaza 3+) para forzar a las naves a rodear las amenazas. Usa pathfinding vanilla para rutas alternativas.</t>
-    <t id="9060">Reabastecimiento Automático de Equipo Defensivo (Nivel 15)</t>
+    <t id="9153">Pone automáticamente en lista negra sectores peligrosos \(nivel de amenaza 3+\) para forzar a las naves a rodear las amenazas. Usa pathfinding vanilla para rutas alternativas.</t>
+    <t id="9060">Reabastecimiento Automático de Equipo Defensivo \(Nivel 15\)</t>
     <t id="9061">Activar Reabastecimiento Automático:</t>
     <t id="9062">Contramedidas de reabastecimiento:</t>
     <t id="9063">Reabastecimiento de drones de defensa:</t>
@@ -460,20 +460,20 @@
     <t id="9067">Umbral de contramedida:</t>
     <t id="9068">Umbral de capacidad unificada:</t>
     <t id="9069">Perfil de equilibrio del equipo:</t>
-    <t id="9161">Los Maestros Comerciantes (Nivel 15) reabastecen automáticamente el equipo defensivo después de los comercios. Se aplica al nivel de comandante para subordinados.</t>
-    <t id="9162">Todas las naves (S/M/L/XL). Capacidad separada. Crítico para la defensa contra misiles.</t>
+    <t id="9161">Los Maestros Comerciantes \(Nivel 15\) reabastecen automáticamente el equipo defensivo después de los comercios. Se aplica al nivel de comandante para subordinados.</t>
+    <t id="9162">Todas las naves \(S/M/L/XL\). Capacidad separada. Crítico para la defensa contra misiles.</t>
     <t id="9163">Envíos L/XL únicamente. Comparte capacidad unificada con otros implementables.</t>
     <t id="9164">Envíos L/XL únicamente. Esencial para operaciones comerciales. Comparte capacidad unificada.</t>
     <t id="9165">Todos los barcos. Los barcos L/XL comparten capacidad unificada, los S/M utilizan carga.</t>
     <t id="9166">Naves L/XL solamente. Funciona con el sistema de reparación automática. Comparte capacidad unificada.</t>
-    <t id="9167">Reabastecer cuando las contramedidas estén por debajo de este porcentaje (todas las naves, capacidad separada).</t>
-    <t id="9168">Reabastecer cuando el total de equipos desplegables esté por debajo de este porcentaje (naves L/XL: drones + torres comparten una capacidad).</t>
-    <t id="9169">Distribución de capacidad unificada (naves L/XL): Enfocado en Comercio (20/50/20/10), Equilibrado (35/35/20/10), Defensivo (50/20/20/10), Defensa Pesada (40/30/20/10), Soporte de Torres (30/30/30/10). Proporciones: Defensa/Comercio/Torres/Reparación. Haga clic para recorrer las opciones.</t>
+    <t id="9167">Reabastecer cuando las contramedidas estén por debajo de este porcentaje \(todas las naves, capacidad separada\).</t>
+    <t id="9168">Reabastecer cuando el total de equipos desplegables esté por debajo de este porcentaje \(naves L/XL: drones + torres comparten una capacidad\).</t>
+    <t id="9169">Distribución de capacidad unificada \(naves L/XL\): Enfocado en Comercio \(20/50/20/10\), Equilibrado \(35/35/20/10\), Defensivo \(50/20/20/10\), Defensa Pesada \(40/30/20/10\), Soporte de Torres \(30/30/30/10\). Proporciones: Defensa/Comercio/Torres/Reparación. Haga clic para recorrer las opciones.</t>
     <t id="9090">Modificaciones de barcos</t>
     <t id="9091">Habilitar modificaciones de envío</t>
-    <t id="9191">Instala automáticamente modificaciones de nave y motor del Consortium según el nivel del piloto y la clase de la nave. Niveles de bonificación por clase: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Cada nivel de bonificación requiere la investigación correspondiente del Trade Consortium (Fleet Standard / Special Specification / Lost Consortium Ship Technology). Desactivado por defecto - actívelo en los ajustes globales. Al cancelar la orden solo se retiran las modificaciones instaladas por GT.</t>
+    <t id="9191">Instala automáticamente modificaciones de nave y motor del Consortium según el nivel del piloto y la clase de la nave. Niveles de bonificación por clase: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Cada nivel de bonificación requiere la investigación correspondiente del Trade Consortium \(Fleet Standard / Special Specification / Lost Consortium Ship Technology\). Desactivado por defecto - actívelo en los ajustes globales. Al cancelar la orden solo se retiran las modificaciones instaladas por GT.</t>
     <t id="9192">Desvio max. lista negra:</t>
-    <t id="9193">Saltos extra permitidos al rodear sectores en lista negra, frente a la ruta más corta sin lista negra. 0 = sin desvíos (omitir operaciones que necesiten rodear). Valores más altos permiten rutas alternativas más largas. La salida de un sector en lista negra no se limita con este ajuste. Predeterminado: 2.</t>
+    <t id="9193">Saltos extra permitidos al rodear sectores en lista negra, frente a la ruta más corta sin lista negra. 0 = sin desvíos \(omitir operaciones que necesiten rodear\). Valores más altos permiten rutas alternativas más largas. La salida de un sector en lista negra no se limita con este ajuste. Predeterminado: 2.</t>
     <t id="9606">Desbloquea las modificaciones de nave y motor Trade Consortium Lost Consortium Ship Technology. Se instalan automáticamente según la clase de nave y el nivel del piloto cuando las modificaciones de nave están activadas. Requiere Trade Consortium Special Specification.</t>
     <t id="9605">Trade Consortium: Tecnolog?a Naval Perdida del Consortium</t>
     <t id="9604">Desbloquea las modificaciones de nave y motor Trade Consortium Special Specification. Se instalan automáticamente según la clase de nave y el nivel del piloto cuando las modificaciones de nave están activadas. Requiere Trade Consortium Fleet Standard.</t>
@@ -497,9 +497,9 @@
     <t id="9086">Clásico</t>
     <t id="9087">Patrón</t>
     <t id="9088">Patrón de nombre:</t>
-    <t id="9089">Marcadores: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atómicos: {RS} {CB} {BL} etc. Estado operativo enmarcado: {[OPSTATE]} o {-OPSTATE-} (marco por indicador; en reposo se omiten los marcos). Usa las abreviaturas de estado indicadas abajo. Los tokens vacíos se omiten; los espacios se compactan. Máximo 128 caracteres.</t>
-    <t id="9183">Mostrar el sector base configurado en el nombre de la nave (prefijo o sufijo).</t>
-    <t id="9184">Formato de nombre personalizado con marcadores {TOKEN} en lugar de opciones clásicas. Requiere XP GalaxyTrader (no modo XP vanilla).</t>
+    <t id="9089">Marcadores: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atómicos: {RS} {CB} {BL} etc. Estado operativo enmarcado: {[OPSTATE]} o {-OPSTATE-} \(marco por indicador; en reposo se omiten los marcos\). Usa las abreviaturas de estado indicadas abajo. Los tokens vacíos se omiten; los espacios se compactan. Máximo 128 caracteres.</t>
+    <t id="9183">Mostrar el sector base configurado en el nombre de la nave \(prefijo o sufijo\).</t>
+    <t id="9184">Formato de nombre personalizado con marcadores {TOKEN} en lugar de opciones clásicas. Requiere XP GalaxyTrader \(no modo XP vanilla\).</t>
     <t id="9092">Marcadores de patrón</t>
     <t id="9093">Nave: {MODEL} {MODELBASE} {TYPENAME} {BASE} {ID} {CLASS} {CLASSNAME}</t>
     <t id="9094">XP GT: {XP} {LVL} {LVL_LABEL} {RANK} {RANKNUM} {STARS}</t>
@@ -508,7 +508,7 @@
     <t id="9097">Tripulación: {PILOT} {PILOTID} {FLEET} {COMMANDER} {COMMANDERID} {ORDER} {DORDER}</t>
     <t id="9098">Sector: {SECTOR} | Estadísticas: {PROFIT} {TRADES} {SHIPPROFIT} {SHIPTRADES}</t>
     <t id="9099">Marcadores de estado:</t>
-    <t id="9100">{OPSTATE}: todos los indicadores activos, separados por espacios (p. ej. RR CL). Enmarcado: {izqOPSTATEder} se repite por cada indicador (p. ej. {[OPSTATE]} -&gt; [RR][CL], en reposo -&gt; vacío)</t>
+    <t id="9100">{OPSTATE}: todos los indicadores activos, separados por espacios \(p. ej. RR CL\). Enmarcado: {izqOPSTATEder} se repite por cada indicador \(p. ej. {[OPSTATE]} -&gt; [RR][CL], en reposo -&gt; vacío\)</t>
     <t id="9101">{STATUS}: bloqueado, entrenamiento, reserva o aislado</t>
     <t id="9102">{CB}: solo blacklist personalizada; incluido en {OPSTATE}; no combinar</t>
     <t id="9082">Mostrar clase de barco:</t>
@@ -517,8 +517,8 @@
     <t id="9172">Mostrar títulos de rango en los nombres de las naves</t>
     <t id="9173">Mostrar números de nivel en los nombres de las naves</t>
     <t id="9174">Mostrar el estado comercial en los nombres de los barcos</t>
-    <t id="9178">Elegir la fuente para los nombres base de las naves: Nombre de Modelo (con variante), Nombre de Tipo (genérico), o Nombre Base (sin variante)</t>
-    <t id="9182">Mostrar clase de barco (S, M, L, XL) en los nombres de los barcos</t>
+    <t id="9178">Elegir la fuente para los nombres base de las naves: Nombre de Modelo \(con variante\), Nombre de Tipo \(genérico\), o Nombre Base \(sin variante\)</t>
+    <t id="9182">Mostrar clase de barco \(S, M, L, XL\) en los nombres de los barcos</t>
     <t id="9200">Configuración de Depuración</t>
     <t id="9201">Activar Registro de Depuración:</t>
     <t id="9202">Interruptor maestro para toda la salida debug_text. Cuando está desactivado, todo el registro de depuración se suprime. Cuando está activado, los mensajes de depuración aparecen en el DebugLog basados en valores de probabilidad individuales debug_text.</t>
@@ -530,7 +530,7 @@
     <t id="9225">Restablecer todas las configuraciones a los valores predeterminados:</t>
     <t id="9226">REINICIAR TODO</t>
     <t id="9323">Elimina todos los sectores de la lista negra de inteligencia de amenazas. Esto limpiará inmediatamente todos los sectores en lista negra y permitirá que sus naves viajen a áreas previamente bloqueadas. Use esto si desea restablecer el sistema de evitación de amenazas o si los sectores fueron incorrectamente puestos en lista negra.</t>
-    <t id="9321">Restablece todas las estadísticas de beneficio a 0 para todos los pilotos y naves. Use esto después de actualizar a v0.6.0 para limpiar estadísticas infladas basadas en ingresos. La corrección ahora rastrea el BENEFICIO real (ingresos - costo de compra). Los conteos de comercio y XP se preservan.</t>
+    <t id="9321">Restablece todas las estadísticas de beneficio a 0 para todos los pilotos y naves. Use esto después de actualizar a v0.6.0 para limpiar estadísticas infladas basadas en ingresos. La corrección ahora rastrea el BENEFICIO real \(ingresos - costo de compra\). Los conteos de comercio y XP se preservan.</t>
     <t id="9325">Restablece todas las configuraciones globales a sus valores predeterminados. Esto incluye configuraciones de XP, Coordinación de Flota, Notificaciones, Inteligencia Móvil, Evitación de Amenazas, Nombrado de Naves, Auto-Reparación, Modificaciones, Rendimiento y Formato de Número. La configuración de registro de depuración se preserva para permitir el registro de la operación de restablecimiento.</t>
     <t id="9227">Limpiar caché comercial para todos los sectores de origen:</t>
     <t id="9228">LIMPIAR CACHÉ</t>
@@ -539,10 +539,10 @@
     <t id="9329">Libera TODOS los bloqueos de búsqueda comercial en curso y borra el estado transitorio asociado. Úselo si hay naves atascadas en "Buscando operaciones comerciales" por bloqueos obsoletos de partidas antiguas. Esto puede interrumpir búsquedas legítimas.</t>
     <t id="9290">Volcar estado del hub comercial:</t>
     <t id="9291">VOLCAR</t>
-    <t id="9390">Muestra una instantánea única del hub comercial centralizado (colas del planificador + estado del último barco solicitante) en el registro y como notificación.</t>
-    <t id="9292">Volcado de la caché comercial (COMPLETO):</t>
+    <t id="9390">Muestra una instantánea única del hub comercial centralizado \(colas del planificador + estado del último barco solicitante\) en el registro y como notificación.</t>
+    <t id="9292">Volcado de la caché comercial \(COMPLETO\):</t>
     <t id="9293">VOLCAR CACHÉ</t>
-    <t id="9392">Volcado COMPLETO de la caché (puede ser enorme). Escribe todas las entradas de la caché en el DebugLog en fragmentos. Haz clic de nuevo para cancelar.</t>
+    <t id="9392">Volcado COMPLETO de la caché \(puede ser enorme\). Escribe todas las entradas de la caché en el DebugLog en fragmentos. Haz clic de nuevo para cancelar.</t>
     <t id="9294">Borrar reservas de flota:</t>
     <t id="9296">Activaciones de reserva:</t>
     <t id="9394">Borra todas las reservas comerciales de flotas activas. Utilízalo si los barcos parecen atascados esperando que caduquen los intercambios reservados, o si la tabla de reservas se ha vuelto obsoleta después de cargar un guardado antiguo.</t>
@@ -563,8 +563,8 @@
     <t id="9240">Estilo de formato:</t>
     <t id="9242">Utilice el sufijo M</t>
     <t id="9243">Umbral de sufijo M:</t>
-    <t id="9244">Alemán (123.456,78)</t>
-    <t id="9245">Inglés (123,456.78)</t>
+    <t id="9244">Alemán \(123.456,78\)</t>
+    <t id="9245">Inglés \(123,456.78\)</t>
     <t id="9510">Notificaciones de subida de nivel:</t>
     <t id="9511">Alertas de formación requerida:</t>
     <t id="9512">Notificaciones de formación completada:</t>
@@ -575,7 +575,7 @@
     <t id="9610">Activar o desactivar las notificaciones emergentes de subida de nivel del comerciante en la interfaz del jugador.</t>
     <t id="9611">Alerta cuando los pilotos necesitan formación para avanzar al siguiente nivel.</t>
     <t id="9612">Notificar cuando los pilotos completan la formación y ascienden de rango.</t>
-    <t id="9613">Resúmenes de beneficios periódicos (informes simples y completos).</t>
+    <t id="9613">Resúmenes de beneficios periódicos \(informes simples y completos\).</t>
     <t id="9614">Oportunidades de mercado excepcionales y alertas de comercio de alto valor.</t>
     <t id="9615">Mensajes de coordinación de flota y actualizaciones de estado.</t>
     <t id="9616">Utilice pilot.skill.piloting y desactive GT XP progresión/caps.</t>
@@ -583,30 +583,30 @@
     <t id="9247">Frecuencia de informes completos:</t>
     <t id="9248">Búsquedas Cache Simultáneas Máx:</t>
     <t id="9249">Búsquedas Live Simultáneas Máx:</t>
-    <t id="9340">Elija el formato de número: El alemán usa '.' para miles y ',' para decimales (123.456,78), el inglés usa ',' para miles y '.' para decimales (123,456.78)</t>
-    <t id="9342">Habilitar sufijo M para números mayores que el umbral (por ejemplo, 1.0 M en lugar de 1,000,000)</t>
-    <t id="9343">Umbral para el sufijo M. Los números por encima de este valor se mostrarán con el sufijo M (predeterminado: 999,999)</t>
-    <t id="9346">Frecuencia del informe simple (notificación emergente): 0-30 minutos (0 = desactivado - los informes simples están desactivados, por defecto: 1 minuto)</t>
-    <t id="9347">Frecuencia del informe completo (entrada en diario): 0-60 minutos (0 = desactivado - los informes completos están desactivados, por defecto: 30 minutos)</t>
+    <t id="9340">Elija el formato de número: El alemán usa '.' para miles y ',' para decimales \(123.456,78\), el inglés usa ',' para miles y '.' para decimales \(123,456.78\)</t>
+    <t id="9342">Habilitar sufijo M para números mayores que el umbral \(por ejemplo, 1.0 M en lugar de 1,000,000\)</t>
+    <t id="9343">Umbral para el sufijo M. Los números por encima de este valor se mostrarán con el sufijo M \(predeterminado: 999,999\)</t>
+    <t id="9346">Frecuencia del informe simple \(notificación emergente\): 0-30 minutos \(0 = desactivado - los informes simples están desactivados, por defecto: 1 minuto\)</t>
+    <t id="9347">Frecuencia del informe completo \(entrada en diario\): 0-60 minutos \(0 = desactivado - los informes completos están desactivados, por defecto: 30 minutos\)</t>
     <t id="9398">Utilice la anulación de créditos GT vencidos</t>
     <t id="9399">Reemplace o aumente la línea básica "CR debido a intercambios" con el valor proyectado de GT en el mismo espacio de la interfaz de usuario.</t>
-    <t id="9331">Retraso entre lotes durante el procesamiento de búsqueda comercial (1-100ms). Valores más altos reducen la carga de CPU pero ralentizan las búsquedas comerciales. Predeterminado: 50ms. Usado en el procesador de lotes y filtrado de lista comercial.</t>
-    <t id="9332">Retraso entre validaciones de comercio en el script AI (1-100ms). Valores más altos reducen la carga de CPU pero ralentizan la validación de comercio. Predeterminado: 50ms. Usado al validar la lista comercial del sistema MD.</t>
-    <t id="9333">Número máximo de búsquedas comerciales que pueden ejecutarse simultáneamente (1-10). Valores más bajos reducen la carga de CPU pero aumentan los tiempos de espera en cola. Valores más altos procesan búsquedas más rápido pero pueden causar picos de rendimiento. Predeterminado: 1.</t>
-    <t id="9334">Número máximo de comercios a retornar de la búsqueda en caché (50-1000). Valores más altos proporcionan más opciones comerciales pero aumentan el tiempo de procesamiento. Valores más bajos reducen la carga de CPU pero pueden perder comercios rentables. Predeterminado: 200.</t>
-    <t id="9335">Límite de recopilación de la búsqueda en vivo por mercancía (5-200). Manténgalo por encima de Máx. ofertas por mercancía para el emparejamiento, de modo que el top-K pueda conservar los extremos baratos y caros cuando la banda de precios está abierta. Predeterminado: 60. Los ajustes de banda de precios siguen siendo independientes y pueden endurecerse.</t>
-    <t id="9336">Número máximo de comercios por mercancía durante el procesamiento por lotes (5-100). Valores más altos permiten más comercios por mercancía pero aumentan el tiempo de procesamiento. Valores más bajos reducen la carga de CPU pero pueden perder comercios rentables. Predeterminado: 20.</t>
-    <t id="9337">Ofertas top-K por mercancía conservadas para el emparejamiento (5-100). Tras la recopilación en vivo, el emparejamiento conserva las ventas más baratas y las compras más caras hasta esta K. Predeterminado: 20. Mantenga Máx. ofertas por mercancía en vivo por encima de este valor si usa una banda de precios abierta.</t>
-    <t id="9338">Umbral de salida temprana para procesamiento por lotes (100-10000). Cuando se encuentran esta cantidad de comercios, el procesamiento por lotes se detiene temprano para ahorrar CPU. Valores más altos procesan más comercios pero aumentan la carga de CPU. Valores más bajos salen antes pero pueden perder comercios rentables. Predeterminado: 2000.</t>
-    <t id="9341">Intervalo de rebanada de ofertas en vivo en milisegundos (5-500ms). Controla con qué frecuencia pueden comenzar las rebanadas de ofertas en vivo. Valores más bajos permiten una recolección de ofertas más rápida pero aumentan la carga de CPU. Valores más altos reducen la carga de CPU pero ralentizan el procesamiento de búsqueda en vivo. Predeterminado: 500ms.</t>
-    <t id="9363">Tamaño de bloque del procesamiento por lotes (5-20). Procesa chunkSizexchunkSize combinaciones por bloque (p. ej. 5x5 = 25 combinaciones). Los bloques mayores mejoran el rendimiento pero aumentan la carga de CPU por bloque. Los bloques menores reducen los picos de CPU pero requieren más continuaciones. Predeterminado: 5.</t>
-    <t id="9348">Número máximo de búsquedas en caché que pueden ejecutarse simultáneamente (1-20). Las búsquedas en caché son rápidas y económicas, por lo que valores más altos permiten más verificaciones de caché paralelas sin impacto significativo en CPU. Valores más bajos reducen las búsquedas de caché paralelas. Predeterminado: 5.</t>
-    <t id="9349">Número máximo de búsquedas en vivo que pueden ejecutarse simultáneamente (1-10). Las búsquedas en vivo son intensivas en CPU, por lo que valores más bajos reducen la carga de CPU pero aumentan los tiempos de espera en cola. Valores más altos procesan búsquedas más rápido pero pueden causar picos de rendimiento. Predeterminado: 1.</t>
+    <t id="9331">Retraso entre lotes durante el procesamiento de búsqueda comercial \(1-100ms\). Valores más altos reducen la carga de CPU pero ralentizan las búsquedas comerciales. Predeterminado: 50ms. Usado en el procesador de lotes y filtrado de lista comercial.</t>
+    <t id="9332">Retraso entre validaciones de comercio en el script AI \(1-100ms\). Valores más altos reducen la carga de CPU pero ralentizan la validación de comercio. Predeterminado: 50ms. Usado al validar la lista comercial del sistema MD.</t>
+    <t id="9333">Número máximo de búsquedas comerciales que pueden ejecutarse simultáneamente \(1-10\). Valores más bajos reducen la carga de CPU pero aumentan los tiempos de espera en cola. Valores más altos procesan búsquedas más rápido pero pueden causar picos de rendimiento. Predeterminado: 1.</t>
+    <t id="9334">Número máximo de comercios a retornar de la búsqueda en caché \(50-1000\). Valores más altos proporcionan más opciones comerciales pero aumentan el tiempo de procesamiento. Valores más bajos reducen la carga de CPU pero pueden perder comercios rentables. Predeterminado: 200.</t>
+    <t id="9335">Límite de recopilación de la búsqueda en vivo por mercancía \(5-200\). Manténgalo por encima de Máx. ofertas por mercancía para el emparejamiento, de modo que el top-K pueda conservar los extremos baratos y caros cuando la banda de precios está abierta. Predeterminado: 60. Los ajustes de banda de precios siguen siendo independientes y pueden endurecerse.</t>
+    <t id="9336">Número máximo de comercios por mercancía durante el procesamiento por lotes \(5-100\). Valores más altos permiten más comercios por mercancía pero aumentan el tiempo de procesamiento. Valores más bajos reducen la carga de CPU pero pueden perder comercios rentables. Predeterminado: 20.</t>
+    <t id="9337">Ofertas top-K por mercancía conservadas para el emparejamiento \(5-100\). Tras la recopilación en vivo, el emparejamiento conserva las ventas más baratas y las compras más caras hasta esta K. Predeterminado: 20. Mantenga Máx. ofertas por mercancía en vivo por encima de este valor si usa una banda de precios abierta.</t>
+    <t id="9338">Umbral de salida temprana para procesamiento por lotes \(100-10000\). Cuando se encuentran esta cantidad de comercios, el procesamiento por lotes se detiene temprano para ahorrar CPU. Valores más altos procesan más comercios pero aumentan la carga de CPU. Valores más bajos salen antes pero pueden perder comercios rentables. Predeterminado: 2000.</t>
+    <t id="9341">Intervalo de rebanada de ofertas en vivo en milisegundos \(5-500ms\). Controla con qué frecuencia pueden comenzar las rebanadas de ofertas en vivo. Valores más bajos permiten una recolección de ofertas más rápida pero aumentan la carga de CPU. Valores más altos reducen la carga de CPU pero ralentizan el procesamiento de búsqueda en vivo. Predeterminado: 500ms.</t>
+    <t id="9363">Tamaño de bloque del procesamiento por lotes \(5-20\). Procesa chunkSizexchunkSize combinaciones por bloque \(p. ej. 5x5 = 25 combinaciones\). Los bloques mayores mejoran el rendimiento pero aumentan la carga de CPU por bloque. Los bloques menores reducen los picos de CPU pero requieren más continuaciones. Predeterminado: 5.</t>
+    <t id="9348">Número máximo de búsquedas en caché que pueden ejecutarse simultáneamente \(1-20\). Las búsquedas en caché son rápidas y económicas, por lo que valores más altos permiten más verificaciones de caché paralelas sin impacto significativo en CPU. Valores más bajos reducen las búsquedas de caché paralelas. Predeterminado: 5.</t>
+    <t id="9349">Número máximo de búsquedas en vivo que pueden ejecutarse simultáneamente \(1-10\). Las búsquedas en vivo son intensivas en CPU, por lo que valores más bajos reducen la carga de CPU pero aumentan los tiempos de espera en cola. Valores más altos procesan búsquedas más rápido pero pueden causar picos de rendimiento. Predeterminado: 1.</t>
     <t id="9264">Tamaño de Lote de Consulta de Caché:</t>
     <t id="9265">Tamaño de Lote de Anexión de Ofertas en Vivo:</t>
-    <t id="9364">Entradas de caché validadas por lote (10-200). Valores más pequeños distribuyen la validación del caché en más frames (más suave) pero pueden aumentar el tiempo para encontrar un comercio en caché. Predeterminado: 10.</t>
-    <t id="9365">Ofertas anexadas por rebanada de anexión (50-2000). Valores más pequeños reducen el trabajo de anexión de lista por frame (más suave) pero pueden ralentizar la finalización de la búsqueda en vivo. Predeterminado: 200.</t>
-    <t id="9366">Tiempo de vida del bloqueo de búsqueda en segundos (60-7200). Si una nave es denegada con "búsqueda comercial ya en progreso" por más tiempo que esto, GT se auto-sanará limpiando el estado de búsqueda obsoleto y liberando el bloqueo. Predeterminado: 600s.</t>
+    <t id="9364">Entradas de caché validadas por lote \(10-200\). Valores más pequeños distribuyen la validación del caché en más frames \(más suave\) pero pueden aumentar el tiempo para encontrar un comercio en caché. Predeterminado: 10.</t>
+    <t id="9365">Ofertas anexadas por rebanada de anexión \(50-2000\). Valores más pequeños reducen el trabajo de anexión de lista por frame \(más suave\) pero pueden ralentizar la finalización de la búsqueda en vivo. Predeterminado: 200.</t>
+    <t id="9366">Tiempo de vida del bloqueo de búsqueda en segundos \(60-7200\). Si una nave es denegada con "búsqueda comercial ya en progreso" por más tiempo que esto, GT se auto-sanará limpiando el estado de búsqueda obsoleto y liberando el bloqueo. Predeterminado: 600s.</t>
     <t id="9370">Umbral Suave de Contrapresión por Lotes:</t>
     <t id="9371">Umbral Duro de Contrapresión por Lotes:</t>
     <t id="9372">Sectores por sector:</t>
@@ -623,24 +623,24 @@
     <t id="9383">Segundos de umbral de cola obsoleta:</t>
     <t id="9384">Expiración Fallos Comercio en Segundos:</t>
     <t id="9385">Búsquedas de Respaldo Simultáneas Máx.:</t>
-    <t id="9470">Umbral suave para la cola del procesador por lotes (5-50). Cuando la cola alcanza este valor, comienza a aplicarse contrapresión para ralentizar nuevas solicitudes de búsqueda. Valores más bajos activan la contrapresión antes (más conservador). Predeterminado: 10.</t>
-    <t id="9471">Umbral duro para la cola del procesador por lotes (10-100). Cuando la cola alcanza este valor, las nuevas búsquedas en vivo se bloquean hasta que la cola disminuya. Valores más bajos bloquean las búsquedas antes (más conservador). Predeterminado: 25.</t>
-    <t id="9472">Sectores procesados por segmento en la recolección de ofertas en vivo (1-5). Valores más bajos distribuyen el trabajo en más frames (más suave) pero pueden ralentizar la recolección de ofertas. Valores más altos procesan más rápido pero pueden causar picos de frame. Predeterminado: 1.</t>
-    <t id="9473">Tiempo de espera tras completar la actualización del sector hogar (10-120 segundos). Previene solicitudes de actualización excesivas. Valores más bajos permiten actualizaciones más frecuentes pero aumentan la carga de CPU. Valores más altos reducen la frecuencia de actualización pero pueden retrasar las actualizaciones de caché. Predeterminado: 30s.</t>
-    <t id="9474">Tiempo de espera base tras un fallo de caché antes de reintentar búsqueda en vivo (1-30 segundos). Previene intentos de reintento excesivos. Valores más bajos reintentan antes pero aumentan la carga de CPU. Valores más altos reducen la frecuencia de reintento pero pueden retrasar la búsqueda de intercambios. Predeterminado: 10s.</t>
-    <t id="9475">Intervalo entre tics del planificador en milisegundos (50-500ms). Controla la frecuencia con la que el planificador procesa la cola de trabajo. Valores más bajos procesan con más frecuencia pero aumentan la carga de CPU. Valores más altos reducen la carga de CPU pero pueden aumentar los tiempos de espera en cola. Predeterminado: 100ms.</t>
-    <t id="9476">Número máximo de consultas de caché iniciadas por tic del planificador (1-5). Limita la tasa de consultas de caché para evitar el bloqueo de frames. Valores más bajos reducen los picos de CPU pero ralentizan las búsquedas de caché. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 1.</t>
-    <t id="9477">Número máximo de continuaciones de búsqueda iniciadas por tic del planificador (1-5). Limita la tasa de continuación para evitar el bloqueo de frames. Valores más bajos reducen los picos de CPU pero ralentizan el procesamiento de búsqueda. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 1.</t>
-    <t id="9478">Número máximo de naves procesadas por tic del planificador (1-5). Limita la tasa de procesamiento de naves para evitar el bloqueo de frames. Valores más bajos reducen los picos de CPU pero ralentizan el procesamiento de cola. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 1.</t>
-    <t id="9479">Número máximo de elementos de trabajo procesados por tic del planificador (1-5). Limita la tasa de procesamiento de elementos para evitar el bloqueo de frames. Valores más bajos reducen los picos de CPU pero ralentizan el procesamiento de cola. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 1.</t>
-    <t id="9480">Número máximo de esperas despertadas por tic del planificador (1-10). Limita la tasa de despertar para evitar picos de CPU cuando muchas esperas están en cola. Valores más bajos reducen los picos de CPU pero ralentizan el procesamiento de esperas. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 2.</t>
-    <t id="9481">Máximo de operaciones en caché por sector base (1-500). Limita el tamaño del grupo de caché tras las escrituras de búsqueda en vivo y cuántas entradas se recorren al leer la caché. Los valores bajos reducen el coste de validación pero recortan la variedad comercial para flotas grandes que comparten una misma base. Predeterminado: 200.</t>
-    <t id="9482">Umbral de obsolescencia del estado de búsqueda en vivo en segundos (60-600). Cuando el estado de búsqueda en vivo es más antiguo que este valor, se considera obsoleto y se limpia. Valores más bajos limpian el estado obsoleto antes pero pueden interrumpir búsquedas legítimas. Valores más altos permiten búsquedas más largas pero pueden dejar estado obsoleto. Predeterminado: 300s.</t>
-    <t id="9483">Umbral de obsolescencia de elementos de cola en segundos (30-300). Cuando los elementos de cola son más antiguos que este valor, se consideran obsoletos y se eliminan. Valores más bajos limpian los elementos obsoletos antes pero pueden eliminar elementos de cola legítimos. Valores más altos permiten tiempos de cola más largos pero pueden dejar elementos obsoletos. Predeterminado: 60s.</t>
-    <t id="9484">Expiración del caché de intercambios fallidos en segundos (300-3600). Los intercambios fallidos se almacenan en caché para evitar reintentar inmediatamente. Valores más bajos expiran los intercambios fallidos antes (más reintentos) pero reducen la efectividad del caché. Valores más altos almacenan en caché por más tiempo (menos reintentos) pero pueden retrasar los intentos de reintento. Predeterminado: 1800s (30 minutos).</t>
-    <t id="9485">Número máximo de búsquedas en vivo de respaldo simultáneas (1-10). Las búsquedas de respaldo omiten el bloqueo del sector hogar, permitiendo que múltiples naves del mismo sector hogar busquen simultáneamente. Valores más bajos reducen la carga de CPU pero pueden ralentizar las búsquedas de respaldo. Valores más altos permiten más búsquedas de respaldo paralelas pero aumentan el uso de CPU. Predeterminado: 1.</t>
+    <t id="9470">Umbral suave para la cola del procesador por lotes \(5-50\). Cuando la cola alcanza este valor, comienza a aplicarse contrapresión para ralentizar nuevas solicitudes de búsqueda. Valores más bajos activan la contrapresión antes \(más conservador\). Predeterminado: 10.</t>
+    <t id="9471">Umbral duro para la cola del procesador por lotes \(10-100\). Cuando la cola alcanza este valor, las nuevas búsquedas en vivo se bloquean hasta que la cola disminuya. Valores más bajos bloquean las búsquedas antes \(más conservador\). Predeterminado: 25.</t>
+    <t id="9472">Sectores procesados por segmento en la recolección de ofertas en vivo \(1-5\). Valores más bajos distribuyen el trabajo en más frames \(más suave\) pero pueden ralentizar la recolección de ofertas. Valores más altos procesan más rápido pero pueden causar picos de frame. Predeterminado: 1.</t>
+    <t id="9473">Tiempo de espera tras completar la actualización del sector hogar \(10-120 segundos\). Previene solicitudes de actualización excesivas. Valores más bajos permiten actualizaciones más frecuentes pero aumentan la carga de CPU. Valores más altos reducen la frecuencia de actualización pero pueden retrasar las actualizaciones de caché. Predeterminado: 30s.</t>
+    <t id="9474">Tiempo de espera base tras un fallo de caché antes de reintentar búsqueda en vivo \(1-30 segundos\). Previene intentos de reintento excesivos. Valores más bajos reintentan antes pero aumentan la carga de CPU. Valores más altos reducen la frecuencia de reintento pero pueden retrasar la búsqueda de intercambios. Predeterminado: 10s.</t>
+    <t id="9475">Intervalo entre tics del planificador en milisegundos \(50-500ms\). Controla la frecuencia con la que el planificador procesa la cola de trabajo. Valores más bajos procesan con más frecuencia pero aumentan la carga de CPU. Valores más altos reducen la carga de CPU pero pueden aumentar los tiempos de espera en cola. Predeterminado: 100ms.</t>
+    <t id="9476">Número máximo de consultas de caché iniciadas por tic del planificador \(1-5\). Limita la tasa de consultas de caché para evitar el bloqueo de frames. Valores más bajos reducen los picos de CPU pero ralentizan las búsquedas de caché. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 1.</t>
+    <t id="9477">Número máximo de continuaciones de búsqueda iniciadas por tic del planificador \(1-5\). Limita la tasa de continuación para evitar el bloqueo de frames. Valores más bajos reducen los picos de CPU pero ralentizan el procesamiento de búsqueda. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 1.</t>
+    <t id="9478">Número máximo de naves procesadas por tic del planificador \(1-5\). Limita la tasa de procesamiento de naves para evitar el bloqueo de frames. Valores más bajos reducen los picos de CPU pero ralentizan el procesamiento de cola. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 1.</t>
+    <t id="9479">Número máximo de elementos de trabajo procesados por tic del planificador \(1-5\). Limita la tasa de procesamiento de elementos para evitar el bloqueo de frames. Valores más bajos reducen los picos de CPU pero ralentizan el procesamiento de cola. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 1.</t>
+    <t id="9480">Número máximo de esperas despertadas por tic del planificador \(1-10\). Limita la tasa de despertar para evitar picos de CPU cuando muchas esperas están en cola. Valores más bajos reducen los picos de CPU pero ralentizan el procesamiento de esperas. Valores más altos procesan más rápido pero pueden causar tartamudeo. Predeterminado: 2.</t>
+    <t id="9481">Máximo de operaciones en caché por sector base \(1-500\). Limita el tamaño del grupo de caché tras las escrituras de búsqueda en vivo y cuántas entradas se recorren al leer la caché. Los valores bajos reducen el coste de validación pero recortan la variedad comercial para flotas grandes que comparten una misma base. Predeterminado: 200.</t>
+    <t id="9482">Umbral de obsolescencia del estado de búsqueda en vivo en segundos \(60-600\). Cuando el estado de búsqueda en vivo es más antiguo que este valor, se considera obsoleto y se limpia. Valores más bajos limpian el estado obsoleto antes pero pueden interrumpir búsquedas legítimas. Valores más altos permiten búsquedas más largas pero pueden dejar estado obsoleto. Predeterminado: 300s.</t>
+    <t id="9483">Umbral de obsolescencia de elementos de cola en segundos \(30-300\). Cuando los elementos de cola son más antiguos que este valor, se consideran obsoletos y se eliminan. Valores más bajos limpian los elementos obsoletos antes pero pueden eliminar elementos de cola legítimos. Valores más altos permiten tiempos de cola más largos pero pueden dejar elementos obsoletos. Predeterminado: 60s.</t>
+    <t id="9484">Expiración del caché de intercambios fallidos en segundos \(300-3600\). Los intercambios fallidos se almacenan en caché para evitar reintentar inmediatamente. Valores más bajos expiran los intercambios fallidos antes \(más reintentos\) pero reducen la efectividad del caché. Valores más altos almacenan en caché por más tiempo \(menos reintentos\) pero pueden retrasar los intentos de reintento. Predeterminado: 1800s \(30 minutos\).</t>
+    <t id="9485">Número máximo de búsquedas en vivo de respaldo simultáneas \(1-10\). Las búsquedas de respaldo omiten el bloqueo del sector hogar, permitiendo que múltiples naves del mismo sector hogar busquen simultáneamente. Valores más bajos reducen la carga de CPU pero pueden ralentizar las búsquedas de respaldo. Valores más altos permiten más búsquedas de respaldo paralelas pero aumentan el uso de CPU. Predeterminado: 1.</t>
     <t id="9490">Retraso de señal encontrada comercial:</t>
-    <t id="9590">Retraso antes de enviar la señal GT_Trade_Found a las naves en milisegundos (10-1000ms). Las naves siempre esperan (retraso configurado + búfer de 5ms) antes de enviar nuevas solicitudes para capturar señales retrasadas. Valores más altos distribuyen señales entre frames para un rendimiento más suave. Predeterminado: 10ms.</t>
+    <t id="9590">Retraso antes de enviar la señal GT_Trade_Found a las naves en milisegundos \(10-1000ms\). Las naves siempre esperan \(retraso configurado + búfer de 5ms\) antes de enviar nuevas solicitudes para capturar señales retrasadas. Valores más altos distribuyen señales entre frames para un rendimiento más suave. Predeterminado: 10ms.</t>
     <t id="8000">Flota GalaxyTrader</t>
     <t id="8001">Gestión de flota GalaxyTrader y estadísticas de pilotos</t>
     <t id="8002">Ver y administrar todos los pilotos de GalaxyTrader</t>
@@ -668,9 +668,9 @@
     <t id="8302">Capacitación</t>
     <t id="8303">Mantenimiento</t>
     <t id="8304">Emergencia</t>
-    <t id="8305">Principiantes (Niveles 1-5)</t>
-    <t id="8306">Avanzado (Nivel 6-11)</t>
-    <t id="8307">Expertos (Nivel 12+)</t>
+    <t id="8305">Principiantes \(Niveles 1-5\)</t>
+    <t id="8306">Avanzado \(Nivel 6-11\)</t>
+    <t id="8307">Expertos \(Nivel 12+\)</t>
     <t id="8308">Los 10 principales ganadores</t>
     <t id="8350">Ordenar por:</t>
     <t id="8352">Nombre del piloto</t>
@@ -872,23 +872,84 @@
     <t id="9906">AutoTraining está habilitado: no se requiere cola manual</t>
     <t id="9907">El piloto no tiene bloqueado el entrenamiento.</t>
     <t id="9910">Academia de Comercio</t>
-    <t id="9911">Aprendiz (Nvl 4) - %1 / %2</t>
-    <t id="9912">Comerciante (Nvl 7) - %1 / %2</t>
-    <t id="9913">Maestro Comerciante (Nvl 13) - %1 / %2</t>
+    <t id="9911">Aprendiz \(Nvl 4\) - %1 / %2</t>
+    <t id="9912">Comerciante \(Nvl 7\) - %1 / %2</t>
+    <t id="9913">Maestro Comerciante \(Nvl 13\) - %1 / %2</t>
     <t id="9920">Piloto %1 inscrito en el curso de Academia para Nivel %2. Despegando hacia la estación comercial más cercana.</t>
-    <t id="9921">Fondos insuficientes para este curso (se necesitan %1, disponibles %2).</t>
+    <t id="9921">Fondos insuficientes para este curso \(se necesitan %1, disponibles %2\).</t>
     <t id="9922">Curso no disponible - el piloto %1 ya está en este nivel o por encima.</t>
-    <t id="9923">Piloto %1 inscrito en el curso Nivel %2 de la Academia de Comercio (coste: %3 Cr, duración: %4 min) a bordo de %5.</t>
-    <t id="9924">Curso de la Academia de Comercio cancelado: el piloto %1 no puede pagar la tarifa de %2 Cr en el muelle de la academia (tiene %3 Cr). Curso cancelado, el piloto reanuda sus operaciones.</t>
+    <t id="9923">Piloto %1 inscrito en el curso Nivel %2 de la Academia de Comercio \(coste: %3 Cr, duración: %4 min\) a bordo de %5.</t>
+    <t id="9924">Curso de la Academia de Comercio cancelado: el piloto %1 no puede pagar la tarifa de %2 Cr en el muelle de la academia \(tiene %3 Cr\). Curso cancelado, el piloto reanuda sus operaciones.</t>
     <t id="9925">%1 naves seleccionadas</t>
-    <t id="9926">(%1 naves)</t>
+    <t id="9926">\(%1 naves\)</t>
     <t id="9927">%1 pilotos matriculados en el curso de nivel %2 de la Academia.</t>
     <t id="9928">No hay naves aptas para este curso</t>
     <t id="9929">Cancelar formación</t>
     <t id="9937">Formación cancelada para el piloto %1.</t>
     <t id="9938">Formación cancelada para %1 pilotos.</t>
-    <t id="9932">Renombrado de pilotos (GT):</t>
-    <t id="9933">Alternar etiquetas de piloto GT: (T:Nivel) NombreDelPiloto</t>
+    <t id="9939">Naves varadas:</t>
+    <t id="9940">Qué hace una nave cuando sectores de la lista negra cortan todas las rutas hacia su sector base. Solo avisar: deja de buscar comercios y avisa una vez en el registro. Volver a casa: vuelve a casa ignorando la lista negra por el camino y luego comercia con normalidad. Por defecto: Solo avisar.</t>
+    <t id="9941">Solo avisar</t>
+    <t id="9942">Volver a casa</t>
+    <t id="9943">Nave varada: %1</t>
+    <t id="9944">Comandante,\n\nEstoy varado en %2. Todas las rutas hacia mi sector base %3 pasan por sectores de la lista negra, así que he dejado de buscar comercios.\n\nSáqueme de aquí manualmente o cambie la lista negra, y volveré a comerciar por mi cuenta.</t>
+    <t id="9945">Comandante,\n\nEstoy varado en %2. Todas las rutas hacia mi sector base %3 pasan por sectores de la lista negra.\n\nSegún el ajuste Naves varadas, vuelvo ahora a casa ignorando la lista negra por el camino, así que la ruta puede ser peligrosa. Volveré a comerciar cuando llegue a casa.</t>
+    <t id="9946">\n\nAviso: mi sector base %3 también está en la lista negra.</t>
+    <t id="9947">Comandante,\n\nNo he podido llegar a mi sector base %3 desde %2. He dejado de buscar comercios. Sáqueme de aquí manualmente o cambie la lista negra, y volveré a comerciar por mi cuenta.</t>
+    <t id="9948">Abreviatura de estado varado:</t>
+    <t id="9949">Abreviatura del estado Varada. Por defecto: ST</t>
+    <t id="9950">El piloto %1 ha ganado niveles de habilidad adicionales gracias a la XP bloqueada!\nAhora está en el nivel %2 con %3 estrellas!</t>
+    <t id="9951">Subida de nivel adicional: %1</t>
+    <t id="9952">El piloto %1 ha completado la formación de nivel %2!\nXP bloqueada otorgada: %3. XP total: %4</t>
+    <t id="9953">Formación interrumpida para %1!\nEl piloto aún debe completar la formación para desbloquear el progreso de XP.</t>
+    <t id="9954">El piloto %1 ha iniciado la formación de nivel %2\nDuración: %3 minutos\nCoste: %4 Cr</t>
+    <t id="9955">El piloto %1 necesita formación para avanzar al nivel de habilidad %2! Atraque en una estación de formación para desbloquear más progreso.</t>
+    <t id="9956">%1 necesita reparaciones pero los fondos son insuficientes!\nCoste: %2 Cr, disponible: %3 Cr\nIntentando reparación parcial.</t>
+    <t id="9957">%1 necesita reparaciones pero los fondos son insuficientes!\nCoste: %2 Cr, disponible: %3 Cr</t>
+    <t id="9958">Amenaza eliminada: se ha construido una estación de defensa del jugador en %1 - sector eliminado de la lista negra de GT</t>
+    <t id="9959">AVISO A LA FLOTA: detectados varios sectores de alta amenaza \(%1\) - extrema precaución</t>
+    <t id="9960">GalaxyTrader MK3: %1 registrado para comercio avanzado</t>
+    <t id="9961">GalaxyTrader MK3 activado</t>
+    <t id="9962">[GT] Ascenso no disponible: no se encontró un comandante válido.</t>
+    <t id="9963">Alerta de ruta urgente: %1</t>
+    <t id="9964">Ruta modificada: %1</t>
+    <t id="9965">Nave enemiga escapada: %1</t>
+    <t id="9966">Seguridad de la carga: %1</t>
+    <t id="9967">Búsqueda de respaldo: %1</t>
+    <t id="9968">Ruta de escape: %1</t>
+    <t id="9969">Rutas inalcanzables:</t>
+    <t id="9970">Ruta ilegal bloqueada: %1</t>
+    <t id="9971">Escape de respaldo: %1</t>
+    <t id="9972">Fondos insuficientes: %1</t>
+    <t id="9973">Fallo al deshacerse de la carga: %1</t>
+    <t id="9974">Comercio aislado: %1</t>
+    <t id="9975">Reparación automática inalcanzable: %1</t>
+    <t id="9976">Reabastecimiento automático inalcanzable: %1</t>
+    <t id="9977">Ascenso de piloto preparado: %1</t>
+    <t id="9978">Nuevo piloto: %1</t>
+    <t id="9979">Regreso del piloto: %1</t>
+    <t id="9980">Traslado de piloto: %1</t>
+    <t id="9981">Estado del piloto: %1</t>
+    <t id="9982">Sector en lista negra: %1</t>
+    <t id="9983">Actividad hostil: %1</t>
+    <t id="9984">Comercio fallido - espacio de carga: %1</t>
+    <t id="9985">Academia de Comercio cancelada: %1</t>
+    <t id="9986">Academia de Comercio: %1</t>
+    <t id="9987">Formación bloqueada - fondos insuficientes: %1</t>
+    <t id="9988">Formación requerida: %1</t>
+    <t id="9989">Formación iniciada: %1</t>
+    <t id="9990">Búsqueda de estación de formación fallida: %1</t>
+    <t id="9991">Formación exitosa:</t>
+    <t id="9992">Actualización de formación: %1</t>
+    <t id="9993">Subida de nivel: %1</t>
+    <t id="9994">Intervalo de pausa de la IA</t>
+    <t id="9995">Pausa de CPU entre iteraciones de bucles pesados en los scripts de IA, en ms. Valores más altos reducen la carga de CPU pero ralentizan la búsqueda de comercio. Por defecto: 1 ms. Auméntelo a 5-10 ms en sistemas menos potentes.</t>
+    <t id="9996">Tamaño de lote de escritura de caché</t>
+    <t id="9997">Número de inserciones ordenadas entre pausas de CPU al escribir la caché \(1-20\). Más alto = actualizaciones de caché más rápidas pero algo más de coste de CPU por fotograma. Por defecto: 1. Auméntelo a 5-10 en sistemas potentes.</t>
+    <t id="9998">Tamaño de lote de limpieza de caché</t>
+    <t id="9999">Número de entradas de caché procesadas entre pausas de CPU durante la limpieza al escribir \(10-200\). Más alto = limpieza más rápida pero algo más de coste de CPU por fotograma. Por defecto: 50.</t>
+    <t id="9932">Renombrado de pilotos \(GT\):</t>
+    <t id="9933">Alternar etiquetas de piloto GT: \(T:Nivel\) NombreDelPiloto</t>
     <t id="9934">Borrar el renombrado de pilotos:</t>
     <t id="9935">Restaurar todos los nombres de pilotos GT a sus nombres originales guardados</t>
     <t id="9936">[GT] Renombrado de pilotos aplicado: %1</t>
@@ -928,18 +989,18 @@
     <t id="17002">Modificación de motor avanzada para naves capitales con pilotos expertos. Usado por el sistema AI GalaxyTrader. +6% velocidad, empuje y rotación.</t>
     <t id="17003">Mejorador de viajes de GT Expert Capital</t>
     <t id="17004">Modificación de motor avanzada para naves capitales con pilotos expertos. Usado por el sistema AI GalaxyTrader. +6% velocidad de viaje.</t>
-    <t id="18001">Limitación Severa de Habilidades (Nave)</t>
-    <t id="18002">Limitación Severa de Habilidades (Nave) - Representa penalizaciones severas de rendimiento debido a la inexperiencia del piloto con naves grandes. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Aumenta la masa de la nave. (Solo sistema GT - No disponible para instalación manual)</t>
-    <t id="18003">Limitación Moderada de Habilidades (Nave)</t>
-    <t id="18004">Limitación Moderada de Habilidades (Nave) - Representa penalizaciones moderadas de rendimiento mientras el piloto se adapta a la complejidad de la nave. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Aumenta la masa de la nave. (Solo sistema GT - No disponible para instalación manual)</t>
-    <t id="18005">Limitación Leve de Habilidades (Nave)</t>
-    <t id="18006">Limitación Leve de Habilidades (Nave) - Representa penalizaciones menores de rendimiento durante el desarrollo de habilidades del piloto. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Aumenta la masa de la nave. (Solo sistema GT - No disponible para instalación manual)</t>
-    <t id="18007">Limitación Severa de Habilidades (Motor)</t>
-    <t id="18008">Limitación Severa de Habilidades (Motor) - Representa penalizaciones severas de rendimiento debido a la inexperiencia del piloto con naves grandes. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Reduce el empuje y la rotación del motor. (Solo sistema GT - No disponible para instalación manual)</t>
-    <t id="18009">Limitación Moderada de Habilidades (Motor)</t>
-    <t id="18010">Limitación Moderada de Habilidades (Motor) - Representa penalizaciones moderadas de rendimiento mientras el piloto se adapta a la complejidad de la nave. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Reduce el empuje y la rotación del motor. (Solo sistema GT - No disponible para instalación manual)</t>
-    <t id="18011">Limitación Leve de Habilidades (Motor)</t>
-    <t id="18012">Limitación Leve de Habilidades (Motor) - Representa penalizaciones menores de rendimiento durante el desarrollo de habilidades del piloto. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Reduce el empuje y la rotación del motor. (Solo sistema GT - No disponible para instalación manual)</t>
+    <t id="18001">Limitación Severa de Habilidades \(Nave\)</t>
+    <t id="18002">Limitación Severa de Habilidades \(Nave\) - Representa penalizaciones severas de rendimiento debido a la inexperiencia del piloto con naves grandes. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Aumenta la masa de la nave. \(Solo sistema GT - No disponible para instalación manual\)</t>
+    <t id="18003">Limitación Moderada de Habilidades \(Nave\)</t>
+    <t id="18004">Limitación Moderada de Habilidades \(Nave\) - Representa penalizaciones moderadas de rendimiento mientras el piloto se adapta a la complejidad de la nave. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Aumenta la masa de la nave. \(Solo sistema GT - No disponible para instalación manual\)</t>
+    <t id="18005">Limitación Leve de Habilidades \(Nave\)</t>
+    <t id="18006">Limitación Leve de Habilidades \(Nave\) - Representa penalizaciones menores de rendimiento durante el desarrollo de habilidades del piloto. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Aumenta la masa de la nave. \(Solo sistema GT - No disponible para instalación manual\)</t>
+    <t id="18007">Limitación Severa de Habilidades \(Motor\)</t>
+    <t id="18008">Limitación Severa de Habilidades \(Motor\) - Representa penalizaciones severas de rendimiento debido a la inexperiencia del piloto con naves grandes. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Reduce el empuje y la rotación del motor. \(Solo sistema GT - No disponible para instalación manual\)</t>
+    <t id="18009">Limitación Moderada de Habilidades \(Motor\)</t>
+    <t id="18010">Limitación Moderada de Habilidades \(Motor\) - Representa penalizaciones moderadas de rendimiento mientras el piloto se adapta a la complejidad de la nave. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Reduce el empuje y la rotación del motor. \(Solo sistema GT - No disponible para instalación manual\)</t>
+    <t id="18011">Limitación Leve de Habilidades \(Motor\)</t>
+    <t id="18012">Limitación Leve de Habilidades \(Motor\) - Representa penalizaciones menores de rendimiento durante el desarrollo de habilidades del piloto. Aplicada automáticamente por el sistema GalaxyTrader cuando la habilidad del piloto es insuficiente para el tamaño de la nave. Reduce el empuje y la rotación del motor. \(Solo sistema GT - No disponible para instalación manual\)</t>
     <t id="9250">Denominación del estado de la nave</t>
     <t id="9350">Personalizar las abreviaciones del estado de la nave. Los valores predeterminados se muestran en los cuadros de entrada y pueden ser sobrescritos. Máximo 3 caracteres. Todos los nombres de las naves se actualizarán automáticamente cuando se cambien.</t>
     <t id="9251">Abreviatura del estado de reabastecimiento:</t>
@@ -971,21 +1032,21 @@
     <t id="9707">Maximizado</t>
     <t id="9708">XP max</t>
     <t id="9804">Establece nivel 15 y XP max para cada piloto del registro GT. Elimina bloqueos de entrenamiento. Se omite si solo XP vanilla esta activo. Solo para pruebas.</t>
-    <t id="9351">Abreviatura de estado de reabastecimiento (predeterminado: RS)</t>
-    <t id="9352">Abreviatura para el estado Reparación (predeterminado: RP)</t>
-    <t id="9353">Abreviatura de estado de mantenimiento (predeterminado: MT)</t>
-    <t id="9354">Abreviatura de Estado de entrenamiento (predeterminado: TR)</t>
-    <t id="9355">Abreviatura para el estado Redirección (predeterminado: RR)</t>
-    <t id="9356">Abreviatura para el estado Autorización (predeterminado: CL)</t>
-    <t id="9357">Abreviatura de Estado bloqueado (predeterminado: BL)</t>
-    <t id="9358">Abreviatura de estado de reserva (predeterminado: FB)</t>
-    <t id="9359">Abreviatura de estado aislado (predeterminado: IS)</t>
-    <t id="9360">Abreviatura de Estado comercial (predeterminado: TD)</t>
-    <t id="9361">Abreviatura de Estado inactivo (predeterminado: ID)</t>
-    <t id="9362">Abreviatura de Estado de escape (predeterminado: ES)</t>
-    <t id="9367">Abreviatura de estado inalcanzable (predeterminado: UR)</t>
-    <t id="9368">Abreviatura de estado de intercambio piloto (predeterminado: PE)</t>
-    <t id="9369">Se muestra como prefijo para MK3 barcos afectados por una lista negra de facciones personalizada (incluidos los subordinados). Predeterminado: CB</t>
+    <t id="9351">Abreviatura de estado de reabastecimiento \(predeterminado: RS\)</t>
+    <t id="9352">Abreviatura para el estado Reparación \(predeterminado: RP\)</t>
+    <t id="9353">Abreviatura de estado de mantenimiento \(predeterminado: MT\)</t>
+    <t id="9354">Abreviatura de Estado de entrenamiento \(predeterminado: TR\)</t>
+    <t id="9355">Abreviatura para el estado Redirección \(predeterminado: RR\)</t>
+    <t id="9356">Abreviatura para el estado Autorización \(predeterminado: CL\)</t>
+    <t id="9357">Abreviatura de Estado bloqueado \(predeterminado: BL\)</t>
+    <t id="9358">Abreviatura de estado de reserva \(predeterminado: FB\)</t>
+    <t id="9359">Abreviatura de estado aislado \(predeterminado: IS\)</t>
+    <t id="9360">Abreviatura de Estado comercial \(predeterminado: TD\)</t>
+    <t id="9361">Abreviatura de Estado inactivo \(predeterminado: ID\)</t>
+    <t id="9362">Abreviatura de Estado de escape \(predeterminado: ES\)</t>
+    <t id="9367">Abreviatura de estado inalcanzable \(predeterminado: UR\)</t>
+    <t id="9368">Abreviatura de estado de intercambio piloto \(predeterminado: PE\)</t>
+    <t id="9369">Se muestra como prefijo para MK3 barcos afectados por una lista negra de facciones personalizada \(incluidos los subordinados\). Predeterminado: CB</t>
     <t id="30002">GalaxyTrader MK1 Ventas</t>
     <t id="30102">Comerciante de estaciones: vende productos de la estación a facciones de NPC</t>
     <t id="30010">Estación de inicio</t>
@@ -1000,27 +1061,27 @@
     <t id="30028">Ignorar configuración de ofertas</t>
     <t id="30029">Rango de precio del comprador</t>
     <t id="30027">% mín. almacenamiento producto</t>
-    <t id="30110">Estación de jugador desde la que vender productos (se requiere asignación de estación)</t>
-    <t id="30111">Distancia máxima de puerta para encontrar compradores NPC (limitada por la habilidad del piloto)</t>
+    <t id="30110">Estación de jugador desde la que vender productos \(se requiere asignación de estación\)</t>
+    <t id="30111">Distancia máxima de puerta para encontrar compradores NPC \(limitada por la habilidad del piloto\)</t>
     <t id="30113">Filtro de vajilla opcional; déjelo vacío para vender todos los productos y artículos comerciales de la estación</t>
     <t id="30114">Porcentaje mínimo de llenado de carga antes de partir en viajes de venta</t>
-    <t id="30115">Máximos saltos adicionales permitidos al agregar una segunda mercancía a un viaje (0 = solo compradores directamente en la ruta)</t>
+    <t id="30115">Máximos saltos adicionales permitidos al agregar una segunda mercancía a un viaje \(0 = solo compradores directamente en la ruta\)</t>
     <t id="30116">Porcentaje mínimo de llenado de bodega antes de partir en viajes de suministro. Llena la bodega por completo cuando la oferta y la demanda lo permiten; cargas menores solo si la necesidad restante de la estación está por debajo de este límite.</t>
     <t id="30121">Cuando esté habilitado, también compre recursos para la estación. El suministro tiene prioridad cuando el almacenamiento cae por debajo del umbral mínimo</t>
     <t id="30122">Cuando cualquier recurso cae por debajo de este porcentaje de su objetivo, la oferta tiene prioridad sobre la venta. Ignorado si la estación no puede permitirse recursos</t>
-    <t id="30124">Selección de venta: 1 = Carga (prioriza el mayor llenado del almacén por mercancía; empates por beneficio), 2 = Beneficio (mejor puntuación de beneficio)</t>
-    <t id="30125">Permite encadenar varias ventas en un mismo ciclo (hasta 3 mercancías o destinos). Desactívalo para ciclos de una sola operación</t>
-    <t id="30126">Cuando esté habilitado, regrese a la estación base y atraque entre ciclos comerciales. Cuando está deshabilitado, continúa buscando desde la ubicación actual (comportamiento heredado)</t>
+    <t id="30124">Selección de venta: 1 = Carga \(prioriza el mayor llenado del almacén por mercancía; empates por beneficio\), 2 = Beneficio \(mejor puntuación de beneficio\)</t>
+    <t id="30125">Permite encadenar varias ventas en un mismo ciclo \(hasta 3 mercancías o destinos\). Desactívalo para ciclos de una sola operación</t>
+    <t id="30126">Cuando esté habilitado, regrese a la estación base y atraque entre ciclos comerciales. Cuando está deshabilitado, continúa buscando desde la ubicación actual \(comportamiento heredado\)</t>
     <t id="30128">Permitir transferencias internas de almacenamiento sin ofertas de compra/venta de estación. Usa intercambio de mercancías para recogida y entrega del búfer. Las reglas comerciales de la estación siguen aplicándose si Ignorar reglas comerciales está desactivado.</t>
-    <t id="30129">Precio relativo mínimo para compradores NPC al vender productos de estación. Control deslizante del orden 0-200 (100 = media, 0 = -100%, 200 = +100%), mapeado a -1,0..+1,0. Mayor = solo compradores caros. Menor = más opciones de compradores. Las rutas de suministro usan el valor invertido para límites de precio de proveedores.</t>
-    <t id="30127">Porcentaje mínimo de llenado del almacén de la estación (respecto al máximo configurado por mercancía) requerido antes de vender un producto o mercancía. Las mercancías por debajo de este umbral se omiten. 0 = sin mínimo.</t>
+    <t id="30129">Precio relativo mínimo para compradores NPC al vender productos de estación. Control deslizante del orden 0-200 \(100 = media, 0 = -100%, 200 = +100%\), mapeado a -1,0..+1,0. Mayor = solo compradores caros. Menor = más opciones de compradores. Las rutas de suministro usan el valor invertido para límites de precio de proveedores.</t>
+    <t id="30127">Porcentaje mínimo de llenado del almacén de la estación \(respecto al máximo configurado por mercancía\) requerido antes de vender un producto o mercancía. Las mercancías por debajo de este umbral se omiten. 0 = sin mínimo.</t>
     <t id="30200">Vendiendo %1 %2 de %3 a %4</t>
     <t id="30201">No se encontraron compradores para productos de estación dentro de %1 saltos</t>
     <t id="30202">Estación base %1 destruida: orden del comerciante de estación cancelada</t>
     <t id="30203">La estación local %1 ya no es propiedad del jugador: pedido cancelado</t>
     <t id="30204">Se requiere asignación de estación: pedido cancelado</t>
     <t id="30205">El comerciante de la estación MK1 comenzó en %1</t>
-    <t id="30206">Venta completada: %1 %2 vendida a %3 por %4 Cr (beneficio: %5 Cr)</t>
+    <t id="30206">Venta completada: %1 %2 vendida a %3 por %4 Cr \(beneficio: %5 Cr\)</t>
     <t id="30207">Viaje multiservicio: entrega de %1 productos a %2 destinos</t>
     <t id="30208">Suministrando %1 %2 a %3 desde %4</t>
     <t id="30500">Configuración de GalaxyTrader MK1</t>
@@ -1033,7 +1094,7 @@
     <t id="30507">Objetivo de llenado de carga de compra predeterminado</t>
     <t id="31002">GalaxyMiner</t>
     <t id="31102">Minería autónoma con suministro de estaciones y progresión de XP</t>
-    <t id="31110">Estación para extraer y entregar (mutuamente excluyente con el sector inicial)</t>
+    <t id="31110">Estación para extraer y entregar \(mutuamente excluyente con el sector inicial\)</t>
     <t id="31011">Sector Hogar</t>
     <t id="31111">Sector a operar; Se utiliza cuando no hay ninguna estación base configurada.</t>
     <t id="31012">Canasta de recursos</t>
@@ -1051,8 +1112,8 @@
     <t id="31018">Sondas de recursos de implementación automática</t>
     <t id="31118">Implemente sondas de recursos cargadas automáticamente e incluya sondas en el reabastecimiento de mantenimiento</t>
     <t id="31019">Distancia máxima de reunión</t>
-    <t id="31119">Distancia máxima de puerta para reunirse (0 usa el límite de habilidad de piloto/comandante)</t>
-    <t id="31120">Distancia máxima de puerta para vender (0 usa el límite de habilidad de piloto/comandante)</t>
+    <t id="31119">Distancia máxima de puerta para reunirse \(0 usa el límite de habilidad de piloto/comandante\)</t>
+    <t id="31120">Distancia máxima de puerta para vender \(0 usa el límite de habilidad de piloto/comandante\)</t>
     <t id="31021">Equilibrio de flota</t>
     <t id="31121">Habilite la coordinación de intenciones determinista para reducir el desbordamiento de la estación</t>
     <t id="31022">Intervalo de nueva verificación de demanda</t>
@@ -1068,7 +1129,7 @@
     <t id="31028">Solo estaciones de reproductor</t>
     <t id="31128">Cuando está habilitado, solo las estaciones propiedad de los jugadores se consideran objetivos de demanda.</t>
     <t id="31031">Comprobar demanda primero</t>
-    <t id="31131">Si está activado, el minero solo extrae mercancías con una oferta de compra activa en estación (demanda del gestor de estación). El objetivo de almacenamiento ajusta la prioridad entre las mercancías demandadas. Si está desactivado, extrae de la cesta de recursos sin comprobar la demanda y acumula existencias hasta que haya un comprador (recomendado para flotas de un solo recurso).</t>
+    <t id="31131">Si está activado, el minero solo extrae mercancías con una oferta de compra activa en estación \(demanda del gestor de estación\). El objetivo de almacenamiento ajusta la prioridad entre las mercancías demandadas. Si está desactivado, extrae de la cesta de recursos sin comprobar la demanda y acumula existencias hasta que haya un comprador \(recomendado para flotas de un solo recurso\).</t>
     <t id="31032">Abortar almacén físico %</t>
     <t id="31132">Para pilotos nivel 6+: detiene la extracción de la mercancía actual cuando el stock físico de la estación más la carga de los mineros relevantes superaría el stock físico actual en este porcentaje. Usa cantidades reales de carga, no el umbral de desbordamiento. 0 = desactivado.</t>
     <t id="31029">Objetivo de stock de sonda</t>
@@ -1076,8 +1137,8 @@
     <t id="31200">GalaxyMiner: no hay materias minables disponibles. Nave %1 [%2], Flota: %3</t>
     <t id="31201">GalaxyMiner: establezca la estación base o la posición base.</t>
     <t id="31202">GalaxyMiner: bodega llena, esperando capacidad de estación. Nave %1 [%2], flota: %3</t>
-    <t id="31130">Cuántos drones recolectores (de minería) compra el minero cuando se ha quedado sin el tipo necesario (sólido/mineral o líquido/gas). La compra se activa SÓLO cuando el barco no tiene recolectores de ese tipo; un minero que todavía tiene al menos uno nunca se reabastece ni se vuelve a comprar, los drones existentes se conservan. Limitado por la capacidad de la bahía de unidades del barco. Ponlo en 0 para desactivar la compra automática de drones recolectores y gestionarlos manualmente. El valor predeterminado 5 es un juego completo de drones para una velocidad de minería normal.</t>
-    <t id="31129">Número de sondas de recursos que compra el minero por viaje de reabastecimiento. La compra se activa SÓLO cuando el barco se ha quedado sin sondas (recuento = 0), no en cada despliegue; de ​​esa manera, el minero ejecuta toda su carga de sonda entre recorridos de suministro en lugar de desviarse después de cada despliegue. Limitado por la capacidad desplegable total del barco (compartida con satélites/minas/etc.); un valor del control deslizante mayor que el espacio libre desplegable se degrada elegantemente para "llenar lo que cabe". Solo tiene efecto cuando está habilitado Auto Deploy Resource Probes; la misma configuración también impulsa la implementación de sondas oportunistas en sectores mineros y la recopilación de sondas obsoletas (sondas en sectores sin recursos relevantes para la cesta).</t>
+    <t id="31130">Cuántos drones recolectores \(de minería\) compra el minero cuando se ha quedado sin el tipo necesario \(sólido/mineral o líquido/gas\). La compra se activa SÓLO cuando el barco no tiene recolectores de ese tipo; un minero que todavía tiene al menos uno nunca se reabastece ni se vuelve a comprar, los drones existentes se conservan. Limitado por la capacidad de la bahía de unidades del barco. Ponlo en 0 para desactivar la compra automática de drones recolectores y gestionarlos manualmente. El valor predeterminado 5 es un juego completo de drones para una velocidad de minería normal.</t>
+    <t id="31129">Número de sondas de recursos que compra el minero por viaje de reabastecimiento. La compra se activa SÓLO cuando el barco se ha quedado sin sondas \(recuento = 0\), no en cada despliegue; de ​​esa manera, el minero ejecuta toda su carga de sonda entre recorridos de suministro en lugar de desviarse después de cada despliegue. Limitado por la capacidad desplegable total del barco \(compartida con satélites/minas/etc.\); un valor del control deslizante mayor que el espacio libre desplegable se degrada elegantemente para "llenar lo que cabe". Solo tiene efecto cuando está habilitado Auto Deploy Resource Probes; la misma configuración también impulsa la implementación de sondas oportunistas en sectores mineros y la recopilación de sondas obsoletas \(sondas en sectores sin recursos relevantes para la cesta\).</t>
     <t id="32110">Distancia máxima de puerta desde casa para búsqueda de demanda de destino</t>
     <t id="32011">Comprar Distancia</t>
     <t id="32111">Distancia máxima de puerta desde casa para búsqueda de proveedores</t>
@@ -1102,7 +1163,7 @@
     <t id="33007">Precio máximo de compra a proveedores PNJ, incluidas las estaciones de origen explícitas y los proveedores PNJ del viaje de vuelta. Los proveedores del jugador no usan este límite de precio.</t>
     <t id="33008">Abastecimiento automático: compra a proveedores del mercado para los destinos seleccionados. No se aplican los límites de almacenamiento de origen ni la recogida en el viaje de vuelta.</t>
     <t id="33009">Se usa cuando Mercancías Automáticas está desactivado. Vacío significa todas las mercancías adecuadas; las selecciones guardadas se conservan mientras Mercancías Automáticas esté activado.</t>
-    <t id="33010">Mercancías manuales (vacío = todas)</t>
+    <t id="33010">Mercancías manuales \(vacío = todas\)</t>
     <t id="33011">Esta preferencia de prioridad está fuera del filtro manual de mercancías y excluida por la legalidad actual para nuevas compras. Se conserva y aún puede afectar a la venta de la carga existente.</t>
     <t id="33012">Esta preferencia de prioridad está fuera del filtro manual de mercancías para nuevas compras. Se conserva y aún puede afectar a la venta de la carga existente.</t>
     <t id="33013">Esta preferencia de prioridad está excluida por la legalidad actual para nuevas compras. Se conserva y aún puede afectar a la venta de la carga existente.</t>
@@ -1113,7 +1174,7 @@
     <t id="33018">Distancia de búsqueda de proveedores</t>
     <t id="33019">Alcance de cobertura de clientes. También sigue siendo el alcance de venta para deshacerse de la carga y recuperarla cuando "Abastecer solo la base" está activado.</t>
     <t id="33020">Límite de llenado de la estación por mercancía para el suministro ordinario de estaciones. El almacenamiento de construcción no usa este umbral.</t>
-    <t id="33021">Bonificación de mercancía prioritaria: 1 no suma puntuación; 2-10 suman (valor menos 1) por la puntuación base de suministro. Con 1, las mercancías prioritarias aún pueden omitir las comprobaciones aplicables de carga mínima.</t>
+    <t id="33021">Bonificación de mercancía prioritaria: 1 no suma puntuación; 2-10 suman \(valor menos 1\) por la puntuación base de suministro. Con 1, las mercancías prioritarias aún pueden omitir las comprobaciones aplicables de carga mínima.</t>
     <t id="33022">Mercancías preferidas en la puntuación. Conserva esta lista incluso con una bonificación neutra: las mercancías prioritarias también pueden omitir el filtrado aplicable de carga mínima.</t>
     <t id="33023">Incluye las mercancías de recursos de la estación. En modo manual se combina con la lista de mercancías seleccionada.</t>
     <t id="33024">Incluye las mercancías intermedias de la estación. En modo manual se combina con la lista de mercancías seleccionada.</t>
@@ -1143,7 +1204,7 @@
     <t id="33106">Elige al menos una estación de destino válida. Se permiten orígenes vacíos para el abastecimiento automático.</t>
     <t id="33107">Las selecciones de origen y destino solo contienen la misma estación. Elige un punto final distinto.</t>
     <t id="33108">El almacenamiento bidireccional requiere Mín &lt; Estático &lt; Máx. La orden usará %1% / %2% / %3%.</t>
-    <t id="33109">El mínimo de volumen bajo (%1%) supera el llenado mínimo normal (%2%), por lo que puede exigir cargas mayores en lugar de menores.</t>
+    <t id="33109">El mínimo de volumen bajo \(%1%\) supera el llenado mínimo normal \(%2%\), por lo que puede exigir cargas mayores en lugar de menores.</t>
     <t id="33110">Este destino de entrega seleccionado está bloqueado y se excluirá.</t>
     <t id="33111">"Solo estaciones de reproductor" excluye este destino de entrega PNJ.</t>
     <t id="33112">Este bloqueo excluye un destino de entrega seleccionado.</t>
@@ -1172,7 +1233,7 @@
     <t id="33306">Bloqueada</t>
     <t id="33307">Permitida</t>
     <t id="33308">Aplicar a la orden planificada</t>
-    <t id="33309">%1 (no disponible actualmente)</t>
+    <t id="33309">%1 \(no disponible actualmente\)</t>
     <t id="33310">%1 bloqueadas - Configurar...</t>
     <t id="33311">Configurar filtro de facciones...</t>
     <t id="33312">Heredado de %1 - Editar comandante...</t>
@@ -1189,9 +1250,9 @@
     <t id="20014">% de almacenamiento máximo</t>
     <t id="20015">Filtro de artículos</t>
     <t id="20016">Modo bidireccional</t>
-    <t id="20017">Estación base (opcional)</t>
+    <t id="20017">Estación base \(opcional\)</t>
     <t id="20018">Distancia máxima</t>
-    <t id="20032">Sector base (opcional)</t>
+    <t id="20032">Sector base \(opcional\)</t>
     <t id="20033">Límite de precio de proveedor</t>
     <t id="20019">Tiempo de espera del ciclo</t>
     <t id="20030">Permitir volumen bajo</t>
@@ -1204,12 +1265,12 @@
     <t id="20115">Filtro de vajilla opcional; dejar vacío para distribuir todos los productos desde la fuente</t>
     <t id="20116">Habilite la recolección de viaje de regreso desde los destinos hasta el origen cuando los destinos tengan exceso</t>
     <t id="20117">Estación local opcional para asignación. Si está vacío, el barco permanece sin asignar a las estaciones.</t>
-    <t id="20118">Distancia máxima de puerta entre origen y destinos (0 = ilimitado)</t>
+    <t id="20118">Distancia máxima de puerta entre origen y destinos \(0 = ilimitado\)</t>
     <t id="20132">Sector base opcional usado para estacionamiento en inactividad cuando no hay una estación base establecida.</t>
-    <t id="20133">Precio relativo máximo al comprar a proveedores NPC. Se aplica en modo de origen automático y cuando una estación NPC figura en Estaciones de origen. Control deslizante 0-200: 100 = media de la galaxia, 90 = hasta un 10% por encima de la media (predeterminado). Más bajo = más indulgente (permite precios de compra más altos); más alto = más estricto. Los proveedores del jugador siempre tienen preferencia (el límite de precio no se les aplica). Dentro de cada grupo gana la oferta más barata. Cualquier oferta por debajo del límite es aceptable - MK2 no compara el precio del proveedor con el precio de compra del destino.</t>
+    <t id="20133">Precio relativo máximo al comprar a proveedores NPC. Se aplica en modo de origen automático y cuando una estación NPC figura en Estaciones de origen. Control deslizante 0-200: 100 = media de la galaxia, 90 = hasta un 10% por encima de la media \(predeterminado\). Más bajo = más indulgente \(permite precios de compra más altos\); más alto = más estricto. Los proveedores del jugador siempre tienen preferencia \(el límite de precio no se les aplica\). Dentro de cada grupo gana la oferta más barata. Cualquier oferta por debajo del límite es aceptable - MK2 no compara el precio del proveedor con el precio de compra del destino.</t>
     <t id="20119">Tiempo de espera entre ciclos de distribución</t>
     <t id="20130">Permita porciones de entrega más pequeñas, conscientes de la urgencia, por debajo del llenado de carga mínimo normal.</t>
-    <t id="20131">% mínimo de llenado de bodega en modo de bajo volumen. Usa este valor de la orden tal cual (1-50). Los destinos críticos pueden usar la mitad.</t>
+    <t id="20131">% mínimo de llenado de bodega en modo de bajo volumen. Usa este valor de la orden tal cual \(1-50\). Los destinos críticos pueden usar la mitad.</t>
     <t id="20200">Distribuyendo %1 %2 de %3 a %4</t>
     <t id="20201">Viaje de vuelta: recogida de %1 %2 de %3 a %4</t>
     <t id="20202">No se necesita distribucion - todos los destinos estan suficientemente abastecidos</t>
@@ -1222,7 +1283,7 @@
     <t id="20510">% de almacenamiento mínimo predeterminado</t>
     <t id="20511">% de almacenamiento estático predeterminado</t>
     <t id="20512">% de almacenamiento máximo predeterminado</t>
-    <t id="20513">Espera(s) de ciclo predeterminadas</t>
+    <t id="20513">Espera\(s\) de ciclo predeterminadas</t>
     <t id="20514">% mínimo de llenado de carga</t>
     <t id="20520">Verbosidad de notificación</t>
     <t id="20521">Nivel de depuración</t>

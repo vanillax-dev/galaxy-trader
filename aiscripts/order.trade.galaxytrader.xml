@@ -2576,6 +2576,48 @@
         </do_if>
       </do_if>
       
+      <!-- ========================================================================= -->
+      <!-- STRANDED SHIPS (GT 1.0.7): every route home blocked by blacklisted sectors -->
+      <!-- Checked at most once a minute before a search. Stranded ships stop searching  -->
+      <!-- (runtime validation would reject every trade as path_blocked) and either wait -->
+      <!-- for the player (Notify only) or fly home (Return home). lib.gt.stranded.check -->
+      <!-- ========================================================================= -->
+      <do_if value="this.ship.tradeorders.count == 0 and (not this.$gtStrandedCheckAt? or (player.age - this.$gtStrandedCheckAt) ge 60s)">
+        <set_value name="this.$gtStrandedCheckAt" exact="player.age"/>
+        <run_script name="'lib.gt.stranded.check'" result="$strandedCheck">
+          <param name="ship" value="this.ship"/>
+          <param name="homeBase" value="if this.$effectiveHome? then this.$effectiveHome else null"/>
+          <param name="blacklistgroup" value="if this.$blacklistgroup? then this.$blacklistgroup else blacklistgroup.civilian"/>
+          <param name="sectorWhitelist" value="if $effectiveSectorWhitelist? and $effectiveSectorWhitelist != null then $effectiveSectorWhitelist else []"/>
+        </run_script>
+        <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging and ($strandedCheck.$Status == 'stranded' or this.$gtStranded?)">
+          <debug_text text="'[GT-AI] ' + this.ship.idcode + ': STRANDED check: ' + $strandedCheck.$Status + ' (home ' + @$strandedCheck.$HomeSector.knownname + ', clean jumps ' + $strandedCheck.$CleanJumps + ', plain jumps ' + $strandedCheck.$AnyJumps + ')'" chance="100"/>
+        </do_if>
+        <do_if value="$strandedCheck.$Status == 'stranded'">
+          <resume label="stranded_hold"/>
+        </do_if>
+        <do_if value="this.$gtStranded?">
+          <remove_value name="this.$gtStranded"/>
+          <run_script name="'lib.gt.ship.opstate'">
+            <param name="ship" value="this.ship"/>
+            <param name="opState" value="'Stranded'"/>
+            <param name="active" value="false"/>
+            <param name="refreshName" value="true"/>
+            <param name="reason" value="'stranded_' + $strandedCheck.$Status"/>
+          </run_script>
+        </do_if>
+        <!-- The episode ends once a clean route home exists (or the ship is home). In a blacklisted
+             sector or in isolated mode the escape/isolation logic runs, and the episode's one
+             logbook entry and bounded return attempts carry over. -->
+        <do_if value="$strandedCheck.$Status == 'ok' or $strandedCheck.$Status == 'at_home' or $strandedCheck.$Status == 'no_home'">
+          <remove_value name="this.$gtStrandedLogged"/>
+          <remove_value name="this.$gtStrandedReturnCount"/>
+          <remove_value name="this.$gtStrandedReturnFrom"/>
+          <remove_value name="this.$gtStrandedReturnAt"/>
+          <remove_value name="this.$gtStrandedReturnGaveUp"/>
+        </do_if>
+      </do_if>
+
       <!-- Initialize retry counter if not exists -->
       <do_if value="not this.$searchFailed?">
         <set_value name="this.$searchFailed" exact="0"/>
@@ -2678,7 +2720,7 @@
             <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
               $Message = $logbookMessage,
               $Category = 'tips',
-              $Title = 'Cargo Safety: ' + this.ship.knownname,
+              $Title = {77000,9966}.[this.ship.knownname],
               $Object = this.ship,
               $Interaction = 'showonmap',
               $CheckGlobalSettings = false
@@ -3865,7 +3907,7 @@
                 <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
                   $Message = 'Commander,\n\nNormal search found no trades. Falling back to nearby search.\n\nShip: ' + this.ship.knownname + '\nSector: ' + $sectorName + '\nNormal range: ' + $searchMaxDistance + ' jump(s)\nFallback range: ' + $fallbackMaxDistance + ' jump(s) from current position\nPrice filter relaxed to fallback settings.\n\nStanding by,\nAboard ' + this.ship.knownname,
                   $Category = 'alerts',
-                  $Title = 'Fallback Search: ' + this.ship.knownname,
+                  $Title = {77000,9967}.[this.ship.knownname],
                   $Object = this.ship,
                   $Interaction = 'showonmap',
                   $CheckGlobalSettings = true
@@ -7007,7 +7049,7 @@
             <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
               $Message = $logbookMessage,
               $Category = 'general',
-              $Title = 'Escape Route: ' + this.ship.knownname,
+              $Title = {77000,9968}.[this.ship.knownname],
               $Object = this.ship,
               $Interaction = 'showonmap',
               $CheckGlobalSettings = false
@@ -7230,7 +7272,7 @@
                 <set_value name="$urMessage" exact="{77000,3221}.[this.ship.knownname, $urCurrentSectorName, $urNormalRange, $urNearbyRange]"/>
                 <set_value name="$redColor" exact="'\033#FFCC0000#'"/>
                 <set_value name="$colorReset" exact="'\033X'"/>
-                <set_value name="$urTitle" exact="$redColor + 'Unreachable Routes: ' + $colorReset + this.ship.knownname"/>
+                <set_value name="$urTitle" exact="$redColor + {77000,9969} + ' ' + $colorReset + this.ship.knownname"/>
                 <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
                   $Message = $urMessage,
                   $Category = 'alerts',
@@ -7517,7 +7559,7 @@
                     <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
                       $Message = $logbookMessage,
                       $Category = 'alerts',
-                      $Title = 'Illegal Route Blocked: ' + this.ship.knownname,
+                      $Title = {77000,9970}.[this.ship.knownname],
                       $Object = this.ship,
                       $Interaction = 'showonmap',
                       $Highlighted = false
@@ -7740,6 +7782,87 @@
       </wait>
       <resume label="main_loop"/>
       
+      <!-- ========================================================================= -->
+      <!-- STRANDED HOLD (GT 1.0.7): reached only from the stranded check above.      -->
+      <!-- Notify only: one logbook entry per episode, no searches, re-check in 60s.  -->
+      <!-- Return home: MoveWait to the home sector (vanilla move.generic plots a path -->
+      <!-- ignoring the blacklist when no clean one exists). At most 3 attempts per   -->
+      <!-- episode, and an attempt that left the ship in the same sector within 10    -->
+      <!-- minutes counts as failed: then it falls back to Notify only.               -->
+      <!-- ========================================================================= -->
+      <label name="stranded_hold"/>
+      <set_value name="$strHome" exact="$strandedCheck.$HomeSector"/>
+      <set_value name="$strCurrent" exact="this.ship.sector"/>
+      <set_value name="$strHomeBlacklisted" exact="$strandedCheck.$HomeBlacklisted"/>
+      <set_value name="$strMode" exact="if @global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips == 'returnhome' then 'returnhome' else 'notify'"/>
+      <set_value name="this.$gtStranded" exact="true"/>
+      <run_script name="'lib.gt.ship.opstate'">
+        <param name="ship" value="this.ship"/>
+        <param name="opState" value="'Stranded'"/>
+        <param name="active" value="true"/>
+        <param name="refreshName" value="true"/>
+        <param name="reason" value="'stranded_' + $strMode"/>
+      </run_script>
+      <set_value name="$strHomeWarning" exact="if $strHomeBlacklisted then {77000,9946}.[this.ship.knownname, @$strCurrent.knownname, @$strHome.knownname] else ''"/>
+
+      <do_if value="$strMode == 'returnhome' and not this.$gtStrandedReturnGaveUp?">
+        <set_value name="$strAttemptFailed" exact="this.$gtStrandedReturnFrom? and this.$gtStrandedReturnFrom == $strCurrent and this.$gtStrandedReturnAt? and (player.age - this.$gtStrandedReturnAt) lt 600s"/>
+        <do_if value="$strAttemptFailed or (this.$gtStrandedReturnCount? and this.$gtStrandedReturnCount ge 3)">
+          <set_value name="this.$gtStrandedReturnGaveUp" exact="true"/>
+          <set_value name="this.$gtStrandedLogged" exact="true"/>
+          <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
+            $Message = {77000,9947}.[this.ship.knownname, @$strCurrent.knownname, @$strHome.knownname],
+            $Category = 'alerts',
+            $Title = {77000,9943}.[this.ship.knownname],
+            $Object = this.ship,
+            $Interaction = 'showonmap',
+            $CheckGlobalSettings = false
+          ]"/>
+          <debug_text text="'[GT-AI] ' + this.ship.idcode + ': STRANDED: return home failed (attempts=' + @this.$gtStrandedReturnCount + ', still in ' + @$strCurrent.knownname + ') - falling back to notify only'" chance="100"/>
+        </do_if>
+        <do_else>
+          <do_if value="not this.$gtStrandedLogged?">
+            <set_value name="this.$gtStrandedLogged" exact="true"/>
+            <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
+              $Message = {77000,9945}.[this.ship.knownname, @$strCurrent.knownname, @$strHome.knownname] + $strHomeWarning,
+              $Category = 'alerts',
+              $Title = {77000,9943}.[this.ship.knownname],
+              $Object = this.ship,
+              $Interaction = 'showonmap',
+              $CheckGlobalSettings = false
+            ]"/>
+          </do_if>
+          <set_value name="this.$gtStrandedReturnCount" exact="(if this.$gtStrandedReturnCount? then this.$gtStrandedReturnCount else 0) + 1"/>
+          <set_value name="this.$gtStrandedReturnFrom" exact="$strCurrent"/>
+          <set_value name="this.$gtStrandedReturnAt" exact="player.age"/>
+          <debug_text text="'[GT-AI] ' + this.ship.idcode + ': STRANDED: returning home to ' + @$strHome.knownname + ' from ' + @$strCurrent.knownname + ' ignoring the blacklist (attempt ' + this.$gtStrandedReturnCount + ')'" chance="100"/>
+          <create_order object="this.ship" id="'MoveWait'" immediate="true">
+            <param name="destination" value="[$strHome, position.[0,0,0]]"/>
+            <param name="timeout" value="60s"/>
+            <param name="debugchance" value="if @global.$GT_GlobalSettings.$Debug.$EnableDebugLogging then 100 else 0"/>
+          </create_order>
+          <resume label="main_loop"/>
+        </do_else>
+      </do_if>
+
+      <!-- Notify only (or Return home that gave up): one entry per episode, then wait without searching. -->
+      <do_if value="not this.$gtStrandedLogged?">
+        <set_value name="this.$gtStrandedLogged" exact="true"/>
+        <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
+          $Message = {77000,9944}.[this.ship.knownname, @$strCurrent.knownname, @$strHome.knownname] + $strHomeWarning,
+          $Category = 'alerts',
+          $Title = {77000,9943}.[this.ship.knownname],
+          $Object = this.ship,
+          $Interaction = 'showonmap',
+          $CheckGlobalSettings = false
+        ]"/>
+        <debug_text text="'[GT-AI] ' + this.ship.idcode + ': STRANDED in ' + @$strCurrent.knownname + ' (home ' + @$strHome.knownname + ' only reachable through blacklisted sectors) - searches stopped, waiting for the player'" chance="100"/>
+      </do_if>
+      <set_command command="command.wait"/>
+      <set_command_action commandaction="commandaction.standingby"/>
+      <wait exact="60s"/>
+      <resume label="main_loop"/>
+
       <!-- ========================================= -->
       <!-- NO TRADE FOUND - ESCALATING RETRY LOGIC  -->
       <!-- ========================================= -->
@@ -7868,7 +7991,7 @@
           <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
             $Message = $logbookMessage,
             $Category = 'general',
-            $Title = 'Escape Fallback: ' + this.ship.knownname,
+            $Title = {77000,9971}.[this.ship.knownname],
             $Object = this.ship,
             $Interaction = 'showonmap',
             $CheckGlobalSettings = false
@@ -7984,7 +8107,7 @@
             <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
               $Message = $logbookMessage,
               $Category = 'alerts',
-              $Title = 'Insufficient Funds: ' + this.ship.knownname,
+              $Title = {77000,9972}.[this.ship.knownname],
               $Object = this.ship,
               $Interaction = 'showonmap',
               $CheckGlobalSettings = false
@@ -8207,7 +8330,7 @@
           <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
             $Message = $logbookMessage,
             $Category = 'alerts',
-            $Title = 'Cargo Disposal Failed: ' + this.ship.knownname,
+            $Title = {77000,9973}.[this.ship.knownname],
             $Object = this.ship,
             $Interaction = 'showonmap',
             $CheckGlobalSettings = false

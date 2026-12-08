@@ -49,7 +49,7 @@
     <t id="1066">Waren in dieser Liste erhalten einen Punktebonus bei der Handelsauswahl. Wird zuletzt angewendet.</t>
     <t id="1067">Punkte-Multiplikator für Prioritätswaren: 100%=normal, 150%=+50%%, 200%=doppelt. Wird zuletzt angewendet.</t>
     <t id="1068">-- Filter für bevorzugte Waren --</t>
-    <t id="1069">Waren (manuell)</t>
+    <t id="1069">Waren \(manuell\)</t>
     <t id="1070">Routenlegalität prüfen</t>
     <t id="1072">Nur Heimat versorgen</t>
     <t id="1073">Spieler-Lieferantenpriorität</t>
@@ -72,16 +72,16 @@
     <t id="1094">Gesperrte Stationen</t>
     <t id="1095">Die hier ausgewählten Stationen werden vom MK3-Handel ausgeschlossen. Der Händler kauft dort weder ein noch verkauft er dorthin.</t>
     <t id="1096">Leerlauf-Parken</t>
-    <t id="1097">Wenn aktiviert, parken Schiffe, die wiederholt keine Arbeit finden, an ihrer Heimatstation oder in ihrem Heimatsektor. Sektorparken bevorzugt Spielerstationen, danach freundliche Stationen. Die Abdockzeit wird in den globalen Einstellungen festgelegt (0 = bleibt angedockt, bis Arbeit gefunden wird).</t>
+    <t id="1097">Wenn aktiviert, parken Schiffe, die wiederholt keine Arbeit finden, an ihrer Heimatstation oder in ihrem Heimatsektor. Sektorparken bevorzugt Spielerstationen, danach freundliche Stationen. Die Abdockzeit wird in den globalen Einstellungen festgelegt \(0 = bleibt angedockt, bis Arbeit gefunden wird\).</t>
     <t id="1098">Autoskalierung</t>
     <t id="1099">Wenn aktiviert, werden die Sprungentfernungs-Regler nach obligatorischem Training oder Abschluss der Handelsakademie auf die maximal zulässige Reichweite des Piloten gesetzt. Zum manuellen Einstellen deaktivieren.</t>
     <t id="1100">Kleine Restmengen am Ziel zulassen</t>
     <t id="1101">Wenn Mindest-Laderaumnutzung aktiv ist, zusätzliche Multitrade-Etappen unterhalb der Ein-Drittel-Grenze zulassen, sofern sie den Restbedarf des Ziels vollständig decken.</t>
-    <t id="1110">Einfluss der Entfernung auf die Handelswertung: 0% = Entfernung ignorieren (reiner Gewinn), 50% = ausgewogen, 100% = nahe Geschäfte bevorzugen (doppelter Entfernungsabzug)</t>
+    <t id="1110">Einfluss der Entfernung auf die Handelswertung: 0% = Entfernung ignorieren \(reiner Gewinn\), 50% = ausgewogen, 100% = nahe Geschäfte bevorzugen \(doppelter Entfernungsabzug\)</t>
     <t id="1111">Wenn die Heimatbasis eine Station ist: Schiff als Handels-Untergebenen der Station zuweisen</t>
     <t id="1112">Priorität für Spieler-Lieferanten: 0 = spielereigene Lieferanten ausschließen, 1-10 = Vorzug gegenüber Fraktionslieferanten</t>
     <t id="1113">Priorität für Fraktionslieferanten: 0 = fremde Lieferanten ausschließen, 1-10 = Vorzug gegenüber Spielerlieferanten</t>
-    <t id="1114">Verkettete Handelsrunden pro Zyklus (max. 3)</t>
+    <t id="1114">Verkettete Handelsrunden pro Zyklus \(max. 3\)</t>
     <t id="1115">Mindest-Laderaumnutzung aktivieren</t>
     <t id="1116">Filter für Mindest-Laderaumnutzung bei Versorgungsteilmengen aktivieren</t>
     <t id="1117">Ziel-Laderaumfüllung in % je Versorgungsteilmenge</t>
@@ -89,14 +89,14 @@
     <t id="11002">Stations-Priorität</t>
     <t id="11003">Hilfsschiff-Priorität</t>
     <t id="11004">Träger-Priorität</t>
-    <t id="11005">0 = deaktiviert. 1-10 = Wertungsmultiplikator (10 = stärkste Gewichtung). Endwertung = Versorgungswertung x Multiplikator.</t>
-    <t id="11006">1 = keine Zusatzwertung (Liste bevorzugter Waren unverändert). 2-10 = (Multiplikator-1) x Basis-Versorgungswertung hinzufügen, wenn die Handelsware in der Prioritätsliste steht. Wird zusätzlich zur Typwertung angewendet.</t>
+    <t id="11005">0 = deaktiviert. 1-10 = Wertungsmultiplikator \(10 = stärkste Gewichtung\). Endwertung = Versorgungswertung x Multiplikator.</t>
+    <t id="11006">1 = keine Zusatzwertung \(Liste bevorzugter Waren unverändert\). 2-10 = \(Multiplikator-1\) x Basis-Versorgungswertung hinzufügen, wenn die Handelsware in der Prioritätsliste steht. Wird zusätzlich zur Typwertung angewendet.</t>
     <t id="11007">Prioritätswaren-Bonus</t>
-    <t id="11008">%1: Alle Prioritätsregler für Lieferziele stehen auf 0 - dieser Auftrag hat keine Lieferziele. Aktivieren Sie mindestens eine Klasse (Baulager, Stationen oder Hilfsschiffe), um die Versorgungsflüge fortzusetzen.</t>
+    <t id="11008">%1: Alle Prioritätsregler für Lieferziele stehen auf 0 - dieser Auftrag hat keine Lieferziele. Aktivieren Sie mindestens eine Klasse \(Baulager, Stationen oder Hilfsschiffe\), um die Versorgungsflüge fortzusetzen.</t>
     <t id="11015">Stations-Freigabeliste</t>
     <t id="11016">Spielerstationen: als Kunde und Lieferant zulassen. NPC-Stationen: nur als Lieferant zulassen. Ist keine Spielerstation eingetragen, sind alle Kunden erlaubt. Ist keine NPC-Station eingetragen, sind alle Lieferanten erlaubt. Leer = ohne Einschränkung.</t>
     <t id="11017">Stations-Sperrliste</t>
-    <t id="11018">Spielerstationen: als Kunde und Lieferant sperren. NPC-Stationen: nur als Lieferant sperren. Kunden-Sperren aktiv, wenn mindestens eine Spielerstation eingetragen ist. Lieferanten-Sperren aktiv, wenn mindestens eine eingetragene Station (Spieler oder NPC) vorhanden ist. Leer = ohne Einschränkung.</t>
+    <t id="11018">Spielerstationen: als Kunde und Lieferant sperren. NPC-Stationen: nur als Lieferant sperren. Kunden-Sperren aktiv, wenn mindestens eine Spielerstation eingetragen ist. Lieferanten-Sperren aktiv, wenn mindestens eine eingetragene Station \(Spieler oder NPC\) vorhanden ist. Leer = ohne Einschränkung.</t>
     <t id="7001">[AUFSTIEG]</t>
     <t id="7002">[AUSBILDUNG]</t>
     <t id="7008">[ZURÜCKGREIFEN]</t>
@@ -107,8 +107,8 @@
     <t id="7006">[UMLEITEN]</t>
     <t id="7007">[FREIGABE]</t>
     <t id="1020">Heimatsektor oder Station wählen, an der der Händler arbeitet</t>
-    <t id="1021">Maximale Sprungtor-Entfernung beim Kauf von Waren (begrenzt durch Pilotenfähigkeit)</t>
-    <t id="1022">Maximale Sprungtor-Entfernung beim Verkauf von Waren (begrenzt durch Pilotenfähigkeit)</t>
+    <t id="1021">Maximale Sprungtor-Entfernung beim Kauf von Waren \(begrenzt durch Pilotenfähigkeit\)</t>
+    <t id="1022">Maximale Sprungtor-Entfernung beim Verkauf von Waren \(begrenzt durch Pilotenfähigkeit\)</t>
     <t id="1023">Automatische Auswahl geeigneter Waren nach Kategorie</t>
     <t id="1024">Manuelle Auswahl spezifischer Handelswaren</t>
     <t id="1025">Handel mit Schmuggelware und illegalen Gütern erlauben</t>
@@ -119,22 +119,22 @@
     <t id="1030">Waren-Fokus: 0=Ausgewogen, 1=Fortgeschritten, 2=Grundbedürfnisse, 3=Illegal, 4=Massenwaren</t>
     <t id="1031">Handelsbereich: 0=Ausgeglichen, 1=Heimat-Fokus, 2=Freies Umherstreifen</t>
     <t id="1032">Benachrichtigungsstufe: 0=Minimal, 1=Normal, 2=Detaillierte Nachrichten</t>
-    <t id="1033">Mindest-Frachtfüllung % des Laderaums, die für einen Trade erforderlich ist. 0 = deaktiviert (jede Menge akzeptieren). Höhere Werte überspringen kleine Ladungen.</t>
+    <t id="1033">Mindest-Frachtfüllung % des Laderaums, die für einen Trade erforderlich ist. 0 = deaktiviert \(jede Menge akzeptieren\). Höhere Werte überspringen kleine Ladungen.</t>
     <t id="1034">Wie oft werden Marktdaten und Preisinformationen aktualisiert?</t>
     <t id="1035">Debug-Ausgabestufe: 0=Keine, 1=Basis, 2=Ausführliche Protokollierung</t>
-    <t id="1036">Profitable Handelsrouten mit Flotte teilen (zwischengespeichert für schnellen Zugriff)</t>
+    <t id="1036">Profitable Handelsrouten mit Flotte teilen \(zwischengespeichert für schnellen Zugriff\)</t>
     <t id="1037">Mindestgewinn erforderlich, um den Handel zwischenzuspeichern und mit der Flotte zu teilen</t>
     <t id="1038">Maximaler Gewinnrückgang erlaubt, bevor gecachte Handelsrouten ungültig werden</t>
     <t id="1039">Wie lange gecachte Handelsrouten gültig bleiben, bevor sie ablaufen</t>
-    <t id="1040">Detaillierte Protokollierung einzelner Handelsauswertungen und Ablehnungen aktivieren (kann sehr ausführlich sein)</t>
-    <t id="1041">Pro-Handel Logbuch-Einträge und immersive Trainings-Nachrichten aktivieren (TaterTrader-Stil)</t>
-    <t id="1053">Sektoren in dieser Liste sind von Blacklists ausgeschlossen (immer erlaubt)</t>
+    <t id="1040">Detaillierte Protokollierung einzelner Handelsauswertungen und Ablehnungen aktivieren \(kann sehr ausführlich sein\)</t>
+    <t id="1041">Pro-Handel Logbuch-Einträge und immersive Trainings-Nachrichten aktivieren \(TaterTrader-Stil\)</t>
+    <t id="1053">Sektoren in dieser Liste sind von Blacklists ausgeschlossen \(immer erlaubt\)</t>
     <t id="1055">Träger und Hilfsschiffe vom Handel ausschließen</t>
     <t id="1057">Bau-Lager-Schiffe vom Handel ausschließen</t>
-    <t id="1059">Stations-Handelsregeln bei der Angebotssuche ignorieren (fortgeschritten; kann normalerweise blockierte Angebote auswählen)</t>
+    <t id="1059">Stations-Handelsregeln bei der Angebotssuche ignorieren \(fortgeschritten; kann normalerweise blockierte Angebote auswählen\)</t>
     <t id="1061">Überspringt Spielerstationen mit einem MK1-Händler im Versorgungsmodus</t>
-    <t id="1062">Handelswertung für Routen mit eigenen Stationen anheben (100% Wertungsbonus)</t>
-    <t id="1071">Wenn "Illegale Waren zulassen" aktiviert ist, handeln Sie nur illegale Waren, wenn diese in allen Sektoren auf dem Sprungpfad (Kauf-, Verkaufs- und Zwischensektoren) legal sind.</t>
+    <t id="1062">Handelswertung für Routen mit eigenen Stationen anheben \(100% Wertungsbonus\)</t>
+    <t id="1071">Wenn "Illegale Waren zulassen" aktiviert ist, handeln Sie nur illegale Waren, wenn diese in allen Sektoren auf dem Sprungpfad \(Kauf-, Verkaufs- und Zwischensektoren\) legal sind.</t>
     <t id="1087">Maximale Sprungentfernung von der Heimat aus für die Suche nach Lieferanteneinkäufen</t>
     <t id="1089">Bei Deaktivierung kann das Schiff Stationen im Abdeckungsbereich nach Dringlichkeitspriorität statt nur die Heimat versorgen</t>
     <t id="2000">%s hat %s XP gewonnen!</t>
@@ -154,62 +154,62 @@
     <t id="3102">Station Händler: Versorge %1 %2 von %3 bei %5%% nach %4 bei %6%%.</t>
     <t id="3103">Station Händler: Verkaufe %1 %2 an %3 zu %4. Erwarteter Gewinn ist %5.</t>
     <t id="3104">Handel erfolgreich abgeschlossen für %1 %2. Gesamtgewinn: %3 Credits.</t>
-    <t id="3105">Gespeicherte Handelsroute: %1 %2 von %3 bis %4 (Gewinn: %5 Cr)</t>
+    <t id="3105">Gespeicherte Handelsroute: %1 %2 von %3 bis %4 \(Gewinn: %5 Cr\)</t>
     <t id="3106">\nGesamter geschätzter Lebenszeitgewinn vor diesem Handel: %1 Cr.</t>
     <t id="3107">Mehrfachhandel in Warteschlange: %1. Ich sollte %2 Gewinn erzielen.</t>
     <t id="3108">Handelsauftrag für %1 %2 wird eingereiht. Kaufe bei %3, verkaufe an %4 zu %5. Ich sollte %6 Gewinn erzielen.</t>
-    <t id="3110">Versorgungslauf für %1 %2 in Warteschlange. Bezug zu %3 von %4, Lieferung nach %5. Kunden-Einkaufsobergrenze %6 - %7/Einheit unter Obergrenze (%8 gesamt).</t>
+    <t id="3110">Versorgungslauf für %1 %2 in Warteschlange. Bezug zu %3 von %4, Lieferung nach %5. Kunden-Einkaufsobergrenze %6 - %7/Einheit unter Obergrenze \(%8 gesamt\).</t>
     <t id="3111">Versorgungslauf für %1 %2 in Warteschlange von %3 nach %4.</t>
-    <t id="3112">Versorgungslauf in Warteschlange (%1 Etappen): %2. Insgesamt %3 unter Kunden-Einkaufsobergrenze.</t>
+    <t id="3112">Versorgungslauf in Warteschlange \(%1 Etappen\): %2. Insgesamt %3 unter Kunden-Einkaufsobergrenze.</t>
     <t id="3113">Station Händler: Export-Mehrfachhandel in Warteschlange: %1. Erwarteter Gewinn %2.</t>
     <t id="3120">Pilotentransfer eingeleitet</t>
-    <t id="3121">Transferprotokoll bestätigt. %1 (%2) und %3 (%4) tauschen ihre Kommandositze per Transferkapsel oder direkter Crew-Übergabe.</t>
-    <t id="31310">Piloten tauschen (Auswahl)</t>
+    <t id="3121">Transferprotokoll bestätigt. %1 \(%2\) und %3 \(%4\) tauschen ihre Kommandositze per Transferkapsel oder direkter Crew-Übergabe.</t>
+    <t id="31310">Piloten tauschen \(Auswahl\)</t>
     <t id="31311">Pilotenwechsel: Mindestens zwei GT-Schiffe auswählen.</t>
     <t id="31312">Pilotenwechsel: Die Auswahl enthält nur eine Schiffsklasse - kein Tausch nötig.</t>
     <t id="31313">Pilotenwechsel: Die Piloten sind bereits gut zugeordnet.</t>
-    <t id="31314">Pilotenwechsel: %1 Tausch(e) eingereiht.</t>
+    <t id="31314">Pilotenwechsel: %1 Tausch\(e\) eingereiht.</t>
     <t id="31315">Plan für den Pilotenwechsel</t>
     <t id="31316">Geplante Tauschvorgänge:</t>
-    <t id="31317">%1 (%2, %3 St%4) &lt;-&gt; %5 (%6, %7 St%8)</t>
+    <t id="31317">%1 \(%2, %3 St%4\) &lt;-&gt; %5 \(%6, %7 St%8\)</t>
     <t id="31318">Treffpunkt:</t>
-    <t id="31319">%1 -&gt; %2 (%3), %4</t>
-    <t id="31320">Zyklus: %1 Schiffe, %2 Tauschschritt(e) per Transferkapsel</t>
-    <t id="31321">%1 unabhängige(s) Paar(e), jeweils mit eigener Station</t>
+    <t id="31319">%1 -&gt; %2 \(%3\), %4</t>
+    <t id="31320">Zyklus: %1 Schiffe, %2 Tauschschritt\(e\) per Transferkapsel</t>
+    <t id="31321">%1 unabhängige\(s\) Paar\(e\), jeweils mit eigener Station</t>
     <t id="31323">%1 -&gt; keine geeignete Station gefunden</t>
     <t id="31324">Unverändert:</t>
-    <t id="31329">%1 (%2, %3, St%4): %5</t>
+    <t id="31329">%1 \(%2, %3, St%4\): %5</t>
     <t id="31330">Bereits optimal für diese Schiffsklasse</t>
     <t id="31331">Flottenkommandant - erhält keinen Piloten niedrigerer Stufe</t>
     <t id="31332">Klassenübergreifender Tausch würde die Pilotenleistung mindern</t>
     <t id="31333">Kein klassenübergreifender Partner in der Auswahl</t>
     <t id="31334">Kein weiterer vorteilhafter Tausch in diesem Plan</t>
     <t id="31335">... und %1 weitere nicht angezeigt</t>
-    <t id="31336">Pilotentausch ausgeführt: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31337">Zyklischer Pilotentausch ausgeführt: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31338">Piloten tauschen (alle GT-Schiffe)</t>
+    <t id="31336">Pilotentausch ausgeführt: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31337">Zyklischer Pilotentausch ausgeführt: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31338">Piloten tauschen \(alle GT-Schiffe\)</t>
     <t id="31340">Bereits für den Pilotenwechsel eingereiht</t>
     <t id="31341">Pilot befindet sich derzeit im Training</t>
     <t id="31342">Pilot blockiert - Training erforderlich</t>
     <t id="31343">Eingereihte Wechsel:</t>
-    <t id="31344">Piloten tauschen (Flotte)</t>
-    <t id="31345">Unter der Schwelle für Schiffsmodifikationen: %1 (%2, %3) erhält einen Piloten der Stufe %4, benötigt Stufe %5</t>
+    <t id="31344">Piloten tauschen \(Flotte\)</t>
+    <t id="31345">Unter der Schwelle für Schiffsmodifikationen: %1 \(%2, %3\) erhält einen Piloten der Stufe %4, benötigt Stufe %5</t>
     <t id="31339">Transferprotokoll bestätigt. %1 tauscht den Kommandositz per Transferkapsel oder direkter Crew-Übergabe.</t>
     <t id="3200">Hallo Kommandant %1,\n\nIch habe genug Erfahrung gesammelt, um meine Zertifizierungsprüfung für den Titel "%2" abzulegen. Die Prüfung wird etwa %3 Minuten bei %4 dauern.\n\nDies ist ein wichtiger Meilenstein in meiner Karriereentwicklung. Die Prüfung wird mein Wissen über fortgeschrittene Handelsprotokolle, Marktanalyse und Flottenkoordinationsverfahren testen.\n\nIch bin zuversichtlich in meine Fähigkeiten und freue mich darauf, mich als würdig für diesen Aufstieg zu erweisen. Wünschen Sie mir Glück!\n\nHochachtungsvoll,\n%5\nAn Bord von %6</t>
     <t id="3201">Kommandant %1,\n\nAusgezeichnete Nachrichten! Ich habe meine Zertifizierungsprüfung erfolgreich abgeschlossen und den Titel "%2" erhalten!\n\nDie Prüfung umfasste fortgeschrittene Handelsstrategien, Risikobewertungsprotokolle und Flottenkoordinationsverfahren. Ich freue mich, berichten zu können, dass ich mit Auszeichnung bestanden habe.\n\nIch bin jetzt qualifiziert, komplexere Handelsoperationen durchzuführen und freue mich darauf, noch mehr zum Erfolg unserer Flotte beizutragen. Vielen Dank für die Investition in meine berufliche Entwicklung.\n\nMit erneuter Hingabe,\n%3\nZertifiziert %2\nAn Bord von %4</t>
     <t id="3202">Kommandant %1,\n\nIch bedaure, Ihnen mitteilen zu müssen, dass meine Zertifizierungsprüfung aufgrund operativer Anforderungen unterbrochen wurde. Ich werde sie neu terminieren müssen, sobald die Umstände es erlauben.\n\nIch bleibe dem Fortschritt meiner Fähigkeiten verpflichtet und werde Sie benachrichtigen, wenn ich den Prüfungsprozess fortsetzen kann.\n\nHochachtungsvoll,\n%2\nAn Bord von %3</t>
     <t id="3203">Kommandant %1,\n\nIch bin derzeit auf dem Weg nach %2 für meine Zertifizierungsprüfung. Die Reise gibt mir Zeit, meine Studien zu überprüfen und mich mental auf diesen wichtigen Schritt in meiner Karriere vorzubereiten.\n\nErwartete Ankunft: %3 Minuten\nPrüfungsdauer: %4 Minuten\n\nIch schätze Ihr Vertrauen in meine Fähigkeiten und die Gelegenheit zum Aufstieg.\n\nMit Entschlossenheit,\n%5\nAn Bord von %6</t>
     <t id="3204">Kommandant,\n\nIch habe während meiner Systemprüfung Ladung in meinem Laderaum festgestellt. Bevor ich normale Handelsoperationen beginnen kann, muss ich diese Waren verkaufen.\n\nIch nutze unsere Handelssuche, um den besten Käufer zu finden und diese Ladung sicher zu entladen. Sobald mein Laderaum leer ist, werde ich mit automatisiertem Handel fortfahren.\n\nStatus: Suche nach optimalem Verkaufsort\n\nMit Sorgfalt,\nAn Bord von %1</t>
-    <t id="3205">Kommandant,\n\nMeine Rumpfintegrität ist auf %1%% gesunken (Schwelle: %2%%). Als Level-%3-Pilot bin ich berechtigt, Auto-Reparaturdienste anzufordern.\n\nIch begebe mich nach %4 für Reparaturarbeiten. Die geschätzten Kosten betragen %5 Cr, was innerhalb unseres Budgets liegt.\n\nSobald die Reparaturen abgeschlossen sind, werde ich die Handelsoperationen mit vollständiger struktureller Integrität fortsetzen.\n\nHochachtungsvoll,\nAn Bord von %6</t>
-    <t id="3206">Kommandant,\n\nDRINGENDE FINANZWARNUNG\n\nMeine Rumpfintegrität ist kritisch bei %1%% (Schwelle: %2%%), aber unsere verfügbaren Mittel (%3 Cr) sind unzureichend für vollständige Reparaturen (geschätzte Kosten: %4 Cr).\n\nIch begebe mich nach %5 für TEILREPARATUREN mit unseren verfügbaren Mitteln. Dies ist keine ideale Lösung, aber notwendig, um die Betriebsfähigkeit aufrechtzuerhalten.\n\nBitte erwägen Sie, zusätzliche Mittel für zukünftige Wartungsoperationen bereitzustellen.\n\nBesorgt aber entschlossen,\nAn Bord von %6</t>
+    <t id="3205">Kommandant,\n\nMeine Rumpfintegrität ist auf %1%% gesunken \(Schwelle: %2%%\). Als Level-%3-Pilot bin ich berechtigt, Auto-Reparaturdienste anzufordern.\n\nIch begebe mich nach %4 für Reparaturarbeiten. Die geschätzten Kosten betragen %5 Cr, was innerhalb unseres Budgets liegt.\n\nSobald die Reparaturen abgeschlossen sind, werde ich die Handelsoperationen mit vollständiger struktureller Integrität fortsetzen.\n\nHochachtungsvoll,\nAn Bord von %6</t>
+    <t id="3206">Kommandant,\n\nDRINGENDE FINANZWARNUNG\n\nMeine Rumpfintegrität ist kritisch bei %1%% \(Schwelle: %2%%\), aber unsere verfügbaren Mittel \(%3 Cr\) sind unzureichend für vollständige Reparaturen \(geschätzte Kosten: %4 Cr\).\n\nIch begebe mich nach %5 für TEILREPARATUREN mit unseren verfügbaren Mitteln. Dies ist keine ideale Lösung, aber notwendig, um die Betriebsfähigkeit aufrechtzuerhalten.\n\nBitte erwägen Sie, zusätzliche Mittel für zukünftige Wartungsoperationen bereitzustellen.\n\nBesorgt aber entschlossen,\nAn Bord von %6</t>
     <t id="3207">Commander,\n\nmeine Zertifizierung der Stufe %1 erlaubt die automatische Nachversorgung mit Verteidigungsausrüstung. Nach Prüfung meiner Systeme habe ich festgestellt, dass meine Gegenmaßnahmen und Einsatzdrohnen unter den empfohlenen Schwellenwerten liegen.\n\nIch fliege %2 an, um meine Verteidigungsausrüstung aufzufüllen:\n- Gegenmaßnahmen: Auffüllen auf optimale Kapazität\n- Verteidigungsdrohnen, Handelsdrohnen, Lasertürme: Ausgewogenes Profil wird angewendet\n\nDiese Nachversorgung stellt sicher, dass ich bestmöglich gegen Bedrohungen im All geschützt bin und zugleich effizient handle.\n\nMit wachsamem Blick,\nan Bord der %3</t>
-    <t id="3212">Kommandant,\n\nMeine Rumpfintegrität ist auf %1%% gesunken (Schwelle: %2%%), und ich benötige Reparaturservices. Die nächste Reparaturstation bei %3 ist jedoch derzeit aufgrund von Sektor-Reisebeschränkungen (schwarze Routen) nicht erreichbar.\n\nIch werde trotz dieser Einschränkung mit Handelsoperationen fortfahren. Sobald sichere Routen wieder verfügbar sind, werde ich automatisch Reparaturservices suchen.\n\nIch werde die Situation überwachen und Sie benachrichtigen, wenn Reparaturen möglich werden.\n\nHochachtungsvoll,\nAn Bord von %4</t>
-    <t id="3213">Kommandant,\n\nMeine Verteidigungsausrüstung benötigt Nachrüstung, aber die nächste Ausrüstungsstation bei %1 ist derzeit aufgrund von Sektor-Reisebeschränkungen (schwarze Routen) nicht erreichbar.\n\nIch werde trotz dieser Einschränkung mit Handelsoperationen fortfahren. Sobald sichere Routen wieder verfügbar sind, werde ich automatisch Nachrüstungsservices suchen.\n\nIch werde die Situation überwachen und Sie benachrichtigen, wenn Nachrüstung möglich wird.\n\nHochachtungsvoll,\nAn Bord von %2</t>
-    <t id="3208">Kommandant,\n\nIch habe eine umfassende Marktanalyse von %1 und umliegenden Sektoren (innerhalb %2 Sprüngen, Mindestgewinnschwelle: %3 Cr) abgeschlossen, aber leider keine profitablen Handelsmöglichkeiten gefunden, die unseren Anforderungen entsprechen.\n\nHANDELSANALYSEBERICHT:\nGesamt bewertete Möglichkeiten: %4\n\nABLEHNUNGSÜBERSICHT:\n- Andockbeschränkungen: %5 Handels\n  (Station erlaubt meine Schiffsklasse nicht)\n- Unzureichende Profitabilität: %6 Handels\n  (Unter Mindestgewinnschwelle)\n- Unzureichendes Volumen: %7 Handels\n  (Null oder negative handelbare Menge)\n- Sicherheitsbeschränkungen: %8 Handels\n  (Schwarze Stationen oder gefährliche Sektoren)\n\nEMPFOHLUNGEN:\n- Gewinnschwellen anpassen erwägen\n- Maximale Handelsdistanz erweitern\n- Sektor-Schwarze-Liste-Einstellungen überprüfen\n- Auf Verbesserung der Marktbedingungen warten\n\nIch werde den Markt weiter überwachen und Sie benachrichtigen, wenn profitable Möglichkeiten verfügbar werden.\n\nBereitstehend,\nAn Bord Ihres Dienstes</t>
-    <t id="3209">Kommandant,\n\nDRINGENDE ROUTENWARNUNG\n\nMein Bedrohungsaufklärungssystem hat festgestellt, dass Sektor %1 (Bedrohungsstufe %2) jetzt in meiner geplanten Handelsroute liegt. Für die Sicherheit des Schiffes und der Besatzung breche ich sofort die aktuelle Handelsoperation ab.\n\nDURCHGEFÜHRTE MAßNAHMEN:\n- Alle Handelsaufträge storniert\n- Rückkehr zum sicheren Betriebsmodus\n- Werde alternative Handelsroute finden, die gefährliche Sektoren vermeidet\n- Ladungshandhabung: Automatisch (wird bei Bedarf Ladung an sicherem Ort verkaufen)\n\nDas dynamische Schwarze-Liste-System wird zukünftige Handels durch diesen Sektor verhindern, bis die Bedrohung beseitigt ist.\n\nSicherheit hat oberste Priorität.\n\nMit Wachsamkeit,\nAn Bord von %3</t>
-    <t id="3210">Kommandant,\n\nFLUCHTROUTE INITIIERT\n\nIch befinde mich derzeit in schwarzem Sektor %1 und habe eine Handelsroute gefunden, die mir eine sichere Flucht ermöglicht.\n\nHANDELSROUTE:\nKaufen: %2 (Sektor: %3)\nVerkaufen: %4 (Sektor: %5)\nWare: %6 (x%7)\nErwarteter Gewinn: %8 Cr\n\nDas Schiff wird den schwarzen Sektor nach Abschluss dieses Handels verlassen.\n\nHochachtungsvoll,\nAn Bord Ihres Dienstes</t>
-    <t id="3211">Kommandant,\n\nISOLIERTER HANDELSMODUS\n\nIch befinde mich derzeit in Sektor %2, aber alle Routen zu anderen Sektoren sind durch schwarze Hub-Sektoren blockiert. Das bedeutet, ich kann nur innerhalb meines aktuellen Sektors handeln, bis sich die Schwarze-Liste-Situation ändert.\n\nSITUATION:\nAktueller Sektor: %2\nStatus: Isoliert (nicht-schwarzer Sektor mit blockierten Routen)\nHandelsmodus: Nur Sektor-interner Handel\n\nMein Handelssystem hat automatisch Gewinnschwellen angepasst, um verfügbare Sektor-interner Handelsmöglichkeiten zu priorisieren.\n\nIch werde die Situation weiter überwachen und Sie benachrichtigen, wenn Routen wieder verfügbar werden.\n\nHochachtungsvoll,\nAn Bord von %1</t>
-    <t id="3218">Kommandant,\n\nROUTENWEGÄNDERUNG ERKANNT\n\nBeim Betreten von Sektor %1 hat mein Navigationssystem festgestellt, dass sich die Route zu meinem Ziel %2 (%3) geändert hat.\n\nWEGANALYSE:\n- Normale Distanz: %4 Sprünge\n- Schwarze-Liste-bewusste Distanz: %5\n- Status: %6\n\nMein Navigationscomputer zeigt an, dass die bevorzugte Route aufgrund von Sektor-Reisebeschränkungen nicht mehr gangbar ist. Für die Sicherheit des Schiffes und der Besatzung breche ich sofort die aktuelle Handelsoperation ab.\n\nDURCHGEFÜHRTE MAßNAHMEN:\n- Alle Handelsaufträge storniert\n- Rückkehr zum sicheren Betriebsmodus\n- Werde alternative Handelsroute finden, die blockierte Sektoren vermeidet\n- Ladungshandhabung: Automatisch (wird bei Bedarf Ladung an sicherem Ort verkaufen)\n\nMein Navigationssystem wird automatisch blockierte Sektoren bei zukünftiger Routenplanung vermeiden.\n\nSicherheit hat oberste Priorität.\n\nMit Wachsamkeit,\nAn Bord von %7</t>
+    <t id="3212">Kommandant,\n\nMeine Rumpfintegrität ist auf %1%% gesunken \(Schwelle: %2%%\), und ich benötige Reparaturservices. Die nächste Reparaturstation bei %3 ist jedoch derzeit aufgrund von Sektor-Reisebeschränkungen \(schwarze Routen\) nicht erreichbar.\n\nIch werde trotz dieser Einschränkung mit Handelsoperationen fortfahren. Sobald sichere Routen wieder verfügbar sind, werde ich automatisch Reparaturservices suchen.\n\nIch werde die Situation überwachen und Sie benachrichtigen, wenn Reparaturen möglich werden.\n\nHochachtungsvoll,\nAn Bord von %4</t>
+    <t id="3213">Kommandant,\n\nMeine Verteidigungsausrüstung benötigt Nachrüstung, aber die nächste Ausrüstungsstation bei %1 ist derzeit aufgrund von Sektor-Reisebeschränkungen \(schwarze Routen\) nicht erreichbar.\n\nIch werde trotz dieser Einschränkung mit Handelsoperationen fortfahren. Sobald sichere Routen wieder verfügbar sind, werde ich automatisch Nachrüstungsservices suchen.\n\nIch werde die Situation überwachen und Sie benachrichtigen, wenn Nachrüstung möglich wird.\n\nHochachtungsvoll,\nAn Bord von %2</t>
+    <t id="3208">Kommandant,\n\nIch habe eine umfassende Marktanalyse von %1 und umliegenden Sektoren \(innerhalb %2 Sprüngen, Mindestgewinnschwelle: %3 Cr\) abgeschlossen, aber leider keine profitablen Handelsmöglichkeiten gefunden, die unseren Anforderungen entsprechen.\n\nHANDELSANALYSEBERICHT:\nGesamt bewertete Möglichkeiten: %4\n\nABLEHNUNGSÜBERSICHT:\n- Andockbeschränkungen: %5 Handels\n  \(Station erlaubt meine Schiffsklasse nicht\)\n- Unzureichende Profitabilität: %6 Handels\n  \(Unter Mindestgewinnschwelle\)\n- Unzureichendes Volumen: %7 Handels\n  \(Null oder negative handelbare Menge\)\n- Sicherheitsbeschränkungen: %8 Handels\n  \(Schwarze Stationen oder gefährliche Sektoren\)\n\nEMPFOHLUNGEN:\n- Gewinnschwellen anpassen erwägen\n- Maximale Handelsdistanz erweitern\n- Sektor-Schwarze-Liste-Einstellungen überprüfen\n- Auf Verbesserung der Marktbedingungen warten\n\nIch werde den Markt weiter überwachen und Sie benachrichtigen, wenn profitable Möglichkeiten verfügbar werden.\n\nBereitstehend,\nAn Bord Ihres Dienstes</t>
+    <t id="3209">Kommandant,\n\nDRINGENDE ROUTENWARNUNG\n\nMein Bedrohungsaufklärungssystem hat festgestellt, dass Sektor %1 \(Bedrohungsstufe %2\) jetzt in meiner geplanten Handelsroute liegt. Für die Sicherheit des Schiffes und der Besatzung breche ich sofort die aktuelle Handelsoperation ab.\n\nDURCHGEFÜHRTE MAßNAHMEN:\n- Alle Handelsaufträge storniert\n- Rückkehr zum sicheren Betriebsmodus\n- Werde alternative Handelsroute finden, die gefährliche Sektoren vermeidet\n- Ladungshandhabung: Automatisch \(wird bei Bedarf Ladung an sicherem Ort verkaufen\)\n\nDas dynamische Schwarze-Liste-System wird zukünftige Handels durch diesen Sektor verhindern, bis die Bedrohung beseitigt ist.\n\nSicherheit hat oberste Priorität.\n\nMit Wachsamkeit,\nAn Bord von %3</t>
+    <t id="3210">Kommandant,\n\nFLUCHTROUTE INITIIERT\n\nIch befinde mich derzeit in schwarzem Sektor %1 und habe eine Handelsroute gefunden, die mir eine sichere Flucht ermöglicht.\n\nHANDELSROUTE:\nKaufen: %2 \(Sektor: %3\)\nVerkaufen: %4 \(Sektor: %5\)\nWare: %6 \(x%7\)\nErwarteter Gewinn: %8 Cr\n\nDas Schiff wird den schwarzen Sektor nach Abschluss dieses Handels verlassen.\n\nHochachtungsvoll,\nAn Bord Ihres Dienstes</t>
+    <t id="3211">Kommandant,\n\nISOLIERTER HANDELSMODUS\n\nIch befinde mich derzeit in Sektor %2, aber alle Routen zu anderen Sektoren sind durch schwarze Hub-Sektoren blockiert. Das bedeutet, ich kann nur innerhalb meines aktuellen Sektors handeln, bis sich die Schwarze-Liste-Situation ändert.\n\nSITUATION:\nAktueller Sektor: %2\nStatus: Isoliert \(nicht-schwarzer Sektor mit blockierten Routen\)\nHandelsmodus: Nur Sektor-interner Handel\n\nMein Handelssystem hat automatisch Gewinnschwellen angepasst, um verfügbare Sektor-interner Handelsmöglichkeiten zu priorisieren.\n\nIch werde die Situation weiter überwachen und Sie benachrichtigen, wenn Routen wieder verfügbar werden.\n\nHochachtungsvoll,\nAn Bord von %1</t>
+    <t id="3218">Kommandant,\n\nROUTENWEGÄNDERUNG ERKANNT\n\nBeim Betreten von Sektor %1 hat mein Navigationssystem festgestellt, dass sich die Route zu meinem Ziel %2 \(%3\) geändert hat.\n\nWEGANALYSE:\n- Normale Distanz: %4 Sprünge\n- Schwarze-Liste-bewusste Distanz: %5\n- Status: %6\n\nMein Navigationscomputer zeigt an, dass die bevorzugte Route aufgrund von Sektor-Reisebeschränkungen nicht mehr gangbar ist. Für die Sicherheit des Schiffes und der Besatzung breche ich sofort die aktuelle Handelsoperation ab.\n\nDURCHGEFÜHRTE MAßNAHMEN:\n- Alle Handelsaufträge storniert\n- Rückkehr zum sicheren Betriebsmodus\n- Werde alternative Handelsroute finden, die blockierte Sektoren vermeidet\n- Ladungshandhabung: Automatisch \(wird bei Bedarf Ladung an sicherem Ort verkaufen\)\n\nMein Navigationssystem wird automatisch blockierte Sektoren bei zukünftiger Routenplanung vermeiden.\n\nSicherheit hat oberste Priorität.\n\nMit Wachsamkeit,\nAn Bord von %7</t>
     <t id="3219">Sektor %1 geräumt - Alle Bedrohungen beseitigt</t>
     <t id="3238">Sektor %1 auf der Sperrliste - feindliche Bedrohung erkannt</t>
     <t id="3240">Sektor %1 - feindliche Bedrohung erkannt</t>
@@ -221,11 +221,11 @@
     <t id="3301">Routen blockiert: %1</t>
     <t id="3302">Alle Geschäfte abgelehnt: %1</t>
     <t id="3303">Verstoß gegen Handelsregeln: %1</t>
-    <t id="3304">Commander,\n\nHandel blockiert - alle nutzbaren Routen führen durch gesperrte Sektoren.\n\nSchiff: %1\nSektor: %2\nReichweite: %3 Sprung/Sprünge\nVersuche: %4\n\nAlle Handelsrouten in Reichweite werden durch die Bedrohungsaufklärung oder Sperrlisten-Einstellungen blockiert. Das Schiff kann keine profitable Station sicher erreichen.\n\nVorschläge:\n- Sperrlisten-Einstellungen prüfen (GalaxyTrader Einstellungen &gt; Handel)\n- Handelsreichweite erhöhen, um Routen um gesperrte Sektoren herum zu finden\n- Dieses Schiff in einen Sektor mit besserer Anbindung verlegen\n- Prüfen, ob sich die Bedrohungslage kürzlich geändert hat</t>
-    <t id="3305">Commander,\n\nalle Handelskandidaten wurden nach der Auswertung abgelehnt.\n\nSchiff: %1\nSektor: %2\nReichweite: %3 Sprung/Sprünge\nMindestgewinn: %4 Cr\nVersuche: %5\n\nAufschlüsselung der Ablehnungen (ausgewertet %6):\n  Gewinn zu gering: %7\n  Andocken eingeschränkt: %8\n  Menge zu klein: %9\n  Außer Reichweite: %10\n  Gesperrt/Weg blockiert: %11\n</t>
-    <t id="3306">Commander,\n\nVerstoß gegen Handelsregeln - die Zielstationen lehnen Geschäfte mit diesem Schiff ab.\n\nSchiff: %1\nSektor: %2\nVersuche: %3\n\nMögliche Ursachen:\n- Beschränkungen für Baulager (die Station ist ein Baulager)\n- Handelsbeschränkungen von Träger- und Hilfsschiffen\n- Änderung der Handelsregeln nach Suchbeginn\n- Beschränkungen durch Stationsbesitz oder Fraktion\n\nVorschläge:\n- Handelsregeln der Station prüfen\n- IgnoreCarrierAux / IgnoreBuildStorage in den GT-Einstellungen prüfen\n- Handelsreichweite erhöhen, um andere Stationen zu finden</t>
-    <t id="3307">Commander,\n\nkeine Geschäfte verfügbar - %1.\n\nSchiff: %2\nSektor: %3\nReichweite: %4 Sprung/Sprünge\nMindestgewinn: %5 Cr\nVersuche: %6 (Abklingzeit erreicht %7s)\n\nNeueste Ablehnungsstatistik (ausgewertet %8):\n  Gewinn zu gering: %9\n  Andocken eingeschränkt: %10\n  Menge zu klein: %11\n  Außer Reichweite: %12\n  Gesperrt/Weg blockiert: %13%14\n\nLetzte Versuche (neueste zuerst):</t>
-    <t id="3308">\n  (für diesen Versuch wurden keine Statistiken erfasst)</t>
+    <t id="3304">Commander,\n\nHandel blockiert - alle nutzbaren Routen führen durch gesperrte Sektoren.\n\nSchiff: %1\nSektor: %2\nReichweite: %3 Sprung/Sprünge\nVersuche: %4\n\nAlle Handelsrouten in Reichweite werden durch die Bedrohungsaufklärung oder Sperrlisten-Einstellungen blockiert. Das Schiff kann keine profitable Station sicher erreichen.\n\nVorschläge:\n- Sperrlisten-Einstellungen prüfen \(GalaxyTrader Einstellungen &gt; Handel\)\n- Handelsreichweite erhöhen, um Routen um gesperrte Sektoren herum zu finden\n- Dieses Schiff in einen Sektor mit besserer Anbindung verlegen\n- Prüfen, ob sich die Bedrohungslage kürzlich geändert hat</t>
+    <t id="3305">Commander,\n\nalle Handelskandidaten wurden nach der Auswertung abgelehnt.\n\nSchiff: %1\nSektor: %2\nReichweite: %3 Sprung/Sprünge\nMindestgewinn: %4 Cr\nVersuche: %5\n\nAufschlüsselung der Ablehnungen \(ausgewertet %6\):\n  Gewinn zu gering: %7\n  Andocken eingeschränkt: %8\n  Menge zu klein: %9\n  Außer Reichweite: %10\n  Gesperrt/Weg blockiert: %11\n</t>
+    <t id="3306">Commander,\n\nVerstoß gegen Handelsregeln - die Zielstationen lehnen Geschäfte mit diesem Schiff ab.\n\nSchiff: %1\nSektor: %2\nVersuche: %3\n\nMögliche Ursachen:\n- Beschränkungen für Baulager \(die Station ist ein Baulager\)\n- Handelsbeschränkungen von Träger- und Hilfsschiffen\n- Änderung der Handelsregeln nach Suchbeginn\n- Beschränkungen durch Stationsbesitz oder Fraktion\n\nVorschläge:\n- Handelsregeln der Station prüfen\n- IgnoreCarrierAux / IgnoreBuildStorage in den GT-Einstellungen prüfen\n- Handelsreichweite erhöhen, um andere Stationen zu finden</t>
+    <t id="3307">Commander,\n\nkeine Geschäfte verfügbar - %1.\n\nSchiff: %2\nSektor: %3\nReichweite: %4 Sprung/Sprünge\nMindestgewinn: %5 Cr\nVersuche: %6 \(Abklingzeit erreicht %7s\)\n\nNeueste Ablehnungsstatistik \(ausgewertet %8\):\n  Gewinn zu gering: %9\n  Andocken eingeschränkt: %10\n  Menge zu klein: %11\n  Außer Reichweite: %12\n  Gesperrt/Weg blockiert: %13%14\n\nLetzte Versuche \(neueste zuerst\):</t>
+    <t id="3308">\n  \(für diesen Versuch wurden keine Statistiken erfasst\)</t>
     <t id="3309">Hinweis: %1</t>
     <t id="3310">alle Geschäfte von der Flotte reserviert</t>
     <t id="3311">Handelsangebote während der Prüfung abgelaufen</t>
@@ -236,16 +236,16 @@
     <t id="3316">Viele Kandidaten scheiterten an der Andockprüfung. Prüfen Sie die Andockbeschränkungen der Stationen.</t>
     <t id="3317">Sperrlisten-Beschränkungen haben viele Routen gefiltert. Prüfen Sie die Bedrohungseinstellungen.</t>
     <t id="3318">Viele Kandidaten lagen außerhalb der Reichweite. Erhöhen Sie ggf. die Maximalentfernung.</t>
-    <t id="3319">Es wurden noch keine Ablehnungsstatistiken erfasst (vermutlich wurde für dieses Schiff keine Auswertung abgeschlossen).</t>
+    <t id="3319">Es wurden noch keine Ablehnungsstatistiken erfasst \(vermutlich wurde für dieses Schiff keine Auswertung abgeschlossen\).</t>
     <t id="3320">Es wurden keine Angebote ausgewertet. Erhöhen Sie die Reichweite oder prüfen Sie, ob Märkte sichtbar und nicht gesperrt sind.</t>
     <t id="3321">Sperrlisten- und Wegbeschränkungen haben viele Routen gefiltert. Prüfen Sie Sperrlisten und Bedrohungseinstellungen.</t>
-    <t id="3322">Viele Kandidaten lagen außerhalb der Reichweite. Erhöhen Sie ggf. die Maximalentfernung (Kauf/Verkauf).</t>
+    <t id="3322">Viele Kandidaten lagen außerhalb der Reichweite. Erhöhen Sie ggf. die Maximalentfernung \(Kauf/Verkauf\).</t>
     <t id="3323">vor %1</t>
     <t id="3324">%1 | %2 | abgel.: %3</t>
     <t id="3325">beschäftigt</t>
-    <t id="3326">beschäftigt (Stapel)</t>
+    <t id="3326">beschäftigt \(Stapel\)</t>
     <t id="3327">Heimat-Aktualisierung</t>
-    <t id="3328">reserviert (Flotte)</t>
+    <t id="3328">reserviert \(Flotte\)</t>
     <t id="3329">GESPERRT</t>
     <t id="3330">alle abgelehnt</t>
     <t id="3331">Handelsregeln</t>
@@ -272,34 +272,34 @@
     <t id="3405">Gesamtgewinn der Flotte: %1\n</t>
     <t id="3406">Abgeschlossene Geschäfte gesamt: %1\n</t>
     <t id="3407">Durchschnittsgewinn pro Geschäft: %1\n</t>
-    <t id="3408">\n=== LEISTUNG EINZELNER SCHIFFE (TOP 15) ===\n</t>
+    <t id="3408">\n=== LEISTUNG EINZELNER SCHIFFE \(TOP 15\) ===\n</t>
     <t id="3409">GalaxyTrader MK3 Flottenbericht</t>
     <t id="3410">=== GALAXYTRADER MK3 HANDELSANALYSE ===\n\n</t>
     <t id="3411">=== ANALYSE DES HANDELSVOLUMENS ===\n</t>
     <t id="3412">Eindeutige Handelsrouten gesamt: %1\n</t>
     <t id="3413">Aktive Handelsschiffe: %1\n</t>
     <t id="3414">\n=== RENTABILITÄTSANALYSE ===\n</t>
-    <t id="3415">Profitabelstes Schiff: %1 (%2)\n</t>
+    <t id="3415">Profitabelstes Schiff: %1 \(%2\)\n</t>
     <t id="3416">GalaxyTrader MK3 Trainingsfortschritt</t>
     <t id="3417">K.A.</t>
     <t id="3420">Verkauf eingereiht: %1 %2 an %3. Erwarteter Wert: %4.</t>
     <t id="3421">Lieferung eingereiht: %1 %2 an %3.</t>
-    <t id="3422">Einschreibung an der Handelsakademie: %1 (%2)</t>
-    <t id="3423">Trainingshinweis: %1 (%2)</t>
-    <t id="3424">Training unterbrochen: %1 (%2)</t>
-    <t id="3425">%1: %2 (%3)</t>
+    <t id="3422">Einschreibung an der Handelsakademie: %1 \(%2\)</t>
+    <t id="3423">Trainingshinweis: %1 \(%2\)</t>
+    <t id="3424">Training unterbrochen: %1 \(%2\)</t>
+    <t id="3425">%1: %2 \(%3\)</t>
     <t id="3418">Zeige Top %1 von %2 aktiven Schiffen\n</t>
     <t id="3419">#%1 %2: %3, %4 Geschäfte [%5]\n</t>
     <t id="3430">AKTIV</t>
     <t id="3432">BLOCKIERT</t>
     <t id="3433">\n+%1 weitere Schiffe nicht angezeigt\n</t>
     <t id="3434">\n=== STATUS DES XP-TRAININGSSYSTEMS ===\n</t>
-    <t id="3435">Blockierte Schiffe (Training nötig): %1\n</t>
+    <t id="3435">Blockierte Schiffe \(Training nötig\): %1\n</t>
     <t id="3436">Schiffe derzeit im Training: %1\n</t>
     <t id="3437">Benötigte Trainingsstufen: %1\n</t>
     <t id="3438">\n=== ZUSAMMENFASSUNG DER MARKTAUFKLÄRUNG ===\n</t>
     <t id="3439">Gefundene Marktchancen: %1\n</t>
-    <t id="3440">Beste Chance: %1 %2 (%3%% Potenzial)\n</t>
+    <t id="3440">Beste Chance: %1 %2 \(%3%% Potenzial\)\n</t>
     <t id="3441">\n=== STATUS DER FLOTTENKOORDINATION ===\n</t>
     <t id="3442">Aktive Routenreservierungen: %1\n</t>
     <t id="3443">Max. Schiffe pro Route: %1\n</t>
@@ -312,23 +312,23 @@
     <t id="3450">=== AKTUALISIERUNG DES TRAININGSFORTSCHRITTS ===\n\n</t>
     <t id="3451">Schiffe im Training: %1\n\n</t>
     <t id="3452">%1: %2%% erledigt, %3 Min. verbleibend\n</t>
-    <t id="3245">Sperrliste hinzufügen (dauerhaft)</t>
-    <t id="3246">Freigabeliste hinzufügen (dauerhaft)</t>
-    <t id="3247">Ignorieren (diese Bedrohung)</t>
+    <t id="3245">Sperrliste hinzufügen \(dauerhaft\)</t>
+    <t id="3246">Freigabeliste hinzufügen \(dauerhaft\)</t>
+    <t id="3247">Ignorieren \(diese Bedrohung\)</t>
     <t id="3248">Sektor %1 dauerhaft gesperrt</t>
     <t id="3249">Sektor %1 von der dauerhaften Sperrliste entfernt</t>
     <t id="3250">Sektor %1 dauerhaft freigegeben - von Auto-Bedrohung ausgenommen</t>
     <t id="3251">Sektor %1 von der dauerhaften Freigabeliste entfernt</t>
     <t id="3252">GT Sektor-Sperrliste: ungültiges Sektorziel</t>
     <t id="3253">Sektor %1 für die aktuelle Bedrohung ignoriert</t>
-    <t id="3254">Sperrliste entfernen (dauerhaft)</t>
-    <t id="3255">Freigabeliste entfernen (dauerhaft)</t>
+    <t id="3254">Sperrliste entfernen \(dauerhaft\)</t>
+    <t id="3255">Freigabeliste entfernen \(dauerhaft\)</t>
     <t id="3256">Reparaturauftrag für Hülle und Komponenten bei %1 erteilt.\nAktuelle Hülle: %2%%. Genehmigtes Budget: %3 Cr.</t>
     <t id="3257">Nachschubauftrag bei %1 erteilt.%2</t>
     <t id="3258">%1 %2 kaufen</t>
     <t id="3259">%1 %2 verkaufen</t>
     <t id="3220">Kommandant,\n\nFEINDSCHIFF ENTKOMEN\n\nUnser Bedrohungsaufklärungssystem hat das Feindschiff %3 verloren, das aus schwarzem Sektor %1 entkommen ist.\n\nDETAILS:\n- Entkommenes Schiff: %3\n- Verlassener Sektor: %1\n- Zielsektor: %2\n- Status: Verfolgung verloren - Schiff hat unseren überwachten Bereich verlassen\n\nWährend dieses Schiff keine Bedrohung mehr in Sektor %1 darstellt, haben wir den Sichtkontakt verloren und können seinen aktuellen Status oder seine Absichten in Sektor %2 nicht bestätigen.\n\nUnsere Verfolgungssysteme werden Sektor %1 weiter auf verbleibende Bedrohungen überwachen. Wenn alle verfolgten Feinde gehen oder eliminiert werden, wird der Sektor automatisch von der Schwarzen Liste entfernt.\n\nMit Wachsamkeit,\nBedrohungsaufklärungssystem</t>
-    <t id="3221">Kommandant,\n\nIch konnte keine profitablen Handelsmöglichkeiten in größerer Entfernung (bis zu %3 Sprüngen) finden, da diese Routen derzeit aufgrund von Sektor-Reisebeschränkungen (schwarze Wege) nicht erreichbar sind.\n\nSITUATION:\nAktueller Sektor: %2\nUrsprünglicher Suchbereich: %3 Sprünge\nFallback-Suchbereich: %4 Sprünge\n\nIch werde meine Suche nun auf nahegelegene Sektoren innerhalb von %4 Sprüngen konzentrieren, wo Routen wahrscheinlicher zugänglich sind. Dies sollte mir helfen, profitable Handels zu finden, die zuvor aufgrund von Distanzbeschränkungen herausgefiltert wurden, nicht aufgrund tatsächlicher Unprofitabilität.\n\nIch werde Sie benachrichtigen, wenn ich geeignete Handelsmöglichkeiten in der nahen Umgebung finde.\n\nHochachtungsvoll,\nAn Bord von %1</t>
+    <t id="3221">Kommandant,\n\nIch konnte keine profitablen Handelsmöglichkeiten in größerer Entfernung \(bis zu %3 Sprüngen\) finden, da diese Routen derzeit aufgrund von Sektor-Reisebeschränkungen \(schwarze Wege\) nicht erreichbar sind.\n\nSITUATION:\nAktueller Sektor: %2\nUrsprünglicher Suchbereich: %3 Sprünge\nFallback-Suchbereich: %4 Sprünge\n\nIch werde meine Suche nun auf nahegelegene Sektoren innerhalb von %4 Sprüngen konzentrieren, wo Routen wahrscheinlicher zugänglich sind. Dies sollte mir helfen, profitable Handels zu finden, die zuvor aufgrund von Distanzbeschränkungen herausgefiltert wurden, nicht aufgrund tatsächlicher Unprofitabilität.\n\nIch werde Sie benachrichtigen, wenn ich geeignete Handelsmöglichkeiten in der nahen Umgebung finde.\n\nHochachtungsvoll,\nAn Bord von %1</t>
     <t id="3222">Kommandant,\n\nSEKTOR AUF SCHWARZE LISTE GESETZT\n\nUnser Bedrohungsaufklärungssystem hat feindliche Aktivität in Sektor %1 erkannt und diesen Sektor automatisch auf die Schwarze Liste gesetzt, um unsere Handelsoperationen zu schützen.\n\nERKANNTE FEINDSCHIFFE:\n%2\n\nERKANNT VON: %3\n\nFür die Sicherheit unserer Schiffe und Besatzung wurden alle Handelsrouten durch diesen Sektor blockiert. Unsere Schiffe werden automatisch um diesen Sektor herum routen, bis die Bedrohung eliminiert ist.\n\nDer Sektor wird automatisch von der Schwarzen Liste entfernt, sobald alle verfolgten Feindschiffe eliminiert sind oder das Gebiet verlassen.\n\nMit Wachsamkeit,\nBedrohungsaufklärungssystem</t>
     <t id="3223">Kommandant,\n\nIch kann keine zugängliche Trainingsstation für meine Prüfung der Stufe %1 finden. Ich werde mit Handelsoperationen fortfahren, wie angewiesen, aber ich verstehe, dass ich keine Erfahrungspunkte erhalten werde, bis ich die erforderliche Ausbildung abschließen kann. Nach diesem Handelslauf werde ich erneut nach einer möglichen Trainingsmöglichkeit suchen.\n\nHochachtungsvoll,\nAn Bord von %2</t>
     <t id="3224">Trainingslizenzgebühr: %1 Cr</t>
@@ -341,8 +341,8 @@
     <t id="3227">Rumpf verloren, Würde wartet auf Abholung</t>
     <t id="3228">Kommandant %1,\n\n%2 meldet sich aus %3. Mein Schiff ist explodiert. Ich nicht. Ich bin jetzt die teuerste schwebende Fracht der Flotte.\n\nKartenmarkierung angehängt. Bitte beeilen Sie sich - ich war mitten in einer Rechnung.\n\nProfessionell schwebend,\n%2</t>
     <t id="3229">Pilot gerettet - Sauerstoffsucht geheilt</t>
-    <t id="3230">Kommandant %1,\n\nFlottenmeldung: %2 wurde von %3 (%4) aufgesammelt und stellt Ihnen keine verlängerte EVA-Ausbildung mehr in Rechnung.\n\nRegistrierung wird neu verknüpft. Empfehlung: keine Fragen zum alten Schiff.\n\nVerlegen,\n%2</t>
-    <t id="3231">Commander,\n\nich konnte %2 von %1 (%4 Einheiten) bei %3 nicht abschließen. Das Geschäft platzte, bevor etwas übergeben wurde.\n\n%5 %6\n\nLaderaum: %7. %8\n\nIch suche eine andere Route.\n\nHochachtungsvoll,\nan Bord der %9</t>
+    <t id="3230">Kommandant %1,\n\nFlottenmeldung: %2 wurde von %3 \(%4\) aufgesammelt und stellt Ihnen keine verlängerte EVA-Ausbildung mehr in Rechnung.\n\nRegistrierung wird neu verknüpft. Empfehlung: keine Fragen zum alten Schiff.\n\nVerlegen,\n%2</t>
+    <t id="3231">Commander,\n\nich konnte %2 von %1 \(%4 Einheiten\) bei %3 nicht abschließen. Das Geschäft platzte, bevor etwas übergeben wurde.\n\n%5 %6\n\nLaderaum: %7. %8\n\nIch suche eine andere Route.\n\nHochachtungsvoll,\nan Bord der %9</t>
     <t id="3232">Der Partner konnte die Fracht nicht aufnehmen - vermutlich voller Lagerraum, ein geändertes Kaufangebot oder der falsche Empfänger für diese Lieferung.</t>
     <t id="3233">Unser Laderaum konnte nicht mehr von dieser Ware aufnehmen.</t>
     <t id="3234">Der Verkäufer hatte nicht genug Bestand, um das Geschäft zu erfüllen.</t>
@@ -358,7 +358,7 @@
     <t id="80001">Ware %s zur Schwarzen Liste hinzugefügt</t>
     <t id="80002">Ware %s von der Blacklist entfernt</t>
     <t id="80003">Ware %s zur Weißen Liste hinzugefügt</t>
-    <t id="80004">Automatisch auf die schwarze Liste gesetzt (schlechte Leistung): %s</t>
+    <t id="80004">Automatisch auf die schwarze Liste gesetzt \(schlechte Leistung\): %s</t>
     <t id="80005">Gefährliche Ware priorisiert: %s</t>
     <t id="80006">Warenfilter: %s aktiv, %s Handel gesperrt</t>
     <t id="80007">Alle Warenfilter gelöscht</t>
@@ -411,27 +411,27 @@
     <t id="9121">Aktiviert intelligente Flottenkoordinationsfunktionen einschließlich Routenoptimierung und Lastausgleich.</t>
     <t id="9123">Ermöglicht das Teilen profitabler Handelsmöglichkeiten zwischen Flottenmitgliedern für bessere Koordination.</t>
     <t id="9131">Steuert, wie viele Benachrichtigungen angezeigt werden: 0=Ruhe, 1=Nur wichtig, 2=Alle Benachrichtigungen</t>
-    <t id="9141">Sendet Schiffe automatisch zur Reparatur nach Abschluss von Handels, wenn Rumpf unter Schwelle fällt. Nur für erfahrene Piloten (Level 12+). Schiffe wählen geeignete Einrichtung: S/M Ausrüstungsdock, L/XL Werft.</t>
+    <t id="9141">Sendet Schiffe automatisch zur Reparatur nach Abschluss von Handels, wenn Rumpf unter Schwelle fällt. Nur für erfahrene Piloten \(Level 12+\). Schiffe wählen geeignete Einrichtung: S/M Ausrüstungsdock, L/XL Werft.</t>
     <t id="9142">Rumpfprozentsatz, unter dem Auto-Reparatur ausgelöst wird. Standard: 95%. Schiffe gehen automatisch zur nächsten Reparatureinrichtung, wenn beschädigt.</t>
-    <t id="9411">Wenn aktiviert, warten Minen-Schiffe beim Auswerten eigener Ressourcen-Sonden im Sektor (+5s pro Sonde über einer). Das GT-Pilotenlevel skaliert diese Wartezeit linear vom vollen Wert auf Stufe 1 bis 5 Sekunden auf Stufe 15 (nur GT-XP-Modus, wenn Wartezeit über 5 Sekunden). Deaktiviert = kein Warten (Vanilla-Verhalten).</t>
-    <t id="9412">Lenkt MK3/MK4-Schiffe beim Sortieren geprüfter Geschäfte zu näher gelegenen Kaufstationen. Auswahlwertung = Handelswertung / (1 + Sprünge Schiff-Kauf x Gewichtung). Regler 0-100 (0 = aus; 4 = Standard 0,04). Beeinflusst weder das Cache-Ranking noch territoriale Reichweitengrenzen.</t>
-    <t id="9143">Mindest-Pilotenlevel erforderlich für Auto-Reparatur-Funktion. Standard: 12 (erfahrene Händler). Niedrigere Level-Piloten müssen manuell reparieren.</t>
-    <t id="9104">Maximaler relativer Preis für Verkaufsangebote (Schiff kauft VON Stationen). Bereich: -1.0 bis +1.0. Standard: 0.5 (50% über Durchschnitt). Höher = teurer aber mehr Optionen.</t>
-    <t id="9105">Minimaler relativer Preis für Kaufangebote (Schiff verkauft AN Stationen). Bereich: -1.0 bis +1.0. Standard: -0.5 (50% unter Durchschnitt). Niedriger = günstigere Käufer aber mehr Optionen.</t>
-    <t id="9106">Verkaufspreis max für isolierte Schiffe (in einzelnen Sektor feststecken). Bereich: -1.0 bis +1.0. Standard: 0.5.</t>
-    <t id="9107">Kaufpreis min für isolierte Schiffe (in einzelnen Sektor feststecken). Bereich: -1.0 bis +1.0. Standard: -0.5.</t>
-    <t id="9108">Verkaufspreis max für Fallback-Suche (letzter Ausweg, wenn normale Suche fehlschlägt). Bereich: -1.0 bis +1.0. Standard: 0.5. Fallback-Suche verwendet MaxDistance=2 und entspannte Gewinnschwellen.</t>
-    <t id="9109">Kaufpreis min für Fallback-Suche (letzter Ausweg, wenn normale Suche fehlschlägt). Bereich: -1.0 bis +1.0. Standard: -0.5. Fallback-Suche verwendet MaxDistance=2 und entspannte Gewinnschwellen.</t>
-    <t id="9116">Basisminimumgewinn auf Level 15 für einen mittleren Trader (Referenzfracht 8200). Der tatsächliche MinAbsoluteProfit wird pro Pilot berechnet und nach Fracht skaliert:\n\nbase(L) = Basis * ((L-1)^2 / 14^2)\nskaliert = Basis(L) * (Fracht / 8200)\nfinal = max(skaliert, 25% von Basis(L))\n\nAuf 0 setzen, um jeden Gewinn zu akzeptieren (es gelten nur ROI/Distanz/andere Filter).</t>
-    <t id="9125">Minimales Spielergeld (Kredite) erforderlich, bevor Schiffe nach Trades suchen. Wenn Spielergeld unter diese Schwelle fällt, überspringen alle Schiffe Handelssuchen und warten, verhindern teures Cache-Scannen, das Spiel stottert. Bereich: 1.000 - 100.000 Cr. Standard: 1.000 Cr.</t>
-    <t id="9124">Maximaler prozentualer ROI-Abfall vom zwischengespeicherten Wert vor der Ablehnung des Handels. Beispiel: 20 % zwischengespeicherter ROI mit 15 % Toleranz akzeptiert bis zu 17 % ROI (14 % Rückgang).</t>
-    <t id="9126">Minuten im Dock, bevor zum Freigeben des Dockplatzes abgedockt wird (0-60). 0 = bleibt angedockt, bis neue Arbeit gefunden wird. Standard: 1 Minute.</t>
-    <t id="9154">Alle Sektoren, die feindlichen Fraktionen gehören, automatisch auf die schwarze Liste setzen (Kontrollkästchen "Beziehung" in der schwarzen Liste)</t>
-    <t id="9155">Mindestbedrohungsstufe (1-5), die erforderlich ist, um einen Sektor auf die schwarze Liste zu setzen:\n2=Mittel (Einzelangriff)\n3=Mittel-Hoch (feindliche Fraktionen)\n4=Hoch (Großkampfschiffe/Raketen)\n5=Sehr hoch (Xenon/Khaak)</t>
-    <t id="9156">Bedrohungsvermeidungs-Schwarze Liste manuell neu erstellen (nützlich, wenn gelöscht)</t>
+    <t id="9411">Wenn aktiviert, warten Minen-Schiffe beim Auswerten eigener Ressourcen-Sonden im Sektor \(+5s pro Sonde über einer\). Das GT-Pilotenlevel skaliert diese Wartezeit linear vom vollen Wert auf Stufe 1 bis 5 Sekunden auf Stufe 15 \(nur GT-XP-Modus, wenn Wartezeit über 5 Sekunden\). Deaktiviert = kein Warten \(Vanilla-Verhalten\).</t>
+    <t id="9412">Lenkt MK3/MK4-Schiffe beim Sortieren geprüfter Geschäfte zu näher gelegenen Kaufstationen. Auswahlwertung = Handelswertung / \(1 + Sprünge Schiff-Kauf x Gewichtung\). Regler 0-100 \(0 = aus; 4 = Standard 0,04\). Beeinflusst weder das Cache-Ranking noch territoriale Reichweitengrenzen.</t>
+    <t id="9143">Mindest-Pilotenlevel erforderlich für Auto-Reparatur-Funktion. Standard: 12 \(erfahrene Händler\). Niedrigere Level-Piloten müssen manuell reparieren.</t>
+    <t id="9104">Maximaler relativer Preis für Verkaufsangebote \(Schiff kauft VON Stationen\). Bereich: -1.0 bis +1.0. Standard: 0.5 \(50% über Durchschnitt\). Höher = teurer aber mehr Optionen.</t>
+    <t id="9105">Minimaler relativer Preis für Kaufangebote \(Schiff verkauft AN Stationen\). Bereich: -1.0 bis +1.0. Standard: -0.5 \(50% unter Durchschnitt\). Niedriger = günstigere Käufer aber mehr Optionen.</t>
+    <t id="9106">Verkaufspreis max für isolierte Schiffe \(in einzelnen Sektor feststecken\). Bereich: -1.0 bis +1.0. Standard: 0.5.</t>
+    <t id="9107">Kaufpreis min für isolierte Schiffe \(in einzelnen Sektor feststecken\). Bereich: -1.0 bis +1.0. Standard: -0.5.</t>
+    <t id="9108">Verkaufspreis max für Fallback-Suche \(letzter Ausweg, wenn normale Suche fehlschlägt\). Bereich: -1.0 bis +1.0. Standard: 0.5. Fallback-Suche verwendet MaxDistance=2 und entspannte Gewinnschwellen.</t>
+    <t id="9109">Kaufpreis min für Fallback-Suche \(letzter Ausweg, wenn normale Suche fehlschlägt\). Bereich: -1.0 bis +1.0. Standard: -0.5. Fallback-Suche verwendet MaxDistance=2 und entspannte Gewinnschwellen.</t>
+    <t id="9116">Basisminimumgewinn auf Level 15 für einen mittleren Trader \(Referenzfracht 8200\). Der tatsächliche MinAbsoluteProfit wird pro Pilot berechnet und nach Fracht skaliert:\n\nbase\(L\) = Basis * \(\(L-1\)^2 / 14^2\)\nskaliert = Basis\(L\) * \(Fracht / 8200\)\nfinal = max\(skaliert, 25% von Basis\(L\)\)\n\nAuf 0 setzen, um jeden Gewinn zu akzeptieren \(es gelten nur ROI/Distanz/andere Filter\).</t>
+    <t id="9125">Minimales Spielergeld \(Kredite\) erforderlich, bevor Schiffe nach Trades suchen. Wenn Spielergeld unter diese Schwelle fällt, überspringen alle Schiffe Handelssuchen und warten, verhindern teures Cache-Scannen, das Spiel stottert. Bereich: 1.000 - 100.000 Cr. Standard: 1.000 Cr.</t>
+    <t id="9124">Maximaler prozentualer ROI-Abfall vom zwischengespeicherten Wert vor der Ablehnung des Handels. Beispiel: 20 % zwischengespeicherter ROI mit 15 % Toleranz akzeptiert bis zu 17 % ROI \(14 % Rückgang\).</t>
+    <t id="9126">Minuten im Dock, bevor zum Freigeben des Dockplatzes abgedockt wird \(0-60\). 0 = bleibt angedockt, bis neue Arbeit gefunden wird. Standard: 1 Minute.</t>
+    <t id="9154">Alle Sektoren, die feindlichen Fraktionen gehören, automatisch auf die schwarze Liste setzen \(Kontrollkästchen "Beziehung" in der schwarzen Liste\)</t>
+    <t id="9155">Mindestbedrohungsstufe \(1-5\), die erforderlich ist, um einen Sektor auf die schwarze Liste zu setzen:\n2=Mittel \(Einzelangriff\)\n3=Mittel-Hoch \(feindliche Fraktionen\)\n4=Hoch \(Großkampfschiffe/Raketen\)\n5=Sehr hoch \(Xenon/Khaak\)</t>
+    <t id="9156">Bedrohungsvermeidungs-Schwarze Liste manuell neu erstellen \(nützlich, wenn gelöscht\)</t>
     <t id="9157">Weisen Sie die aktuelle dynamische Blacklist manuell allen GT Flottenkommandantenschiffen zu. Untergebene erben von ihrem Kommandanten.</t>
     <t id="9930">Sprachwarnungen zur Sperrliste:</t>
-    <t id="9931">Wenn aktiviert, spricht Betty Meldungen zum Hinzufügen und Löschen von Sperrlisteneinträgen mit Untertiteln. Wenn deaktiviert, erscheint nur eine kurze Bildschirmbenachrichtigung (ohne Sprache, ohne Untertitel).</t>
+    <t id="9931">Wenn aktiviert, spricht Betty Meldungen zum Hinzufügen und Löschen von Sperrlisteneinträgen mit Untertiteln. Wenn deaktiviert, erscheint nur eine kurze Bildschirmbenachrichtigung \(ohne Sprache, ohne Untertitel\).</t>
     <t id="6001">Lehrling</t>
     <t id="6002">Kurier</t>
     <t id="6003">Anbieter</t>
@@ -447,10 +447,10 @@
     <t id="9051">Bedrohungsvermeidung aktivieren:</t>
     <t id="9052">Schwelle für feindselige Beziehungen:</t>
     <t id="9053">Verwenden Sie die dynamische Blacklist:</t>
-    <t id="9151">Level 6+ Händler erkennen feindliche Schiffe und vermeiden gefährliche Routen. Deaktivierung stoppt alle Scans (verbessert die Leistung).</t>
+    <t id="9151">Level 6+ Händler erkennen feindliche Schiffe und vermeiden gefährliche Routen. Deaktivierung stoppt alle Scans \(verbessert die Leistung\).</t>
     <t id="9152">Markieren Sie nur Fraktionen, deren Verwandtschaft diesen Wert erreicht oder unterschreitet, als Bedrohung. Standard: -20 %</t>
-    <t id="9153">Automatisch gefährliche Sektoren (Bedrohungsstufe 3+) auf Schwarze Liste setzen, um Schiffe zu zwingen, um Bedrohungen herum zu routen. Verwendet Vanilla-Pfadfindung für alternative Routen.</t>
-    <t id="9060">Verteidigungsausrüstung Auto-Nachrüstung (Level 15)</t>
+    <t id="9153">Automatisch gefährliche Sektoren \(Bedrohungsstufe 3+\) auf Schwarze Liste setzen, um Schiffe zu zwingen, um Bedrohungen herum zu routen. Verwendet Vanilla-Pfadfindung für alternative Routen.</t>
+    <t id="9060">Verteidigungsausrüstung Auto-Nachrüstung \(Level 15\)</t>
     <t id="9061">Auto-Nachrüstung aktivieren:</t>
     <t id="9062">Gegenmaßnahmen auffüllen:</t>
     <t id="9063">Verteidigungsdrohnen auffüllen:</t>
@@ -460,20 +460,20 @@
     <t id="9067">Gegenmaßnahmen-Schwelle:</t>
     <t id="9068">Einheitliche Kapazitätsschwelle:</t>
     <t id="9069">Ausrüstungs-Balance-Profil:</t>
-    <t id="9161">Meister-Händler (Level 15) rüsten automatisch Verteidigungsausrüstung nach Handels auf. Gilt für Kommandanten-Level bei Untergebenen.</t>
-    <t id="9162">Alle Schiffe (S/M/L/XL). Separate Kapazität. Kritisch für Raketenabwehr.</t>
+    <t id="9161">Meister-Händler \(Level 15\) rüsten automatisch Verteidigungsausrüstung nach Handels auf. Gilt für Kommandanten-Level bei Untergebenen.</t>
+    <t id="9162">Alle Schiffe \(S/M/L/XL\). Separate Kapazität. Kritisch für Raketenabwehr.</t>
     <t id="9163">Nur L/XL Schiffe. Teilt einheitliche Kapazität mit anderen Einsetzbaren.</t>
     <t id="9164">Nur L/XL Schiffe. Wesentlich für Handelsoperationen. Teilt einheitliche Kapazität.</t>
     <t id="9165">Alle Schiffe. L/XL Schiffe teilen einheitliche Kapazität, S/M verwenden Laderaum.</t>
     <t id="9166">Nur L/XL Schiffe. Funktioniert mit Auto-Reparatur-System. Teilt einheitliche Kapazität.</t>
-    <t id="9167">Auffüllen, wenn Gegenmaßnahmen unter diesem Prozentsatz (alle Schiffe, separate Kapazität).</t>
-    <t id="9168">Auffüllen, wenn Gesamt-Einsetzbare unter diesem Prozentsatz (L/XL Schiffe: Drohnen + Türme teilen eine Kapazität).</t>
-    <t id="9169">Verteilung der einheitlichen Kapazität (L/XL Schiffe): Handelsorientiert (20/50/20/10), Ausgewogen (35/35/20/10), Defensiv (50/20/20/10), Schwere Verteidigung (40/30/20/10), Turm-Unterstützung (30/30/30/10). Verhältnisse: Verteidigung/Handel/Türme/Reparatur. Klicken zum Durchschalten der Optionen.</t>
+    <t id="9167">Auffüllen, wenn Gegenmaßnahmen unter diesem Prozentsatz \(alle Schiffe, separate Kapazität\).</t>
+    <t id="9168">Auffüllen, wenn Gesamt-Einsetzbare unter diesem Prozentsatz \(L/XL Schiffe: Drohnen + Türme teilen eine Kapazität\).</t>
+    <t id="9169">Verteilung der einheitlichen Kapazität \(L/XL Schiffe\): Handelsorientiert \(20/50/20/10\), Ausgewogen \(35/35/20/10\), Defensiv \(50/20/20/10\), Schwere Verteidigung \(40/30/20/10\), Turm-Unterstützung \(30/30/30/10\). Verhältnisse: Verteidigung/Handel/Türme/Reparatur. Klicken zum Durchschalten der Optionen.</t>
     <t id="9090">Schiffsmodifikationen</t>
     <t id="9091">Schiffsmodifikationen aktivieren</t>
-    <t id="9191">Installiert automatisch Consortium-Schiffs- und Triebwerksmodifikationen anhand von Pilotenstufe und Schiffsklasse. Bonusstufen nach Klasse: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Jede Bonusstufe erfordert die passende Trade Consortium-Forschung (Fleet Standard / Special Specification / Lost Consortium Ship Technology). Standardmäßig aus - in den globalen Einstellungen aktivieren. Beim Abbruch des Auftrags werden nur von GT installierte Modifikationen entfernt.</t>
+    <t id="9191">Installiert automatisch Consortium-Schiffs- und Triebwerksmodifikationen anhand von Pilotenstufe und Schiffsklasse. Bonusstufen nach Klasse: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Jede Bonusstufe erfordert die passende Trade Consortium-Forschung \(Fleet Standard / Special Specification / Lost Consortium Ship Technology\). Standardmäßig aus - in den globalen Einstellungen aktivieren. Beim Abbruch des Auftrags werden nur von GT installierte Modifikationen entfernt.</t>
     <t id="9192">Max. Blacklist-Umweg:</t>
-    <t id="9193">Zusätzliche Sprünge beim Umfahren von Blacklist-Sektoren gegenüber dem kürzesten Weg ohne Blacklist. 0 = keine Umwege (Trades mit Bypass überspringen). Höhere Werte erlauben längere Alternativrouten. Die Flucht aus einem Blacklist-Sektor wird durch diese Einstellung nicht begrenzt. Standard: 2.</t>
+    <t id="9193">Zusätzliche Sprünge beim Umfahren von Blacklist-Sektoren gegenüber dem kürzesten Weg ohne Blacklist. 0 = keine Umwege \(Trades mit Bypass überspringen\). Höhere Werte erlauben längere Alternativrouten. Die Flucht aus einem Blacklist-Sektor wird durch diese Einstellung nicht begrenzt. Standard: 2.</t>
     <t id="9606">Schaltet Schiffs- und Triebwerksmodifikationen der Trade Consortium Verlorenen Schiffstechnologie frei. Werden automatisch anhand von Schiffsklasse und Pilotenstufe installiert, wenn Schiffsmodifikationen aktiviert sind. Erfordert Trade Consortium Sonderspezifikation.</t>
     <t id="9605">Trade Consortium: Verlorene Schiffstechnologie des Konsortiums</t>
     <t id="9604">Schaltet Schiffs- und Triebwerksmodifikationen der Trade Consortium Sonderspezifikation frei. Werden automatisch anhand von Schiffsklasse und Pilotenstufe installiert, wenn Schiffsmodifikationen aktiviert sind. Erfordert Trade Consortium Flottenstandard.</t>
@@ -497,9 +497,9 @@
     <t id="9086">Klassisch</t>
     <t id="9087">Muster</t>
     <t id="9088">Namensmuster:</t>
-    <t id="9089">Platzhalter: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomar: {RS} {CB} {BL} usw. Umschlossener Betriebszustand: {[OPSTATE]} oder {-OPSTATE-} (Umrahmung je Flag, im Leerlauf ohne Umrahmung). Nutzt die Zustandsabkürzungen weiter unten. Leere Token entfallen; Leerzeichen werden zusammengefasst. Max. 128 Zeichen.</t>
-    <t id="9183">Den konfigurierten Heimatsektor im Schiffsnamen anzeigen (Präfix oder Suffix).</t>
-    <t id="9184">Benutzerdefiniertes Namensformat mit {TOKEN}-Platzhaltern statt Legacy-Layout. Erfordert GalaxyTrader-XP (kein Vanilla-XP-Modus).</t>
+    <t id="9089">Platzhalter: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomar: {RS} {CB} {BL} usw. Umschlossener Betriebszustand: {[OPSTATE]} oder {-OPSTATE-} \(Umrahmung je Flag, im Leerlauf ohne Umrahmung\). Nutzt die Zustandsabkürzungen weiter unten. Leere Token entfallen; Leerzeichen werden zusammengefasst. Max. 128 Zeichen.</t>
+    <t id="9183">Den konfigurierten Heimatsektor im Schiffsnamen anzeigen \(Präfix oder Suffix\).</t>
+    <t id="9184">Benutzerdefiniertes Namensformat mit {TOKEN}-Platzhaltern statt Legacy-Layout. Erfordert GalaxyTrader-XP \(kein Vanilla-XP-Modus\).</t>
     <t id="9092">Muster-Platzhalter</t>
     <t id="9093">Schiff: {MODEL} {MODELBASE} {TYPENAME} {BASE} {ID} {CLASS} {CLASSNAME}</t>
     <t id="9094">GT-XP: {XP} {LVL} {LVL_LABEL} {RANK} {RANKNUM} {STARS}</t>
@@ -508,7 +508,7 @@
     <t id="9097">Besatzung: {PILOT} {PILOTID} {FLEET} {COMMANDER} {COMMANDERID} {ORDER} {DORDER}</t>
     <t id="9098">Sektor: {SECTOR} | Statistik: {PROFIT} {TRADES} {SHIPPROFIT} {SHIPTRADES}</t>
     <t id="9099">Status-Marker:</t>
-    <t id="9100">{OPSTATE}: alle aktiven Flags, durch Leerzeichen getrennt (z. B. RR CL). Umschlossen: {linksOPSTATErechts} wiederholt sich je Flag (z. B. {[OPSTATE]} -&gt; [RR][CL], im Leerlauf -&gt; leer)</t>
+    <t id="9100">{OPSTATE}: alle aktiven Flags, durch Leerzeichen getrennt \(z. B. RR CL\). Umschlossen: {linksOPSTATErechts} wiederholt sich je Flag \(z. B. {[OPSTATE]} -&gt; [RR][CL], im Leerlauf -&gt; leer\)</t>
     <t id="9101">{STATUS}: blockiert, Training, Fallback oder isoliert</t>
     <t id="9102">{CB}: nur eigene Blacklist; in {OPSTATE} enthalten; nicht kombinieren</t>
     <t id="9082">Schiffsklasse anzeigen:</t>
@@ -517,8 +517,8 @@
     <t id="9172">Rangtitel in Schiffsnamen anzeigen</t>
     <t id="9173">Levelnummern in Schiffsnamen anzeigen</t>
     <t id="9174">Handelsstatus in Schiffsnamen anzeigen</t>
-    <t id="9178">Quelle für Schiffs-Basisnamen wählen: Modellname (mit Variante), Typname (generisch) oder Basisname (ohne Variante)</t>
-    <t id="9182">Schiffsklasse (S, M, L, XL) in Schiffsnamen anzeigen</t>
+    <t id="9178">Quelle für Schiffs-Basisnamen wählen: Modellname \(mit Variante\), Typname \(generisch\) oder Basisname \(ohne Variante\)</t>
+    <t id="9182">Schiffsklasse \(S, M, L, XL\) in Schiffsnamen anzeigen</t>
     <t id="9200">Debug-Einstellungen</t>
     <t id="9201">Aktivieren Sie die Debug-Protokollierung:</t>
     <t id="9202">Hauptumschalter für alle debug_text-Ausgaben. Wenn deaktiviert, wird alle Debug-Protokollierung unterdrückt. Wenn aktiviert, erscheinen Debug-Nachrichten im DebugLog basierend auf individuellen debug_text-Chance-Werten.</t>
@@ -530,7 +530,7 @@
     <t id="9225">Alle Einstellungen auf Standardwerte zurücksetzen:</t>
     <t id="9226">ALLE ZURÜCKSETZEN</t>
     <t id="9323">Entfernt alle Sektoren von der Bedrohungsaufklärungs-Schwarzen Liste. Dies löscht sofort alle schwarzen Sektoren und erlaubt Ihren Schiffen, zu zuvor blockierten Gebieten zu reisen. Verwenden Sie dies, wenn Sie das Bedrohungsvermeidungssystem zurücksetzen möchten oder wenn Sektoren fälschlicherweise auf die Schwarze Liste gesetzt wurden.</t>
-    <t id="9321">Setzt alle Gewinnstatistiken auf 0 für alle Piloten und Schiffe zurück. Verwenden Sie dies nach Upgrade auf v0.6.0, um aufgeblähte umsatzbasierte Statistiken zu löschen. Die Korrektur verfolgt jetzt tatsächlichen GEWINN (Umsatz - Kaufkosten). Handelsanzahlen und XP bleiben erhalten.</t>
+    <t id="9321">Setzt alle Gewinnstatistiken auf 0 für alle Piloten und Schiffe zurück. Verwenden Sie dies nach Upgrade auf v0.6.0, um aufgeblähte umsatzbasierte Statistiken zu löschen. Die Korrektur verfolgt jetzt tatsächlichen GEWINN \(Umsatz - Kaufkosten\). Handelsanzahlen und XP bleiben erhalten.</t>
     <t id="9325">Setzt alle globalen Einstellungen auf ihre Standardwerte zurück. Dies umfasst XP-Einstellungen, Flottenkoordination, Benachrichtigungen, Mobile Aufklärung, Bedrohungsvermeidung, Schiffsbenennung, Auto-Reparatur, Modifikationen, Leistung und Zahlenformat. Die Debug-Protokollierungseinstellung bleibt erhalten, um die Protokollierung des Zurücksetzungsvorgangs zu ermöglichen.</t>
     <t id="9227">Handels-Cache für alle Heimatsektoren löschen:</t>
     <t id="9228">CACHE LÖSCHEN</t>
@@ -539,10 +539,10 @@
     <t id="9329">Gibt ALLE laufenden Sperren der Handelssuche frei und löscht zugehörige temporäre Zustände. Nutzen Sie dies, wenn Schiffe wegen veralteter Sperren aus alten Spielständen bei "Suche nach Handelsmöglichkeiten" hängen bleiben. Laufende, legitime Suchen können dadurch unterbrochen werden.</t>
     <t id="9290">Trade-Hub-Status ausgeben:</t>
     <t id="9291">AUSGEBEN</t>
-    <t id="9390">Zeigt einen einmaligen Schnappschuss des zentralen Handelshubs (Schedulerwarteschlangen + Status des letzten anfragenden Schiffs) im Protokoll und als Benachrichtigung.</t>
-    <t id="9292">Handels-Cache ausgeben (VOLLSTÄNDIG):</t>
+    <t id="9390">Zeigt einen einmaligen Schnappschuss des zentralen Handelshubs \(Schedulerwarteschlangen + Status des letzten anfragenden Schiffs\) im Protokoll und als Benachrichtigung.</t>
+    <t id="9292">Handels-Cache ausgeben \(VOLLSTÄNDIG\):</t>
     <t id="9293">CACHE AUSGEBEN</t>
-    <t id="9392">VOLLSTÄNDIGER Cache-Dump (kann sehr groß sein). Schreibt alle Cache-Einträge in Blöcken ins DebugLog. Erneut klicken zum Abbrechen.</t>
+    <t id="9392">VOLLSTÄNDIGER Cache-Dump \(kann sehr groß sein\). Schreibt alle Cache-Einträge in Blöcken ins DebugLog. Erneut klicken zum Abbrechen.</t>
     <t id="9294">Flottenreservierungen löschen:</t>
     <t id="9296">Fallback-Aktivierungen:</t>
     <t id="9394">Löscht alle aktiven Flottenhandelsreservierungen. Verwenden Sie dies, wenn Schiffe festzusitzen scheinen und darauf warten, dass reservierte Geschäfte ablaufen, oder wenn die Reservierungstabelle nach dem Laden eines alten Speicherstands veraltet ist.</t>
@@ -563,8 +563,8 @@
     <t id="9240">Formatstil:</t>
     <t id="9242">Verwenden Sie das Suffix M</t>
     <t id="9243">M-Suffix-Schwellenwert:</t>
-    <t id="9244">Deutsch (123.456,78)</t>
-    <t id="9245">Englisch (123,456.78)</t>
+    <t id="9244">Deutsch \(123.456,78\)</t>
+    <t id="9245">Englisch \(123,456.78\)</t>
     <t id="9510">Level-Aufstieg Popup-Benachrichtigungen:</t>
     <t id="9511">Schulungsbedarf-Warnungen:</t>
     <t id="9512">Schulungsabschluss-Benachrichtigungen:</t>
@@ -575,7 +575,7 @@
     <t id="9610">Aktivieren oder deaktivieren Sie Händler-Level-Aufstiegs-Popup-Benachrichtigungen in der Spieler-UI.</t>
     <t id="9611">Warnung, wenn Piloten eine Schulung benötigen, um auf die nächste Stufe aufzusteigen.</t>
     <t id="9612">Benachrichtigung, wenn Piloten die Schulung abschließen und im Rang aufsteigen.</t>
-    <t id="9613">Periodische Gewinnzusammenfassungen (einfache und umfassende Berichte).</t>
+    <t id="9613">Periodische Gewinnzusammenfassungen \(einfache und umfassende Berichte\).</t>
     <t id="9614">Außergewöhnliche Marktchancen und hochwertige Handelswarnungen.</t>
     <t id="9615">Flottenkoordinationsnachrichten und Statusaktualisierungen.</t>
     <t id="9616">Verwenden Sie pilot.skill.piloting und deaktivieren Sie GT XP progression/caps.</t>
@@ -583,30 +583,30 @@
     <t id="9247">Umfassender Bericht Häufigkeit:</t>
     <t id="9248">Max. gleichzeitige Cache-Suchen:</t>
     <t id="9249">Max. gleichzeitige Live-Suchen:</t>
-    <t id="9340">Zahlenformat wählen: Deutsch verwendet '.' für Tausender und ',' für Dezimalstellen (123.456,78), Englisch verwendet ',' für Tausender und '.' für Dezimalstellen (123,456.78)</t>
-    <t id="9342">M-Suffix für Zahlen größer als Schwellenwert aktivieren (z.B. 1.0 M statt 1,000,000)</t>
-    <t id="9343">Schwellenwert für M-Suffix. Zahlen über diesem Wert werden mit M-Suffix angezeigt (Standard: 999,999)</t>
-    <t id="9346">Häufigkeit des einfachen Berichts (Popup-Benachrichtigung): 1-30 Minuten (Standard: 1 Minute). Gewinnberichte-Schalter zum Deaktivieren verwenden.</t>
-    <t id="9347">Häufigkeit des umfassenden Berichts (Logbucheintrag): 1-60 Minuten (Standard: 30 Minuten). Gewinnberichte-Schalter zum Deaktivieren verwenden.</t>
+    <t id="9340">Zahlenformat wählen: Deutsch verwendet '.' für Tausender und ',' für Dezimalstellen \(123.456,78\), Englisch verwendet ',' für Tausender und '.' für Dezimalstellen \(123,456.78\)</t>
+    <t id="9342">M-Suffix für Zahlen größer als Schwellenwert aktivieren \(z.B. 1.0 M statt 1,000,000\)</t>
+    <t id="9343">Schwellenwert für M-Suffix. Zahlen über diesem Wert werden mit M-Suffix angezeigt \(Standard: 999,999\)</t>
+    <t id="9346">Häufigkeit des einfachen Berichts \(Popup-Benachrichtigung\): 1-30 Minuten \(Standard: 1 Minute\). Gewinnberichte-Schalter zum Deaktivieren verwenden.</t>
+    <t id="9347">Häufigkeit des umfassenden Berichts \(Logbucheintrag\): 1-60 Minuten \(Standard: 30 Minuten\). Gewinnberichte-Schalter zum Deaktivieren verwenden.</t>
     <t id="9398">Verwenden Sie die Überschreibung der fälligen GT-Credits</t>
     <t id="9399">Ersetzen oder erweitern Sie die Vanilla-Zeile "CR fällig aus Trades" durch den prognostizierten GT-Wert im selben UI-Slot.</t>
-    <t id="9331">Verzögerung zwischen Batches während Handelsuch-Verarbeitung (1-100ms). Höhere Werte reduzieren CPU-Last, verlangsamen aber Handelsuchen. Standard: 50ms. Verwendet in Batch-Prozessor und Handelslisten-Filterung.</t>
-    <t id="9332">Verzögerung zwischen Handelsvalidierungen im AI-Skript (1-100ms). Höhere Werte reduzieren CPU-Last, verlangsamen aber Handelsvalidierung. Standard: 50ms. Verwendet beim Validieren der Handelsliste vom MD-System.</t>
-    <t id="9333">Maximale Anzahl von Handelsuchen, die gleichzeitig laufen können (1-10). Niedrigere Werte reduzieren CPU-Last, erhöhen aber Warteschlangen-Wartezeiten. Höhere Werte verarbeiten Suchen schneller, können aber Leistungsspitzen verursachen. Standard: 1.</t>
-    <t id="9334">Maximale Anzahl von Handels, die von Cache-Suche zurückgegeben werden (50-1000). Höhere Werte bieten mehr Handelsoptionen, erhöhen aber Verarbeitungszeit. Niedrigere Werte reduzieren CPU-Last, können aber profitable Handels verpassen. Standard: 200.</t>
-    <t id="9335">Sammelobergrenze der Live-Suche je Ware (5-200). Halten Sie diesen Wert höher als Max. Angebote pro Ware für das Matching, damit Top-K bei geöffnetem Preisband die günstigen und teuren Extreme behalten kann. Standard: 60. Die Preisband-Einstellungen bleiben davon getrennt und können weiterhin verschärft werden.</t>
-    <t id="9336">Maximale Anzahl von Handels pro Ware während Batch-Verarbeitung (5-100). Höhere Werte erlauben mehr Handels pro Ware, erhöhen aber Verarbeitungszeit. Niedrigere Werte reduzieren CPU-Last, können aber profitable Handels verpassen. Standard: 20.</t>
-    <t id="9337">Top-K-Angebote je Ware, die für das Trade-Matching behalten werden (5-100). Nach dem Live-Sammeln behält das Matching die günstigsten Verkaufs- und die teuersten Kaufangebote bis zu diesem K. Standard: 20. Halten Sie Max. Angebote pro Ware in der Live-Suche höher, wenn Sie ein offenes Preisband verwenden.</t>
-    <t id="9338">Frühe Ausstiegsschwelle für Batch-Verarbeitung (100-10000). Wenn so viele Handels gefunden werden, stoppt Batch-Verarbeitung früh, um CPU zu sparen. Höhere Werte verarbeiten mehr Handels, erhöhen aber CPU-Last. Niedrigere Werte beenden früher, können aber profitable Handels verpassen. Standard: 2000.</t>
-    <t id="9341">Live-Angebots-Slice-Intervall in Millisekunden (5-500ms). Steuert, wie oft Live-Angebots-Slices starten können. Niedrigere Werte ermöglichen schnellere Angebotssammlung, erhöhen aber die CPU-Last. Höhere Werte reduzieren die CPU-Last, verlangsamen aber die Live-Such-Verarbeitung. Standard: 500ms.</t>
-    <t id="9363">Blockgröße der Stapelverarbeitung (5-20). Verarbeitet chunkSizexchunkSize Kombinationen pro Block (z. B. 5x5 = 25 Kombinationen). Größere Blöcke erhöhen den Durchsatz, aber auch die CPU-Last pro Block. Kleinere Blöcke verringern CPU-Spitzen, erfordern aber mehr Fortsetzungen. Standard: 5.</t>
-    <t id="9348">Maximale Anzahl von Cache-Suchen, die gleichzeitig laufen können (1-20). Cache-Suchen sind schnell und günstig, daher erlauben höhere Werte mehr parallele Cache-Prüfungen ohne signifikante CPU-Auswirkung. Niedrigere Werte reduzieren parallele Cache-Suchen. Standard: 5.</t>
-    <t id="9349">Maximale Anzahl von Live-Suchen, die gleichzeitig laufen können (1-10). Live-Suchen sind CPU-intensiv, daher reduzieren niedrigere Werte CPU-Last, erhöhen aber Warteschlangen-Wartezeiten. Höhere Werte verarbeiten Suchen schneller, können aber Leistungsspitzen verursachen. Standard: 1.</t>
+    <t id="9331">Verzögerung zwischen Batches während Handelsuch-Verarbeitung \(1-100ms\). Höhere Werte reduzieren CPU-Last, verlangsamen aber Handelsuchen. Standard: 50ms. Verwendet in Batch-Prozessor und Handelslisten-Filterung.</t>
+    <t id="9332">Verzögerung zwischen Handelsvalidierungen im AI-Skript \(1-100ms\). Höhere Werte reduzieren CPU-Last, verlangsamen aber Handelsvalidierung. Standard: 50ms. Verwendet beim Validieren der Handelsliste vom MD-System.</t>
+    <t id="9333">Maximale Anzahl von Handelsuchen, die gleichzeitig laufen können \(1-10\). Niedrigere Werte reduzieren CPU-Last, erhöhen aber Warteschlangen-Wartezeiten. Höhere Werte verarbeiten Suchen schneller, können aber Leistungsspitzen verursachen. Standard: 1.</t>
+    <t id="9334">Maximale Anzahl von Handels, die von Cache-Suche zurückgegeben werden \(50-1000\). Höhere Werte bieten mehr Handelsoptionen, erhöhen aber Verarbeitungszeit. Niedrigere Werte reduzieren CPU-Last, können aber profitable Handels verpassen. Standard: 200.</t>
+    <t id="9335">Sammelobergrenze der Live-Suche je Ware \(5-200\). Halten Sie diesen Wert höher als Max. Angebote pro Ware für das Matching, damit Top-K bei geöffnetem Preisband die günstigen und teuren Extreme behalten kann. Standard: 60. Die Preisband-Einstellungen bleiben davon getrennt und können weiterhin verschärft werden.</t>
+    <t id="9336">Maximale Anzahl von Handels pro Ware während Batch-Verarbeitung \(5-100\). Höhere Werte erlauben mehr Handels pro Ware, erhöhen aber Verarbeitungszeit. Niedrigere Werte reduzieren CPU-Last, können aber profitable Handels verpassen. Standard: 20.</t>
+    <t id="9337">Top-K-Angebote je Ware, die für das Trade-Matching behalten werden \(5-100\). Nach dem Live-Sammeln behält das Matching die günstigsten Verkaufs- und die teuersten Kaufangebote bis zu diesem K. Standard: 20. Halten Sie Max. Angebote pro Ware in der Live-Suche höher, wenn Sie ein offenes Preisband verwenden.</t>
+    <t id="9338">Frühe Ausstiegsschwelle für Batch-Verarbeitung \(100-10000\). Wenn so viele Handels gefunden werden, stoppt Batch-Verarbeitung früh, um CPU zu sparen. Höhere Werte verarbeiten mehr Handels, erhöhen aber CPU-Last. Niedrigere Werte beenden früher, können aber profitable Handels verpassen. Standard: 2000.</t>
+    <t id="9341">Live-Angebots-Slice-Intervall in Millisekunden \(5-500ms\). Steuert, wie oft Live-Angebots-Slices starten können. Niedrigere Werte ermöglichen schnellere Angebotssammlung, erhöhen aber die CPU-Last. Höhere Werte reduzieren die CPU-Last, verlangsamen aber die Live-Such-Verarbeitung. Standard: 500ms.</t>
+    <t id="9363">Blockgröße der Stapelverarbeitung \(5-20\). Verarbeitet chunkSizexchunkSize Kombinationen pro Block \(z. B. 5x5 = 25 Kombinationen\). Größere Blöcke erhöhen den Durchsatz, aber auch die CPU-Last pro Block. Kleinere Blöcke verringern CPU-Spitzen, erfordern aber mehr Fortsetzungen. Standard: 5.</t>
+    <t id="9348">Maximale Anzahl von Cache-Suchen, die gleichzeitig laufen können \(1-20\). Cache-Suchen sind schnell und günstig, daher erlauben höhere Werte mehr parallele Cache-Prüfungen ohne signifikante CPU-Auswirkung. Niedrigere Werte reduzieren parallele Cache-Suchen. Standard: 5.</t>
+    <t id="9349">Maximale Anzahl von Live-Suchen, die gleichzeitig laufen können \(1-10\). Live-Suchen sind CPU-intensiv, daher reduzieren niedrigere Werte CPU-Last, erhöhen aber Warteschlangen-Wartezeiten. Höhere Werte verarbeiten Suchen schneller, können aber Leistungsspitzen verursachen. Standard: 1.</t>
     <t id="9264">Cache-Abfrage-Chunk-Größe:</t>
     <t id="9265">Live-Angebots-Anhänge-Chunk-Größe:</t>
-    <t id="9364">Cache-Einträge pro Chunk validiert (10-200). Kleinere Werte verteilen die Cache-Validierung über mehr Frames (glatter), können aber die Zeit erhöhen, um einen gecachten Handel zu finden. Standard: 10.</t>
-    <t id="9365">Angebote pro Anhänge-Slice angehängt (50-2000). Kleinere Werte reduzieren die Listen-Anhänge-Arbeit pro Frame (glatter), können aber die Live-Such-Vollendung verlangsamen. Standard: 200.</t>
-    <t id="9366">Suchsperren-Zeit-zu-Leben in Sekunden (60-7200). Wenn einem Schiff länger als dies mit "Handelssuche bereits im Gange" verweigert wird, wird GT sich selbst heilen, indem es den veralteten Suchzustand löscht und die Sperre freigibt. Standard: 600s.</t>
+    <t id="9364">Cache-Einträge pro Chunk validiert \(10-200\). Kleinere Werte verteilen die Cache-Validierung über mehr Frames \(glatter\), können aber die Zeit erhöhen, um einen gecachten Handel zu finden. Standard: 10.</t>
+    <t id="9365">Angebote pro Anhänge-Slice angehängt \(50-2000\). Kleinere Werte reduzieren die Listen-Anhänge-Arbeit pro Frame \(glatter\), können aber die Live-Such-Vollendung verlangsamen. Standard: 200.</t>
+    <t id="9366">Suchsperren-Zeit-zu-Leben in Sekunden \(60-7200\). Wenn einem Schiff länger als dies mit "Handelssuche bereits im Gange" verweigert wird, wird GT sich selbst heilen, indem es den veralteten Suchzustand löscht und die Sperre freigibt. Standard: 600s.</t>
     <t id="9370">Weicher Schwellenwert für Batch-Gegendruck:</t>
     <t id="9371">Harter Schwellenwert für Batch-Gegendruck:</t>
     <t id="9372">Sektoren pro Slice:</t>
@@ -623,24 +623,24 @@
     <t id="9383">Warteschlangen-Veraltungsschwellenwert in Sekunden:</t>
     <t id="9384">Sekunden des fehlgeschlagenen Handelsablaufs:</t>
     <t id="9385">Max. gleichzeitige Fallback-Suchen:</t>
-    <t id="9470">Weicher Schwellenwert für die Warteschlange des Batch-Prozessors (5-50). Wenn die Warteschlange diesen Wert erreicht, beginnt Gegendruck angewendet zu werden, um neue Suchanfragen zu verlangsamen. Niedrigere Werte lösen Gegendruck früher aus (konservativer). Standard: 10.</t>
-    <t id="9471">Harter Schwellenwert für die Warteschlange des Batch-Prozessors (10-100). Wenn die Warteschlange diesen Wert erreicht, werden neue Live-Suchen blockiert, bis die Warteschlange abnimmt. Niedrigere Werte blockieren Suchen früher (konservativer). Standard: 25.</t>
-    <t id="9472">Sektoren verarbeitet pro Segment bei der Live-Angebotssammlung (1-5). Niedrigere Werte verteilen die Arbeit auf mehr Frames (flüssiger), können aber die Angebotssammlung verlangsamen. Höhere Werte verarbeiten schneller, können aber Frame-Spitzen verursachen. Standard: 1.</t>
-    <t id="9473">Abklingzeit nach Abschluss der Heimatsektor-Aktualisierung (10-120 Sekunden). Verhindert übermäßige Aktualisierungsanfragen. Niedrigere Werte ermöglichen häufigere Aktualisierungen, erhöhen aber die CPU-Last. Höhere Werte reduzieren die Aktualisierungsfrequenz, können aber Cache-Updates verzögern. Standard: 30s.</t>
-    <t id="9474">Basis-Abklingzeit nach einem Cache-Fehler vor erneutem Live-Suchversuch (1-30 Sekunden). Verhindert übermäßige Wiederholungsversuche. Niedrigere Werte versuchen früher erneut, erhöhen aber die CPU-Last. Höhere Werte reduzieren die Wiederholungsfrequenz, können aber die Tradesuche verzögern. Standard: 10s.</t>
-    <t id="9475">Intervall zwischen Scheduler-Ticks in Millisekunden (50-500ms). Steuert, wie oft der Scheduler die Arbeitswarteschlange verarbeitet. Niedrigere Werte verarbeiten häufiger, erhöhen aber die CPU-Last. Höhere Werte reduzieren die CPU-Last, können aber Wartezeiten in der Warteschlange erhöhen. Standard: 100ms.</t>
-    <t id="9476">Maximale Anzahl von Cache-Abfragen, die pro Scheduler-Tick gestartet werden (1-5). Begrenzt die Cache-Abfrage-Rate, um Frame-Blockierung zu vermeiden. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber Cache-Suchen. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 1.</t>
-    <t id="9477">Maximale Anzahl von Suchfortsetzungen, die pro Scheduler-Tick gestartet werden (1-5). Begrenzt die Fortsetzungsrate, um Frame-Blockierung zu vermeiden. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber die Suchverarbeitung. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 1.</t>
-    <t id="9478">Maximale Anzahl von Schiffen, die pro Scheduler-Tick verarbeitet werden (1-5). Begrenzt die Schiffsverarbeitungsrate, um Frame-Blockierung zu vermeiden. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber die Warteschlangenverarbeitung. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 1.</t>
-    <t id="9479">Maximale Anzahl von Arbeitselementen, die pro Scheduler-Tick verarbeitet werden (1-5). Begrenzt die Elementverarbeitungsrate, um Frame-Blockierung zu vermeiden. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber die Warteschlangenverarbeitung. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 1.</t>
-    <t id="9480">Maximale Anzahl von Wartenden, die pro Scheduler-Tick geweckt werden (1-10). Begrenzt die Weckrate, um CPU-Spitzen zu vermeiden, wenn viele Wartende in der Warteschlange sind. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber die Wartendenverarbeitung. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 2.</t>
-    <t id="9481">Maximal zwischengespeicherte Geschäfte je Heimatsektor (1-500). Begrenzt die Größe des Cache-Pools nach Live-Suchen sowie die Anzahl der beim Lesen geprüften Einträge. Niedrigere Werte senken den Prüfaufwand, verringern aber die Handelsvielfalt für große Flotten mit gemeinsamer Heimat. Standard: 200.</t>
-    <t id="9482">Veraltungs-Schwellenwert für Live-Suchstatus in Sekunden (60-600). Wenn der Live-Suchstatus älter als dieser Wert ist, wird er als veraltet betrachtet und gelöscht. Niedrigere Werte löschen veralteten Status früher, können aber legitime Suchen unterbrechen. Höhere Werte ermöglichen längere Suchen, können aber veralteten Status hinterlassen. Standard: 300s.</t>
-    <t id="9483">Veraltungs-Schwellenwert für Warteschlangenelemente in Sekunden (30-300). Wenn Warteschlangenelemente älter als dieser Wert sind, werden sie als veraltet betrachtet und entfernt. Niedrigere Werte löschen veraltete Elemente früher, können aber legitime Warteschlangenelemente entfernen. Höhere Werte ermöglichen längere Wartezeiten, können aber veraltete Elemente hinterlassen. Standard: 60s.</t>
-    <t id="9484">Ablaufzeit des Caches für fehlgeschlagene Trades in Sekunden (300-3600). Fehlgeschlagene Trades werden gecacht, um sofortige Wiederholungsversuche zu vermeiden. Niedrigere Werte lassen fehlgeschlagene Trades früher ablaufen (mehr Wiederholungen), reduzieren aber die Cache-Effektivität. Höhere Werte cachen länger (weniger Wiederholungen), können aber Wiederholungsversuche verzögern. Standard: 1800s (30 Minuten).</t>
-    <t id="9485">Maximale Anzahl gleichzeitiger Fallback-Live-Suchen (1-10). Fallback-Suchen umgehen die Heimatsektor-Sperre, sodass mehrere Schiffe aus demselben Heimatsektor gleichzeitig suchen können. Niedrigere Werte reduzieren die CPU-Last, können aber Fallback-Suchen verlangsamen. Höhere Werte ermöglichen mehr parallele Fallback-Suchen, erhöhen aber die CPU-Nutzung. Standard: 1.</t>
+    <t id="9470">Weicher Schwellenwert für die Warteschlange des Batch-Prozessors \(5-50\). Wenn die Warteschlange diesen Wert erreicht, beginnt Gegendruck angewendet zu werden, um neue Suchanfragen zu verlangsamen. Niedrigere Werte lösen Gegendruck früher aus \(konservativer\). Standard: 10.</t>
+    <t id="9471">Harter Schwellenwert für die Warteschlange des Batch-Prozessors \(10-100\). Wenn die Warteschlange diesen Wert erreicht, werden neue Live-Suchen blockiert, bis die Warteschlange abnimmt. Niedrigere Werte blockieren Suchen früher \(konservativer\). Standard: 25.</t>
+    <t id="9472">Sektoren verarbeitet pro Segment bei der Live-Angebotssammlung \(1-5\). Niedrigere Werte verteilen die Arbeit auf mehr Frames \(flüssiger\), können aber die Angebotssammlung verlangsamen. Höhere Werte verarbeiten schneller, können aber Frame-Spitzen verursachen. Standard: 1.</t>
+    <t id="9473">Abklingzeit nach Abschluss der Heimatsektor-Aktualisierung \(10-120 Sekunden\). Verhindert übermäßige Aktualisierungsanfragen. Niedrigere Werte ermöglichen häufigere Aktualisierungen, erhöhen aber die CPU-Last. Höhere Werte reduzieren die Aktualisierungsfrequenz, können aber Cache-Updates verzögern. Standard: 30s.</t>
+    <t id="9474">Basis-Abklingzeit nach einem Cache-Fehler vor erneutem Live-Suchversuch \(1-30 Sekunden\). Verhindert übermäßige Wiederholungsversuche. Niedrigere Werte versuchen früher erneut, erhöhen aber die CPU-Last. Höhere Werte reduzieren die Wiederholungsfrequenz, können aber die Tradesuche verzögern. Standard: 10s.</t>
+    <t id="9475">Intervall zwischen Scheduler-Ticks in Millisekunden \(50-500ms\). Steuert, wie oft der Scheduler die Arbeitswarteschlange verarbeitet. Niedrigere Werte verarbeiten häufiger, erhöhen aber die CPU-Last. Höhere Werte reduzieren die CPU-Last, können aber Wartezeiten in der Warteschlange erhöhen. Standard: 100ms.</t>
+    <t id="9476">Maximale Anzahl von Cache-Abfragen, die pro Scheduler-Tick gestartet werden \(1-5\). Begrenzt die Cache-Abfrage-Rate, um Frame-Blockierung zu vermeiden. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber Cache-Suchen. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 1.</t>
+    <t id="9477">Maximale Anzahl von Suchfortsetzungen, die pro Scheduler-Tick gestartet werden \(1-5\). Begrenzt die Fortsetzungsrate, um Frame-Blockierung zu vermeiden. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber die Suchverarbeitung. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 1.</t>
+    <t id="9478">Maximale Anzahl von Schiffen, die pro Scheduler-Tick verarbeitet werden \(1-5\). Begrenzt die Schiffsverarbeitungsrate, um Frame-Blockierung zu vermeiden. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber die Warteschlangenverarbeitung. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 1.</t>
+    <t id="9479">Maximale Anzahl von Arbeitselementen, die pro Scheduler-Tick verarbeitet werden \(1-5\). Begrenzt die Elementverarbeitungsrate, um Frame-Blockierung zu vermeiden. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber die Warteschlangenverarbeitung. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 1.</t>
+    <t id="9480">Maximale Anzahl von Wartenden, die pro Scheduler-Tick geweckt werden \(1-10\). Begrenzt die Weckrate, um CPU-Spitzen zu vermeiden, wenn viele Wartende in der Warteschlange sind. Niedrigere Werte reduzieren CPU-Spitzen, verlangsamen aber die Wartendenverarbeitung. Höhere Werte verarbeiten schneller, können aber Ruckeln verursachen. Standard: 2.</t>
+    <t id="9481">Maximal zwischengespeicherte Geschäfte je Heimatsektor \(1-500\). Begrenzt die Größe des Cache-Pools nach Live-Suchen sowie die Anzahl der beim Lesen geprüften Einträge. Niedrigere Werte senken den Prüfaufwand, verringern aber die Handelsvielfalt für große Flotten mit gemeinsamer Heimat. Standard: 200.</t>
+    <t id="9482">Veraltungs-Schwellenwert für Live-Suchstatus in Sekunden \(60-600\). Wenn der Live-Suchstatus älter als dieser Wert ist, wird er als veraltet betrachtet und gelöscht. Niedrigere Werte löschen veralteten Status früher, können aber legitime Suchen unterbrechen. Höhere Werte ermöglichen längere Suchen, können aber veralteten Status hinterlassen. Standard: 300s.</t>
+    <t id="9483">Veraltungs-Schwellenwert für Warteschlangenelemente in Sekunden \(30-300\). Wenn Warteschlangenelemente älter als dieser Wert sind, werden sie als veraltet betrachtet und entfernt. Niedrigere Werte löschen veraltete Elemente früher, können aber legitime Warteschlangenelemente entfernen. Höhere Werte ermöglichen längere Wartezeiten, können aber veraltete Elemente hinterlassen. Standard: 60s.</t>
+    <t id="9484">Ablaufzeit des Caches für fehlgeschlagene Trades in Sekunden \(300-3600\). Fehlgeschlagene Trades werden gecacht, um sofortige Wiederholungsversuche zu vermeiden. Niedrigere Werte lassen fehlgeschlagene Trades früher ablaufen \(mehr Wiederholungen\), reduzieren aber die Cache-Effektivität. Höhere Werte cachen länger \(weniger Wiederholungen\), können aber Wiederholungsversuche verzögern. Standard: 1800s \(30 Minuten\).</t>
+    <t id="9485">Maximale Anzahl gleichzeitiger Fallback-Live-Suchen \(1-10\). Fallback-Suchen umgehen die Heimatsektor-Sperre, sodass mehrere Schiffe aus demselben Heimatsektor gleichzeitig suchen können. Niedrigere Werte reduzieren die CPU-Last, können aber Fallback-Suchen verlangsamen. Höhere Werte ermöglichen mehr parallele Fallback-Suchen, erhöhen aber die CPU-Nutzung. Standard: 1.</t>
     <t id="9490">Verzögerung des Trade-Found-Signals:</t>
-    <t id="9590">Verzögerung vor dem Senden des GT_Trade_Found-Signals an Schiffe in Millisekunden (10-1000ms). Schiffe warten immer (konfigurierte Verzögerung + 5ms Puffer) bevor sie neue Anfragen senden, um verzögerte Signale abzufangen. Höhere Werte verteilen Signale über Frames für flüssigere Leistung. Standard: 10ms.</t>
+    <t id="9590">Verzögerung vor dem Senden des GT_Trade_Found-Signals an Schiffe in Millisekunden \(10-1000ms\). Schiffe warten immer \(konfigurierte Verzögerung + 5ms Puffer\) bevor sie neue Anfragen senden, um verzögerte Signale abzufangen. Höhere Werte verteilen Signale über Frames für flüssigere Leistung. Standard: 10ms.</t>
     <t id="8000">GalaxyTrader-Flotte</t>
     <t id="8001">GalaxyTrader-Flottenmanagement und Pilotenstatistiken</t>
     <t id="8002">Alle GalaxyTrader-Piloten anzeigen und verwalten</t>
@@ -668,9 +668,9 @@
     <t id="8302">Ausbildung</t>
     <t id="8303">Wartung</t>
     <t id="8304">Notfall</t>
-    <t id="8305">Anfänger (Lv 1-5)</t>
-    <t id="8306">Fortgeschritten (Stufe 6-11)</t>
-    <t id="8307">Experten (Lv 12+)</t>
+    <t id="8305">Anfänger \(Lv 1-5\)</t>
+    <t id="8306">Fortgeschritten \(Stufe 6-11\)</t>
+    <t id="8307">Experten \(Lv 12+\)</t>
     <t id="8308">Top 10-Verdiener</t>
     <t id="8350">Sortieren nach:</t>
     <t id="8352">Pilotenname</t>
@@ -872,23 +872,84 @@
     <t id="9906">AutoTraining ist aktiviert - eine manuelle Warteschlange ist nicht erforderlich</t>
     <t id="9907">Der Pilot ist nicht im Training blockiert</t>
     <t id="9910">Handelsakademie</t>
-    <t id="9911">Lehrling (Lvl 4) - %1 / %2</t>
-    <t id="9912">Händler (Lvl 7) - %1 / %2</t>
-    <t id="9913">Meisterhändler (Lvl 13) - %1 / %2</t>
+    <t id="9911">Lehrling \(Lvl 4\) - %1 / %2</t>
+    <t id="9912">Händler \(Lvl 7\) - %1 / %2</t>
+    <t id="9913">Meisterhändler \(Lvl 13\) - %1 / %2</t>
     <t id="9920">Pilot %1 wurde für den Akademiekurs Level %2 angemeldet. Schiff bricht zur nächsten Handelsstation auf.</t>
-    <t id="9921">Nicht genügend Guthaben für diesen Kurs (benötigt %1, vorhanden %2).</t>
+    <t id="9921">Nicht genügend Guthaben für diesen Kurs \(benötigt %1, vorhanden %2\).</t>
     <t id="9922">Kurs nicht verfügbar - Pilot %1 ist bereits auf oder über diesem Level.</t>
-    <t id="9923">Pilot %1 hat sich an der Handelsakademie für Level %2 eingeschrieben (Kosten: %3 Cr, Dauer: %4 Min) an Bord der %5.</t>
-    <t id="9924">Kurs der Handelsakademie abgebrochen: Pilot %1 kann sich die Gebühr von %2 Cr am Akademiedock nicht leisten (habe %3 Cr). Kurs abgesagt, Pilot nimmt den Handel wieder auf.</t>
+    <t id="9923">Pilot %1 hat sich an der Handelsakademie für Level %2 eingeschrieben \(Kosten: %3 Cr, Dauer: %4 Min\) an Bord der %5.</t>
+    <t id="9924">Kurs der Handelsakademie abgebrochen: Pilot %1 kann sich die Gebühr von %2 Cr am Akademiedock nicht leisten \(habe %3 Cr\). Kurs abgesagt, Pilot nimmt den Handel wieder auf.</t>
     <t id="9925">%1 Schiffe ausgewählt</t>
-    <t id="9926">(%1 Schiffe)</t>
+    <t id="9926">\(%1 Schiffe\)</t>
     <t id="9927">%1 Piloten für den Akademiekurs Stufe %2 eingeschrieben.</t>
     <t id="9928">Keine geeigneten Schiffe für diesen Kurs</t>
     <t id="9929">Training abbrechen</t>
     <t id="9937">Training für Pilot %1 abgebrochen.</t>
     <t id="9938">Training für %1 Piloten abgebrochen.</t>
-    <t id="9932">Pilotenumbenennung (GT):</t>
-    <t id="9933">GT-Pilotenkennzeichnung umschalten: (T:Stufe) Pilotenname</t>
+    <t id="9939">Festsitzende Schiffe:</t>
+    <t id="9940">Was ein Schiff tut, wenn Sektoren auf der Sperrliste jeden Weg zu seinem Heimatsektor abschneiden. Nur melden: Es sucht keine Handelsgeschäfte mehr und meldet sich einmal im Logbuch. Heimkehren: Es fliegt nach Hause, ohne die Sperrliste zu beachten, und handelt danach normal weiter. Standard: Nur melden.</t>
+    <t id="9941">Nur melden</t>
+    <t id="9942">Heimkehren</t>
+    <t id="9943">Sitzt fest: %1</t>
+    <t id="9944">Kommandant,\n\nich sitze in %2 fest. Jeder Weg zu meinem Heimatsektor %3 führt durch Sektoren auf der Sperrliste, deshalb suche ich keine Handelsgeschäfte mehr.\n\nHolen Sie mich von Hand heraus oder ändern Sie die Sperrliste, dann handle ich von selbst weiter.</t>
+    <t id="9945">Kommandant,\n\nich sitze in %2 fest. Jeder Weg zu meinem Heimatsektor %3 führt durch Sektoren auf der Sperrliste.\n\nWie unter Festsitzende Schiffe eingestellt, fliege ich jetzt nach Hause und beachte die Sperrliste dabei nicht. Der Weg kann gefährlich sein. Zu Hause handle ich wieder normal.</t>
+    <t id="9946">\n\nWarnung: Mein Heimatsektor %3 steht selbst auf der Sperrliste.</t>
+    <t id="9947">Kommandant,\n\nich konnte meinen Heimatsektor %3 von %2 aus nicht erreichen. Ich suche keine Handelsgeschäfte mehr. Holen Sie mich von Hand heraus oder ändern Sie die Sperrliste, dann handle ich von selbst weiter.</t>
+    <t id="9948">Abkürzung für festsitzenden Status:</t>
+    <t id="9949">Abkürzung für den Status Festsitzend. Standard: ST</t>
+    <t id="9950">Pilot %1 hat durch blockierte XP zusätzliche Skill-Level erhalten!\nJetzt auf Level %2 mit %3 Sternen!</t>
+    <t id="9951">Bonus-Levelaufstieg: %1</t>
+    <t id="9952">Pilot %1 hat das Level-%2-Training abgeschlossen!\n%3 blockierte XP gutgeschrieben. Gesamt-XP: %4</t>
+    <t id="9953">Training für %1 unterbrochen!\nDer Pilot muss das Training noch abschließen, um den XP-Fortschritt freizuschalten.</t>
+    <t id="9954">Pilot %1 hat das Level-%2-Training begonnen\nDauer: %3 Minuten\nKosten: %4 Cr</t>
+    <t id="9955">Pilot %1 braucht ein Training, um auf Skill-Level %2 aufzusteigen! Docken Sie an einer Trainingsstation an, um den weiteren Fortschritt freizuschalten.</t>
+    <t id="9956">%1 braucht Reparaturen, aber die Mittel reichen nicht!\nKosten: %2 Cr, verfügbar: %3 Cr\nVersuche Teilreparatur.</t>
+    <t id="9957">%1 braucht Reparaturen, aber die Mittel reichen nicht!\nKosten: %2 Cr, verfügbar: %3 Cr</t>
+    <t id="9958">Bedrohung beseitigt: Verteidigungsstation des Spielers in %1 errichtet - Sektor von der GT-Sperrliste entfernt</t>
+    <t id="9959">FLOTTENWARNUNG: Mehrere Sektoren mit hoher Bedrohung entdeckt \(%1\) - äußerste Vorsicht</t>
+    <t id="9960">GalaxyTrader MK3: %1 für erweiterten Handel registriert</t>
+    <t id="9961">GalaxyTrader MK3 aktiviert</t>
+    <t id="9962">[GT] Befördern nicht möglich: kein gültiger Kommandant gefunden.</t>
+    <t id="9963">Dringende Routenwarnung: %1</t>
+    <t id="9964">Route geändert: %1</t>
+    <t id="9965">Feindschiff entkommen: %1</t>
+    <t id="9966">Frachtsicherheit: %1</t>
+    <t id="9967">Ersatzsuche: %1</t>
+    <t id="9968">Fluchtroute: %1</t>
+    <t id="9969">Unerreichbare Routen:</t>
+    <t id="9970">Illegale Route blockiert: %1</t>
+    <t id="9971">Flucht-Notlösung: %1</t>
+    <t id="9972">Unzureichende Mittel: %1</t>
+    <t id="9973">Frachtverkauf fehlgeschlagen: %1</t>
+    <t id="9974">Isolierter Handel: %1</t>
+    <t id="9975">Auto-Reparatur unerreichbar: %1</t>
+    <t id="9976">Auto-Nachschub unerreichbar: %1</t>
+    <t id="9977">Pilotenbeförderung vorbereitet: %1</t>
+    <t id="9978">Neuer Pilot: %1</t>
+    <t id="9979">Pilot zurück: %1</t>
+    <t id="9980">Pilotentransfer: %1</t>
+    <t id="9981">Pilotenstatus: %1</t>
+    <t id="9982">Sektor auf Sperrliste: %1</t>
+    <t id="9983">Feindliche Aktivität: %1</t>
+    <t id="9984">Handel fehlgeschlagen - Frachtraum: %1</t>
+    <t id="9985">Handelsakademie abgebrochen: %1</t>
+    <t id="9986">Handelsakademie: %1</t>
+    <t id="9987">Training blockiert - unzureichende Mittel: %1</t>
+    <t id="9988">Training erforderlich: %1</t>
+    <t id="9989">Training gestartet: %1</t>
+    <t id="9990">Suche nach Trainingsstation fehlgeschlagen: %1</t>
+    <t id="9991">Training erfolgreich:</t>
+    <t id="9992">Trainingsupdate: %1</t>
+    <t id="9993">Levelaufstieg: %1</t>
+    <t id="9994">KI-Pausenintervall</t>
+    <t id="9995">CPU-Pause zwischen aufwendigen Schleifendurchläufen in KI-Skripten, in ms. Höhere Werte senken die CPU-Last, verlangsamen aber die Handelssuche. Standard: 1 ms. Auf schwächeren Systemen auf 5-10 ms erhöhen.</t>
+    <t id="9996">Cache-Schreib-Batchgröße</t>
+    <t id="9997">Anzahl sortierter Einfügungen zwischen CPU-Pausen beim Schreiben des Caches \(1-20\). Höher = schnellere Cache-Updates, aber etwas mehr CPU-Last pro Frame. Standard: 1. Auf starken Systemen auf 5-10 erhöhen.</t>
+    <t id="9998">Cache-Bereinigungs-Batchgröße</t>
+    <t id="9999">Anzahl der Cache-Einträge, die zwischen CPU-Pausen bei der Bereinigung während des Schreibens verarbeitet werden \(10-200\). Höher = schnellere Bereinigung, aber etwas mehr CPU-Last pro Frame. Standard: 50.</t>
+    <t id="9932">Pilotenumbenennung \(GT\):</t>
+    <t id="9933">GT-Pilotenkennzeichnung umschalten: \(T:Stufe\) Pilotenname</t>
     <t id="9934">Pilotenumbenennung zurücksetzen:</t>
     <t id="9935">Alle GT-Pilotennamen auf die gespeicherten Originalnamen zurücksetzen</t>
     <t id="9936">[GT] Pilotenumbenennung angewendet: %1</t>
@@ -928,18 +989,18 @@
     <t id="17002">Fortgeschrittene Antriebsmodifikation für Kapitalschiffe mit Experten-Piloten. Verwendet vom GalaxyTrader AI-System. +6% Geschwindigkeit, Schub und Rotation.</t>
     <t id="17003">GT Experte Kapitalschiff-Reise Verstärker</t>
     <t id="17004">Fortgeschrittene Antriebsmodifikation für Kapitalschiffe mit Experten-Piloten. Verwendet vom GalaxyTrader AI-System. +6% Reisegeschwindigkeit.</t>
-    <t id="18001">Schwere Fähigkeitsbegrenzung (Schiff)</t>
-    <t id="18002">Schwere Fähigkeitsbegrenzung (Schiff) - Stellt schwere Leistungseinbußen aufgrund der Unerfahrenheit des Piloten mit großen Schiffen dar. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Erhöht die Schiffsmasse. (Nur GT-System - Nicht für manuelle Installation verfügbar)</t>
-    <t id="18003">Moderate Fähigkeitsbegrenzung (Schiff)</t>
-    <t id="18004">Moderate Fähigkeitsbegrenzung (Schiff) - Stellt moderate Leistungseinbußen dar, während sich der Pilot an die Komplexität des Schiffes anpasst. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Erhöht die Schiffsmasse. (Nur GT-System - Nicht für manuelle Installation verfügbar)</t>
-    <t id="18005">Leichte Fähigkeitsbegrenzung (Schiff)</t>
-    <t id="18006">Leichte Fähigkeitsbegrenzung (Schiff) - Stellt geringfügige Leistungseinbußen während der Fähigkeitsentwicklung des Piloten dar. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Erhöht die Schiffsmasse. (Nur GT-System - Nicht für manuelle Installation verfügbar)</t>
-    <t id="18007">Schwere Fähigkeitsbegrenzung (Triebwerk)</t>
-    <t id="18008">Schwere Fähigkeitsbegrenzung (Triebwerk) - Stellt schwere Leistungseinbußen aufgrund der Unerfahrenheit des Piloten mit großen Schiffen dar. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Reduziert Schub und Rotation des Triebwerks. (Nur GT-System - Nicht für manuelle Installation verfügbar)</t>
-    <t id="18009">Moderate Fähigkeitsbegrenzung (Triebwerk)</t>
-    <t id="18010">Moderate Fähigkeitsbegrenzung (Triebwerk) - Stellt moderate Leistungseinbußen dar, während sich der Pilot an die Komplexität des Schiffes anpasst. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Reduziert Schub und Rotation des Triebwerks. (Nur GT-System - Nicht für manuelle Installation verfügbar)</t>
-    <t id="18011">Leichte Fähigkeitsbegrenzung (Triebwerk)</t>
-    <t id="18012">Leichte Fähigkeitsbegrenzung (Triebwerk) - Stellt geringfügige Leistungseinbußen während der Fähigkeitsentwicklung des Piloten dar. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Reduziert Schub und Rotation des Triebwerks. (Nur GT-System - Nicht für manuelle Installation verfügbar)</t>
+    <t id="18001">Schwere Fähigkeitsbegrenzung \(Schiff\)</t>
+    <t id="18002">Schwere Fähigkeitsbegrenzung \(Schiff\) - Stellt schwere Leistungseinbußen aufgrund der Unerfahrenheit des Piloten mit großen Schiffen dar. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Erhöht die Schiffsmasse. \(Nur GT-System - Nicht für manuelle Installation verfügbar\)</t>
+    <t id="18003">Moderate Fähigkeitsbegrenzung \(Schiff\)</t>
+    <t id="18004">Moderate Fähigkeitsbegrenzung \(Schiff\) - Stellt moderate Leistungseinbußen dar, während sich der Pilot an die Komplexität des Schiffes anpasst. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Erhöht die Schiffsmasse. \(Nur GT-System - Nicht für manuelle Installation verfügbar\)</t>
+    <t id="18005">Leichte Fähigkeitsbegrenzung \(Schiff\)</t>
+    <t id="18006">Leichte Fähigkeitsbegrenzung \(Schiff\) - Stellt geringfügige Leistungseinbußen während der Fähigkeitsentwicklung des Piloten dar. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Erhöht die Schiffsmasse. \(Nur GT-System - Nicht für manuelle Installation verfügbar\)</t>
+    <t id="18007">Schwere Fähigkeitsbegrenzung \(Triebwerk\)</t>
+    <t id="18008">Schwere Fähigkeitsbegrenzung \(Triebwerk\) - Stellt schwere Leistungseinbußen aufgrund der Unerfahrenheit des Piloten mit großen Schiffen dar. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Reduziert Schub und Rotation des Triebwerks. \(Nur GT-System - Nicht für manuelle Installation verfügbar\)</t>
+    <t id="18009">Moderate Fähigkeitsbegrenzung \(Triebwerk\)</t>
+    <t id="18010">Moderate Fähigkeitsbegrenzung \(Triebwerk\) - Stellt moderate Leistungseinbußen dar, während sich der Pilot an die Komplexität des Schiffes anpasst. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Reduziert Schub und Rotation des Triebwerks. \(Nur GT-System - Nicht für manuelle Installation verfügbar\)</t>
+    <t id="18011">Leichte Fähigkeitsbegrenzung \(Triebwerk\)</t>
+    <t id="18012">Leichte Fähigkeitsbegrenzung \(Triebwerk\) - Stellt geringfügige Leistungseinbußen während der Fähigkeitsentwicklung des Piloten dar. Wird automatisch vom GalaxyTrader-System angewendet, wenn die Fähigkeiten des Piloten für die Schiffsgröße unzureichend sind. Reduziert Schub und Rotation des Triebwerks. \(Nur GT-System - Nicht für manuelle Installation verfügbar\)</t>
     <t id="9250">Schiffsstatus-Benennung</t>
     <t id="9350">Schiffsstatus-Abkürzungen anpassen. Standardwerte werden in Eingabefeldern angezeigt und können überschrieben werden. Maximal 3 Zeichen. Alle Schiffsnamen werden automatisch aktualisiert, wenn geändert.</t>
     <t id="9251">Nachschub-Status Abkürzung:</t>
@@ -971,21 +1032,21 @@
     <t id="9707">Maximiert</t>
     <t id="9708">EP max</t>
     <t id="9804">Setzt Stufe 15 und maximale EP fuer alle Piloten im GT-Register. Entfernt Trainings-Sperren. Wird bei Nur-Vanilla-EP uebersprungen. Nur zum Testen.</t>
-    <t id="9351">Abkürzung für Nachschub-Status (Standard: RS)</t>
-    <t id="9352">Abkürzung für Reparatur-Status (Standard: RP)</t>
-    <t id="9353">Abkürzung für Wartungs-Status (Standard: MT)</t>
-    <t id="9354">Abkürzung für Ausbildung-Status (Standard: TR)</t>
-    <t id="9355">Abkürzung für Umleitung-Status (Standard: RR)</t>
-    <t id="9356">Abkürzung für Freigabe-Status (Standard: CL)</t>
-    <t id="9357">Abkürzung für Blockiert-Status (Standard: BL)</t>
-    <t id="9358">Abkürzung für Fallback-Status (Standard: FB)</t>
-    <t id="9359">Abkürzung für Isoliert-Status (Standard: IS)</t>
-    <t id="9360">Abkürzung für Handel-Status (Standard: TD)</t>
-    <t id="9361">Abkürzung für Leerlauf-Status (Standard: ID)</t>
-    <t id="9362">Abkürzung für Flucht-Status (Standard: ES)</t>
-    <t id="9367">Abkürzung für nicht erreichbaren Status (Standard: UR)</t>
-    <t id="9368">Abkürzung für Pilotenaustausch-Status (Standard: PE)</t>
-    <t id="9369">Wird als Präfix für MK3-Schiffe angezeigt, die von einer benutzerdefinierten Fraktions-Blacklist betroffen sind (einschließlich Untergebener). Standard: CB</t>
+    <t id="9351">Abkürzung für Nachschub-Status \(Standard: RS\)</t>
+    <t id="9352">Abkürzung für Reparatur-Status \(Standard: RP\)</t>
+    <t id="9353">Abkürzung für Wartungs-Status \(Standard: MT\)</t>
+    <t id="9354">Abkürzung für Ausbildung-Status \(Standard: TR\)</t>
+    <t id="9355">Abkürzung für Umleitung-Status \(Standard: RR\)</t>
+    <t id="9356">Abkürzung für Freigabe-Status \(Standard: CL\)</t>
+    <t id="9357">Abkürzung für Blockiert-Status \(Standard: BL\)</t>
+    <t id="9358">Abkürzung für Fallback-Status \(Standard: FB\)</t>
+    <t id="9359">Abkürzung für Isoliert-Status \(Standard: IS\)</t>
+    <t id="9360">Abkürzung für Handel-Status \(Standard: TD\)</t>
+    <t id="9361">Abkürzung für Leerlauf-Status \(Standard: ID\)</t>
+    <t id="9362">Abkürzung für Flucht-Status \(Standard: ES\)</t>
+    <t id="9367">Abkürzung für nicht erreichbaren Status \(Standard: UR\)</t>
+    <t id="9368">Abkürzung für Pilotenaustausch-Status \(Standard: PE\)</t>
+    <t id="9369">Wird als Präfix für MK3-Schiffe angezeigt, die von einer benutzerdefinierten Fraktions-Blacklist betroffen sind \(einschließlich Untergebener\). Standard: CB</t>
     <t id="30002">GalaxyTrader MK1 Verkauf</t>
     <t id="30102">Stationshändler - verkauft Stationsprodukte an NPC-Fraktionen</t>
     <t id="30010">Heimatstation</t>
@@ -1000,27 +1061,27 @@
     <t id="30028">Angebotseinstellungen ignorieren</t>
     <t id="30029">Käufer-Preisspanne</t>
     <t id="30027">Min. Produktlager %</t>
-    <t id="30110">Spielerstation zum Verkauf von Waren (Stationszuweisung erforderlich)</t>
-    <t id="30111">Maximale Torentfernung zum Finden von NPC-Käufern (begrenzt durch die Fähigkeiten des Piloten)</t>
+    <t id="30110">Spielerstation zum Verkauf von Waren \(Stationszuweisung erforderlich\)</t>
+    <t id="30111">Maximale Torentfernung zum Finden von NPC-Käufern \(begrenzt durch die Fähigkeiten des Piloten\)</t>
     <t id="30113">Optionaler Warenfilter; Lassen Sie es leer, um alle Stationsprodukte und Handelswaren zu verkaufen</t>
     <t id="30114">Mindestprozentsatz der Ladungsfüllung vor der Abreise zu Verkaufsreisen</t>
-    <t id="30115">Maximal zulässige zusätzliche Sprünge beim Hinzufügen einer zweiten Ware zu einer Reise (0 = nur Käufer direkt auf der Route)</t>
+    <t id="30115">Maximal zulässige zusätzliche Sprünge beim Hinzufügen einer zweiten Ware zu einer Reise \(0 = nur Käufer direkt auf der Route\)</t>
     <t id="30116">Mindestfüllgrad des Laderaums vor dem Start zu Versorgungsflügen. Füllt bis zum vollen Laderaum, wenn Nachfrage und Angebot es zulassen; kürzere Ladungen nur, wenn der Restbedarf der Station unter diesem Grenzwert liegt.</t>
     <t id="30121">Wenn aktiviert, kauft das Schiff auch Ressourcen für die Heimatstation. Die Versorgung hat Vorrang, wenn das Lager unter den Mindestschwellenwert fällt.</t>
     <t id="30122">Wenn eine Ressource unter diesen Prozentsatz ihres Ziels fällt, hat das Angebot Vorrang vor dem Verkauf. Wird ignoriert, wenn die Station sich keine Ressourcen leisten kann</t>
-    <t id="30124">Verkaufsauswahl: 1 = Fracht (höchste Warenfüllung bevorzugen; bei Gleichstand Gewinn), 2 = Gewinn (bester Gewinn-Score)</t>
-    <t id="30125">Erlaubt, mehrere Verkäufe in einem Zyklus zu verketten (bis zu 3 Waren oder Ziele). Deaktivieren für Zyklen mit nur einem Handel</t>
-    <t id="30126">Wenn aktiviert, kehren Sie zwischen den Handelszyklen zur Heimatstation zurück und andocken Sie an. Wenn deaktiviert, setzen Sie die Suche vom aktuellen Standort aus fort (altes Verhalten).</t>
+    <t id="30124">Verkaufsauswahl: 1 = Fracht \(höchste Warenfüllung bevorzugen; bei Gleichstand Gewinn\), 2 = Gewinn \(bester Gewinn-Score\)</t>
+    <t id="30125">Erlaubt, mehrere Verkäufe in einem Zyklus zu verketten \(bis zu 3 Waren oder Ziele\). Deaktivieren für Zyklen mit nur einem Handel</t>
+    <t id="30126">Wenn aktiviert, kehren Sie zwischen den Handelszyklen zur Heimatstation zurück und andocken Sie an. Wenn deaktiviert, setzen Sie die Suche vom aktuellen Standort aus fort \(altes Verhalten\).</t>
     <t id="30128">Interne Lagertransfers ohne Stations-Kauf-/Verkaufsangebote erlauben. Nutzt Warenaustausch für Puffer-Abholung und -Lieferung. Stations-Handelsregeln gelten weiter, wenn Handelsregeln ignorieren aus ist.</t>
-    <t id="30129">Mindest-Relativpreis für NPC-Käufer beim Verkauf von Stationsprodukten. Auftragsschieberegler 0-200 (100 = Durchschnitt, 0 = -100%, 200 = +100%), abbildbar auf -1,0 bis +1,0. Höher = nur teure Käufer. Niedriger = mehr Käuferoptionen. Versorgungsfahrten nutzen den invertierten Wert für Lieferanten-Preisobergrenzen.</t>
-    <t id="30127">Mindestfüllstand des Stationslagers in % (bezogen auf das konfigurierte Max. pro Ware), bevor ein Produkt oder Handelsware verkauft wird. Waren unter diesem Schwellenwert werden übersprungen. 0 = kein Minimum.</t>
+    <t id="30129">Mindest-Relativpreis für NPC-Käufer beim Verkauf von Stationsprodukten. Auftragsschieberegler 0-200 \(100 = Durchschnitt, 0 = -100%, 200 = +100%\), abbildbar auf -1,0 bis +1,0. Höher = nur teure Käufer. Niedriger = mehr Käuferoptionen. Versorgungsfahrten nutzen den invertierten Wert für Lieferanten-Preisobergrenzen.</t>
+    <t id="30127">Mindestfüllstand des Stationslagers in % \(bezogen auf das konfigurierte Max. pro Ware\), bevor ein Produkt oder Handelsware verkauft wird. Waren unter diesem Schwellenwert werden übersprungen. 0 = kein Minimum.</t>
     <t id="30200">Verkauf von %1 %2 von %3 an %4</t>
     <t id="30201">Innerhalb von %1 Sprüngen wurden keine Käufer für Stationsprodukte gefunden</t>
     <t id="30202">Heimatstation %1 zerstört - Auftrag des Stationshändlers storniert</t>
     <t id="30203">Die Heimatstation %1 ist nicht mehr im Besitz des Spielers - Bestellung storniert</t>
     <t id="30204">Stationszuweisung erforderlich - Auftrag storniert</t>
     <t id="30205">MK1 Station Trader startete um %1</t>
-    <t id="30206">Abgeschlossener Verkauf: %1 %2 verkauft an %3 für %4 Cr (Gewinn: %5 Cr)</t>
+    <t id="30206">Abgeschlossener Verkauf: %1 %2 verkauft an %3 für %4 Cr \(Gewinn: %5 Cr\)</t>
     <t id="30207">Multi-Ware-Reise: Lieferung von %1 Waren an %2 Ziele</t>
     <t id="30208">Lieferung von %1 %2 bis %3 von %4</t>
     <t id="30500">GalaxyTrader MK1-Einstellungen</t>
@@ -1033,7 +1094,7 @@
     <t id="30507">Standardmäßiges Kauffracht-Füllungsziel</t>
     <t id="31002">GalaxyMiner</t>
     <t id="31102">Autonomer Bergbau mit Stationsversorgung und XP-Fortschritt</t>
-    <t id="31110">Station zum Abbau und zur Lieferung an diese Station (schließt sich gegenseitig mit dem Heimatsektor aus)</t>
+    <t id="31110">Station zum Abbau und zur Lieferung an diese Station \(schließt sich gegenseitig mit dem Heimatsektor aus\)</t>
     <t id="31011">Heimatsektor</t>
     <t id="31111">Sektor, in dem Sie tätig sein möchten; wird verwendet, wenn keine Heimatstation eingestellt ist</t>
     <t id="31012">Ressourcenkorb</t>
@@ -1051,8 +1112,8 @@
     <t id="31018">Ressourcenproben automatisch bereitstellen</t>
     <t id="31118">Stellen Sie geladene Ressourcen-Probes automatisch bereit und beziehen Sie Probes in die Wartungsauffüllung ein</t>
     <t id="31019">Maximale Sammeldistanz</t>
-    <t id="31119">Maximale Torentfernung zum Sammeln (0 nutzt die Fähigkeitsgrenze von Pilot/Kommandant)</t>
-    <t id="31120">Maximale Torentfernung für den Verkauf (0 nutzt die Fähigkeitsgrenze von Piloten/Kommandanten)</t>
+    <t id="31119">Maximale Torentfernung zum Sammeln \(0 nutzt die Fähigkeitsgrenze von Pilot/Kommandant\)</t>
+    <t id="31120">Maximale Torentfernung für den Verkauf \(0 nutzt die Fähigkeitsgrenze von Piloten/Kommandanten\)</t>
     <t id="31021">Flottenausgleich</t>
     <t id="31121">Aktivieren Sie die deterministische Absichtskoordination, um den Stationsüberlauf zu reduzieren</t>
     <t id="31022">Intervall für erneute Überprüfung des Bedarfs</t>
@@ -1068,7 +1129,7 @@
     <t id="31028">Nur Spielerstationen</t>
     <t id="31128">Wenn diese Option aktiviert ist, werden nur spielereigene Stationen als Nachfrageziele berücksichtigt.</t>
     <t id="31031">Nachfrage zuerst prüfen</t>
-    <t id="31131">Wenn aktiviert, baut der Miner nur Waren ab, für die ein aktives Kaufangebot einer Station besteht (Bedarf des Stationsmanagers). Das Lagerziel steuert die Priorität unter den nachgefragten Waren. Wenn deaktiviert, baut er ohne Bedarfsprüfung aus dem Ressourcenkorb ab und lagert ein, bis ein Käufer verfügbar ist (empfohlen für Flotten mit einer einzigen Ressource).</t>
+    <t id="31131">Wenn aktiviert, baut der Miner nur Waren ab, für die ein aktives Kaufangebot einer Station besteht \(Bedarf des Stationsmanagers\). Das Lagerziel steuert die Priorität unter den nachgefragten Waren. Wenn deaktiviert, baut er ohne Bedarfsprüfung aus dem Ressourcenkorb ab und lagert ein, bis ein Käufer verfügbar ist \(empfohlen für Flotten mit einer einzigen Ressource\).</t>
     <t id="31032">Physischer Lagerabbruch %</t>
     <t id="31132">Für Piloten Stufe 6+: stoppt den Abbau der aktuellen Ware, wenn physischer Stationsbestand plus Fracht aller relevanten Miner den aktuellen physischen Bestand um diesen Prozentsatz überschreiten würde. Nutzt echte Frachtmengen, nicht den Überlauf-Schwellenwert. 0 = deaktiviert.</t>
     <t id="31029">Aktienziel prüfen</t>
@@ -1076,8 +1137,8 @@
     <t id="31200">GalaxyMiner: keine abbaubaren Waren verfügbar. Schiff %1 [%2], Flotte: %3</t>
     <t id="31201">GalaxyMiner: Heimatstation oder Heimatposition festlegen.</t>
     <t id="31202">GalaxyMiner: Laderaum voll, warte auf Stationskapazität. Schiff %1 [%2], Flotte: %3</t>
-    <t id="31130">Wie viele Sammel-(Bergbau-)Drohnen der Miner kauft, wenn ihm der benötigte Typ ausgegangen ist (Feststoff/Erz oder Flüssigkeit/Gas). Der Kauf wird NUR ausgelöst, wenn das Schiff keine Sammler dieses Typs mehr hat - ein Miner, der noch mindestens einen besitzt, wird nie aufgefüllt oder neu gekauft, vorhandene Drohnen bleiben erhalten. Begrenzt durch die Einheitenkapazität des Schiffs. Auf 0 setzen, um den automatischen Kauf von Sammeldrohnen zu deaktivieren und Drohnen manuell zu verwalten. Standard 5 entspricht einem vollen Drohnensatz für normale Abbaugeschwindigkeit.</t>
-    <t id="31129">Anzahl der Ressourcensonden, die der Miner pro Auffüllungsfahrt kauft. Der Kauf wird NUR ausgelöst, wenn das Schiff keine Sonden mehr hat (Anzahl = 0), nicht bei jedem Einsatz - auf diese Weise verbraucht der Miner zwischen den Versorgungsläufen seine volle Sondenlast, anstatt nach jedem Einsatz einen Umweg zu machen. Begrenzt durch die gesamte einsetzbare Kapazität des Schiffs (gemeinsam mit Satelliten/Minen usw.); Ein Schiebereglerwert, der größer als der frei einsetzbare Speicherplatz ist, wird elegant herabgestuft, um "zu füllen, was passt". Wird nur wirksam, wenn "Ressourcenproben automatisch bereitstellen" aktiviert ist - die gleiche Einstellung steuert auch die opportunistische Sondenbereitstellung in Mining-Sektoren und die Sammlung veralteter Sonden (Proben in Sektoren ohne korbrelevante Ressourcen).</t>
+    <t id="31130">Wie viele Sammel-\(Bergbau-\)Drohnen der Miner kauft, wenn ihm der benötigte Typ ausgegangen ist \(Feststoff/Erz oder Flüssigkeit/Gas\). Der Kauf wird NUR ausgelöst, wenn das Schiff keine Sammler dieses Typs mehr hat - ein Miner, der noch mindestens einen besitzt, wird nie aufgefüllt oder neu gekauft, vorhandene Drohnen bleiben erhalten. Begrenzt durch die Einheitenkapazität des Schiffs. Auf 0 setzen, um den automatischen Kauf von Sammeldrohnen zu deaktivieren und Drohnen manuell zu verwalten. Standard 5 entspricht einem vollen Drohnensatz für normale Abbaugeschwindigkeit.</t>
+    <t id="31129">Anzahl der Ressourcensonden, die der Miner pro Auffüllungsfahrt kauft. Der Kauf wird NUR ausgelöst, wenn das Schiff keine Sonden mehr hat \(Anzahl = 0\), nicht bei jedem Einsatz - auf diese Weise verbraucht der Miner zwischen den Versorgungsläufen seine volle Sondenlast, anstatt nach jedem Einsatz einen Umweg zu machen. Begrenzt durch die gesamte einsetzbare Kapazität des Schiffs \(gemeinsam mit Satelliten/Minen usw.\); Ein Schiebereglerwert, der größer als der frei einsetzbare Speicherplatz ist, wird elegant herabgestuft, um "zu füllen, was passt". Wird nur wirksam, wenn "Ressourcenproben automatisch bereitstellen" aktiviert ist - die gleiche Einstellung steuert auch die opportunistische Sondenbereitstellung in Mining-Sektoren und die Sammlung veralteter Sonden \(Proben in Sektoren ohne korbrelevante Ressourcen\).</t>
     <t id="32110">Maximale Gate-Entfernung von der Heimat für die Suche nach Zielnachfrage</t>
     <t id="32011">Distanz kaufen</t>
     <t id="32111">Maximale Gate-Entfernung von der Heimat für die Lieferantensuche</t>
@@ -1102,7 +1163,7 @@
     <t id="33007">Maximaler Einkaufspreis bei NPC-Lieferanten, einschließlich ausdrücklich gewählter Quellstationen und NPC-Lieferanten auf der Rückreise. Spielereigene Lieferanten nutzen diese Preisobergrenze nicht.</t>
     <t id="33008">Automatische Beschaffung: Einkauf bei Marktlieferanten für die gewählten Ziele. Lagergrenzen der Quelle und Rückreise-Abholung gelten nicht.</t>
     <t id="33009">Wird verwendet, wenn Autowaren aus ist. Leer bedeutet alle geeigneten Waren; gespeicherte Auswahlen bleiben erhalten, solange Autowaren an ist.</t>
-    <t id="33010">Manuelle Waren (leer = alle)</t>
+    <t id="33010">Manuelle Waren \(leer = alle\)</t>
     <t id="33011">Diese Prioritätsvorgabe liegt außerhalb des manuellen Warenfilters und ist durch die aktuelle Legalitätseinstellung für neue Einkäufe ausgeschlossen. Sie bleibt erhalten und kann die Abgabe vorhandener Fracht weiterhin beeinflussen.</t>
     <t id="33012">Diese Prioritätsvorgabe liegt für neue Einkäufe außerhalb des manuellen Warenfilters. Sie bleibt erhalten und kann die Abgabe vorhandener Fracht weiterhin beeinflussen.</t>
     <t id="33013">Diese Prioritätsvorgabe ist durch die aktuelle Legalitätseinstellung für neue Einkäufe ausgeschlossen. Sie bleibt erhalten und kann die Abgabe vorhandener Fracht weiterhin beeinflussen.</t>
@@ -1113,7 +1174,7 @@
     <t id="33018">Suchdistanz für Lieferanten</t>
     <t id="33019">Abdeckungsreichweite für Kunden. Sie bleibt auch die Verkaufsreichweite für Frachtabgabe und -rückholung, wenn "Nur Heimat versorgen" aktiviert ist.</t>
     <t id="33020">Obergrenze des Stationsfüllstands pro Ware bei der normalen Stationsversorgung. Baulager nutzen diesen Schwellenwert nicht.</t>
-    <t id="33021">Bonus für Prioritätswaren: 1 fügt keine Punkte hinzu; 2-10 fügen (Wert minus 1) mal die Basispunktzahl der Versorgung hinzu. Bei 1 können Prioritätswaren weiterhin die geltenden Mindestfrachtprüfungen umgehen.</t>
+    <t id="33021">Bonus für Prioritätswaren: 1 fügt keine Punkte hinzu; 2-10 fügen \(Wert minus 1\) mal die Basispunktzahl der Versorgung hinzu. Bei 1 können Prioritätswaren weiterhin die geltenden Mindestfrachtprüfungen umgehen.</t>
     <t id="33022">Waren, die bei der Bewertung bevorzugt werden. Behalten Sie diese Liste auch bei neutralem Bonus: Prioritätswaren können außerdem die geltende Mindestfrachtfilterung umgehen.</t>
     <t id="33023">Schließt Ressourcenwaren der Station ein. Im manuellen Modus wird dies mit der gewählten Warenliste kombiniert.</t>
     <t id="33024">Schließt Zwischenprodukte der Station ein. Im manuellen Modus wird dies mit der gewählten Warenliste kombiniert.</t>
@@ -1143,7 +1204,7 @@
     <t id="33106">Wählen Sie mindestens eine gültige Zielstation. Leere Quellen sind bei automatischer Beschaffung zulässig.</t>
     <t id="33107">Quell- und Zielauswahl enthalten nur dieselbe Station. Wählen Sie einen anderen Endpunkt.</t>
     <t id="33108">Bidirektionale Lagerung erfordert Min &lt; Statisch &lt; Max. Der Befehl verwendet %1 % / %2 % / %3 %.</t>
-    <t id="33109">Die Untergrenze für kleine Liefermengen (%1 %) übersteigt die normale Mindestauslastung (%2 %) und kann daher größere statt kleinerer Ladungen erfordern.</t>
+    <t id="33109">Die Untergrenze für kleine Liefermengen \(%1 %\) übersteigt die normale Mindestauslastung \(%2 %\) und kann daher größere statt kleinerer Ladungen erfordern.</t>
     <t id="33110">Dieses gewählte Lieferziel ist gesperrt und wird ausgeschlossen.</t>
     <t id="33111">"Nur Spielerstationen" schließt dieses NPC-Lieferziel aus.</t>
     <t id="33112">Diese Sperre schließt ein gewähltes Lieferziel aus.</t>
@@ -1172,7 +1233,7 @@
     <t id="33306">Gesperrt</t>
     <t id="33307">Erlaubt</t>
     <t id="33308">Auf geplanten Befehl anwenden</t>
-    <t id="33309">%1 (derzeit nicht verfügbar)</t>
+    <t id="33309">%1 \(derzeit nicht verfügbar\)</t>
     <t id="33310">%1 gesperrt - Konfigurieren...</t>
     <t id="33311">Fraktionsfilter konfigurieren...</t>
     <t id="33312">Geerbt von %1 - Kommandanten bearbeiten...</t>
@@ -1189,9 +1250,9 @@
     <t id="20014">Maximaler Speicher %</t>
     <t id="20015">Warenfilter</t>
     <t id="20016">Bidirektionaler Modus</t>
-    <t id="20017">Heimatstation (optional)</t>
+    <t id="20017">Heimatstation \(optional\)</t>
     <t id="20018">Maximale Entfernung</t>
-    <t id="20032">Heimatsektor (optional)</t>
+    <t id="20032">Heimatsektor \(optional\)</t>
     <t id="20033">Preisobergrenze für Lieferanten</t>
     <t id="20019">Zykluswartezeit</t>
     <t id="20030">Kleine Liefermengen zulassen</t>
@@ -1204,12 +1265,12 @@
     <t id="20115">Optionaler Warenfilter; Lassen Sie dieses Feld leer, um alle Waren von der Quelle zu verteilen</t>
     <t id="20116">Rücktransport von Zielen zur Quelle aktivieren, wenn Ziele Überschuss haben</t>
     <t id="20117">Optionale Wohnungsstation zur Belegung. Wenn es leer ist, bleibt das Schiff keiner Station zugeordnet.</t>
-    <t id="20118">Maximaler Gate-Abstand zwischen Quelle und Zielen (0 = unbegrenzt)</t>
+    <t id="20118">Maximaler Gate-Abstand zwischen Quelle und Zielen \(0 = unbegrenzt\)</t>
     <t id="20132">Optionaler Heimatsektor für Leerlauf-Parken, wenn keine Heimatstation festgelegt ist.</t>
-    <t id="20133">Maximaler Relativpreis beim Kauf von NPC-Lieferanten. Gilt im Auto-Quellen-Modus und wenn eine NPC-Station in den Quellstationen eingetragen ist. Regler 0-200: 100 = Galaxiedurchschnitt, 90 = bis zu 10% über dem Durchschnitt (Standard). Niedriger = großzügiger (höhere Kaufpreise erlaubt); höher = strenger. Spielereigene Lieferanten werden immer zuerst bevorzugt (die Preisgrenze gilt für sie nicht). Innerhalb jeder Gruppe gewinnt das günstigste Angebot. Jedes Angebot unter der Grenze ist zulässig - MK2 vergleicht den Lieferantenpreis nicht mit dem Kaufpreis am Ziel.</t>
+    <t id="20133">Maximaler Relativpreis beim Kauf von NPC-Lieferanten. Gilt im Auto-Quellen-Modus und wenn eine NPC-Station in den Quellstationen eingetragen ist. Regler 0-200: 100 = Galaxiedurchschnitt, 90 = bis zu 10% über dem Durchschnitt \(Standard\). Niedriger = großzügiger \(höhere Kaufpreise erlaubt\); höher = strenger. Spielereigene Lieferanten werden immer zuerst bevorzugt \(die Preisgrenze gilt für sie nicht\). Innerhalb jeder Gruppe gewinnt das günstigste Angebot. Jedes Angebot unter der Grenze ist zulässig - MK2 vergleicht den Lieferantenpreis nicht mit dem Kaufpreis am Ziel.</t>
     <t id="20119">Wartezeit zwischen den Verteilungszyklen</t>
     <t id="20130">Erlaubt kleinere, dringlichkeitsabhängige Liefermengen unterhalb der normalen Mindestfrachtauslastung.</t>
-    <t id="20131">Mindestladungsfüllung in % des Laderaums bei aktiviertem Low-Volume-Modus. Verwendet diesen Auftragswert unverändert (1-50). Kritische Ziele können die Hälfte nutzen.</t>
+    <t id="20131">Mindestladungsfüllung in % des Laderaums bei aktiviertem Low-Volume-Modus. Verwendet diesen Auftragswert unverändert \(1-50\). Kritische Ziele können die Hälfte nutzen.</t>
     <t id="20200">Verteilen von %1 %2 von %3 bis %4</t>
     <t id="20201">Rücktransport: hole %1 %2 von %3 nach %4</t>
     <t id="20202">Keine Verteilung nötig - alle Ziele sind ausreichend versorgt</t>
@@ -1222,7 +1283,7 @@
     <t id="20510">Standard-Min.-Speicher %</t>
     <t id="20511">Standardmäßiger statischer Speicher %</t>
     <t id="20512">Standardmäßiger maximaler Speicher %</t>
-    <t id="20513">Standardzykluswartezeit(en)</t>
+    <t id="20513">Standardzykluswartezeit\(en\)</t>
     <t id="20514">Minimale Frachtraumfüllung %</t>
     <t id="20520">Ausführlichkeit der Benachrichtigung</t>
     <t id="20521">Debug-Ebene</t>

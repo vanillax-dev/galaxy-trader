@@ -49,7 +49,7 @@
     <t id="1066">Zboží upřednostňované v obchodním bodování. Jejich skóre se vynásobí procentem skóre priority.</t>
     <t id="1067">Násobitel skóre pro prioritní zboží: 100 %=normální, 150%=+50%%, 200%=2x, 300%=3x. Aplikováno jako poslední.</t>
     <t id="1068">-- Filtr prioritního zboží --</t>
-    <t id="1069">Zboží (ruční)</t>
+    <t id="1069">Zboží \(ruční\)</t>
     <t id="1070">Kontrola legality trasy</t>
     <t id="1072">Zásobovat pouze domácí základnu</t>
     <t id="1073">Priorita dodavatele hráče</t>
@@ -72,16 +72,16 @@
     <t id="1094">Blokované stanice</t>
     <t id="1095">Zde vybrané stanice jsou vyloučeny z obchodování MK3. Obchodník na nich nebude nakupovat ani prodávat.</t>
     <t id="1096">Parkování při nečinnosti</t>
-    <t id="1097">Je-li zapnuto, lodě, které opakovaně nenajdou práci, zaparkují u své domovské stanice nebo v domovském sektoru. Parkování v sektoru upřednostní hráčské stanice, poté přátelské stanice. Doba uvolnění doku se nastavuje v globálním nastavení (0 = zůstane v doku, dokud není nalezena práce).</t>
+    <t id="1097">Je-li zapnuto, lodě, které opakovaně nenajdou práci, zaparkují u své domovské stanice nebo v domovském sektoru. Parkování v sektoru upřednostní hráčské stanice, poté přátelské stanice. Doba uvolnění doku se nastavuje v globálním nastavení \(0 = zůstane v doku, dokud není nalezena práce\).</t>
     <t id="1098">Autoskálování</t>
     <t id="1099">Je-li zapnuto, posuvníky vzdálenosti skoků se po povinném výcviku nebo absolvování Obchodní akademie nastaví na maximální povolený dosah pilota. Pro ruční nastavení vypněte.</t>
     <t id="1100">Povolit malé dodávky do cíle</t>
     <t id="1101">Když je zapnuto Minimální využití nákladu, povolí další úseky vícenásobného obchodu pod hranicí jedné třetiny objemu, pokud plně pokryjí zbývající poptávku cíle.</t>
-    <t id="1110">Vliv vzdálenosti na obchodní skóre: 0%=Ignorovat vzdálenost (čistý zisk), 50%=Vyvážené, 100%=Upřednostnit blízké obchody (dvojnásobný postih za vzdálenost)</t>
+    <t id="1110">Vliv vzdálenosti na obchodní skóre: 0%=Ignorovat vzdálenost \(čistý zisk\), 50%=Vyvážené, 100%=Upřednostnit blízké obchody \(dvojnásobný postih za vzdálenost\)</t>
     <t id="1111">Když je domovem stanice: přiřadit loď jako obchodního podřízeného stanice</t>
     <t id="1112">Priorita dodavatelů hráče: 0 = vyloučit dodavatele hráče, 1-10 = přednost oproti frakčním dodavatelům</t>
     <t id="1113">Priorita frakčních dodavatelů: 0 = vyloučit dodavatele mimo hráče, 1-10 = přednost oproti dodavatelům hráče</t>
-    <t id="1114">Počet navazujících obchodních kol na cyklus (max. 3)</t>
+    <t id="1114">Počet navazujících obchodních kol na cyklus \(max. 3\)</t>
     <t id="1115">Zapnout Minimální využití nákladu</t>
     <t id="1116">Zapne filtr minimálního využití nákladového prostoru pro zásobovací dávky</t>
     <t id="1117">Cílové naplnění nákladu v % na zásobovací dávku</t>
@@ -89,26 +89,26 @@
     <t id="11002">Priorita stanic</t>
     <t id="11003">Priorita pomocných lodí</t>
     <t id="11004">Priorita letadlových lodí</t>
-    <t id="11005">0 = vypnuto. 1-10 = násobitel skóre (10 = nejsilnější zvýhodnění). Konečné skóre = zásobovací skóre x násobitel.</t>
-    <t id="11006">1 = žádné skóre navíc (seznam prioritního zboží beze změny). 2-10 = přičte (násobitel-1)x základní zásobovací skóre, pokud je obchodované zboží v seznamu priorit. Použije se navíc ke skóre typu.</t>
+    <t id="11005">0 = vypnuto. 1-10 = násobitel skóre \(10 = nejsilnější zvýhodnění\). Konečné skóre = zásobovací skóre x násobitel.</t>
+    <t id="11006">1 = žádné skóre navíc \(seznam prioritního zboží beze změny\). 2-10 = přičte \(násobitel-1\)x základní zásobovací skóre, pokud je obchodované zboží v seznamu priorit. Použije se navíc ke skóre typu.</t>
     <t id="11007">Bonus prioritních výrobků</t>
-    <t id="11008">%1: Všechny posuvníky priority cílů dodávek jsou nastaveny na 0 - tento příkaz nemá žádné cíle dodávek. Zapněte alespoň jednu třídu (Stavební sklad, Stanice nebo Pomocné lodě), aby se zásobovací lety obnovily.</t>
+    <t id="11008">%1: Všechny posuvníky priority cílů dodávek jsou nastaveny na 0 - tento příkaz nemá žádné cíle dodávek. Zapněte alespoň jednu třídu \(Stavební sklad, Stanice nebo Pomocné lodě\), aby se zásobovací lety obnovily.</t>
     <t id="11015">Bílá listina stanic</t>
     <t id="11016">Stanice hráče: povoleny jako odběratel i dodavatel. Stanice NPC: povoleny pouze jako dodavatel. Není-li uvedena žádná stanice hráče, jsou povoleni všichni odběratelé. Není-li uvedena žádná stanice NPC, jsou povoleni všichni dodavatelé. Prázdné = bez omezení.</t>
     <t id="11017">Černá listina stanic</t>
-    <t id="11018">Stanice hráče: blokovány jako odběratel i dodavatel. Stanice NPC: blokovány pouze jako dodavatel. Blokace odběratele se aktivuje, je-li uvedena alespoň jedna stanice hráče. Blokace dodavatele se aktivuje, je-li uvedena alespoň jedna stanice (hráč nebo NPC). Prázdné = bez omezení.</t>
+    <t id="11018">Stanice hráče: blokovány jako odběratel i dodavatel. Stanice NPC: blokovány pouze jako dodavatel. Blokace odběratele se aktivuje, je-li uvedena alespoň jedna stanice hráče. Blokace dodavatele se aktivuje, je-li uvedena alespoň jedna stanice \(hráč nebo NPC\). Prázdné = bez omezení.</t>
     <t id="7001">[ZÁLOHA]</t>
     <t id="7002">[VÝCVIK]</t>
-    <t id="7008">[FALLBACK]</t>
+    <t id="7008">[ZÁLOHA]</t>
     <t id="7009">[IZOLOVANÝ]</t>
     <t id="7003">[OPRAVIT]</t>
     <t id="7004">[ZNOVU DODAT]</t>
     <t id="7005">[ÚDRŽBA]</t>
-    <t id="7006">[REROUTE]</t>
+    <t id="7006">[PŘESMĚROVÁNÍ]</t>
     <t id="7007">[ODBAVENÍ]</t>
     <t id="1020">Vyberte domácí sektor nebo stanici, kde obchodník působí</t>
-    <t id="1021">Maximální vzdálenost skokové brány při nákupu zboží (omezeno schopností pilota)</t>
-    <t id="1022">Maximální vzdálenost skokové brány při prodeji zboží (omezeno dovednostmi pilota)</t>
+    <t id="1021">Maximální vzdálenost skokové brány při nákupu zboží \(omezeno schopností pilota\)</t>
+    <t id="1022">Maximální vzdálenost skokové brány při prodeji zboží \(omezeno dovednostmi pilota\)</t>
     <t id="1023">Automatický výběr vhodného zboží na základě kategorie</t>
     <t id="1024">Manuální výběr konkrétního obchodního zboží</t>
     <t id="1025">Povolit obchodování s pašovaným a nelegálním zbožím</t>
@@ -119,22 +119,22 @@
     <t id="1030">Zaměření zboží: 0=vyvážené, 1=pokročilé, 2=základní potřeby, 3=nelegální, 4=hromadné zboží</t>
     <t id="1031">Oblast obchodování: 0=vyvážená, 1=domácí zaměření, 2=volný pohyb</t>
     <t id="1032">Úroveň upozornění: 0=Minimální, 1=Normální, 2=Podrobné zprávy</t>
-    <t id="1033">Minimální procent naplnění nákladu potřebný k přijetí obchodu. 0 = vypnuto (přijmout jakýkoli objem). Vyšší hodnoty přeskočí malé náklady.</t>
+    <t id="1033">Minimální procent naplnění nákladu potřebný k přijetí obchodu. 0 = vypnuto \(přijmout jakýkoli objem\). Vyšší hodnoty přeskočí malé náklady.</t>
     <t id="1034">Jak často se aktualizují údaje o trhu a informace o cenách</t>
     <t id="1035">Úroveň výstupu ladění: 0=Žádná, 1=Základní, 2=Podrobné protokolování</t>
-    <t id="1036">Sdílejte ziskové obchodní cesty s flotilou (uloženo do mezipaměti pro rychlý přístup)</t>
+    <t id="1036">Sdílejte ziskové obchodní cesty s flotilou \(uloženo do mezipaměti pro rychlý přístup\)</t>
     <t id="1037">Minimální zisk nutný pro obchodování s mezipamětí a sdílení s flotilou</t>
     <t id="1038">Maximální povolený pokles zisku před tím, než se obchodní cesty uložené v mezipaměti stanou neplatnými</t>
     <t id="1039">Jak dlouho zůstávají obchodní cesty uložené v mezipaměti platné před vypršením platnosti</t>
-    <t id="1040">Povolit podrobné protokolování jednotlivých hodnocení a zamítnutí obchodů (může být velmi podrobné)</t>
-    <t id="1041">Povolit záznamy v deníku jednotlivých obchodů a pohlcující tréninkové zprávy (styl TaterTrader)</t>
-    <t id="1053">Sektory v tomto seznamu jsou vyloučeny z blacklistů (vždy povoleno)</t>
+    <t id="1040">Povolit podrobné protokolování jednotlivých hodnocení a zamítnutí obchodů \(může být velmi podrobné\)</t>
+    <t id="1041">Povolit záznamy v deníku jednotlivých obchodů a pohlcující tréninkové zprávy \(styl TaterTrader\)</t>
+    <t id="1053">Sektory v tomto seznamu jsou vyloučeny z blacklistů \(vždy povoleno\)</t>
     <t id="1055">Vyloučit přepravce a pomocné lodě z obchodování</t>
     <t id="1057">Vylučte z obchodování skladovací lodě</t>
-    <t id="1059">Ignorovat obchodní pravidla stanice během vyhledávání nabídky (pokročilé; může vybrat nabídky normálně blokované)</t>
+    <t id="1059">Ignorovat obchodní pravidla stanice během vyhledávání nabídky \(pokročilé; může vybrat nabídky normálně blokované\)</t>
     <t id="1061">Přeskočí hráčské stanice s obchodníkem MK1 v režimu zásobování</t>
-    <t id="1062">Zvyšuje obchodní skóre u tras zahrnujících vaše vlastní stanice (bonus 100% ke skóre)</t>
-    <t id="1071">Když je povoleno Povolit nelegální zboží, obchodujte s nelegálním zbožím, pouze pokud je legální ve všech sektorech na cestě skoku (nákup, prodej a zprostředkující sektory).</t>
+    <t id="1062">Zvyšuje obchodní skóre u tras zahrnujících vaše vlastní stanice \(bonus 100% ke skóre\)</t>
+    <t id="1071">Když je povoleno Povolit nelegální zboží, obchodujte s nelegálním zbožím, pouze pokud je legální ve všech sektorech na cestě skoku \(nákup, prodej a zprostředkující sektory\).</t>
     <t id="1087">Maximální vzdálenost skoku z domova pro hledání nákupu dodavatele</t>
     <t id="1089">Je-li deaktivován, může loď zásobovat stanice v oblasti pokrytí podle priority naléhavosti namísto režimu pouze doma</t>
     <t id="2000">%s získal %s XP!</t>
@@ -154,62 +154,62 @@
     <t id="3102">Station Trader: Zásobování %1 %2 od %3 při %5%% do %4 při %6%%.</t>
     <t id="3103">Station Trader: Prodej %1 %2 do %3 za %4. Očekávaný zisk je %5.</t>
     <t id="3104">Obchod pro %1 %2 byl úspěšně dokončen. Celkový zisk: %3 kreditů.</t>
-    <t id="3105">Obchodní cesta uložená v mezipaměti: %1 %2 z %3 do %4 (Zisk: %5 Cr)</t>
+    <t id="3105">Obchodní cesta uložená v mezipaměti: %1 %2 z %3 do %4 \(Zisk: %5 Cr\)</t>
     <t id="3106">\nCelkový odhadovaný celoživotní zisk před tímto obchodem: %1 kr.</t>
     <t id="3107">Zařazení do fronty pro více obchodů: %1. Měl bych vydělat %2 zisku.</t>
     <t id="3108">Řadím do fronty obchodní příkaz na %1 %2. Nákup v %3, prodej v %4 za %5. Měl bych vydělat %6 zisku.</t>
-    <t id="3110">Zařazení zásobovacího letu pro %1 %2. Nákup za %3 z %4, dodání do %5. Horní hranice nákupu zákazníka %6 - %7/jednotka pod limitem (%8 celkem).</t>
+    <t id="3110">Zařazení zásobovacího letu pro %1 %2. Nákup za %3 z %4, dodání do %5. Horní hranice nákupu zákazníka %6 - %7/jednotka pod limitem \(%8 celkem\).</t>
     <t id="3111">Zařazení zásobovacího letu pro %1 %2 z %3 do %4.</t>
-    <t id="3112">Zásobování ve frontě (%1 úseků): %2. Celkem %3 pod horní hranicí nákupu zákazníka.</t>
+    <t id="3112">Zásobování ve frontě \(%1 úseků\): %2. Celkem %3 pod horní hranicí nákupu zákazníka.</t>
     <t id="3113">Station Trader: Zařazování exportního multitrade: %1. Očekávaný zisk %2.</t>
     <t id="3120">Pilotní přenos zahájen</t>
-    <t id="3121">Protokol přesunu potvrzen. %1 (%2) a %3 (%4) si vymění velitelská místa pomocí přepravní kapsle nebo přímým přesunem posádky.</t>
-    <t id="31310">Vyměnit piloty (výběr)</t>
+    <t id="3121">Protokol přesunu potvrzen. %1 \(%2\) a %3 \(%4\) si vymění velitelská místa pomocí přepravní kapsle nebo přímým přesunem posádky.</t>
+    <t id="31310">Vyměnit piloty \(výběr\)</t>
     <t id="31311">Výměna pilotů: vyberte alespoň dvě lodě GT.</t>
     <t id="31312">Výměna pilotů: výběr obsahuje jen jednu třídu lodí - žádné výměny nejsou potřeba.</t>
     <t id="31313">Výměna pilotů: piloti jsou už dobře rozděleni.</t>
     <t id="31314">Výměna pilotů: do fronty zařazeno výměn: %1.</t>
     <t id="31315">Plán výměny pilotů</t>
     <t id="31316">Plánované výměny:</t>
-    <t id="31317">%1 (%2, %3 ?r%4) &lt;-&gt; %5 (%6, %7 ?r%8)</t>
+    <t id="31317">%1 \(%2, %3 ?r%4\) &lt;-&gt; %5 \(%6, %7 ?r%8\)</t>
     <t id="31318">Místo setkání:</t>
-    <t id="31319">%1 -&gt; %2 (%3), %4</t>
-    <t id="31320">Cyklus: %1 lodí, %2 krok(ů) výměny pomocí přepravní kapsle</t>
+    <t id="31319">%1 -&gt; %2 \(%3\), %4</t>
+    <t id="31320">Cyklus: %1 lodí, %2 krok\(ů\) výměny pomocí přepravní kapsle</t>
     <t id="31321">%1 nezávislých dvojic, každá s vlastní stanicí</t>
     <t id="31323">%1 -&gt; nebyla nalezena vhodná stanice</t>
     <t id="31324">Beze změny:</t>
-    <t id="31329">%1 (%2, %3, ?r%4): %5</t>
+    <t id="31329">%1 \(%2, %3, ?r%4\): %5</t>
     <t id="31330">Pro tuto třídu lodi už optimální</t>
     <t id="31331">Velitel flotily - nedostane pilota nižší úrovně</t>
     <t id="31332">Výměna mezi třídami by způsobila postih výkonu pilota</t>
     <t id="31333">Ve výběru není partner z jiné třídy</t>
     <t id="31334">V tomto plánu už nezbývá žádná výhodná výměna</t>
     <t id="31335">... a dalších %1 nezobrazeno</t>
-    <t id="31336">Výměna pilotů provedena: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31337">Cyklická výměna pilotů provedena: %1 (%2) &lt;-&gt; %3 (%4)</t>
-    <t id="31338">Vyměnit piloty (všechny lodě GT)</t>
+    <t id="31336">Výměna pilotů provedena: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31337">Cyklická výměna pilotů provedena: %1 \(%2\) &lt;-&gt; %3 \(%4\)</t>
+    <t id="31338">Vyměnit piloty \(všechny lodě GT\)</t>
     <t id="31340">Již zařazeno do fronty na výměnu pilotů</t>
     <t id="31341">Pilot je právě ve výcviku</t>
     <t id="31342">Pilot zablokován - je nutný výcvik</t>
     <t id="31343">Výměny ve frontě:</t>
-    <t id="31344">Vyměnit piloty (flotila)</t>
-    <t id="31345">Pod prahem úprav lodi: %1 (%2, %3) dostane pilota úrovně %4, vyžaduje úroveň %5</t>
+    <t id="31344">Vyměnit piloty \(flotila\)</t>
+    <t id="31345">Pod prahem úprav lodi: %1 \(%2, %3\) dostane pilota úrovně %4, vyžaduje úroveň %5</t>
     <t id="31339">Protokol přesunu potvrzen. %1 si vymění velitelská místa pomocí přepravní kapsle nebo přímým přesunem posádky.</t>
     <t id="3200">Dobrý den, veliteli %1,\n\nzískal jsem dostatek zkušeností, abych mohl složit certifikační zkoušku pro titul "%2". Zkouška bude trvat přibližně %3 minut v %4.\n\nToto je důležitý milník v mém kariérním rozvoji. Zkouška prověří mé znalosti pokročilých obchodních protokolů, analýzy trhu a postupů koordinace vozového parku.\n\nJsem si jistý svými schopnostmi a jsem nadšený, že dokážu, že si tohoto pokroku zasloužím. Přejte mi štěstí!\n\nS úctou\n%5\nNa palubě %6</t>
     <t id="3201">Veliteli %1,\n\nSkvělé zprávy! Úspěšně jsem dokončil certifikační zkoušku a získal jsem titul "%2"!\n\nZkouška zahrnovala pokročilé obchodní strategie, protokoly hodnocení rizik a postupy koordinace vozového parku. S potěšením oznamuji, že jsem prošel s vyznamenáním.\n\nNyní jsem způsobilý zvládnout složitější obchodní operace a těším se, že ještě více přispěji k úspěchu naší flotily. Děkuji, že investujete do mého profesního rozvoje.\n\nS obnoveným odhodláním,\n%3\nCertifikovaný %2\nNa palubě %4</t>
     <t id="3202">Veliteli %1,\n\nS politováním vám musím oznámit, že moje certifikační zkouška byla přerušena z důvodu provozních požadavků. Budu muset přeplánovat, jakmile to okolnosti dovolí.\n\nZůstávám odhodlán rozvíjet své dovednosti a upozorním vás, až budu moci pokračovat ve zkušebním procesu.\n\nS úctou\n%2\nNa palubě %3</t>
-    <t id="3203">Commander %1,\n\nI am currently en route to %2 for my certification examination. The journey gives me time to review my studies and prepare mentally for this important step in my career.\n\nExpected arrival: %3 minutes\nExamination duration: %4 minutes\n\nI appreciate your confidence in my abilities and the opportunity for advancement.\n\nWith determination,\n%5\nAboard %6</t>
+    <t id="3203">Veliteli %1,\n\nprávě jsem na cestě do %2 na svou certifikační zkoušku. Cesta mi dává čas zopakovat si látku a duševně se připravit na tento důležitý krok v mé kariéře.\n\nOčekávaný příjezd: %3 minut\nDélka zkoušky: %4 minut\n\nVážím si vaší důvěry v mé schopnosti i příležitosti k postupu.\n\nOdhodlaně\n%5\nNa palubě %6</t>
     <t id="3204">Veliteli,\n\nPři kontrole systémů jsem ve svém nákladním prostoru zjistil náklad. Než budu moci začít s normálními obchodními operacemi, musím toto zboží prodat.\n\nPoužívám naše obchodní vyhledávání, abych našel nejlepšího kupce a bezpečně vyložil tento náklad. Jakmile bude moje držení čisté, budu pokračovat v automatizovaném obchodování.\n\nStav: Hledání optimálního místa prodeje\n\nS pečlivostí\nNa palubě %1</t>
-    <t id="3205">Veliteli,\n\nintegrita mého trupu klesla na %1%% (práh: %2%%). Jako pilot úrovně %3 mám oprávnění požadovat služby automatických oprav.\n\nPřecházím na %4 kvůli opravám. Odhadovaná cena je %5 Cr, což je v rámci našeho rozpočtu.\n\nJakmile budou opravy dokončeny, obnovím obchodní operace s plnou strukturální integritou.\n\nS úctou\nNa palubě %6</t>
-    <t id="3206">Commander,\n\nURGENT FINANCIAL WARNING\n\nMy hull integrity is critical at %1%% (threshold: %2%%), but our available funds (%3 Cr) are insufficient for full repairs (estimated cost: %4 Cr).\n\nI'm proceeding to %5 for PARTIAL REPAIRS using our available funds. This isn't an ideal solution, but it's necessary to maintain operational capability.\n\nPlease consider allocating additional funds for future maintenance operations.\n\nConcerned but determined,\nAboard %6</t>
+    <t id="3205">Veliteli,\n\nintegrita mého trupu klesla na %1%% \(práh: %2%%\). Jako pilot úrovně %3 mám oprávnění požadovat služby automatických oprav.\n\nPřecházím na %4 kvůli opravám. Odhadovaná cena je %5 Cr, což je v rámci našeho rozpočtu.\n\nJakmile budou opravy dokončeny, obnovím obchodní operace s plnou strukturální integritou.\n\nS úctou\nNa palubě %6</t>
+    <t id="3206">Veliteli,\n\nNALÉHAVÉ FINANČNÍ VAROVÁNÍ\n\nIntegrita mého trupu je kritická: %1%%, práh je %2%%. Naše dostupné prostředky, %3 Cr, ale na úplnou opravu nestačí. Odhadovaná cena je %4 Cr.\n\nMířím k %5 na ČÁSTEČNOU OPRAVU z dostupných prostředků. Není to ideální řešení, ale je nutné, abych zůstal provozuschopný.\n\nZvažte prosím vyčlenění dalších prostředků na budoucí údržbu.\n\nZnepokojeně, ale odhodlaně\nNa palubě %6</t>
     <t id="3207">Veliteli,\n\nMoje certifikace úrovně %1 opravňuje k automatickému doplňování obranného vybavení. Po kontrole systémů jsem zjistil, že moje protiopatření a rozmístitelná zařízení jsou pod doporučenou hranicí.\n\nMířím k %2, abych doplnil obranné vybavení:\n- Protiopatření: doplnění na optimální kapacitu\n- Obranné drony, obchodní drony, laserové věže: použití vyváženého profilu\n\nToto doplnění zajistí co nejlepší ochranu před hrozbami ve vesmíru při zachování obchodní výkonnosti.\n\nS ostražitostí,\nNa palubě %3</t>
-    <t id="3212">Veliteli,\n\nintegrita mého trupu klesla na %1%% (práh: %2%%) a potřebuji opravu. Nejbližší opravárenská stanice na adrese %3 je však v současné době nedostupná z důvodu omezení cestování po sektoru (trasy na černé listině).\n\nI přes toto omezení budu pokračovat v obchodních operacích. Jakmile budou opět dostupné bezpečné trasy, automaticky vyhledám opravárenské služby.\n\nBudu sledovat situaci a upozorním vás, až budou možné opravy.\n\nS úctou\nNa palubě %4</t>
-    <t id="3213">Veliteli,\n\nMoje obranné vybavení vyžaduje doplnění, ale nejbližší stanice s vybavením na %1 je momentálně nedosažitelná z důvodu omezení cestování po sektoru (trasy na černé listině).\n\nI přes toto omezení budu pokračovat v obchodních operacích. Jakmile budou opět dostupné bezpečné trasy, automaticky vyhledám zásobovací služby.\n\nBudu sledovat situaci a upozorním vás, až bude možné obnovení zásob.\n\nS úctou\nNa palubě %2</t>
-    <t id="3208">Commander,\n\nI've completed an exhaustive market analysis of %1 and surrounding sectors (within %2 jumps, minimum profit threshold: %3 Cr), but unfortunately found no profitable trading opportunities that meet our requirements.\n\nTRADE ANALYSIS REPORT:\nTotal opportunities evaluated: %4\n\nREJECTION BREAKDOWN:\n- Docking restrictions: %5 trades\n  (Station doesn't permit my ship class)\n- Insufficient profitability: %6 trades\n  (Below minimum profit threshold)\n- Insufficient volume: %7 trades\n  (Zero or negative tradeable amount)\n- Safety restrictions: %8 trades\n  (Blacklisted stations or dangerous sectors)\n\nRECOMMENDATIONS:\n- Consider adjusting profit thresholds\n- Expand maximum trading distance\n- Review sector blacklist settings\n- Wait for market conditions to improve\n\nI'll continue monitoring the market and will notify you when profitable opportunities become available.\n\nStanding by,\nAboard your service</t>
-    <t id="3209">Veliteli, \n\nURGENT ROUTE ALERT\n\nMůj systém zpravodajství o hrozbách zjistil, že sektor %1 (úroveň ohrožení %2) je nyní na mé plánované obchodní trase. Pro bezpečnost lodi a posádky okamžitě přerušuji současnou obchodní operaci.\n\nPROVEDENÉ AKCE:\n- Všechny obchodní příkazy zrušeny\n- Návrat do režimu bezpečného provozu\n- Najde alternativní obchodní cestu, která se vyhýbá nebezpečným sektorům, pokud prodá jakékoli auto na bezpečném místě:\n- potřeba)\n\nDynamický systém černé listiny zabrání budoucím obchodům přes tento sektor, dokud nebude hrozba odstraněna.\n\nBezpečnost je mou první prioritou.\n\nS ostražitostí \nNa palubě %3</t>
-    <t id="3210">Commander,\n\nESCAPE ROUTE INITIATED\n\nI'm currently in blacklisted sector %1 and have found a trade route that will allow me to escape safely.\n\nTRADE ROUTE:\nBuy: %2 (Sector: %3)\nSell: %4 (Sector: %5)\nWare: %6 (x%7)\nExpected Profit: %8 Cr\n\nThe ship will escape the blacklisted sector after completing this trade.\n\nRespectfully,\nAboard your service</t>
-    <t id="3211">Commander,\n\nISOLATED TRADING MODE\n\nI'm currently in sector %2, but all routes to other sectors are blocked by blacklisted hub sectors. This means I can only trade within my current sector until the blacklist situation changes.\n\nSITUATION:\nCurrent Sector: %2\nStatus: Isolated (non-blacklisted sector with blocked routes)\nTrading Mode: Intra-sector trades only\n\nMy trading system has automatically adjusted profit thresholds to prioritize available intra-sector trading opportunities.\n\nI will continue monitoring the situation and notify you if routes become available again.\n\nRespectfully,\nAboard %1</t>
-    <t id="3218">Commander,\n\nROUTE PATH CHANGE DETECTED\n\nUpon entering sector %1, my navigation system detected that the route to my destination %2 (%3) has changed.\n\nPATH ANALYSIS:\n- Normal distance: %4 jumps\n- Blacklist-aware distance: %5\n- Status: %6\n\nMy navigation computer indicates that the preferred route is no longer viable due to sector travel restrictions. For the safety of the ship and crew, I am immediately aborting the current trade operation.\n\nACTIONS TAKEN:\n- All trade orders cancelled\n- Returning to safe operations mode\n- Will find alternative trade route that avoids blocked sectors\n- Cargo handling: Automatic (will sell any cargo at safe location if needed)\n\nMy navigation system will automatically avoid blocked sectors in future route planning.\n\nSafety is my first priority.\n\nWith vigilance,\nAboard %7</t>
+    <t id="3212">Veliteli,\n\nintegrita mého trupu klesla na %1%% \(práh: %2%%\) a potřebuji opravu. Nejbližší opravárenská stanice na adrese %3 je však v současné době nedostupná z důvodu omezení cestování po sektoru \(trasy na černé listině\).\n\nI přes toto omezení budu pokračovat v obchodních operacích. Jakmile budou opět dostupné bezpečné trasy, automaticky vyhledám opravárenské služby.\n\nBudu sledovat situaci a upozorním vás, až budou možné opravy.\n\nS úctou\nNa palubě %4</t>
+    <t id="3213">Veliteli,\n\nMoje obranné vybavení vyžaduje doplnění, ale nejbližší stanice s vybavením na %1 je momentálně nedosažitelná z důvodu omezení cestování po sektoru \(trasy na černé listině\).\n\nI přes toto omezení budu pokračovat v obchodních operacích. Jakmile budou opět dostupné bezpečné trasy, automaticky vyhledám zásobovací služby.\n\nBudu sledovat situaci a upozorním vás, až bude možné obnovení zásob.\n\nS úctou\nNa palubě %2</t>
+    <t id="3208">Veliteli,\n\ndokončil jsem důkladnou analýzu trhu v %1 a okolních sektorech \(do %2 skoků, minimální práh zisku: %3 Cr\), ale bohužel jsem nenašel žádné ziskové obchodní příležitosti, které by splňovaly naše požadavky.\n\nZPRÁVA O ANALÝZE OBCHODU:\nCelkem vyhodnocených příležitostí: %4\n\nROZPIS ZAMÍTNUTÍ:\n- Omezení dokování: %5 obchodů\n  \(stanice nepovoluje třídu mé lodi\)\n- Nedostatečná ziskovost: %6 obchodů\n  \(pod minimálním prahem zisku\)\n- Nedostatečný objem: %7 obchodů\n  \(nulové nebo záporné obchodovatelné množství\)\n- Bezpečnostní omezení: %8 obchodů\n  \(stanice na černé listině nebo nebezpečné sektory\)\n\nDOPORUČENÍ:\n- Zvažte úpravu prahů zisku\n- Rozšiřte maximální obchodní vzdálenost\n- Zkontrolujte nastavení černé listiny sektorů\n- Počkejte, až se tržní podmínky zlepší\n\nBudu trh dál sledovat a dám vám vědět, až se objeví ziskové příležitosti.\n\nV pohotovosti\nVe vašich službách</t>
+    <t id="3209">Veliteli, \n\nURGENT ROUTE ALERT\n\nMůj systém zpravodajství o hrozbách zjistil, že sektor %1 \(úroveň ohrožení %2\) je nyní na mé plánované obchodní trase. Pro bezpečnost lodi a posádky okamžitě přerušuji současnou obchodní operaci.\n\nPROVEDENÉ AKCE:\n- Všechny obchodní příkazy zrušeny\n- Návrat do režimu bezpečného provozu\n- Najde alternativní obchodní cestu, která se vyhýbá nebezpečným sektorům, pokud prodá jakékoli auto na bezpečném místě:\n- potřeba\)\n\nDynamický systém černé listiny zabrání budoucím obchodům přes tento sektor, dokud nebude hrozba odstraněna.\n\nBezpečnost je mou první prioritou.\n\nS ostražitostí \nNa palubě %3</t>
+    <t id="3210">Veliteli,\n\nZAHÁJENA ÚNIKOVÁ TRASA\n\nNacházím se v sektoru %1 na černé listině a našel jsem obchodní trasu, která mi umožní bezpečně uniknout.\n\nOBCHODNÍ TRASA:\nNákup: %2, sektor %3\nProdej: %4, sektor %5\nZboží: %6, množství %7\nOčekávaný zisk: %8 Cr\n\nPo dokončení tohoto obchodu loď opustí sektor na černé listině.\n\nS úctou\nVe vašich službách</t>
+    <t id="3211">Veliteli,\n\nIZOLOVANÝ REŽIM OBCHODOVÁNÍ\n\nNacházím se v sektoru %2, ale všechny trasy do ostatních sektorů blokují uzlové sektory na černé listině. Dokud se situace s černou listinou nezmění, mohu obchodovat jen v rámci svého současného sektoru.\n\nSITUACE:\nSoučasný sektor: %2\nStav: Izolován - sektor mimo černou listinu se zablokovanými trasami\nRežim obchodování: Pouze obchody v rámci sektoru\n\nMůj obchodní systém automaticky upravil prahy zisku, aby upřednostnil dostupné obchody v rámci sektoru.\n\nBudu situaci dál sledovat a dám vám vědět, až budou trasy opět dostupné.\n\nS úctou\nNa palubě %1</t>
+    <t id="3218">Veliteli,\n\nZJIŠTĚNA ZMĚNA TRASY\n\nPo vstupu do sektoru %1 zjistil můj navigační systém, že se trasa k mému cíli %2, %3, změnila.\n\nANALÝZA TRASY:\n- Běžná vzdálenost: %4 skoků\n- Vzdálenost s ohledem na černou listinu: %5\n- Stav: %6\n\nMůj navigační počítač ukazuje, že upřednostňovaná trasa už kvůli omezení cestování po sektorech není použitelná. Kvůli bezpečnosti lodi a posádky okamžitě přerušuji současnou obchodní operaci.\n\nPROVEDENÉ AKCE:\n- Všechny obchodní příkazy zrušeny\n- Návrat do režimu bezpečného provozu\n- Najdu alternativní obchodní trasu, která se vyhne blokovaným sektorům\n- Náklad: automaticky, v případě potřeby ho prodám na bezpečném místě\n\nMůj navigační systém se bude blokovaným sektorům při plánování tras automaticky vyhýbat.\n\nBezpečnost je pro mě na prvním místě.\n\nOstražitě\nNa palubě %7</t>
     <t id="3219">Sektor %1 vyčištěn - všechny hrozby odstraněny</t>
     <t id="3238">Sektor %1 na černé listině - zjištěna nepřátelská hrozba</t>
     <t id="3240">Sektor %1 - zjištěna nepřátelská hrozba</t>
@@ -221,11 +221,11 @@
     <t id="3301">Zablokované trasy: %1</t>
     <t id="3302">Všechny obchody odmítnuty: %1</t>
     <t id="3303">Porušení obchodních pravidel: %1</t>
-    <t id="3304">Veliteli,\n\nObchodování zablokováno - všechny průchodné trasy vedou přes sektory na černé listině.\n\nLoď: %1\nSektor: %2\nDosah: %3 skok(ů)\nPokusy: %4\n\nVšechny obchodní trasy v dosahu jsou blokovány sledováním hrozeb nebo nastavením černé listiny. Loď se nemůže bezpečně dostat k žádné výdělečné stanici.\n\nDoporučení:\n- Zkontrolujte nastavení černé listiny (Nastavení GalaxyTrader &gt; Obchod)\n- Zvyšte obchodní dosah, aby se našly trasy kolem blokovaných sektorů\n- Přesuňte tuto loď do sektoru s lepším spojením\n- Ověřte, zda se nedávno nezměnily úrovně hrozeb</t>
-    <t id="3305">Veliteli,\n\nVšichni kandidáti na obchod byli po vyhodnocení odmítnuti.\n\nLoď: %1\nSektor: %2\nDosah: %3 skok(ů)\nMin. zisk: %4 Cr\nPokusy: %5\n\nRozpis odmítnutí (vyhodnoceno %6):\n  Příliš nízký zisk: %7\n  Omezené dokování: %8\n  Příliš malé množství: %9\n  Mimo dosah: %10\n  Černá listina/blokovaná trasa: %11\n</t>
-    <t id="3306">Veliteli,\n\nPorušení obchodních pravidel - cílové stanice odmítají obchody s touto lodí.\n\nLoď: %1\nSektor: %2\nPokusy: %3\n\nPříčinou může být:\n- Omezení stavebního skladu (stanice je stavební sklad)\n- Omezení obchodu s nosiči/pomocnými loděmi\n- Změna obchodních pravidel po zahájení hledání\n- Omezení podle vlastníka nebo frakce stanice\n\nDoporučení:\n- Zkontrolujte nastavení obchodních pravidel stanice\n- Projděte IgnoreCarrierAux / IgnoreBuildStorage v nastavení GT\n- Zvyšte obchodní dosah, aby se našly jiné stanice</t>
-    <t id="3307">Veliteli,\n\nŽádné dostupné obchody - %1.\n\nLoď: %2\nSektor: %3\nDosah: %4 skok(ů)\nMin. zisk: %5 Cr\nPokusy: %6 (dosaženo čekání %7s)\n\nStatistika posledních odmítnutí (vyhodnoceno %8):\n  Příliš nízký zisk: %9\n  Omezené dokování: %10\n  Příliš malé množství: %11\n  Mimo dosah: %12\n  Černá listina/blokovaná trasa: %13%14\n\nNedávné pokusy (od nejnovějšího):</t>
-    <t id="3308">\n  (pro tento pokus nebyla zaznamenána žádná statistika)</t>
+    <t id="3304">Veliteli,\n\nObchodování zablokováno - všechny průchodné trasy vedou přes sektory na černé listině.\n\nLoď: %1\nSektor: %2\nDosah: %3 skok\(ů\)\nPokusy: %4\n\nVšechny obchodní trasy v dosahu jsou blokovány sledováním hrozeb nebo nastavením černé listiny. Loď se nemůže bezpečně dostat k žádné výdělečné stanici.\n\nDoporučení:\n- Zkontrolujte nastavení černé listiny \(Nastavení GalaxyTrader &gt; Obchod\)\n- Zvyšte obchodní dosah, aby se našly trasy kolem blokovaných sektorů\n- Přesuňte tuto loď do sektoru s lepším spojením\n- Ověřte, zda se nedávno nezměnily úrovně hrozeb</t>
+    <t id="3305">Veliteli,\n\nVšichni kandidáti na obchod byli po vyhodnocení odmítnuti.\n\nLoď: %1\nSektor: %2\nDosah: %3 skok\(ů\)\nMin. zisk: %4 Cr\nPokusy: %5\n\nRozpis odmítnutí \(vyhodnoceno %6\):\n  Příliš nízký zisk: %7\n  Omezené dokování: %8\n  Příliš malé množství: %9\n  Mimo dosah: %10\n  Černá listina/blokovaná trasa: %11\n</t>
+    <t id="3306">Veliteli,\n\nPorušení obchodních pravidel - cílové stanice odmítají obchody s touto lodí.\n\nLoď: %1\nSektor: %2\nPokusy: %3\n\nPříčinou může být:\n- Omezení stavebního skladu \(stanice je stavební sklad\)\n- Omezení obchodu s nosiči/pomocnými loděmi\n- Změna obchodních pravidel po zahájení hledání\n- Omezení podle vlastníka nebo frakce stanice\n\nDoporučení:\n- Zkontrolujte nastavení obchodních pravidel stanice\n- Projděte IgnoreCarrierAux / IgnoreBuildStorage v nastavení GT\n- Zvyšte obchodní dosah, aby se našly jiné stanice</t>
+    <t id="3307">Veliteli,\n\nŽádné dostupné obchody - %1.\n\nLoď: %2\nSektor: %3\nDosah: %4 skok\(ů\)\nMin. zisk: %5 Cr\nPokusy: %6 \(dosaženo čekání %7s\)\n\nStatistika posledních odmítnutí \(vyhodnoceno %8\):\n  Příliš nízký zisk: %9\n  Omezené dokování: %10\n  Příliš malé množství: %11\n  Mimo dosah: %12\n  Černá listina/blokovaná trasa: %13%14\n\nNedávné pokusy \(od nejnovějšího\):</t>
+    <t id="3308">\n  \(pro tento pokus nebyla zaznamenána žádná statistika\)</t>
     <t id="3309">Tip: %1</t>
     <t id="3310">všechny obchody rezervovány flotilou</t>
     <t id="3311">obchodní nabídky vypršely během ověřování</t>
@@ -236,16 +236,16 @@
     <t id="3316">Mnoho kandidátů neprošlo kontrolou dokování. Zkontrolujte omezení dokování na stanicích.</t>
     <t id="3317">Omezení černé listiny odfiltrovala mnoho tras. Projděte nastavení hrozeb.</t>
     <t id="3318">Mnoho kandidátů bylo mimo dosah. Pokud je to vhodné, zvyšte maximální vzdálenost.</t>
-    <t id="3319">Zatím nebyla zaznamenána žádná statistika odmítnutí (pravděpodobně pro tuto loď neproběhlo žádné vyhodnocení).</t>
+    <t id="3319">Zatím nebyla zaznamenána žádná statistika odmítnutí \(pravděpodobně pro tuto loď neproběhlo žádné vyhodnocení\).</t>
     <t id="3320">Nebyla vyhodnocena žádná nabídka. Zvažte zvýšení dosahu nebo ověřte, zda jsou trhy viditelné/odblokované.</t>
     <t id="3321">Omezení černé listiny/tras odfiltrovala mnoho tras. Projděte černé listiny a nastavení hrozeb.</t>
-    <t id="3322">Mnoho kandidátů bylo mimo dosah. Pokud je to vhodné, zvyšte maximální vzdálenost (nákup/prodej).</t>
+    <t id="3322">Mnoho kandidátů bylo mimo dosah. Pokud je to vhodné, zvyšte maximální vzdálenost \(nákup/prodej\).</t>
     <t id="3323">před %1</t>
     <t id="3324">%1 | %2 | odm.: %3</t>
     <t id="3325">zaneprázdněn</t>
-    <t id="3326">zaneprázdněn (dávka)</t>
+    <t id="3326">zaneprázdněn \(dávka\)</t>
     <t id="3327">obnova domova</t>
-    <t id="3328">rezervováno (flotila)</t>
+    <t id="3328">rezervováno \(flotila\)</t>
     <t id="3329">ČERNÁ LISTINA</t>
     <t id="3330">vše odmítnuto</t>
     <t id="3331">obchodní pravidla</t>
@@ -272,34 +272,34 @@
     <t id="3405">Celkový zisk flotily: %1\n</t>
     <t id="3406">Celkem dokončených obchodů: %1\n</t>
     <t id="3407">Průměrný zisk na obchod: %1\n</t>
-    <t id="3408">\n=== VÝKON JEDNOTLIVÝCH LODÍ (TOP 15) ===\n</t>
+    <t id="3408">\n=== VÝKON JEDNOTLIVÝCH LODÍ \(TOP 15\) ===\n</t>
     <t id="3409">Zpráva o flotile GalaxyTrader MK3</t>
     <t id="3410">=== OBCHODNÍ ANALÝZA GALAXYTRADER MK3 ===\n\n</t>
     <t id="3411">=== ANALÝZA OBJEMU OBCHODŮ ===\n</t>
     <t id="3412">Celkem jedinečných obchodních tras: %1\n</t>
     <t id="3413">Aktivně obchodující lodě: %1\n</t>
     <t id="3414">\n=== ANALÝZA ZISKOVOSTI ===\n</t>
-    <t id="3415">Nejziskovější loď: %1 (%2)\n</t>
+    <t id="3415">Nejziskovější loď: %1 \(%2\)\n</t>
     <t id="3416">Postup výcviku GalaxyTrader MK3</t>
     <t id="3417">nedostupné</t>
     <t id="3420">Prodej ve frontě: %1 %2 do %3. Očekávaná hodnota: %4.</t>
     <t id="3421">Dodávka ve frontě: %1 %2 do %3.</t>
-    <t id="3422">Zápis do Obchodní akademie: %1 (%2)</t>
-    <t id="3423">Oznámení o výcviku: %1 (%2)</t>
-    <t id="3424">Výcvik přerušen: %1 (%2)</t>
-    <t id="3425">%1: %2 (%3)</t>
+    <t id="3422">Zápis do Obchodní akademie: %1 \(%2\)</t>
+    <t id="3423">Oznámení o výcviku: %1 \(%2\)</t>
+    <t id="3424">Výcvik přerušen: %1 \(%2\)</t>
+    <t id="3425">%1: %2 \(%3\)</t>
     <t id="3418">Zobrazeno %1 nejlepších z %2 aktivních lodí\n</t>
     <t id="3419">#%1 %2: %3, obchodů: %4 [%5]\n</t>
     <t id="3430">AKTIVNÍ</t>
     <t id="3432">ZABLOKOVÁNO</t>
     <t id="3433">\n+%1 dalších lodí nezobrazeno\n</t>
     <t id="3434">\n=== STAV SYSTÉMU VÝCVIKU XP ===\n</t>
-    <t id="3435">Zablokované lodě (potřebují výcvik): %1\n</t>
+    <t id="3435">Zablokované lodě \(potřebují výcvik\): %1\n</t>
     <t id="3436">Lodě právě ve výcviku: %1\n</t>
     <t id="3437">Požadované úrovně výcviku: %1\n</t>
     <t id="3438">\n=== SHRNUTÍ TRŽNÍCH INFORMACÍ ===\n</t>
     <t id="3439">Nalezené tržní příležitosti: %1\n</t>
-    <t id="3440">Nejlepší příležitost: %1 %2 (potenciál %3%%)\n</t>
+    <t id="3440">Nejlepší příležitost: %1 %2 \(potenciál %3%%\)\n</t>
     <t id="3441">\n=== STAV KOORDINACE FLOTILY ===\n</t>
     <t id="3442">Aktivní rezervace tras: %1\n</t>
     <t id="3443">Max. lodí na trasu: %1\n</t>
@@ -312,23 +312,23 @@
     <t id="3450">=== AKTUALIZACE POSTUPU VÝCVIKU ===\n\n</t>
     <t id="3451">Lodě ve výcviku: %1\n\n</t>
     <t id="3452">%1: hotovo %2%%, zbývá %3 min\n</t>
-    <t id="3245">Přidat na černou listinu (trvale)</t>
-    <t id="3246">Přidat na bílou listinu (trvale)</t>
-    <t id="3247">Ignorovat (tuto hrozbu)</t>
+    <t id="3245">Přidat na černou listinu \(trvale\)</t>
+    <t id="3246">Přidat na bílou listinu \(trvale\)</t>
+    <t id="3247">Ignorovat \(tuto hrozbu\)</t>
     <t id="3248">Sektor %1 trvale zařazen na černou listinu</t>
     <t id="3249">Sektor %1 odebrán z trvalé černé listiny</t>
     <t id="3250">Sektor %1 trvale na bílé listině - vyňat z automatických hrozeb</t>
     <t id="3251">Sektor %1 odebrán z trvalé bílé listiny</t>
     <t id="3252">GT Sector BL: neplatný cílový sektor</t>
     <t id="3253">Sektor %1 ignorován pro aktuální hrozbu</t>
-    <t id="3254">Odebrat z černé listiny (trvale)</t>
-    <t id="3255">Odebrat z bílé listiny (trvale)</t>
+    <t id="3254">Odebrat z černé listiny \(trvale\)</t>
+    <t id="3255">Odebrat z bílé listiny \(trvale\)</t>
     <t id="3256">Vydán příkaz k opravě trupu a součástí ve stanici %1.\nAktuální stav trupu: %2%%. Schválený rozpočet: %3 Cr.</t>
     <t id="3257">Vydán příkaz k doplnění zásob ve stanici %1.%2</t>
     <t id="3258">Koupit %1 %2</t>
     <t id="3259">Prodat %1 %2</t>
-    <t id="3220">Commander,\n\nENEMY SHIP ESCAPED\n\nOur threat intelligence system has lost track of enemy ship %3, which has escaped from blacklisted sector %1.\n\nDETAILS:\n- Escaped Ship: %3\n- Sector Left: %1\n- Destination Sector: %2\n- Status: Tracking lost - ship has left our monitored area\n\nWhile this ship is no longer a threat in sector %1, we have lost visual contact and cannot confirm its current status or intentions in sector %2.\n\nOur tracking systems will continue monitoring sector %1 for remaining threats. If all tracked enemies leave or are eliminated, the sector will be automatically cleared from the blacklist.\n\nWith vigilance,\nThreat Intelligence System</t>
-    <t id="3221">Commander,\n\nI was unable to find profitable trading opportunities at greater distances (up to %3 jumps) because these routes are currently unreachable due to sector travel restrictions (blacklisted paths).\n\nSITUATION:\nCurrent Sector: %2\nOriginal Search Range: %3 jumps\nFallback Search Range: %4 jumps\n\nI will now focus my search on nearby sectors within %4 jumps, where routes are more likely to be accessible. This should help me find profitable trades that were previously filtered out due to distance restrictions rather than actual unprofitability.\n\nI'll notify you when I find suitable trading opportunities in the nearby area.\n\nRespectfully,\nAboard %1</t>
+    <t id="3220">Veliteli,\n\nNEPŘÁTELSKÁ LOĎ UNIKLA\n\nNáš systém zpravodajství o hrozbách ztratil stopu nepřátelské lodi %3, která unikla ze sektoru %1 na černé listině.\n\nPODROBNOSTI:\n- Uniklá loď: %3\n- Opuštěný sektor: %1\n- Cílový sektor: %2\n- Stav: Sledování ztraceno - loď opustila námi sledovanou oblast\n\nTato loď už v sektoru %1 nepředstavuje hrozbu, ale ztratili jsme s ní vizuální kontakt a nemůžeme potvrdit její současný stav ani úmysly v sektoru %2.\n\nNaše sledovací systémy budou dál sledovat sektor %1 kvůli zbývajícím hrozbám. Pokud všichni sledovaní nepřátelé odletí nebo budou zničeni, sektor bude z černé listiny automaticky odstraněn.\n\nOstražitě\nSystém zpravodajství o hrozbách</t>
+    <t id="3221">Veliteli,\n\nna větší vzdálenosti, až %3 skoků, jsem nenašel ziskové obchodní příležitosti, protože tyto trasy jsou momentálně nedosažitelné kvůli omezení cestování po sektorech - vedou přes sektory na černé listině.\n\nSITUACE:\nSoučasný sektor: %2\nPůvodní dosah hledání: %3 skoků\nZáložní dosah hledání: %4 skoků\n\nTeď zaměřím hledání na blízké sektory do %4 skoků, kde jsou trasy spíše dostupné. To by mi mělo pomoci najít ziskové obchody, které byly dříve vyřazeny kvůli omezení vzdálenosti, a ne kvůli skutečné nevýnosnosti.\n\nDám vám vědět, až v okolí najdu vhodné obchodní příležitosti.\n\nS úctou\nNa palubě %1</t>
     <t id="3222">Veliteli, \n\nSECTOR BLACKLISTED\n\nNáš systém pro zpravodajství o hrozbách detekoval nepřátelskou aktivitu v sektoru %1 a automaticky zařadil tento sektor na černou listinu, aby chránil naše obchodní operace.\n\nDETEKOVANÝ NEPŘÁTEL LODĚ:\n%2\n\nZJIŠTĚNO: %3\n\nPro bezpečnost našich lodí a posádky byly všechny obchodní cesty přes tento sektor zablokovány. Naše lodě budou automaticky obíhat tento sektor, dokud nebude hrozba odstraněna.\n\nSektor bude automaticky vymazán z černé listiny, jakmile budou všechny sledované nepřátelské lodě eliminovány nebo opustí oblast.\n\nS ostražitostí\nThreat Intelligence System</t>
     <t id="3223">Veliteli,\n\nnemohu najít přístupnou školicí stanici pro svou pokročilou zkoušku úrovně %1. Budu pokračovat v obchodních operacích podle pokynů, ale chápu, že nezískám zkušenostní body, dokud nedokončím požadované školení. Po tomto obchodním běhu budu znovu hledat jakoukoli možnou příležitost k tréninku.\n\nS úctou\nNa palubě %2</t>
     <t id="3224">Licenční poplatek za školení: %1 Cr</t>
@@ -341,8 +341,8 @@
     <t id="3227">Trup ztracen, důstojnost čeká na vyzvednutí</t>
     <t id="3228">Veliteli %1,\n\n%2 hlásí ze sektoru %3. Moje loď explodovala. Já ne. Nyní jsem nejdražší plovoucí náklad flotily.\n\nMapová značka připojena. Prosím pospěšte si - byl jsem uprostřed faktury.\n\nProfesionálně ve volném prostoru,\n%2</t>
     <t id="3229">Pilot zachráněn - Závislost na kyslíku vyléčena</t>
-    <t id="3230">Veliteli %1,\n\nFlotilní zpráva: %2 byl vyzvednut lodí %3 (%4) a přestal vám účtovat prodloužený výcvik EVA.\n\nProbíhá opětovné propojení registru. Doporučení: neptat se na starou loď.\n\nUstupně váš,\n%2</t>
-    <t id="3231">Veliteli,\n\nNepodařilo se mi dokončit %2 zboží %1 (%4 jednotek) v %3. Obchod se rozpadl dříve, než došlo k jakémukoli předání.\n\n%5 %6\n\nNáklad: %7. %8\n\nVyhledám jinou trasu.\n\nS úctou,\nNa palubě %9</t>
+    <t id="3230">Veliteli %1,\n\nFlotilní zpráva: %2 byl vyzvednut lodí %3 \(%4\) a přestal vám účtovat prodloužený výcvik EVA.\n\nProbíhá opětovné propojení registru. Doporučení: neptat se na starou loď.\n\nUstupně váš,\n%2</t>
+    <t id="3231">Veliteli,\n\nNepodařilo se mi dokončit %2 zboží %1 \(%4 jednotek\) v %3. Obchod se rozpadl dříve, než došlo k jakémukoli předání.\n\n%5 %6\n\nNáklad: %7. %8\n\nVyhledám jinou trasu.\n\nS úctou,\nNa palubě %9</t>
     <t id="3232">Protistrana nemohla náklad převzít - pravděpodobně plný přijímací prostor, změněná nákupní nabídka nebo nesprávný příjemce této zásilky.</t>
     <t id="3233">Náš nákladový prostor už nemohl toto zboží přijmout.</t>
     <t id="3234">Prodávající neměl dostatek zásob, aby obchod splnil.</t>
@@ -358,7 +358,7 @@
     <t id="80001">Ware %s přidáno na černou listinu</t>
     <t id="80002">Ware %s byl odstraněn z černé listiny</t>
     <t id="80003">Ware %s přidáno na bílou listinu</t>
-    <t id="80004">Automaticky na černé listině (nízký výkon): %s</t>
+    <t id="80004">Automaticky na černé listině \(nízký výkon\): %s</t>
     <t id="80005">Upřednostněno nebezpečné zboží: %s</t>
     <t id="80006">Ware filter: %s aktivní, %s obchodování blokováno</t>
     <t id="80007">Všechny filtry zboží vymazány</t>
@@ -395,7 +395,7 @@
     <t id="9008">Izolované: Kupní cena Min</t>
     <t id="9009">Záložní: Prodejní cena Max</t>
     <t id="9014">Záložní: Kupní cena min</t>
-    <t id="9016">Profit Threshold Base</t>
+    <t id="9016">Základ prahu zisku</t>
     <t id="9025">Minimální hráčské peníze</t>
     <t id="9024">Tolerance poklesu mezipaměti</t>
     <t id="9026">Doba nečinného parkování před uvolněním</t>
@@ -411,27 +411,27 @@
     <t id="9121">Umožňuje inteligentní funkce koordinace vozového parku včetně optimalizace trasy a vyvažování zátěže.</t>
     <t id="9123">Umožňuje sdílení ziskových obchodních příležitostí mezi členy flotily pro lepší koordinaci.</t>
     <t id="9131">Řídí, kolik oznámení se zobrazí: 0=Tichý, 1=Pouze důležitá, 2=Všechna oznámení</t>
-    <t id="9141">Automaticky posílá lodě na opravu po dokončení obchodů, když trup klesne pod prahovou hodnotu. Pouze pro zkušené piloty (úroveň 12+). Lodě si vybírají vhodné zařízení: S/M dok vybavení, L/XL loděnice.</t>
+    <t id="9141">Automaticky posílá lodě na opravu po dokončení obchodů, když trup klesne pod prahovou hodnotu. Pouze pro zkušené piloty \(úroveň 12+\). Lodě si vybírají vhodné zařízení: S/M dok vybavení, L/XL loděnice.</t>
     <t id="9142">Procento trupu, pod kterým se spustí automatická oprava. Výchozí: 95 %. Při poškození se lodě automaticky přesunou do nejbližšího opravárenského zařízení.</t>
-    <t id="9411">Pokud je povoleno, těžaři čekají při vyhodnocování sond zdrojů frakce v sektoru (+5 s za každou sondu nad jednu). Úroveň GT pilota tuto dobu lineárně zkracuje od plné doby na úrovni 1 do 5 sekund na úrovni 15 (pouze režim GT XP, pokud doba přesahuje 5 s). Vypnuto = bez čekání (chování vanilla).</t>
-    <t id="9412">Přiblíží lodě MK3/MK4 k bližším nákupním stanicím při řazení ověřených obchodů. Skóre výběru = obchodní skóre / (1 + skoky loď-nákup x váha). Posuvník 0-100 (0 = vypnuto; 4 = výchozí 0,04). Neovlivňuje řazení v mezipaměti ani územní limity dosahu.</t>
-    <t id="9143">Minimální pilotní úroveň požadovaná pro funkci automatické opravy. Výchozí: 12 (zkušení obchodníci). Piloti nižší úrovně musí opravit ručně.</t>
-    <t id="9104">Maximální relativní cena za nabídky prodeje (loď nakupuje ZE stanic). Rozsah: -1,0 až +1,0. Výchozí: 0,5 (50 % nad průměrem). Vyšší = dražší, ale více možností.</t>
-    <t id="9105">Minimální relativní cena za nabídky nákupu (loď prodává stanice TO). Rozsah: -1,0 až +1,0. Výchozí: -0,5 (50 % pod průměrem). Nižší = levnější kupující, ale více možností.</t>
-    <t id="9106">Prodejní cena max. za izolované lodě (zaseknuté v jednom sektoru). Rozsah: -1,0 až +1,0. Výchozí: 0,5.</t>
-    <t id="9107">Kupní cena min za izolované lodě (uvízlé v jednom sektoru). Rozsah: -1,0 až +1,0. Výchozí: -0,5.</t>
-    <t id="9108">Prodejní cena max. pro záložní vyhledávání (poslední možnost, když normální vyhledávání selže). Rozsah: -1,0 až +1,0. Výchozí: 0,5. Záložní vyhledávání používá MaxDistance=2 a uvolněné prahové hodnoty zisku.</t>
-    <t id="9109">Kupte si minimální cenu pro záložní vyhledávání (poslední možnost, když normální vyhledávání selže). Rozsah: -1,0 až +1,0. Výchozí: -0,5. Záložní vyhledávání používá MaxDistance=2 a uvolněné prahové hodnoty zisku.</t>
-    <t id="9116">Základní minimální zisk na úrovni 15 pro středního obchodníka (referenční náklad 8200). Skutečný MinAbsoluteProfit je vypočítán na pilota + škálován podle nákladu:\n\nzáklad (L) = základ * ((L-1)^2 / 14^2)\nškálovaný = základ (L) * (náklad / 8200)\nkonečný = max (přiměřený, 25 % základu (L))\n\nJakýkoli jiný zisk/ROI platí pouze pro akceptování/nastavení na 0).</t>
-    <t id="9125">Minimální hráčské peníze (kredity) požadované před tím, než budou lodě hledat obchody. Když hráčské peníze klesnou pod tuto hranici, všechny lodě přeskočí obchodní hledání a čekají, čímž zabrání drahému skenování mezipaměti, které způsobí zasekávání hry. Rozsah: 1 000 - 100 000 kr. Výchozí: 1 000 kr.</t>
-    <t id="9124">Maximální procentuální pokles ROI z hodnoty uložené v mezipaměti před odmítnutím obchodu. Příklad: 20% ROI uložené v mezipaměti s 15% tolerancí přijme až 17% ROI (14% pokles).</t>
-    <t id="9126">Minuty v doku před odokováním pro uvolnění přístavu (0-60). 0 = zůstane v doku, dokud není nalezena nová práce. Výchozí: 1 minuta.</t>
-    <t id="9154">Automaticky zakázat všechny sektory vlastněné nepřátelskými frakcemi (zaškrtávací políčko vztahu na černé listině)</t>
-    <t id="9155">Minimální úroveň ohrožení (1-5) vyžadovaná pro černou listinu sektoru:\n2=Střední (jediný útok)\n3=Středně vysoká (nepřátelské frakce)\n4=Vysoká (hlavní lodě/rakety)\n5=Velmi vysoká (Xenon/Khaak)</t>
-    <t id="9156">Ručně znovu vytvořit černou listinu vyhýbání se hrozbám (užitečné, pokud byla odstraněna)</t>
+    <t id="9411">Pokud je povoleno, těžaři čekají při vyhodnocování sond zdrojů frakce v sektoru \(+5 s za každou sondu nad jednu\). Úroveň GT pilota tuto dobu lineárně zkracuje od plné doby na úrovni 1 do 5 sekund na úrovni 15 \(pouze režim GT XP, pokud doba přesahuje 5 s\). Vypnuto = bez čekání \(chování vanilla\).</t>
+    <t id="9412">Přiblíží lodě MK3/MK4 k bližším nákupním stanicím při řazení ověřených obchodů. Skóre výběru = obchodní skóre / \(1 + skoky loď-nákup x váha\). Posuvník 0-100 \(0 = vypnuto; 4 = výchozí 0,04\). Neovlivňuje řazení v mezipaměti ani územní limity dosahu.</t>
+    <t id="9143">Minimální pilotní úroveň požadovaná pro funkci automatické opravy. Výchozí: 12 \(zkušení obchodníci\). Piloti nižší úrovně musí opravit ručně.</t>
+    <t id="9104">Maximální relativní cena za nabídky prodeje \(loď nakupuje ZE stanic\). Rozsah: -1,0 až +1,0. Výchozí: 0,5 \(50 % nad průměrem\). Vyšší = dražší, ale více možností.</t>
+    <t id="9105">Minimální relativní cena za nabídky nákupu \(loď prodává stanice TO\). Rozsah: -1,0 až +1,0. Výchozí: -0,5 \(50 % pod průměrem\). Nižší = levnější kupující, ale více možností.</t>
+    <t id="9106">Prodejní cena max. za izolované lodě \(zaseknuté v jednom sektoru\). Rozsah: -1,0 až +1,0. Výchozí: 0,5.</t>
+    <t id="9107">Kupní cena min za izolované lodě \(uvízlé v jednom sektoru\). Rozsah: -1,0 až +1,0. Výchozí: -0,5.</t>
+    <t id="9108">Prodejní cena max. pro záložní vyhledávání \(poslední možnost, když normální vyhledávání selže\). Rozsah: -1,0 až +1,0. Výchozí: 0,5. Záložní vyhledávání používá MaxDistance=2 a uvolněné prahové hodnoty zisku.</t>
+    <t id="9109">Kupte si minimální cenu pro záložní vyhledávání \(poslední možnost, když normální vyhledávání selže\). Rozsah: -1,0 až +1,0. Výchozí: -0,5. Záložní vyhledávání používá MaxDistance=2 a uvolněné prahové hodnoty zisku.</t>
+    <t id="9116">Základní minimální zisk na úrovni 15 pro středního obchodníka \(referenční náklad 8200\). Skutečný MinAbsoluteProfit je vypočítán na pilota + škálován podle nákladu:\n\nzáklad \(L\) = základ * \(\(L-1\)^2 / 14^2\)\nškálovaný = základ \(L\) * \(náklad / 8200\)\nkonečný = max \(přiměřený, 25 % základu \(L\)\)\n\nJakýkoli jiný zisk/ROI platí pouze pro akceptování/nastavení na 0\).</t>
+    <t id="9125">Minimální hráčské peníze \(kredity\) požadované před tím, než budou lodě hledat obchody. Když hráčské peníze klesnou pod tuto hranici, všechny lodě přeskočí obchodní hledání a čekají, čímž zabrání drahému skenování mezipaměti, které způsobí zasekávání hry. Rozsah: 1 000 - 100 000 kr. Výchozí: 1 000 kr.</t>
+    <t id="9124">Maximální procentuální pokles ROI z hodnoty uložené v mezipaměti před odmítnutím obchodu. Příklad: 20% ROI uložené v mezipaměti s 15% tolerancí přijme až 17% ROI \(14% pokles\).</t>
+    <t id="9126">Minuty v doku před odokováním pro uvolnění přístavu \(0-60\). 0 = zůstane v doku, dokud není nalezena nová práce. Výchozí: 1 minuta.</t>
+    <t id="9154">Automaticky zakázat všechny sektory vlastněné nepřátelskými frakcemi \(zaškrtávací políčko vztahu na černé listině\)</t>
+    <t id="9155">Minimální úroveň ohrožení \(1-5\) vyžadovaná pro černou listinu sektoru:\n2=Střední \(jediný útok\)\n3=Středně vysoká \(nepřátelské frakce\)\n4=Vysoká \(hlavní lodě/rakety\)\n5=Velmi vysoká \(Xenon/Khaak\)</t>
+    <t id="9156">Ručně znovu vytvořit černou listinu vyhýbání se hrozbám \(užitečné, pokud byla odstraněna\)</t>
     <t id="9157">Ručně přiřaďte aktuální dynamickou černou listinu všem GT lodím velitelů flotily. Podřízení dědí po svém veliteli.</t>
     <t id="9930">Hlasová upozornění černé listiny:</t>
-    <t id="9931">Když je zapnuto, Betty hlásí přidání i zrušení záznamů černé listiny včetně titulků. Když je vypnuto, zobrazí se jen krátké oznámení na obrazovce (bez hlasu a titulků).</t>
+    <t id="9931">Když je zapnuto, Betty hlásí přidání i zrušení záznamů černé listiny včetně titulků. Když je vypnuto, zobrazí se jen krátké oznámení na obrazovce \(bez hlasu a titulků\).</t>
     <t id="6001">Učeň</t>
     <t id="6002">Kurýr</t>
     <t id="6003">Dodavatel</t>
@@ -447,10 +447,10 @@
     <t id="9051">Povolit předcházení hrozbám:</t>
     <t id="9052">Práh nepřátelských vztahů:</t>
     <t id="9053">Použít dynamickou černou listinu:</t>
-    <t id="9151">Obchodníci úrovně 6+ detekují nepřátelské lodě a vyhýbají se nebezpečným trasám. Vypnutí zastaví všechna skenování (zlepšuje výkon).</t>
+    <t id="9151">Obchodníci úrovně 6+ detekují nepřátelské lodě a vyhýbají se nebezpečným trasám. Vypnutí zastaví všechna skenování \(zlepšuje výkon\).</t>
     <t id="9152">Jako hrozbu označte pouze frakce se vztahem na nebo pod touto hodnotou. Výchozí: -20 %</t>
-    <t id="9153">Automaticky zablokujte nebezpečné sektory (úroveň ohrožení 3+), abyste přinutili lodě obcházet hrozby. Pro alternativní cesty používá vanilku.</t>
-    <t id="9060">Automatické doplňování obranného vybavení (úroveň 15)</t>
+    <t id="9153">Automaticky zablokujte nebezpečné sektory \(úroveň ohrožení 3+\), abyste přinutili lodě obcházet hrozby. Pro alternativní cesty používá vanilku.</t>
+    <t id="9060">Automatické doplňování obranného vybavení \(úroveň 15\)</t>
     <t id="9061">Povolit automatické doplňování:</t>
     <t id="9062">Protiopatření na doplnění zásob:</t>
     <t id="9063">Doplnění obranných dronů:</t>
@@ -460,20 +460,20 @@
     <t id="9067">Práh protiopatření:</t>
     <t id="9068">Sjednocený limit kapacity:</t>
     <t id="9069">Profil vyvážení vybavení:</t>
-    <t id="9161">Master Traders (úroveň 15) po obchodech automaticky obnovují zásoby obranného vybavení. Platí pro úroveň velitele pro podřízené.</t>
-    <t id="9162">Všechny lodě (S/M/L/XL). Samostatná kapacita. Rozhodující pro protiraketovou obranu.</t>
+    <t id="9161">Master Traders \(úroveň 15\) po obchodech automaticky obnovují zásoby obranného vybavení. Platí pro úroveň velitele pro podřízené.</t>
+    <t id="9162">Všechny lodě \(S/M/L/XL\). Samostatná kapacita. Rozhodující pro protiraketovou obranu.</t>
     <t id="9163">Dodáváme pouze L/XL. Sdílí jednotnou kapacitu s ostatními nasaditelnými.</t>
     <t id="9164">Dodáváme pouze L/XL. Nezbytné pro obchodní operace. Sdílí jednotnou kapacitu.</t>
     <t id="9165">Všechny lodě. Lodě L/XL sdílejí jednotnou kapacitu, S/M využívají náklad.</t>
     <t id="9166">Dodáváme pouze L/XL. Pracuje se systémem automatických oprav. Sdílí jednotnou kapacitu.</t>
-    <t id="9167">Doplňte zásoby, když protiopatření pod toto procento (všechny lodě, samostatná kapacita).</t>
-    <t id="9168">Doplňte zásoby, když je celkový počet nasazení pod toto procento (lodě L/XL: drony + věže sdílejí jednu kapacitu).</t>
-    <t id="9169">Rozdělení jednotné kapacity (lodě L/XL): Zaměřené na obchodování (20/50/20/10), Vyvážené (35/35/20/10), Obranné (50/20/20/10), Těžká obrana (40/30/20/10), Podpora věží (30/30/30/10). Poměry: Obrana/Obchod/Věže/Opravy. Kliknutím můžete procházet možnosti.</t>
+    <t id="9167">Doplňte zásoby, když protiopatření pod toto procento \(všechny lodě, samostatná kapacita\).</t>
+    <t id="9168">Doplňte zásoby, když je celkový počet nasazení pod toto procento \(lodě L/XL: drony + věže sdílejí jednu kapacitu\).</t>
+    <t id="9169">Rozdělení jednotné kapacity \(lodě L/XL\): Zaměřené na obchodování \(20/50/20/10\), Vyvážené \(35/35/20/10\), Obranné \(50/20/20/10\), Těžká obrana \(40/30/20/10\), Podpora věží \(30/30/30/10\). Poměry: Obrana/Obchod/Věže/Opravy. Kliknutím můžete procházet možnosti.</t>
     <t id="9090">Úpravy lodí</t>
     <t id="9091">Povolit úpravy lodí</t>
-    <t id="9191">Automaticky instaluje úpravy lodi a motoru od Consortia podle úrovně pilota a třídy lodi. Bonusové stupně podle třídy: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Každý bonusový stupeň vyžaduje odpovídající výzkum Trade Consortium (Fleet Standard / Special Specification / Lost Consortium Ship Technology). Ve výchozím stavu vypnuto - zapněte v globálním nastavení. Při zrušení příkazu se odstraní pouze úpravy nainstalované GT.</t>
+    <t id="9191">Automaticky instaluje úpravy lodi a motoru od Consortia podle úrovně pilota a třídy lodi. Bonusové stupně podle třídy: S 2/4/7, M 4/7/10, L 7/10/13, XL 10/13/15. Každý bonusový stupeň vyžaduje odpovídající výzkum Trade Consortium \(Fleet Standard / Special Specification / Lost Consortium Ship Technology\). Ve výchozím stavu vypnuto - zapněte v globálním nastavení. Při zrušení příkazu se odstraní pouze úpravy nainstalované GT.</t>
     <t id="9192">Max. objížďka blacklistu:</t>
-    <t id="9193">Extra skoky povolené při objíždění sektorů na blacklistu oproti nejkratší cestě bez blacklistu. 0 = žádné objížďky (přeskočit obchody, které vyžadují obejití). Vyšší hodnoty umožní delší alternativní trasy. Únik ze sektoru na blacklistu tímto nastavením není omezen. Výchozí: 2.</t>
+    <t id="9193">Extra skoky povolené při objíždění sektorů na blacklistu oproti nejkratší cestě bez blacklistu. 0 = žádné objížďky \(přeskočit obchody, které vyžadují obejití\). Vyšší hodnoty umožní delší alternativní trasy. Únik ze sektoru na blacklistu tímto nastavením není omezen. Výchozí: 2.</t>
     <t id="9606">Odemkne úpravy lodi a motoru Trade Consortium Lost Consortium Ship Technology. Instalují se automaticky podle třídy lodi a úrovně pilota, když jsou zapnuty Úpravy lodi. Vyžaduje Trade Consortium Special Specification.</t>
     <t id="9605">Trade Consortium: Ztracen? lodn? technologie Konsorcia</t>
     <t id="9604">Odemkne úpravy lodi a motoru Trade Consortium Special Specification. Instalují se automaticky podle třídy lodi a úrovně pilota, když jsou zapnuty Úpravy lodi. Vyžaduje Trade Consortium Fleet Standard.</t>
@@ -497,18 +497,18 @@
     <t id="9086">Klasický</t>
     <t id="9087">Vzor</t>
     <t id="9088">Vzor názvu:</t>
-    <t id="9089">Zástupné znaky: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomické: {RS} {CB} {BL} atd. Provozní stav s obalem: {[OPSTATE]} nebo {-OPSTATE-} (obal se použije pro každý příznak, nečinný stav obal vynechá). Používá zkratky stavu uvedené níže. Prázdné znaky se vynechají, mezery se sloučí. Maximálně 128 znaků.</t>
-    <t id="9183">Zobrazit nastavený domovský sektor v názvu lodi (předpona nebo přípona).</t>
-    <t id="9184">Vlastní formát názvu se zástupnými symboly {TOKEN} místo klasických přepínačů. Vyžaduje XP GalaxyTrader (ne režim vanilla XP).</t>
+    <t id="9089">Zástupné znaky: {MODEL} {BASE} {HOME} {RANK} {LVL} {XP} {OPSTATE} {STATUS} {CLASS} {PILOT} {ORDER} {DORDER}. Atomické: {RS} {CB} {BL} atd. Provozní stav s obalem: {[OPSTATE]} nebo {-OPSTATE-} \(obal se použije pro každý příznak, nečinný stav obal vynechá\). Používá zkratky stavu uvedené níže. Prázdné znaky se vynechají, mezery se sloučí. Maximálně 128 znaků.</t>
+    <t id="9183">Zobrazit nastavený domovský sektor v názvu lodi \(předpona nebo přípona\).</t>
+    <t id="9184">Vlastní formát názvu se zástupnými symboly {TOKEN} místo klasických přepínačů. Vyžaduje XP GalaxyTrader \(ne režim vanilla XP\).</t>
     <t id="9092">Zástupné symboly vzoru</t>
     <t id="9093">Loď: {MODEL} {MODELBASE} {TYPENAME} {BASE} {ID} {CLASS} {CLASSNAME}</t>
-    <t id="9094">XP GT (mod): {XP} {LVL} {LVL_LABEL} {RANK} {RANKNUM} {STARS}</t>
+    <t id="9094">XP GT \(mod\): {XP} {LVL} {LVL_LABEL} {RANK} {RANKNUM} {STARS}</t>
     <t id="9095">Vanilla XP: {MGMT} {PILOTSKILL}</t>
     <t id="9096">Domov: {HOME} {HOMESTATION} {HOMESTATIONID}</t>
     <t id="9097">Posádka: {PILOT} {PILOTID} {FLEET} {COMMANDER} {COMMANDERID} {ORDER} {DORDER}</t>
     <t id="9098">Sektor: {SECTOR} | Statistiky: {PROFIT} {TRADES} {SHIPPROFIT} {SHIPTRADES}</t>
     <t id="9099">Značky stavu:</t>
-    <t id="9100">{OPSTATE}: všechny aktivní příznaky oddělené mezerou (např. RR CL). S obalem: {levýOPSTATEpravý} se opakuje pro každý příznak (např. {[OPSTATE]} -&gt; [RR][CL], nečinný -&gt; prázdné)</t>
+    <t id="9100">{OPSTATE}: všechny aktivní příznaky oddělené mezerou \(např. RR CL\). S obalem: {levýOPSTATEpravý} se opakuje pro každý příznak \(např. {[OPSTATE]} -&gt; [RR][CL], nečinný -&gt; prázdné\)</t>
     <t id="9101">{STATUS}: blokováno, výcvik, záloha nebo izolováno</t>
     <t id="9102">{CB}: pouze vlastní blacklist; součást {OPSTATE}; nekombinovat</t>
     <t id="9082">Zobrazit třídu lodi:</t>
@@ -517,8 +517,8 @@
     <t id="9172">Zobrazovat hodnostní tituly ve jménech lodí</t>
     <t id="9173">Zobrazte čísla úrovní v názvech lodí</t>
     <t id="9174">Zobrazit obchodní stav v názvech lodí</t>
-    <t id="9178">Vyberte zdroj názvů základen lodí: Název modelu (s variantou), Název typu (obecný), Základna modelu (bez varianty) nebo Vlastní název (uložený název)</t>
-    <t id="9182">Uveďte třídu lodi (S, M, L, XL) v názvech lodí</t>
+    <t id="9178">Vyberte zdroj názvů základen lodí: Název modelu \(s variantou\), Název typu \(obecný\), Základna modelu \(bez varianty\) nebo Vlastní název \(uložený název\)</t>
+    <t id="9182">Uveďte třídu lodi \(S, M, L, XL\) v názvech lodí</t>
     <t id="9200">Nastavení ladění</t>
     <t id="9201">Povolit protokolování ladění:</t>
     <t id="9202">Hlavní přepínač pro veškerý výstup debug_text. Je-li zakázáno, veškeré protokolování ladění je potlačeno. Je-li povoleno, ladicí zprávy se zobrazují v DebugLog na základě jednotlivých hodnot pravděpodobnosti debug_text.</t>
@@ -530,7 +530,7 @@
     <t id="9225">Obnovit všechna nastavení na výchozí:</t>
     <t id="9226">RESETOVAT VŠE</t>
     <t id="9323">Odebere všechny sektory z černé listiny informací o hrozbách. To okamžitě vymaže všechny sektory na černé listině a umožní vašim lodím cestovat do dříve zablokovaných oblastí. Tuto možnost použijte, pokud chcete resetovat systém vyhýbání se hrozbám nebo pokud byly sektory nesprávně uvedeny na černé listině.</t>
-    <t id="9321">Resetuje všechny statistiky zisku na 0 pro všechny piloty a lodě. Použijte to po upgradu na verzi 0.6.0 k vymazání nadsazených statistik založených na příjmech. Oprava nyní sleduje skutečný ZISK (výnos - pořizovací cena). Počty obchodů a XP jsou zachovány.</t>
+    <t id="9321">Resetuje všechny statistiky zisku na 0 pro všechny piloty a lodě. Použijte to po upgradu na verzi 0.6.0 k vymazání nadsazených statistik založených na příjmech. Oprava nyní sleduje skutečný ZISK \(výnos - pořizovací cena\). Počty obchodů a XP jsou zachovány.</t>
     <t id="9325">Obnoví všechna globální nastavení na výchozí hodnoty. To zahrnuje nastavení XP, koordinaci flotily, upozornění, Mobile Intel, předcházení hrozbám, pojmenování lodí, automatické opravy, úpravy, výkon a nastavení formátu čísel. Nastavení protokolování ladění je zachováno, aby bylo možné protokolovat operaci resetování.</t>
     <t id="9227">Vymazat mezipaměť obchodu pro všechny domácí sektory:</t>
     <t id="9228">VYMAZAT CACHE</t>
@@ -539,10 +539,10 @@
     <t id="9329">Uvolní VŠECHNY probíhající zámky hledání obchodů a vymaže související dočasný stav. Použijte, pokud lodě uvíznou na "Hledání obchodů" kvůli zastaralým zámkům ze starých uložených her. Může to přerušit i oprávněná hledání.</t>
     <t id="9290">Vypsat stav obchodního hubu:</t>
     <t id="9291">VYPSAT</t>
-    <t id="9390">Zobrazuje jednorázový snímek centralizovaného obchodního centra (fronty plánovače + stav poslední žádosti o odeslání) v protokolu a jako upozornění.</t>
-    <t id="9292">Vypsat obchodní mezipaměť (ÚPLNÁ):</t>
+    <t id="9390">Zobrazuje jednorázový snímek centralizovaného obchodního centra \(fronty plánovače + stav poslední žádosti o odeslání\) v protokolu a jako upozornění.</t>
+    <t id="9292">Vypsat obchodní mezipaměť \(ÚPLNÁ\):</t>
     <t id="9293">VYPSAT MEZIPAMĚŤ</t>
-    <t id="9392">FULL cache dump (může být obrovský). Zapisuje všechny položky mezipaměti do DebugLog po částech. Pro zrušení klikněte znovu.</t>
+    <t id="9392">FULL cache dump \(může být obrovský\). Zapisuje všechny položky mezipaměti do DebugLog po částech. Pro zrušení klikněte znovu.</t>
     <t id="9294">Vymazat rezervace flotily:</t>
     <t id="9296">Nouzové aktivace:</t>
     <t id="9394">Vymaže všechny aktivní obchodní rezervace flotily. Tuto možnost použijte, pokud se lodě zdají být zaseknuté a čekají na vypršení rezervovaných obchodů nebo pokud je rezervační tabulka zastaralá po načtení starého uložení.</t>
@@ -563,8 +563,8 @@
     <t id="9240">Styl formátu:</t>
     <t id="9242">Použijte příponu M</t>
     <t id="9243">Práh přípony M:</t>
-    <t id="9244">němčina (123 456,78)</t>
-    <t id="9245">angličtina (123 456,78)</t>
+    <t id="9244">němčina \(123 456,78\)</t>
+    <t id="9245">angličtina \(123 456,78\)</t>
     <t id="9510">Oznámení o povýšení úrovně:</t>
     <t id="9511">Upozornění na potřebu školení:</t>
     <t id="9512">Oznámení o dokončení školení:</t>
@@ -575,7 +575,7 @@
     <t id="9610">Povolit nebo zakázat vyskakovací oznámení o povýšení úrovně obchodníka v rozhraní hráče.</t>
     <t id="9611">Upozornění, když piloti potřebují školení pro postup na další úroveň.</t>
     <t id="9612">Oznámení při dokončení školení pilotů a postupu v hodnosti.</t>
-    <t id="9613">Pravidelné souhrny zisků (jednoduché a komplexní zprávy).</t>
+    <t id="9613">Pravidelné souhrny zisků \(jednoduché a komplexní zprávy\).</t>
     <t id="9614">Výjimečné příležitosti na trhu a upozornění na vysokohodnotné obchody.</t>
     <t id="9615">Zprávy o koordinaci flotily a aktualizace stavu.</t>
     <t id="9616">Použijte pilot.skill.piloting a deaktivujte GT XP progresi/caps.</t>
@@ -583,30 +583,30 @@
     <t id="9247">Frekvence komplexních zpráv:</t>
     <t id="9248">Maximální počet souběžných vyhledávání v mezipaměti:</t>
     <t id="9249">Maximální počet souběžných živých vyhledávání:</t>
-    <t id="9340">Vyberte formát čísla: Němčina používá '.' pro tisíce a ',' pro desetinná místa (123.456,78), angličtina používá ',' pro tisíce a '.' pro desetinná místa (123 456,78)</t>
-    <t id="9342">Povolit příponu M pro čísla větší než prahová hodnota (např. 1,0 M místo 1 000 000)</t>
-    <t id="9343">Práh pro příponu M. Čísla nad touto hodnotou se zobrazí s příponou M (výchozí: 999 999)</t>
-    <t id="9346">Frekvence jednoduchého reportu (vyskakovací upozornění): 0-30 minut (0 = vypnuto - jednoduché reporty jsou vypnuty, výchozí: 1 minuta)</t>
-    <t id="9347">Frekvence komplexní zprávy (zápis do deníku): 0-60 minut (0 = vypnuto - komplexní zprávy jsou zakázány, výchozí: 30 minut)</t>
+    <t id="9340">Vyberte formát čísla: Němčina používá '.' pro tisíce a ',' pro desetinná místa \(123.456,78\), angličtina používá ',' pro tisíce a '.' pro desetinná místa \(123 456,78\)</t>
+    <t id="9342">Povolit příponu M pro čísla větší než prahová hodnota \(např. 1,0 M místo 1 000 000\)</t>
+    <t id="9343">Práh pro příponu M. Čísla nad touto hodnotou se zobrazí s příponou M \(výchozí: 999 999\)</t>
+    <t id="9346">Frekvence jednoduchého reportu \(vyskakovací upozornění\): 0-30 minut \(0 = vypnuto - jednoduché reporty jsou vypnuty, výchozí: 1 minuta\)</t>
+    <t id="9347">Frekvence komplexní zprávy \(zápis do deníku\): 0-60 minut \(0 = vypnuto - komplexní zprávy jsou zakázány, výchozí: 30 minut\)</t>
     <t id="9398">Použijte GT Credits Due Override</t>
     <t id="9399">Nahraďte nebo rozšiřte vanilkový řádek "CR splatné z obchodů" předpokládanou hodnotou GT ve stejném slotu uživatelského rozhraní.</t>
-    <t id="9331">Prodleva mezi dávkami během zpracování obchodního vyhledávání (1-500 ms). Vyšší hodnoty snižují zátěž CPU, ale zpomalují obchodní vyhledávání. Výchozí: 120 ms. Používá se v dávkovém procesoru a filtrování obchodních seznamů.</t>
-    <t id="9332">Prodleva mezi obchodními ověřeními ve skriptu AI (1-500 ms). Vyšší hodnoty snižují zátěž CPU, ale zpomalují ověřování obchodu. Výchozí: 50 ms. Používá se při validaci obchodního listu ze systému MD.</t>
-    <t id="9333">Maximální počet obchodních vyhledávání, která mohou probíhat současně (1-10). Nižší hodnoty snižují zatížení procesoru, ale prodlužují doby čekání ve frontě. Vyšší hodnoty zpracovávají vyhledávání rychleji, ale mohou způsobit nárůst výkonu. Výchozí: 1.</t>
-    <t id="9334">Maximální počet obchodů, které se mají vrátit z vyhledávání mezipaměti (1-100). Vyšší hodnoty poskytují více obchodních možností, ale prodlužují dobu ověření mezipaměti. Nižší hodnoty snižují zátěž CPU, ale mohou minout životaschopné obchody. Výchozí: 20.</t>
-    <t id="9335">Limit sběru při živém hledání na jedno zboží (5-200). Držte ho vyšší než Max. nabídek na zboží pro párování, aby si top-K mohlo ponechat nejlevnější i nejdražší krajní nabídky při otevřeném cenovém pásmu. Výchozí: 60. Nastavení cenového pásma zůstává samostatné a lze je dále zpřísnit.</t>
-    <t id="9336">Maximální počet obchodů na zboží během dávkového zpracování (5-100). Vyšší hodnoty umožňují více obchodů na zboží, ale prodlužují dobu zpracování. Nižší hodnoty snižují zátěž CPU, ale mohou minout ziskové obchody. Výchozí: 20.</t>
-    <t id="9337">Počet nabídek top-K na zboží ponechaných pro párování obchodů (5-100). Po živém sběru si párování ponechá nejlevnější prodeje a nejdražší nákupy až do tohoto K. Výchozí: 20. Při otevřeném cenovém pásmu držte živý limit Max. nabídek na zboží vyšší než tuto hodnotu.</t>
-    <t id="9338">Práh předčasného ukončení pro dávkové zpracování (100-10000). Když je nalezeno tolik obchodů, dávkové zpracování se zastaví dříve, aby se ušetřilo CPU. Vyšší hodnoty zpracují více obchodů, ale zvýší zatížení CPU. Nižší hodnoty odejdou dříve, ale mohou minout ziskové obchody. Výchozí: 2000.</t>
-    <t id="9341">Interval výřezu živé nabídky v milisekundách (5-2000 ms). Řídí, jak často se mohou spustit výřezy živé nabídky. Nižší hodnoty umožňují rychlejší shromažďování nabídek, ale zvyšují zatížení procesoru. Vyšší hodnoty snižují zátěž CPU, ale zpomalují zpracování živého vyhledávání. Výchozí: 500 ms.</t>
-    <t id="9363">Velikost dávky při zpracování (5-20). Zpracuje kombinace chunkSizexchunkSize na dávku (např. 5x5 = 25 kombinací). Větší dávky zvyšují průchodnost, ale zvyšují zátěž procesoru na dávku. Menší dávky snižují špičky zátěže, ale vyžadují více pokračování. Výchozí: 5.</t>
-    <t id="9348">Maximální počet prohledávání mezipaměti, které lze spustit současně (1-20). Vyhledávání mezipaměti je rychlé a levné; nižší hodnoty mohou snížit prasknutí u velkých vozových parků. Výchozí: 2.</t>
-    <t id="9349">Maximální počet živých vyhledávání, která mohou běžet současně (1-10). Živé vyhledávání je náročné na CPU, takže nižší hodnoty snižují zátěž CPU, ale prodlužují čekací doby ve frontě. Vyšší hodnoty zpracovávají vyhledávání rychleji, ale mohou způsobit nárůst výkonu. Výchozí: 1.</t>
+    <t id="9331">Prodleva mezi dávkami během zpracování obchodního vyhledávání \(1-500 ms\). Vyšší hodnoty snižují zátěž CPU, ale zpomalují obchodní vyhledávání. Výchozí: 120 ms. Používá se v dávkovém procesoru a filtrování obchodních seznamů.</t>
+    <t id="9332">Prodleva mezi obchodními ověřeními ve skriptu AI \(1-500 ms\). Vyšší hodnoty snižují zátěž CPU, ale zpomalují ověřování obchodu. Výchozí: 50 ms. Používá se při validaci obchodního listu ze systému MD.</t>
+    <t id="9333">Maximální počet obchodních vyhledávání, která mohou probíhat současně \(1-10\). Nižší hodnoty snižují zatížení procesoru, ale prodlužují doby čekání ve frontě. Vyšší hodnoty zpracovávají vyhledávání rychleji, ale mohou způsobit nárůst výkonu. Výchozí: 1.</t>
+    <t id="9334">Maximální počet obchodů, které se mají vrátit z vyhledávání mezipaměti \(1-100\). Vyšší hodnoty poskytují více obchodních možností, ale prodlužují dobu ověření mezipaměti. Nižší hodnoty snižují zátěž CPU, ale mohou minout životaschopné obchody. Výchozí: 20.</t>
+    <t id="9335">Limit sběru při živém hledání na jedno zboží \(5-200\). Držte ho vyšší než Max. nabídek na zboží pro párování, aby si top-K mohlo ponechat nejlevnější i nejdražší krajní nabídky při otevřeném cenovém pásmu. Výchozí: 60. Nastavení cenového pásma zůstává samostatné a lze je dále zpřísnit.</t>
+    <t id="9336">Maximální počet obchodů na zboží během dávkového zpracování \(5-100\). Vyšší hodnoty umožňují více obchodů na zboží, ale prodlužují dobu zpracování. Nižší hodnoty snižují zátěž CPU, ale mohou minout ziskové obchody. Výchozí: 20.</t>
+    <t id="9337">Počet nabídek top-K na zboží ponechaných pro párování obchodů \(5-100\). Po živém sběru si párování ponechá nejlevnější prodeje a nejdražší nákupy až do tohoto K. Výchozí: 20. Při otevřeném cenovém pásmu držte živý limit Max. nabídek na zboží vyšší než tuto hodnotu.</t>
+    <t id="9338">Práh předčasného ukončení pro dávkové zpracování \(100-10000\). Když je nalezeno tolik obchodů, dávkové zpracování se zastaví dříve, aby se ušetřilo CPU. Vyšší hodnoty zpracují více obchodů, ale zvýší zatížení CPU. Nižší hodnoty odejdou dříve, ale mohou minout ziskové obchody. Výchozí: 2000.</t>
+    <t id="9341">Interval výřezu živé nabídky v milisekundách \(5-2000 ms\). Řídí, jak často se mohou spustit výřezy živé nabídky. Nižší hodnoty umožňují rychlejší shromažďování nabídek, ale zvyšují zatížení procesoru. Vyšší hodnoty snižují zátěž CPU, ale zpomalují zpracování živého vyhledávání. Výchozí: 500 ms.</t>
+    <t id="9363">Velikost dávky při zpracování \(5-20\). Zpracuje kombinace chunkSizexchunkSize na dávku \(např. 5x5 = 25 kombinací\). Větší dávky zvyšují průchodnost, ale zvyšují zátěž procesoru na dávku. Menší dávky snižují špičky zátěže, ale vyžadují více pokračování. Výchozí: 5.</t>
+    <t id="9348">Maximální počet prohledávání mezipaměti, které lze spustit současně \(1-20\). Vyhledávání mezipaměti je rychlé a levné; nižší hodnoty mohou snížit prasknutí u velkých vozových parků. Výchozí: 2.</t>
+    <t id="9349">Maximální počet živých vyhledávání, která mohou běžet současně \(1-10\). Živé vyhledávání je náročné na CPU, takže nižší hodnoty snižují zátěž CPU, ale prodlužují čekací doby ve frontě. Vyšší hodnoty zpracovávají vyhledávání rychleji, ale mohou způsobit nárůst výkonu. Výchozí: 1.</t>
     <t id="9264">Velikost bloku dotazu mezipaměti:</t>
     <t id="9265">Velikost části pro připojení živé nabídky:</t>
-    <t id="9364">Záznamy mezipaměti ověřené na blok (10-200). Menší hodnoty rozšiřují ověření mezipaměti na více snímků (hladší), ale mohou prodloužit čas na nalezení obchodu uloženého v mezipaměti. Výchozí: 10.</t>
-    <t id="9365">Nabídky připojené na jeden dodatkový segment (50-2000). Menší hodnoty snižují práci s připojováním seznamu na snímek (plynulejší), ale mohou zpomalit dokončení živého vyhledávání. Výchozí: 200.</t>
-    <t id="9366">Doba životnosti zámku vyhledávání v sekundách (60-7200). Pokud je loď odmítnuta s "obchodním vyhledáváním již probíhá" déle, než je tato doba, GT se samo uzdraví vymazáním zastaralého stavu vyhledávání a uvolněním zámku. Výchozí: 600 s.</t>
+    <t id="9364">Záznamy mezipaměti ověřené na blok \(10-200\). Menší hodnoty rozšiřují ověření mezipaměti na více snímků \(hladší\), ale mohou prodloužit čas na nalezení obchodu uloženého v mezipaměti. Výchozí: 10.</t>
+    <t id="9365">Nabídky připojené na jeden dodatkový segment \(50-2000\). Menší hodnoty snižují práci s připojováním seznamu na snímek \(plynulejší\), ale mohou zpomalit dokončení živého vyhledávání. Výchozí: 200.</t>
+    <t id="9366">Doba životnosti zámku vyhledávání v sekundách \(60-7200\). Pokud je loď odmítnuta s "obchodním vyhledáváním již probíhá" déle, než je tato doba, GT se samo uzdraví vymazáním zastaralého stavu vyhledávání a uvolněním zámku. Výchozí: 600 s.</t>
     <t id="9370">Měkký práh dávkového protitlaku:</t>
     <t id="9371">Tvrdý práh dávkového protitlaku:</t>
     <t id="9372">Sektory na plátek:</t>
@@ -623,24 +623,24 @@
     <t id="9383">Počet sekund ve frontě:</t>
     <t id="9384">Počet sekund vypršení neúspěšného obchodu:</t>
     <t id="9385">Maximální počet souběžných záložních vyhledávání:</t>
-    <t id="9470">Měkký práh pro nevyřízené dávky dávkového procesoru (5-50). Když nevyřízené položky dosáhnou této hodnoty, začne se uplatňovat zpětný tlak ke zpomalení nových požadavků na vyhledávání. Nižší hodnoty spouštějí protitlak dříve (konzervativnější). Výchozí: 10.</t>
-    <t id="9471">Pevný práh pro nevyřízené dávky procesoru (10-100). Když nevyřízené položky dosáhnou této hodnoty, nové živé vyhledávání se zablokují, dokud se nevyřízené položky nesníží. Nižší hodnoty blokují vyhledávání dříve (konzervativnější). Výchozí: 25.</t>
-    <t id="9472">Sektory zpracované na řez v kolekci živých nabídek (1-5). Menší hodnoty rozloží práci na více snímků (hladší), ale mohou zpomalit shromažďování nabídek. Větší hodnoty se zpracovávají rychleji, ale mohou způsobit špičky snímků. Výchozí: 1.</t>
-    <t id="9473">Cooldown po dokončení obnovy domácího sektoru (10-120 sekund). Zabraňuje nadměrnému požadavku na obnovení. Nižší hodnoty umožňují častější obnovování, ale zvyšují zatížení procesoru. Vyšší hodnoty snižují obnovovací frekvenci, ale mohou zpozdit aktualizace mezipaměti. Výchozí: 30 s.</t>
-    <t id="9474">Základní cooldown po vynechání mezipaměti před opětovným pokusem o živé vyhledávání (1-30 sekund). Zabraňuje nadměrným pokusům o opakování. Nižší hodnoty opakujte dříve, ale zvyšte zatížení procesoru. Vyšší hodnoty snižují frekvenci opakování, ale mohou zpozdit nalezení obchodu. Výchozí: 10 s.</t>
-    <t id="9475">Interval mezi tikáním plánovače v milisekundách (50-500 ms). Řídí, jak často plánovač zpracovává pracovní frontu. Nižší hodnoty zpracovávají častěji, ale zvyšují zatížení procesoru. Vyšší hodnoty snižují zatížení procesoru, ale mohou prodloužit dobu čekání ve frontě. Výchozí: 100 ms.</t>
-    <t id="9476">Maximální počet dotazů mezipaměti zahájených na jeden tick plánovače (1-5). Omezuje rychlost dotazů v mezipaměti, aby se zabránilo blokování snímků. Nižší hodnoty snižují špičky CPU, ale zpomalují vyhledávání mezipaměti. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 1.</t>
-    <t id="9477">Maximální počet započatých pokračování hledání na zaškrtnutí plánovače (1-5). Omezuje rychlost pokračování, aby se zabránilo blokování snímků. Nižší hodnoty snižují špičky CPU, ale zpomalují zpracování vyhledávání. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 1.</t>
-    <t id="9478">Maximální počet zpracovaných lodí na jedno označení plánovače (1-5). Omezuje rychlost zpracování lodi, aby se zabránilo blokování snímků. Nižší hodnoty snižují špičky CPU, ale zpomalují zpracování fronty. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 1.</t>
-    <t id="9479">Maximální počet pracovních položek zpracovaných na jednu značku plánovače (1-5). Omezuje rychlost zpracování pracovních položek, aby se zabránilo blokování snímků. Nižší hodnoty snižují špičky CPU, ale zpomalují zpracování fronty. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 1.</t>
-    <t id="9480">Maximální počet probuzených číšníků na jedno tiknutí plánovače (1-10). Omezuje rychlost probuzení, aby se zabránilo špičkám CPU, když je ve frontě mnoho číšníků. Nižší hodnoty snižují špičky CPU, ale zpomalují zpracování číšníka. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 2.</t>
-    <t id="9481">Maximální počet obchodů v mezipaměti na domovský sektor (1-500). Omezuje velikost zásoby v mezipaměti po zápisech z živého hledání i počet položek procházených při čtení. Nižší hodnoty snižují náklady na ověřování, ale zmenšují pestrost obchodů pro velké flotily sdílející jeden domov. Výchozí: 200.</t>
-    <t id="9482">Prahová hodnota zastaralého stavu živého vyhledávání v sekundách (60-600). Když je stav živého vyhledávání starší než tento, považuje se za zastaralý a vymazaný. Nižší hodnoty vyčistí zastaralý stav dříve, ale mohou přerušit legitimní vyhledávání. Vyšší hodnoty umožňují delší vyhledávání, ale mohou ponechat zastaralý stav. Výchozí: 300 s.</t>
-    <t id="9483">Práh zastaralé položky fronty v sekundách (30-300). Když jsou položky fronty starší než tato, jsou považovány za zastaralé a odstraněné. Nižší hodnoty odstraní zastaralé položky dříve, ale mohou odstranit legitimní položky ve frontě. Vyšší hodnoty umožňují delší dobu ve frontě, ale mohou ponechat zastaralé položky. Výchozí: 60 s.</t>
-    <t id="9484">Neúspěšné vypršení obchodní mezipaměti v sekundách (300-3600). Neúspěšné obchody jsou ukládány do mezipaměti, aby se zabránilo okamžitému opakování. Nižší hodnoty vyprší neúspěšné obchody dříve (více opakování), ale snižují efektivitu mezipaměti. Vyšší hodnoty ukládají do mezipaměti déle (méně opakování), ale mohou zpozdit pokusy o opakování. Výchozí: 1800 s (30 minut).</t>
-    <t id="9485">Maximální počet souběžných záložních živých vyhledávání (1-10). Záložní vyhledávání obchází zámek domovského sektoru a umožňuje více lodím ze stejného domovského sektoru hledat současně. Nižší hodnoty snižují zatížení procesoru, ale mohou zpomalit záložní vyhledávání. Vyšší hodnoty umožňují více paralelních záložních vyhledávání, ale zvyšují využití procesoru. Výchozí: 1.</t>
+    <t id="9470">Měkký práh pro nevyřízené dávky dávkového procesoru \(5-50\). Když nevyřízené položky dosáhnou této hodnoty, začne se uplatňovat zpětný tlak ke zpomalení nových požadavků na vyhledávání. Nižší hodnoty spouštějí protitlak dříve \(konzervativnější\). Výchozí: 10.</t>
+    <t id="9471">Pevný práh pro nevyřízené dávky procesoru \(10-100\). Když nevyřízené položky dosáhnou této hodnoty, nové živé vyhledávání se zablokují, dokud se nevyřízené položky nesníží. Nižší hodnoty blokují vyhledávání dříve \(konzervativnější\). Výchozí: 25.</t>
+    <t id="9472">Sektory zpracované na řez v kolekci živých nabídek \(1-5\). Menší hodnoty rozloží práci na více snímků \(hladší\), ale mohou zpomalit shromažďování nabídek. Větší hodnoty se zpracovávají rychleji, ale mohou způsobit špičky snímků. Výchozí: 1.</t>
+    <t id="9473">Cooldown po dokončení obnovy domácího sektoru \(10-120 sekund\). Zabraňuje nadměrnému požadavku na obnovení. Nižší hodnoty umožňují častější obnovování, ale zvyšují zatížení procesoru. Vyšší hodnoty snižují obnovovací frekvenci, ale mohou zpozdit aktualizace mezipaměti. Výchozí: 30 s.</t>
+    <t id="9474">Základní cooldown po vynechání mezipaměti před opětovným pokusem o živé vyhledávání \(1-30 sekund\). Zabraňuje nadměrným pokusům o opakování. Nižší hodnoty opakujte dříve, ale zvyšte zatížení procesoru. Vyšší hodnoty snižují frekvenci opakování, ale mohou zpozdit nalezení obchodu. Výchozí: 10 s.</t>
+    <t id="9475">Interval mezi tikáním plánovače v milisekundách \(50-500 ms\). Řídí, jak často plánovač zpracovává pracovní frontu. Nižší hodnoty zpracovávají častěji, ale zvyšují zatížení procesoru. Vyšší hodnoty snižují zatížení procesoru, ale mohou prodloužit dobu čekání ve frontě. Výchozí: 100 ms.</t>
+    <t id="9476">Maximální počet dotazů mezipaměti zahájených na jeden tick plánovače \(1-5\). Omezuje rychlost dotazů v mezipaměti, aby se zabránilo blokování snímků. Nižší hodnoty snižují špičky CPU, ale zpomalují vyhledávání mezipaměti. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 1.</t>
+    <t id="9477">Maximální počet započatých pokračování hledání na zaškrtnutí plánovače \(1-5\). Omezuje rychlost pokračování, aby se zabránilo blokování snímků. Nižší hodnoty snižují špičky CPU, ale zpomalují zpracování vyhledávání. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 1.</t>
+    <t id="9478">Maximální počet zpracovaných lodí na jedno označení plánovače \(1-5\). Omezuje rychlost zpracování lodi, aby se zabránilo blokování snímků. Nižší hodnoty snižují špičky CPU, ale zpomalují zpracování fronty. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 1.</t>
+    <t id="9479">Maximální počet pracovních položek zpracovaných na jednu značku plánovače \(1-5\). Omezuje rychlost zpracování pracovních položek, aby se zabránilo blokování snímků. Nižší hodnoty snižují špičky CPU, ale zpomalují zpracování fronty. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 1.</t>
+    <t id="9480">Maximální počet probuzených číšníků na jedno tiknutí plánovače \(1-10\). Omezuje rychlost probuzení, aby se zabránilo špičkám CPU, když je ve frontě mnoho číšníků. Nižší hodnoty snižují špičky CPU, ale zpomalují zpracování číšníka. Vyšší hodnoty se zpracovávají rychleji, ale mohou způsobit zadrhávání. Výchozí: 2.</t>
+    <t id="9481">Maximální počet obchodů v mezipaměti na domovský sektor \(1-500\). Omezuje velikost zásoby v mezipaměti po zápisech z živého hledání i počet položek procházených při čtení. Nižší hodnoty snižují náklady na ověřování, ale zmenšují pestrost obchodů pro velké flotily sdílející jeden domov. Výchozí: 200.</t>
+    <t id="9482">Prahová hodnota zastaralého stavu živého vyhledávání v sekundách \(60-600\). Když je stav živého vyhledávání starší než tento, považuje se za zastaralý a vymazaný. Nižší hodnoty vyčistí zastaralý stav dříve, ale mohou přerušit legitimní vyhledávání. Vyšší hodnoty umožňují delší vyhledávání, ale mohou ponechat zastaralý stav. Výchozí: 300 s.</t>
+    <t id="9483">Práh zastaralé položky fronty v sekundách \(30-300\). Když jsou položky fronty starší než tato, jsou považovány za zastaralé a odstraněné. Nižší hodnoty odstraní zastaralé položky dříve, ale mohou odstranit legitimní položky ve frontě. Vyšší hodnoty umožňují delší dobu ve frontě, ale mohou ponechat zastaralé položky. Výchozí: 60 s.</t>
+    <t id="9484">Neúspěšné vypršení obchodní mezipaměti v sekundách \(300-3600\). Neúspěšné obchody jsou ukládány do mezipaměti, aby se zabránilo okamžitému opakování. Nižší hodnoty vyprší neúspěšné obchody dříve \(více opakování\), ale snižují efektivitu mezipaměti. Vyšší hodnoty ukládají do mezipaměti déle \(méně opakování\), ale mohou zpozdit pokusy o opakování. Výchozí: 1800 s \(30 minut\).</t>
+    <t id="9485">Maximální počet souběžných záložních živých vyhledávání \(1-10\). Záložní vyhledávání obchází zámek domovského sektoru a umožňuje více lodím ze stejného domovského sektoru hledat současně. Nižší hodnoty snižují zatížení procesoru, ale mohou zpomalit záložní vyhledávání. Vyšší hodnoty umožňují více paralelních záložních vyhledávání, ale zvyšují využití procesoru. Výchozí: 1.</t>
     <t id="9490">Zpoždění signálu nalezeného obchodu:</t>
-    <t id="9590">Zpoždění před odesláním signálu GT_Trade_Found lodím v milisekundách (10-1000 ms). Lodě vždy čekají (konfigurované zpoždění + 5 ms vyrovnávací paměť) před odesláním nových požadavků na zachycení zpožděných signálů. Vyšší hodnoty šíří signály mezi snímky pro hladší výkon. Výchozí: 10 ms.</t>
+    <t id="9590">Zpoždění před odesláním signálu GT_Trade_Found lodím v milisekundách \(10-1000 ms\). Lodě vždy čekají \(konfigurované zpoždění + 5 ms vyrovnávací paměť\) před odesláním nových požadavků na zachycení zpožděných signálů. Vyšší hodnoty šíří signály mezi snímky pro hladší výkon. Výchozí: 10 ms.</t>
     <t id="8000">Flotila GalaxyTrader</t>
     <t id="8001">Správa flotily GalaxyTrader a statistiky pilotů</t>
     <t id="8002">Prohlížejte a spravujte všechny piloty GalaxyTrader</t>
@@ -668,9 +668,9 @@
     <t id="8302">Výcvik</t>
     <t id="8303">Údržba</t>
     <t id="8304">Stav nouze</t>
-    <t id="8305">Začátečníci (Lv 1-5)</t>
-    <t id="8306">Pokročilí (Lv 6-11)</t>
-    <t id="8307">Experti (Lv 12+)</t>
+    <t id="8305">Začátečníci \(Lv 1-5\)</t>
+    <t id="8306">Pokročilí \(Lv 6-11\)</t>
+    <t id="8307">Experti \(Lv 12+\)</t>
     <t id="8308">10 nejlépe vydělávajících</t>
     <t id="8350">Seřadit podle:</t>
     <t id="8352">Jméno pilota</t>
@@ -872,23 +872,84 @@
     <t id="9906">AutoTraining je povolen - není vyžadována manuální fronta</t>
     <t id="9907">Pilot není blokován výcvikem</t>
     <t id="9910">Obchodní akademie</t>
-    <t id="9911">Učeň (Lvl 4) - %1 / %2</t>
-    <t id="9912">Obchodn?k (?r. 7) - %1 / %2</t>
-    <t id="9913">Mistr obchodn?k (?r. 13) - %1 / %2</t>
+    <t id="9911">Učeň \(Lvl 4\) - %1 / %2</t>
+    <t id="9912">Obchodn?k \(?r. 7\) - %1 / %2</t>
+    <t id="9913">Mistr obchodn?k \(?r. 13\) - %1 / %2</t>
     <t id="9920">Pilot %1 se zapsal do kurzu Akademie pro úroveň %2. Odjezd na nejbližší obchodní stanici.</t>
-    <t id="9921">Nedostatek finančních prostředků na tento kurz (potřebujete %1, máte %2).</t>
+    <t id="9921">Nedostatek finančních prostředků na tento kurz \(potřebujete %1, máte %2\).</t>
     <t id="9922">Kurz není k dispozici - pilot %1 je již na této úrovni nebo nad ní.</t>
-    <t id="9923">Pilot %1 se zapsal do kurzu Obchodní akademie úrovně %2 (cena: %3 Cr, trvání: %4 min) na palubě %5.</t>
-    <t id="9924">Kurz obchodní akademie byl přerušen: pilotní %1 si nemůže dovolit poplatek %2 Cr v doku akademie (mít %3 Cr). Kurz zrušen, pilot pokračuje v obchodování.</t>
+    <t id="9923">Pilot %1 se zapsal do kurzu Obchodní akademie úrovně %2 \(cena: %3 Cr, trvání: %4 min\) na palubě %5.</t>
+    <t id="9924">Kurz obchodní akademie byl přerušen: pilotní %1 si nemůže dovolit poplatek %2 Cr v doku akademie \(mít %3 Cr\). Kurz zrušen, pilot pokračuje v obchodování.</t>
     <t id="9925">Vybráno lodí: %1</t>
-    <t id="9926">(lodí: %1)</t>
+    <t id="9926">\(lodí: %1\)</t>
     <t id="9927">Do kurzu Akademie úrovně %2 bylo zapsáno %1 pilotů.</t>
     <t id="9928">Pro tento kurz nejsou způsobilé žádné lodě</t>
     <t id="9929">Zrušit výcvik</t>
     <t id="9937">Výcvik pilota %1 zrušen.</t>
     <t id="9938">Výcvik %1 pilotů zrušen.</t>
-    <t id="9932">Přejmenování pilotů (GT):</t>
-    <t id="9933">Přepíná značky pilotů GT: (T:Úroveň) JménoPilota</t>
+    <t id="9939">Uvízlé lodě:</t>
+    <t id="9940">Co loď udělá, když sektory na černé listině odříznou všechny cesty do jejího domovského sektoru. Jen oznámit: přestane hledat obchody a jednou to oznámí v deníku. Vrátit se domů: odletí domů, cestou ignoruje černou listinu, a pak znovu normálně obchoduje. Výchozí: Jen oznámit.</t>
+    <t id="9941">Jen oznámit</t>
+    <t id="9942">Vrátit se domů</t>
+    <t id="9943">Uvízlá loď: %1</t>
+    <t id="9944">Veliteli,\n\nuvízl jsem v sektoru %2. Všechny cesty do mého domovského sektoru %3 vedou přes sektory na černé listině, proto jsem přestal hledat obchody.\n\nPřesuňte mě ručně ven nebo upravte černou listinu a já začnu znovu obchodovat sám.</t>
+    <t id="9945">Veliteli,\n\nuvízl jsem v sektoru %2. Všechny cesty do mého domovského sektoru %3 vedou přes sektory na černé listině.\n\nPodle nastavení Uvízlé lodě teď letím domů a cestou ignoruji černou listinu, takže cesta může být nebezpečná. Až budu doma, začnu znovu obchodovat.</t>
+    <t id="9946">\n\nVarování: můj domovský sektor %3 je sám na černé listině.</t>
+    <t id="9947">Veliteli,\n\nnepodařilo se mi dostat ze sektoru %2 do mého domovského sektoru %3. Přestal jsem hledat obchody. Přesuňte mě ručně ven nebo upravte černou listinu a já začnu znovu obchodovat sám.</t>
+    <t id="9948">Zkratka stavu uvíznutí:</t>
+    <t id="9949">Zkratka pro stav Uvízlá. Výchozí: ST</t>
+    <t id="9950">Pilot %1 získal díky zablokovaným XP další úrovně dovedností!\nNyní má úroveň %2, počet hvězd: %3!</t>
+    <t id="9951">Bonusový postup na vyšší úroveň: %1</t>
+    <t id="9952">Pilot %1 dokončil výcvik úrovně %2!\nPřipsáno zablokovaných XP: %3. Celkem XP: %4</t>
+    <t id="9953">Výcvik pilota %1 byl přerušen!\nPilot musí výcvik ještě dokončit, aby odemkl postup XP.</t>
+    <t id="9954">Pilot %1 zahájil výcvik úrovně %2\nTrvání: %3 minut\nCena: %4 Cr</t>
+    <t id="9955">Pilot %1 potřebuje výcvik, aby postoupil na úroveň dovedností %2! Zakotvěte u výcvikové stanice a odemkněte další postup.</t>
+    <t id="9956">%1 potřebuje opravu, ale prostředků je málo!\nCena: %2 Cr, k dispozici: %3 Cr\nZkouším částečnou opravu.</t>
+    <t id="9957">%1 potřebuje opravu, ale prostředků je málo!\nCena: %2 Cr, k dispozici: %3 Cr</t>
+    <t id="9958">Hrozba odstraněna: v sektoru %1 byla postavena obranná stanice hráče - sektor odstraněn z černé listiny GT</t>
+    <t id="9959">VAROVÁNÍ FLOTILE: zjištěno více sektorů s vysokou hrozbou \(%1\) - buďte maximálně opatrní</t>
+    <t id="9960">GalaxyTrader MK3: loď %1 zaregistrována pro pokročilé obchodování</t>
+    <t id="9961">GalaxyTrader MK3 aktivován</t>
+    <t id="9962">[GT] Povýšení není možné: nebyl nalezen platný velitel.</t>
+    <t id="9963">Naléhavé varování k trase: %1</t>
+    <t id="9964">Trasa změněna: %1</t>
+    <t id="9965">Nepřátelská loď unikla: %1</t>
+    <t id="9966">Bezpečnost nákladu: %1</t>
+    <t id="9967">Záložní hledání: %1</t>
+    <t id="9968">Úniková trasa: %1</t>
+    <t id="9969">Nedosažitelné trasy:</t>
+    <t id="9970">Nelegální trasa zablokována: %1</t>
+    <t id="9971">Záložní únik: %1</t>
+    <t id="9972">Nedostatek prostředků: %1</t>
+    <t id="9973">Zbavení se nákladu selhalo: %1</t>
+    <t id="9974">Izolované obchodování: %1</t>
+    <t id="9975">Automatická oprava nedosažitelná: %1</t>
+    <t id="9976">Automatické doplnění nedosažitelné: %1</t>
+    <t id="9977">Povýšení pilota připraveno: %1</t>
+    <t id="9978">Nový pilot: %1</t>
+    <t id="9979">Návrat pilota: %1</t>
+    <t id="9980">Převod pilota: %1</t>
+    <t id="9981">Stav pilota: %1</t>
+    <t id="9982">Sektor na černé listině: %1</t>
+    <t id="9983">Nepřátelská aktivita: %1</t>
+    <t id="9984">Obchod selhal - nákladový prostor: %1</t>
+    <t id="9985">Obchodní akademie přerušena: %1</t>
+    <t id="9986">Obchodní akademie: %1</t>
+    <t id="9987">Výcvik zablokován - nedostatek prostředků: %1</t>
+    <t id="9988">Vyžadován výcvik: %1</t>
+    <t id="9989">Výcvik zahájen: %1</t>
+    <t id="9990">Hledání výcvikové stanice selhalo: %1</t>
+    <t id="9991">Výcvik úspěšný:</t>
+    <t id="9992">Aktualizace výcviku: %1</t>
+    <t id="9993">Postup na vyšší úroveň: %1</t>
+    <t id="9994">Interval uvolnění AI</t>
+    <t id="9995">Pauza CPU mezi náročnými iteracemi smyček ve skriptech AI, v ms. Vyšší hodnoty snižují zátěž CPU, ale zpomalují hledání obchodů. Výchozí: 1 ms. Na slabších systémech zvyšte na 5-10 ms.</t>
+    <t id="9996">Velikost dávky zápisu do mezipaměti</t>
+    <t id="9997">Počet seřazených vložení mezi pauzami CPU při zápisu do mezipaměti \(1-20\). Vyšší = rychlejší aktualizace mezipaměti, ale o něco vyšší zátěž CPU na snímek. Výchozí: 1. Na výkonných systémech zvyšte na 5-10.</t>
+    <t id="9998">Velikost dávky čištění mezipaměti</t>
+    <t id="9999">Počet záznamů mezipaměti zpracovaných mezi pauzami CPU při čištění během zápisu \(10-200\). Vyšší = rychlejší čištění, ale o něco vyšší zátěž CPU na snímek. Výchozí: 50.</t>
+    <t id="9932">Přejmenování pilotů \(GT\):</t>
+    <t id="9933">Přepíná značky pilotů GT: \(T:Úroveň\) JménoPilota</t>
     <t id="9934">Zrušit přejmenování pilotů:</t>
     <t id="9935">Obnoví všem pilotům GT jejich uložená původní jména</t>
     <t id="9936">[GT] Přejmenování pilotů použito: %1</t>
@@ -928,18 +989,18 @@
     <t id="17002">Pokročilá úprava motoru pro kapitálové lodě s zkušenými piloty. Používá se systémem GalaxyTrader AI. +6% rychlost, tah a rotace.</t>
     <t id="17003">GT Expert Capital Travel Enhancer</t>
     <t id="17004">Pokročilá úprava motoru pro kapitálové lodě s zkušenými piloty. Používá se systémem GalaxyTrader AI. +6% cestovní rychlost.</t>
-    <t id="18001">Vážné omezení dovedností (loď)</t>
-    <t id="18002">Závažné omezení dovedností (loď) - představuje přísné tresty za výkon v důsledku nezkušenosti pilota s velkými plavidly. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Zvyšuje hmotnost lodi. (Pouze systém GT - není k dispozici pro ruční instalaci)</t>
-    <t id="18003">Střední omezení dovedností (loď)</t>
-    <t id="18004">Střední omezení dovedností (loď) - představuje mírné tresty za výkon, když se pilot přizpůsobuje složitosti plavidla. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Zvyšuje hmotnost lodi. (Pouze systém GT - není k dispozici pro ruční instalaci)</t>
-    <t id="18005">Lehké omezení dovedností (loď)</t>
-    <t id="18006">Lehké omezení dovedností (loď) - Představuje menší tresty za výkon během rozvoje pilotních dovedností. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Zvyšuje hmotnost lodi. (Pouze systém GT - není k dispozici pro ruční instalaci)</t>
-    <t id="18007">Vážné omezení dovedností (motor)</t>
-    <t id="18008">Závažné omezení dovedností (motor) - představuje přísné tresty za výkon v důsledku nezkušenosti pilota s velkými plavidly. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Snižuje tah motoru a otáčení. (Pouze systém GT - není k dispozici pro ruční instalaci)</t>
-    <t id="18009">Střední omezení dovedností (motor)</t>
-    <t id="18010">Střední omezení dovedností (motor) - Představuje mírné tresty za výkon, když se pilot přizpůsobuje složitosti plavidla. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Snižuje tah motoru a otáčení. (Pouze systém GT - není k dispozici pro ruční instalaci)</t>
-    <t id="18011">Lehké omezení dovedností (motor)</t>
-    <t id="18012">Lehké omezení dovedností (motor) - představuje menší výkonové tresty během rozvoje pilotních dovedností. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Snižuje tah motoru a otáčení. (Pouze systém GT - není k dispozici pro ruční instalaci)</t>
+    <t id="18001">Vážné omezení dovedností \(loď\)</t>
+    <t id="18002">Závažné omezení dovedností \(loď\) - představuje přísné tresty za výkon v důsledku nezkušenosti pilota s velkými plavidly. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Zvyšuje hmotnost lodi. \(Pouze systém GT - není k dispozici pro ruční instalaci\)</t>
+    <t id="18003">Střední omezení dovedností \(loď\)</t>
+    <t id="18004">Střední omezení dovedností \(loď\) - představuje mírné tresty za výkon, když se pilot přizpůsobuje složitosti plavidla. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Zvyšuje hmotnost lodi. \(Pouze systém GT - není k dispozici pro ruční instalaci\)</t>
+    <t id="18005">Lehké omezení dovedností \(loď\)</t>
+    <t id="18006">Lehké omezení dovedností \(loď\) - Představuje menší tresty za výkon během rozvoje pilotních dovedností. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Zvyšuje hmotnost lodi. \(Pouze systém GT - není k dispozici pro ruční instalaci\)</t>
+    <t id="18007">Vážné omezení dovedností \(motor\)</t>
+    <t id="18008">Závažné omezení dovedností \(motor\) - představuje přísné tresty za výkon v důsledku nezkušenosti pilota s velkými plavidly. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Snižuje tah motoru a otáčení. \(Pouze systém GT - není k dispozici pro ruční instalaci\)</t>
+    <t id="18009">Střední omezení dovedností \(motor\)</t>
+    <t id="18010">Střední omezení dovedností \(motor\) - Představuje mírné tresty za výkon, když se pilot přizpůsobuje složitosti plavidla. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Snižuje tah motoru a otáčení. \(Pouze systém GT - není k dispozici pro ruční instalaci\)</t>
+    <t id="18011">Lehké omezení dovedností \(motor\)</t>
+    <t id="18012">Lehké omezení dovedností \(motor\) - představuje menší výkonové tresty během rozvoje pilotních dovedností. Automaticky aplikováno systémem GalaxyTrader, když pilotní dovednosti nestačí pro velikost lodi. Snižuje tah motoru a otáčení. \(Pouze systém GT - není k dispozici pro ruční instalaci\)</t>
     <t id="9250">Pojmenování stavu lodi</t>
     <t id="9350">Přizpůsobte si zkratky stavu lodi. Výchozí hodnoty jsou zobrazeny ve vstupních polích a lze je přepsat. Maximálně 3 znaky. Všechna jména lodí se při změně automaticky aktualizují.</t>
     <t id="9251">Zkratka stavu zásob:</t>
@@ -971,21 +1032,21 @@
     <t id="9707">Maximalizovano</t>
     <t id="9708">EP max</t>
     <t id="9804">Nastavi uroven 15 a maximalni EP pro kazdeho pilota v GT registru. Odstrani blokace treninku. Preskoci se pri rezimu pouze vanilla EP. Pouze pro testovani.</t>
-    <t id="9351">Zkratka pro stav zásobování (výchozí: RS)</t>
-    <t id="9352">Zkratka pro stav opravy (výchozí: RP)</t>
-    <t id="9353">Zkratka pro stav údržby (výchozí: MT)</t>
-    <t id="9354">Zkratka pro stav školení (výchozí: TR)</t>
-    <t id="9355">Zkratka pro stav přesměrování (výchozí: RR)</t>
-    <t id="9356">Zkratka pro stav povolení (výchozí: CL)</t>
-    <t id="9357">Zkratka pro stav Blokováno (výchozí: BL)</t>
-    <t id="9358">Zkratka pro záložní stav (výchozí: FB)</t>
-    <t id="9359">Zkratka pro izolovaný stav (výchozí: IS)</t>
-    <t id="9360">Zkratka pro stav obchodování (výchozí: TD)</t>
-    <t id="9361">Zkratka pro stav nečinnosti (výchozí: ID)</t>
-    <t id="9362">Zkratka pro únikový stav (výchozí: ES)</t>
-    <t id="9367">Zkratka pro stav nedostupný (výchozí: UR)</t>
-    <t id="9368">Zkratka pro stav pilotní výměny (výchozí: PE)</t>
-    <t id="9369">Zobrazuje se jako předpona pro lodě MK3 ovlivněné černou listinou vlastní frakce (včetně podřízených). Výchozí: CB</t>
+    <t id="9351">Zkratka pro stav zásobování \(výchozí: RS\)</t>
+    <t id="9352">Zkratka pro stav opravy \(výchozí: RP\)</t>
+    <t id="9353">Zkratka pro stav údržby \(výchozí: MT\)</t>
+    <t id="9354">Zkratka pro stav školení \(výchozí: TR\)</t>
+    <t id="9355">Zkratka pro stav přesměrování \(výchozí: RR\)</t>
+    <t id="9356">Zkratka pro stav povolení \(výchozí: CL\)</t>
+    <t id="9357">Zkratka pro stav Blokováno \(výchozí: BL\)</t>
+    <t id="9358">Zkratka pro záložní stav \(výchozí: FB\)</t>
+    <t id="9359">Zkratka pro izolovaný stav \(výchozí: IS\)</t>
+    <t id="9360">Zkratka pro stav obchodování \(výchozí: TD\)</t>
+    <t id="9361">Zkratka pro stav nečinnosti \(výchozí: ID\)</t>
+    <t id="9362">Zkratka pro únikový stav \(výchozí: ES\)</t>
+    <t id="9367">Zkratka pro stav nedostupný \(výchozí: UR\)</t>
+    <t id="9368">Zkratka pro stav pilotní výměny \(výchozí: PE\)</t>
+    <t id="9369">Zobrazuje se jako předpona pro lodě MK3 ovlivněné černou listinou vlastní frakce \(včetně podřízených\). Výchozí: CB</t>
     <t id="30002">GalaxyTrader MK1 Prodej</t>
     <t id="30102">Obchodník na stanici - prodává produkty stanice NPC frakcím</t>
     <t id="30010">Domácí stanice</t>
@@ -1000,27 +1061,27 @@
     <t id="30028">Ignorovat nastavení nabídek</t>
     <t id="30029">Rozsah ceny kupujícího</t>
     <t id="30027">Min. sklad produktů %</t>
-    <t id="30110">Hráčská stanice k prodeji zboží (vyžaduje přiřazení stanice)</t>
-    <t id="30111">Maximální vzdálenost brány pro nalezení kupců NPC (omezeno dovednostmi pilota)</t>
+    <t id="30110">Hráčská stanice k prodeji zboží \(vyžaduje přiřazení stanice\)</t>
+    <t id="30111">Maximální vzdálenost brány pro nalezení kupců NPC \(omezeno dovednostmi pilota\)</t>
     <t id="30113">Volitelný filtr na nádobí; ponechte prázdné, chcete-li prodat všechny produkty stanice a obchodní zboží</t>
     <t id="30114">Minimální procento naplnění nákladu před odjezdem na prodejní cesty</t>
-    <t id="30115">Maximální povolený počet skoků navíc při přidávání druhého zboží na cestu (0 = pouze kupující přímo na trase)</t>
+    <t id="30115">Maximální povolený počet skoků navíc při přidávání druhého zboží na cestu \(0 = pouze kupující přímo na trase\)</t>
     <t id="30116">Minimální procento naplnění nákladu před vyplutím na zásobovací cestu. Naplní nákladový prostor až do plna, pokud to poptávka a nabídka dovolí; menší náklad jen tehdy, když je zbývající potřeba stanice pod touto hranicí.</t>
     <t id="30121">Je-li povoleno, kupujte také zdroje pro stanici. Dodávka má přednost, když skladovací kapacita klesne pod minimální práh</t>
     <t id="30122">Když některý zdroj klesne pod toto procento svého cíle, má nabídka přednost před prodejem. Ignorováno, pokud si stanice nemůže dovolit zdroje</t>
-    <t id="30124">Výběr prodeje: 1 = náklad (upřednostnit nejvyšší naplnění skladu u zboží; při remíze zisk), 2 = zisk (nejlepší skóre zisku)</t>
-    <t id="30125">Umožní spojit více prodejů do jednoho cyklu (až 3 zboží nebo cíle). Vypněte pro režim jen jednoho obchodu na cyklus</t>
-    <t id="30126">Je-li povoleno, vraťte se do domovské stanice a doku mezi obchodními cykly. Když je zakázáno, pokračovat ve vyhledávání z aktuální polohy (starší chování)</t>
+    <t id="30124">Výběr prodeje: 1 = náklad \(upřednostnit nejvyšší naplnění skladu u zboží; při remíze zisk\), 2 = zisk \(nejlepší skóre zisku\)</t>
+    <t id="30125">Umožní spojit více prodejů do jednoho cyklu \(až 3 zboží nebo cíle\). Vypněte pro režim jen jednoho obchodu na cyklus</t>
+    <t id="30126">Je-li povoleno, vraťte se do domovské stanice a doku mezi obchodními cykly. Když je zakázáno, pokračovat ve vyhledávání z aktuální polohy \(starší chování\)</t>
     <t id="30128">Povolit interní přesuny skladu bez nákupních/prodejních nabídek stanice. Používá směnu zboží pro vyzvednutí a dodání z vyrovnávacího skladu. Obchodní pravidla stanice platí, pokud je Ignorovat obchodní pravidla vypnuto.</t>
-    <t id="30129">Minimální relativní cena pro NPC kupující při prodeji produktů stanice. Posuvník objednávky 0-200 (100 = průměr, 0 = -100%, 200 = +100%), mapováno na -1,0 až +1,0. Vyšší = pouze dražší kupující. Nižší = více možností kupujících. Zásobovací cesty používají obrácenou hodnotu pro cenové stropy dodavatelů.</t>
-    <t id="30127">Minimální procento naplnění skladu stanice (vzhledem ke konfigurovanému maximu na zboží) vyžadované před prodejem produktu nebo zboží. Zboží pod touto hranicí je přeskočeno. 0 = bez minima.</t>
+    <t id="30129">Minimální relativní cena pro NPC kupující při prodeji produktů stanice. Posuvník objednávky 0-200 \(100 = průměr, 0 = -100%, 200 = +100%\), mapováno na -1,0 až +1,0. Vyšší = pouze dražší kupující. Nižší = více možností kupujících. Zásobovací cesty používají obrácenou hodnotu pro cenové stropy dodavatelů.</t>
+    <t id="30127">Minimální procento naplnění skladu stanice \(vzhledem ke konfigurovanému maximu na zboží\) vyžadované před prodejem produktu nebo zboží. Zboží pod touto hranicí je přeskočeno. 0 = bez minima.</t>
     <t id="30200">Prodej %1 %2 od %3 do %4</t>
     <t id="30201">V okruhu %1 skoků nebyli nalezeni žádní kupci pro produkty stanice</t>
     <t id="30202">Domovská stanice %1 zničena - objednávka obchodníka stanice zrušena</t>
     <t id="30203">Domovská stanice %1 již není ve vlastnictví hráče - objednávka byla zrušena</t>
     <t id="30204">Nutné přiřazení stanice - objednávka zrušena</t>
     <t id="30205">MK1 Station Trader začal v %1</t>
-    <t id="30206">Dokončený prodej: %1 %2 prodáno %3 za %4 Cr (zisk: %5 Cr)</t>
+    <t id="30206">Dokončený prodej: %1 %2 prodáno %3 za %4 Cr \(zisk: %5 Cr\)</t>
     <t id="30207">Výlet s více zbožím: dodání %1 zboží do %2 destinací</t>
     <t id="30208">Zásobování %1 %2 do %3 od %4</t>
     <t id="30500">Nastavení GalaxyTrader MK1</t>
@@ -1033,7 +1094,7 @@
     <t id="30507">Výchozí cíl nákupu nákladu</t>
     <t id="31002">GalaxyMiner</t>
     <t id="31102">Autonomní těžba se zásobováním stanic a progresí XP</t>
-    <t id="31110">Stanice k těžbě a doručování (vzájemně exkluzivní s domácím sektorem)</t>
+    <t id="31110">Stanice k těžbě a doručování \(vzájemně exkluzivní s domácím sektorem\)</t>
     <t id="31011">Domácí sektor</t>
     <t id="31111">Odvětví, ve kterém se má působit; používá se, když není nastavena žádná domácí stanice</t>
     <t id="31012">Košík zdrojů</t>
@@ -1051,8 +1112,8 @@
     <t id="31018">Automatické rozmístění sond zdrojů</t>
     <t id="31118">Automaticky rozmístěte načtené sondy zdrojů a zahrňte sondy do údržby</t>
     <t id="31019">Maximální shromažďovací vzdálenost</t>
-    <t id="31119">Maximální vzdálenost brány pro shromáždění (0 používá čepici dovedností pilota/velitele)</t>
-    <t id="31120">Maximální vzdálenost brány pro prodej (0 používá limit dovedností pilota/velitele)</t>
+    <t id="31119">Maximální vzdálenost brány pro shromáždění \(0 používá čepici dovedností pilota/velitele\)</t>
+    <t id="31120">Maximální vzdálenost brány pro prodej \(0 používá limit dovedností pilota/velitele\)</t>
     <t id="31021">Vyvažování flotily</t>
     <t id="31121">Povolte deterministickou koordinaci záměrů pro snížení přetečení stanice</t>
     <t id="31022">Interval opětovné kontroly poptávky</t>
@@ -1068,16 +1129,16 @@
     <t id="31028">Pouze hráčské stanice</t>
     <t id="31128">Pokud je tato možnost povolena, jsou za cíle poptávky považovány pouze stanice vlastněné hráčem.</t>
     <t id="31031">Nejprve zkontrolovat poptávku</t>
-    <t id="31131">Když je zapnuto, těžař těží pouze zboží s aktivní nákupní nabídkou stanice (poptávka správce stanice). Cílový stav skladu upravuje prioritu mezi poptávaným zbožím. Když je vypnuto, těží z Koše surovin bez kontroly poptávky a hromadí zásoby, dokud se neobjeví kupec (doporučeno pro flotily na jednu surovinu).</t>
+    <t id="31131">Když je zapnuto, těžař těží pouze zboží s aktivní nákupní nabídkou stanice \(poptávka správce stanice\). Cílový stav skladu upravuje prioritu mezi poptávaným zbožím. Když je vypnuto, těží z Koše surovin bez kontroly poptávky a hromadí zásoby, dokud se neobjeví kupec \(doporučeno pro flotily na jednu surovinu\).</t>
     <t id="31032">Přerušení fyzického skladu %</t>
     <t id="31132">Pro piloty úrovně 6+: zastaví těžbu aktuální suroviny, když fyzický stav na stanici plus náklad relevantních těžařů překročí aktuální fyzický stav o toto procento. Používá skutečné nákladní množství, ne práh přetečení. 0 = vypnuto.</t>
-    <t id="31029">Probe Stock Target</t>
+    <t id="31029">Cílová zásoba sond</t>
     <t id="31030">Těžební drony k nákupu</t>
     <t id="31200">GalaxyMiner: nejsou k dispozici těžitelné suroviny. Loď %1 [%2], Flotila: %3</t>
     <t id="31201">GalaxyMiner: nastavte domovskou stanici nebo domovskou pozici.</t>
     <t id="31202">GalaxyMiner: nákladový prostor plný, čeká se na kapacitu stanice. Loď %1 [%2], flotila: %3</t>
-    <t id="31130">Kolik sběrných (těžebních) dronů těžař koupí, když mu dojde potřebný typ (pevný/ruda nebo kapalný/plyn). Nákup se spustí POUZE tehdy, když loď nemá žádné sběrače daného typu - těžař, který stále má alespoň jeden, se nikdy nedoplňuje ani znovu nekupuje a stávající drony zůstávají zachovány. Omezeno kapacitou jednotkového hangáru lodi. Nastavte na 0 pro vypnutí automatického nákupu sběrných dronů a ruční správu dronů. Výchozí hodnota 5 je plná sada dronů pro normální rychlost těžby.</t>
-    <t id="31129">Počet sond zdrojů, které si těžař koupí za cestu doplnění zásob. Nákup se spustí POUZE, když lodi dojdou sondy (počet = 0), ne při každém nasazení - tak těžař projde celou zátěž sondou mezi spuštěními zásobování místo toho, aby po každém nasazení obcházel. Limitováno celkovou využitelnou kapacitou lodi (sdílenou se satelity/minami/atd.); hodnota posuvníku větší než volný rozmístitelný prostor se elegantně degraduje, aby "vyplnil, co se hodí". Projeví se pouze tehdy, když je povoleno automatické nasazování sond zdrojů - stejné nastavení také řídí příležitostné nasazení sond v těžebních sektorech a shromažďování zastaralých sond (sondy v sektorech bez zdrojů relevantních pro koš).</t>
+    <t id="31130">Kolik sběrných \(těžebních\) dronů těžař koupí, když mu dojde potřebný typ \(pevný/ruda nebo kapalný/plyn\). Nákup se spustí POUZE tehdy, když loď nemá žádné sběrače daného typu - těžař, který stále má alespoň jeden, se nikdy nedoplňuje ani znovu nekupuje a stávající drony zůstávají zachovány. Omezeno kapacitou jednotkového hangáru lodi. Nastavte na 0 pro vypnutí automatického nákupu sběrných dronů a ruční správu dronů. Výchozí hodnota 5 je plná sada dronů pro normální rychlost těžby.</t>
+    <t id="31129">Počet sond zdrojů, které si těžař koupí za cestu doplnění zásob. Nákup se spustí POUZE, když lodi dojdou sondy \(počet = 0\), ne při každém nasazení - tak těžař projde celou zátěž sondou mezi spuštěními zásobování místo toho, aby po každém nasazení obcházel. Limitováno celkovou využitelnou kapacitou lodi \(sdílenou se satelity/minami/atd.\); hodnota posuvníku větší než volný rozmístitelný prostor se elegantně degraduje, aby "vyplnil, co se hodí". Projeví se pouze tehdy, když je povoleno automatické nasazování sond zdrojů - stejné nastavení také řídí příležitostné nasazení sond v těžebních sektorech a shromažďování zastaralých sond \(sondy v sektorech bez zdrojů relevantních pro koš\).</t>
     <t id="32110">Maximální vzdálenost brány od domova pro hledání cílového místa</t>
     <t id="32011">Koupit Distance</t>
     <t id="32111">Maximální vzdálenost brány od domova pro hledání dodavatele</t>
@@ -1102,7 +1163,7 @@
     <t id="33007">Maximální nákupní cena u dodavatelů NPC, včetně výslovně zadaných zdrojových stanic a dodavatelů NPC na zpáteční cestě. Dodavatelé vlastnění hráčem tento cenový strop nepoužívají.</t>
     <t id="33008">Automatické zásobování: nákup od tržních dodavatelů pro vybrané cílové stanice. Limity skladu zdroje a sběr na zpáteční cestě se neuplatňují.</t>
     <t id="33009">Používá se, když je Automatické zboží vypnuto. Prázdný seznam znamená všechno vhodné zboží; uložený výběr se zachovává, dokud je Automatické zboží zapnuto.</t>
-    <t id="33010">Ruční zboží (prázdné = všechno)</t>
+    <t id="33010">Ruční zboží \(prázdné = všechno\)</t>
     <t id="33011">Tato preference priority je mimo ruční filtr zboží a pro nové nákupy ji vylučuje aktuální legalita. Zůstává zachována a může stále ovlivnit prodej stávajícího nákladu.</t>
     <t id="33012">Tato preference priority je pro nové nákupy mimo ruční filtr zboží. Zůstává zachována a může stále ovlivnit prodej stávajícího nákladu.</t>
     <t id="33013">Tuto preferenci priority pro nové nákupy vylučuje aktuální legalita. Zůstává zachována a může stále ovlivnit prodej stávajícího nákladu.</t>
@@ -1113,7 +1174,7 @@
     <t id="33018">Vzdálenost hledání dodavatelů</t>
     <t id="33019">Dosah pokrytí zákazníků. Zůstává také dosahem prodeje při zbavování se nákladu a jeho obnově, je-li zapnuto "Zásobovat pouze domácí základnu".</t>
     <t id="33020">Strop naplnění stanice pro každé zboží při běžném zásobování stanic. Sklady výstavby tento práh nepoužívají.</t>
-    <t id="33021">Bonus prioritního zboží: 1 nepřidává žádné body; 2-10 přidává (hodnota minus 1) násobek základního skóre zásobování. Při hodnotě 1 mohou prioritní zboží stále obejít příslušné kontroly minimálního nákladu.</t>
+    <t id="33021">Bonus prioritního zboží: 1 nepřidává žádné body; 2-10 přidává \(hodnota minus 1\) násobek základního skóre zásobování. Při hodnotě 1 mohou prioritní zboží stále obejít příslušné kontroly minimálního nákladu.</t>
     <t id="33022">Zboží upřednostňované při hodnocení. Ponechte tento seznam i při neutrálním bonusu: prioritní zboží může také obejít příslušné filtrování minimálního nákladu.</t>
     <t id="33023">Zahrnout zdrojové zboží stanice. V ručním režimu se kombinuje s vybraným seznamem zboží.</t>
     <t id="33024">Zahrnout meziprodukty stanice. V ručním režimu se kombinuje s vybraným seznamem zboží.</t>
@@ -1143,7 +1204,7 @@
     <t id="33106">Vyberte alespoň jednu platnou cílovou stanici. Prázdné zdroje jsou u automatického zásobování povoleny.</t>
     <t id="33107">Výběr zdroje a cíle obsahuje jen stejnou stanici. Vyberte jiný koncový bod.</t>
     <t id="33108">Obousměrné skladování vyžaduje Min &lt; Statické &lt; Max. Příkaz použije %1 % / %2 % / %3 %.</t>
-    <t id="33109">Minimum nízkého objemu (%1 %) překračuje běžné minimální naplnění (%2 %), takže může vyžadovat větší náklady místo menších.</t>
+    <t id="33109">Minimum nízkého objemu \(%1 %\) překračuje běžné minimální naplnění \(%2 %\), takže může vyžadovat větší náklady místo menších.</t>
     <t id="33110">Tento vybraný cíl dodávky je blokován a bude vyloučen.</t>
     <t id="33111">Volba "Pouze hráčské stanice" vylučuje tento cíl dodávky NPC.</t>
     <t id="33112">Toto blokování vylučuje vybraný cíl dodávky.</t>
@@ -1172,7 +1233,7 @@
     <t id="33306">Blokována</t>
     <t id="33307">Povolena</t>
     <t id="33308">Použít na plánovaný příkaz</t>
-    <t id="33309">%1 (momentálně nedostupná)</t>
+    <t id="33309">%1 \(momentálně nedostupná\)</t>
     <t id="33310">%1 blokováno - Nastavit...</t>
     <t id="33311">Nastavit filtr frakcí...</t>
     <t id="33312">Zděděno od %1 - Upravit velitele...</t>
@@ -1189,9 +1250,9 @@
     <t id="20014">Max úložiště %</t>
     <t id="20015">Filtr zboží</t>
     <t id="20016">Obousměrný režim</t>
-    <t id="20017">Domácí stanice (volitelné)</t>
+    <t id="20017">Domácí stanice \(volitelné\)</t>
     <t id="20018">Maximální vzdálenost</t>
-    <t id="20032">Domovský sektor (volitelné)</t>
+    <t id="20032">Domovský sektor \(volitelné\)</t>
     <t id="20033">Cenový strop dodavatele</t>
     <t id="20019">Doba čekání cyklu</t>
     <t id="20030">Povolit nízkou hlasitost</t>
@@ -1204,12 +1265,12 @@
     <t id="20115">Volitelný filtr na nádobí; ponechte prázdné, chcete-li distribuovat veškeré zboží ze zdroje</t>
     <t id="20116">Povolit sběr zpáteční cesty z destinací zpět ke zdroji, když mají cíle přebytek</t>
     <t id="20117">Volitelná bytová stanice pro přiřazení. Pokud je prázdná, loď zůstane nepřiřazena ke stanicím.</t>
-    <t id="20118">Maximální vzdálenost brány mezi zdrojem a cíli (0 = neomezeno)</t>
+    <t id="20118">Maximální vzdálenost brány mezi zdrojem a cíli \(0 = neomezeno\)</t>
     <t id="20132">Volitelný domovský sektor použitý pro parkování při nečinnosti, pokud není nastavena domovská stanice.</t>
-    <t id="20133">Maximální relativní cena při nákupu od dodavatelů NPC. Platí v režimu automatického zdroje a když je stanice NPC uvedena ve Zdrojových stanicích. Posuvník 0-200: 100 = galaktický průměr, 90 = až 10% nad průměrem (výchozí). Nižší = mírnější (povoluje vyšší nákupní ceny); vyšší = přísnější. Dodavatelé vlastnění hráčem mají vždy přednost (cenový strop se na ně nevztahuje). V rámci každé skupiny vítězí nejlevnější nabídka. Přijatelná je každá nabídka pod stropem - MK2 neporovnává cenu dodavatele s nákupní cenou v cíli.</t>
+    <t id="20133">Maximální relativní cena při nákupu od dodavatelů NPC. Platí v režimu automatického zdroje a když je stanice NPC uvedena ve Zdrojových stanicích. Posuvník 0-200: 100 = galaktický průměr, 90 = až 10% nad průměrem \(výchozí\). Nižší = mírnější \(povoluje vyšší nákupní ceny\); vyšší = přísnější. Dodavatelé vlastnění hráčem mají vždy přednost \(cenový strop se na ně nevztahuje\). V rámci každé skupiny vítězí nejlevnější nabídka. Přijatelná je každá nabídka pod stropem - MK2 neporovnává cenu dodavatele s nákupní cenou v cíli.</t>
     <t id="20119">Čas čekání mezi distribučními cykly</t>
     <t id="20130">Povolte menší dodávky s ohledem na naléhavost pod normální minimální naplnění nákladu.</t>
-    <t id="20131">Minimální % naplnění nákladu v režimu nízkého objemu. Používá tuto hodnotu příkazu beze změny (1-50). Kritické cíle mohou použít polovinu.</t>
+    <t id="20131">Minimální % naplnění nákladu v režimu nízkého objemu. Používá tuto hodnotu příkazu beze změny \(1-50\). Kritické cíle mohou použít polovinu.</t>
     <t id="20200">Distribuce %1 %2 od %3 do %4</t>
     <t id="20201">Zpáteční cesta: vyzvednutí %1 %2 od %3 do %4</t>
     <t id="20202">Není potřeba distribuce - všechna místa určení jsou dostatečně zásobena</t>
@@ -1222,7 +1283,7 @@
     <t id="20510">Výchozí min. % úložiště</t>
     <t id="20511">Výchozí statické úložiště %</t>
     <t id="20512">Výchozí maximální % úložiště</t>
-    <t id="20513">Výchozí čekání cyklu (y)</t>
+    <t id="20513">Výchozí čekání cyklu \(y\)</t>
     <t id="20514">Minimální % naplnění nákladu</t>
     <t id="20520">Výřečnost oznámení</t>
     <t id="20521">Úroveň ladění</t>

@@ -989,9 +989,7 @@
               
               <!-- Show notification with cost info -->
               <do_if value="@global.$GT_Config.$Notifications.$TrainingStarted">
-                <set_value name="$message" exact="'Pilot ' + $pilot.name + ' started Level ' + $trainingLevel + ' training\n'"/>
-                <set_value name="$message" exact="$message + 'Duration: ' + ($duration / 60) + ' minutes\n'"/>
-                <set_value name="$message" exact="$message + 'Cost: ' + ($trainingCost / 100) + ' Cr'"/>
+                <set_value name="$message" exact="{77000,9954}.[$pilot.name, $trainingLevel, $duration / 60, $trainingCost / 100]"/>
                 <show_notification text="$message" timeout="8s"/>
 
                 <!-- Persist the same training start details to logbook (including cost). -->
@@ -1002,7 +1000,7 @@
                   <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                     <param name="Message" value="$message"/>
                     <param name="Category" value="'upkeep'"/>
-                    <param name="Title" value="'Training Started: ' + $pilot.name + ' (' + $ship.knownname + ')'"/>
+                    <param name="Title" value="{77000,9989}.[$pilot.name] + ' (' + $ship.knownname + ')'"/>
                     <param name="Object" value="$ship"/>
                     <param name="Interaction" value="'showonmap'"/>
                     <param name="Highlighted" value="false"/>
@@ -1068,7 +1066,7 @@
                   <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                     <param name="Message"     value="{77000,9924}.[$pilot.name, $trainingCost / 100, $playerMoney / 100]"/>
                     <param name="Category"    value="'upkeep'"/>
-                    <param name="Title"       value="'Trading Academy Aborted: ' + $pilot.name + ' (' + $ship.knownname + ')'"/>
+                    <param name="Title"       value="{77000,9985}.[$pilot.name] + ' (' + $ship.knownname + ')'"/>
                     <param name="Object"      value="$ship"/>
                     <param name="Interaction" value="'showonmap'"/>
                     <param name="CheckGlobalSettings" value="false"/>
@@ -1141,7 +1139,7 @@
                   <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                     <param name="Message" value="$logbookMessage"/>
                     <param name="Category" value="'upkeep'"/>
-                    <param name="Title" value="'Training Blocked - Insufficient Funds: ' + $pilot.name + ' (' + $ship.knownname + ')'"/>
+                    <param name="Title" value="{77000,9987}.[$pilot.name] + ' (' + $ship.knownname + ')'"/>
                     <param name="Object" value="$ship"/>
                     <param name="Interaction" value="'showonmap'"/>
                     <param name="Highlighted" value="false"/>
@@ -1348,7 +1346,7 @@
                     <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                       <param name="Message" value="$levelUpMessage"/>
                       <param name="Category" value="'news'"/>
-                      <param name="Title" value="'Level Up: ' + $pilot.name + ' (' + $ship.knownname + ')'"/>
+                      <param name="Title" value="{77000,9993}.[$pilot.name] + ' (' + $ship.knownname + ')'"/>
                       <param name="Object" value="$ship"/>
                       <param name="Interaction" value="'showonmap'"/>
                       <param name="CheckGlobalSettings" value="false"/>
@@ -1454,7 +1452,7 @@
                     
                     <!-- Notify player about bonus level increases -->
                     <do_if value="global.$GT_Config.$Notifications.$LevelUp">
-                      <set_value name="$bonusMessage" exact="'Pilot ' + $pilot.name + ' gained additional skill levels from blocked XP!\nNow at Level ' + $postTrainingSkillLevel + ' (' + $newStarRating + ' stars)!'"/>
+                      <set_value name="$bonusMessage" exact="{77000,9950}.[$pilot.name, $postTrainingSkillLevel, $newStarRating]"/>
                       <set_value name="$greenColor" exact="'\033#FF00CC00#'"/>
                       <set_value name="$colorReset" exact="'\033X'"/>
                       <set_value name="$bonusMessageColored" exact="$greenColor + $bonusMessage + $colorReset"/>
@@ -1462,7 +1460,7 @@
                       <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                         <param name="Message" value="$bonusMessage"/>
                         <param name="Category" value="'news'"/>
-                        <param name="Title" value="'Bonus Level Up: ' + $pilot.name + ' (' + $ship.knownname + ')'"/>
+                        <param name="Title" value="{77000,9951}.[$pilot.name] + ' (' + $ship.knownname + ')'"/>
                         <param name="Object" value="$ship"/>
                         <param name="Interaction" value="'showonmap'"/>
                         <param name="CheckGlobalSettings" value="false"/>
@@ -1475,8 +1473,7 @@
                   
                   <!-- Enhanced completion notification with XP info -->
                   <do_if value="global.$GT_Config.$Notifications.$TrainingCompleted">
-                    <set_value name="$enhancedMessage" exact="'Pilot ' + $pilot.name + ' completed Level ' + $trainedLevel + ' training!\n'"/>
-                    <set_value name="$enhancedMessage" exact="$enhancedMessage + 'Awarded ' + $blockedXP + ' blocked XP. Total XP: ' + $newTotalXP"/>
+                    <set_value name="$enhancedMessage" exact="{77000,9952}.[$pilot.name, $trainedLevel, $blockedXP, $newTotalXP]"/>
                     <show_notification text="$enhancedMessage" timeout="10s"/>
                   </do_if>
                 </do_if>
@@ -1617,7 +1614,7 @@
                 
                 <!-- Show interruption notification -->
                 <do_if value="@global.$GT_Config.$Notifications.$TrainingStarted">
-                  <show_notification text="'Training interrupted for ' + $pilot.name + '!\nPilot still needs to complete training to unlock XP progression.'" timeout="6s"/>
+                  <show_notification text="{77000,9953}.[$pilot.name]" timeout="6s"/>
                 </do_if>
                 
                 <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
@@ -1846,7 +1843,7 @@
               <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                 <param name="Message"     value="{77000,9924}.[$pilot.name, $trainingCost / 100, player.money / 100]"/>
                 <param name="Category"    value="'upkeep'"/>
-                <param name="Title"       value="'Trading Academy Aborted: ' + $pilot.name + ' (' + $ship.knownname + ')'"/>
+                <param name="Title"       value="{77000,9985}.[$pilot.name] + ' (' + $ship.knownname + ')'"/>
                 <param name="Object"      value="$ship"/>
                 <param name="Interaction" value="'showonmap'"/>
                 <param name="CheckGlobalSettings" value="false"/>
@@ -2531,7 +2528,7 @@
                 <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                   <param name="Message" value="$logbookMessage"/>
                   <param name="Category" value="'upkeep'"/>
-                  <param name="Title" value="'Training Station Search Failed: ' + $pilot.name + ' (' + $ship.knownname + ')'"/>
+                  <param name="Title" value="{77000,9990}.[$pilot.name] + ' (' + $ship.knownname + ')'"/>
                   <param name="Object" value="$ship"/>
                   <param name="Interaction" value="'showonmap'"/>
                   <param name="Highlighted" value="false"/>

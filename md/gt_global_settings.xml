@@ -66,6 +66,7 @@
           <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$BlacklistThreshold" exact="3"/> <!-- Threat level (1-5) required for blacklisting -->
           <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$MaxBlacklistDetourJumps" exact="2"/> <!-- Extra jumps allowed beyond shortest non-blacklist path when bypassing blacklisted sectors -->
           <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$BlacklistVoiceAlerts" exact="true"/> <!-- Betty voice + subtitles for blacklist alerts; false = on-screen notification only -->
+          <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips" exact="'notify'"/> <!-- 'notify' or 'returnhome': what a ship does when blacklisted sectors cut off every route home -->
           
           <!-- Debug Settings -->
           <set_value name="global.$GT_GlobalSettings.$Debug" exact="table[]"/>
@@ -107,6 +108,7 @@
           <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Reroute" exact="'RR'"/>
           <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Clearance" exact="'CL'"/>
           <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Unreachable" exact="'UR'"/>
+          <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Stranded" exact="'ST'"/>
           <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$PilotExchange" exact="'PE'"/>
           <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$Blocked" exact="'BL'"/>
           <set_value name="global.$GT_GlobalSettings.$ShipNaming.$StateAbbreviations.$CustomBlacklist" exact="'CB'"/>
@@ -456,6 +458,11 @@
           <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$BlacklistVoiceAlerts" exact="true"/>
           <set_value name="$MissingVarCount" exact="1" operation="add"/>
           <set_value name="$restored" exact="$restored + ' $ThreatAvoidance.$BlacklistVoiceAlerts=true'"/>
+        </do_if>
+        <do_if value="not global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips?">
+          <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips" exact="'notify'"/>
+          <set_value name="$MissingVarCount" exact="1" operation="add"/>
+          <set_value name="$restored" exact="$restored + ' $ThreatAvoidance.$StrandedShips=notify'"/>
         </do_if>
         
         <do_if value="not global.$GT_GlobalSettings.$Debug.$EnableDebugLogging?">

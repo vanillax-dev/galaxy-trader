@@ -433,7 +433,7 @@
           <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
             <param name="Message" value="$logbookMessage"/>
             <param name="Category" value="'general'"/>
-            <param name="Title" value="'New Pilot: ' + $pilot.name"/>
+            <param name="Title" value="{77000,9978}.[$pilot.name]"/>
             <param name="Object" value="$ship"/>
             <param name="Interaction" value="'showonmap'"/>
           </run_actions>
@@ -555,7 +555,7 @@
                 <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                   <param name="Message" value="$logbookMessage"/>
                   <param name="Category" value="'general'"/>
-                  <param name="Title" value="'Pilot Return: ' + $pilot.name"/>
+                  <param name="Title" value="{77000,9979}.[$pilot.name]"/>
                   <param name="Object" value="$ship"/>
                   <param name="Interaction" value="'showonmap'"/>
                 </run_actions>
@@ -645,7 +645,7 @@
                 <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
                   <param name="Message" value="$logbookMessage"/>
                   <param name="Category" value="'general'"/>
-                  <param name="Title" value="'Pilot Transfer: ' + $pilot.name"/>
+                  <param name="Title" value="{77000,9980}.[$pilot.name]"/>
                   <param name="Object" value="$ship"/>
                   <param name="Interaction" value="'showonmap'"/>
                 </run_actions>
@@ -676,7 +676,7 @@
               <set_value name="$message" exact="{77000,3216}.[player.name, $ship.knownname]"/>
               <write_to_logbook 
                 category="general" 
-                title="'Pilot Return: ' + $pilot.name" 
+                title="{77000,9979}.[$pilot.name]" 
                 interaction="showonmap" 
                 object="$ship" 
                 text="$message"/>
@@ -3486,7 +3486,7 @@
             <do_if value="$opLabelRow.$StateType? and $opLabelRow.$StateType == 'CustomBlacklist'">
               <set_value name="$opLabelBracket" exact="'\033#FFFFFF00#' + $opLabelBracket + '\033X'"/>
             </do_if>
-            <do_elseif value="$opLabelRow.$StateType? and $opLabelRow.$StateType == 'Unreachable'">
+            <do_elseif value="$opLabelRow.$StateType? and ($opLabelRow.$StateType == 'Unreachable' or $opLabelRow.$StateType == 'Stranded')">
               <set_value name="$opLabelBracket" exact="'\033#FFCC0000#' + $opLabelBracket + '\033X'"/>
             </do_elseif>
             <do_if value="(not $useConfig) or not global.$GT_GlobalSettings.$ShipNaming.$OperationalStatePosition? or @global.$GT_GlobalSettings.$ShipNaming.$OperationalStatePosition == 'prefix'">
@@ -3994,7 +3994,7 @@
     <!-- Get State Abbreviation (checks custom first, then defaults) -->
     <library name="Get_State_Abbreviation" purpose="run_actions">
       <params>
-        <param name="stateType" comment="State type: 'Resupply', 'Repair', 'Maintenance', 'Training', 'Escape', 'Reroute', 'Clearance', 'Unreachable', 'PilotExchange', 'Blocked', 'CustomBlacklist', 'Fallback', 'Isolated', 'Trading', 'Idle'"/>
+        <param name="stateType" comment="State type: 'Resupply', 'Repair', 'Maintenance', 'Training', 'Escape', 'Reroute', 'Clearance', 'Unreachable', 'Stranded', 'PilotExchange', 'Blocked', 'CustomBlacklist', 'Fallback', 'Isolated', 'Trading', 'Idle'"/>
       </params>
       <actions>
         <!-- Default abbreviations -->
@@ -4022,6 +4022,9 @@
         </do_elseif>
         <do_elseif value="$stateType == 'Unreachable'">
           <set_value name="$defaultAbbr" exact="'UR'"/>
+        </do_elseif>
+        <do_elseif value="$stateType == 'Stranded'">
+          <set_value name="$defaultAbbr" exact="'ST'"/>
         </do_elseif>
         <do_elseif value="$stateType == 'PilotExchange'">
           <set_value name="$defaultAbbr" exact="'PE'"/>
