@@ -6,8 +6,8 @@ The plan is GT-owned data until Apply: openEdit reads each target's default orde
 engine calls), editView projects the plan for the chosen values, closeEdit drops it. Nothing is
 written before Apply, and closing the screen only drops the plan.
 
-Apply revalidates every target and writes through the native planned-default workflow of the
-map's order editor (menu_map.lua copyDefaultOrderForPlanning / buttonDefaultOrderConfirm):
+Apply revalidates every target and writes through the shared writer VX_OrderSettingsCopy.write
+(ui/vx_order_settings_copy.lua), the native planned-default workflow of the map's order editor:
 CreateOrder as planned default, CopyDefaultOrderParamsForPlanning, SetOrderParam on
 "planneddefault", EnablePlannedDefaultOrder check, commit. A ship that already has a planned
 default (an unconfirmed edit in its order menu or another editor) is skipped and its draft is left
@@ -120,8 +120,11 @@ local function matchesScale(entry, scale)
         and tonumber(input.max) ~= nil
 end
 
--- Engine facts of one target, read without writing anything.
-local function readFacts(row, setting)
+--- Engine facts of one target's default order, read without writing anything: { blocked, reason
+--- (EDIT_TEXT), orderdef } for a ship that is gone, not GT, Assist, inheriting its commander's settings,
+--- has a draft or reports no order; else { orderdef, list (GetOrderParams), queued }. Shared with the
+--- settings copy (GT_FleetCopySettings).
+function FleetBulkEdit.readTarget(row)
     local P = policy()
     local id, lid = ConvertStringTo64Bit(row.id), ConvertStringToLuaID(row.id)
     if not IsValidComponent(id) then
@@ -155,6 +158,17 @@ local function readFacts(row, setting)
             tostring(row.id), type(list), tostring(queued)))
         return { blocked = "skipped", reason = EDIT_TEXT.refused, orderdef = orderdef }
     end
+    return { orderdef = orderdef, list = list, queued = queued }
+end
+
+-- Engine facts of one target for a setting, read without writing anything.
+local function readFacts(row, setting)
+    local P = policy()
+    local target = FleetBulkEdit.readTarget(row)
+    if target.blocked then
+        return target
+    end
+    local orderdef, list, queued = target.orderdef, target.list, target.queued
     local byName = {}
     for index, entry in ipairs(list) do
         byName[entry.name] = { index = index, entry = entry }
@@ -242,39 +256,22 @@ local function outcomeOf(planned)
              reason = planned.reason or EDIT_TEXT.same, arg = planned.arg }
 end
 
--- Native planned-default workflow for one ship. Every draft created here is committed or removed
--- before returning; the result is observed by reading the default order back.
+-- One ship through the shared writer (native planned-default workflow). Every draft it creates is
+-- committed or removed before returning; the result is observed by reading the default order back.
 local function write(row, facts, changes)
-    local id, lid = ConvertStringTo64Bit(row.id), ConvertStringToLuaID(row.id)
-    C.CreateOrder(id, facts.orderdef, true)
-    if not C.GetPlannedDefaultOrder(ffi.new("Order"), id) then
+    local planned = {}
+    for i, change in ipairs(changes) do
+        planned[i] = { name = change.name, index = change.index, type = change.field.scale.type, to = change.to }
+    end
+    local result = VX_OrderSettingsCopy.write(row.id, facts.orderdef, planned)
+    if result.status == "applied" then
+        return { status = "applied" }
+    end
+    if result.status == "rejected" then
         return { status = "rejected", reason = EDIT_TEXT.refused }
     end
-    CopyDefaultOrderParamsForPlanning(id)
-    for _, change in ipairs(changes) do
-        SetOrderParam(lid, "planneddefault", change.index, nil, change.to)
-    end
-    if not C.EnablePlannedDefaultOrder(id, true) then
-        C.RemovePlannedDefaultOrder(id)
-        return { status = "rejected", reason = EDIT_TEXT.refused }
-    end
-    C.EnablePlannedDefaultOrder(id, false)
-    if defaultOrderdef(id) == facts.orderdef then
-        local params = GetOrderParams(lid, "default")
-        if type(params) ~= "table" then
-            DebugError(string.format("[GT Fleet] bulk edit of %s not confirmed: the engine did not report the new default order", tostring(row.id)))
-            return { status = "unknown", reason = EDIT_TEXT.unconfirmed }
-        end
-        local confirmed = true
-        for _, change in ipairs(changes) do
-            local entry = params[change.index]
-            if not entry or entry.name ~= change.name or scaleValue(change.field.scale, entry.value) ~= change.to then
-                confirmed = false
-            end
-        end
-        if confirmed then
-            return { status = "applied" }
-        end
+    if result.detail == "noReadback" then
+        DebugError(string.format("[GT Fleet] bulk edit of %s not confirmed: the engine did not report the new default order", tostring(row.id)))
     end
     return { status = "unknown", reason = EDIT_TEXT.unconfirmed }
 end
