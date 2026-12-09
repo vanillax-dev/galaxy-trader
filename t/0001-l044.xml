@@ -945,6 +945,18 @@
     <t id="8848">Fleet commanders: %1</t>
     <t id="8849">Only fleet commanders</t>
     <t id="8850">Group by fleet</t>
+    <t id="8851">Copy settings from...</t>
+    <t id="8852">Choose a ship to copy from</t>
+    <t id="8853">Copy from: %1</t>
+    <t id="8854">Different order type: %1</t>
+    <t id="8855">%1 lowered to the pilot's limit of %2</t>
+    <t id="8856">%1 settings change: %2</t>
+    <t id="8857">and %1 more</t>
+    <t id="8858">This is the source ship</t>
+    <t id="8859">%1 stations in the lists no longer exist and are left out</t>
+    <t id="8860">The source ship's settings changed - check the preview again</t>
+    <t id="8861">No other GalaxyTrader ship runs the same order as the selected ships</t>
+    <t id="8862">The source ship no longer exists or runs another order</t>
     
     
     <t id="9001">GT Rename</t>
