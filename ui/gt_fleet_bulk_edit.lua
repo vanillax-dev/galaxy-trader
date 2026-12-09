@@ -123,8 +123,9 @@ end
 --- Engine facts of one target's default order, read without writing anything: { blocked, reason
 --- (EDIT_TEXT), orderdef } for a ship that is gone, not GT, Assist, inheriting its commander's settings,
 --- has a draft or reports no order; else { orderdef, list (GetOrderParams), queued }. Shared with the
---- settings copy (GT_FleetCopySettings).
-function FleetBulkEdit.readTarget(row)
+--- settings copy (GT_FleetCopySettings); opts.allowDraft reads a ship with an unconfirmed draft anyway
+--- (a copy SOURCE: its saved default order is what is copied).
+function FleetBulkEdit.readTarget(row, opts)
     local P = policy()
     local id, lid = ConvertStringTo64Bit(row.id), ConvertStringToLuaID(row.id)
     if not IsValidComponent(id) then
@@ -149,7 +150,7 @@ function FleetBulkEdit.readTarget(row)
             end
         end
     end
-    if C.GetPlannedDefaultOrder(ffi.new("Order"), id) then
+    if not (opts and opts.allowDraft) and C.GetPlannedDefaultOrder(ffi.new("Order"), id) then
         return { blocked = "skipped", reason = EDIT_TEXT.draft, orderdef = orderdef }
     end
     local list, queued = GetOrderParams(lid, "default"), tonumber(C.GetNumOrders(id))

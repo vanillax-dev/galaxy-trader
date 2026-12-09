@@ -52,6 +52,7 @@ local TXT = {
     allPilots = 8300, noPilotMatch = 8401, overqualified = 8844, fitHint = 8845,
     -- Pilots tab status filter.
     allStatuses = 8846, pilotTotal = 8847,
+    -- "Copy settings from..." (ids 8851-8862 are GT_FleetCopySettings.TEXT; pilot level reuses 8742).
 }
 local PILOT_STATUS = { active = 8827, paused = 8828, ejected = 8829, crew = 8830 }
 -- Rank titles: global.$GT_Config.$XP.$TraderTitles index 1..6 is text 6000 + index.
@@ -61,10 +62,12 @@ local TABS = {
     { id = "pilots", text = TXT.tabPilots, icon = "pi_personnelmanagement" },
     { id = "profit", text = TXT.tabProfit, icon = "pi_statistics" },
 }
--- Bulk actions of the summary band, shown while more than one ship is selected. `setting` is a
--- GT_FleetBulkEdit.SETTINGS id and edits only the selected fleet commanders (subordinates follow their
--- commander); rename opens the GT rename dialog for every selected ship. Pilot exchange is on the Pilots tab.
+-- Bulk actions of the summary band, shown while at least `minimum` ships are selected (default 2). `setting`
+-- is a GT_FleetBulkEdit.SETTINGS id and edits only the selected fleet commanders (subordinates follow their
+-- commander); rename opens the GT rename dialog for every selected ship; copy opens "Copy settings from..."
+-- (GT_FleetCopySettings) for the selected fleet commanders. Pilot exchange is on the Pilots tab.
 local BULK_ACTIONS = {
+    { kind = "copy", icon = "menu_transfer", text = 8851, minimum = 1 },
     { kind = "rename", icon = "menu_edit", text = 9001 },
     { kind = "edit", setting = "trading", icon = "order_traderoutine", text = TXT.editTrading },
     { kind = "edit", setting = "notifications", icon = "logbook_notifications", text = TXT.editNotifications },
@@ -605,21 +608,25 @@ local function addSelectionTable(frame, projection, intent, ctx, y)
     local marked = projection.marked
     local row = selection:addRow(true, { fixed = true })
     row[1]:setColSpan(3):createText(T(TXT.markedCount, marked.shown + marked.hidden, marked.hidden))
-    if #marked.rows > 1 then
+    if #marked.rows > 0 then
         local shipIds = {}
         for k, r in ipairs(marked.rows) do
             shipIds[k] = r.id
         end
-        local canEdit = ctx.edit() == nil and #GT_FleetBulkEdit.commanders(marked) > 0
+        local canEdit = ctx.edit() == nil and ctx.copy() == nil and #GT_FleetBulkEdit.commanders(marked) > 0
         for k, action in ipairs(BULK_ACTIONS) do
-            local onClick, active
-            if action.kind == "rename" then
-                onClick = function() ctx.onBulkRename(shipIds) end
-            else
-                local setting = action.setting
-                onClick, active = function() ctx.onEdit("open", setting, marked) end, canEdit
+            if #marked.rows >= (action.minimum or 2) then
+                local onClick, active
+                if action.kind == "rename" then
+                    onClick = function() ctx.onBulkRename(shipIds) end
+                elseif action.kind == "copy" then
+                    onClick, active = function() ctx.onCopy("open", marked) end, canEdit
+                else
+                    local setting = action.setting
+                    onClick, active = function() ctx.onEdit("open", setting, marked) end, canEdit
+                end
+                GT_UI.iconButton(row[3 + k], action.icon, { mouseOverText = T(action.text), onClick = onClick, active = active })
             end
-            GT_UI.iconButton(row[3 + k], action.icon, { mouseOverText = T(action.text), onClick = onClick, active = active })
         end
     end
     if marked.gone > 0 then
@@ -781,6 +788,111 @@ local function addEditRows(detail, edit, ctx)
     end
 end
 
+-- "Copy settings from..." section: replaces the detail pane while a copy is open, like the bulk edit.
+-- Source choice, then what Apply would do to each selected ship, then the per-ship outcome.
+local function copyShipText(ship)
+    local C = GT_FleetCopySettings.TEXT
+    if ship.status == "change" or (ship.status == "applied" and ship.changes) then
+        local names = {}
+        for i, change in ipairs(ship.changes) do
+            if i <= GT_FleetCopySettings.NAMES_SHOWN then
+                names[#names + 1] = change.text ~= nil and change.text ~= "" and change.text or change.name
+            end
+        end
+        local text = table.concat(names, ", ")
+        local more = #ship.changes - #names
+        if more > 0 then
+            text = text .. " " .. T(C.more, more)
+        end
+        local parts = { T(C.changes, #ship.changes, text) }
+        for _, capped in ipairs(ship.notes and ship.notes.capped or {}) do
+            parts[#parts + 1] = T(C.capped, capped.text ~= nil and capped.text ~= "" and capped.text or capped.name, capped.to)
+        end
+        if ship.notes and ship.notes.dropped > 0 then
+            parts[#parts + 1] = T(C.dropped, ship.notes.dropped)
+        end
+        if ship.status == "change" then
+            parts[#parts + 1] = ship.queued > 0 and T(TXT.afterQueued, ship.queued) or T(TXT.now)
+            if ship.autoRange then
+                parts[#parts + 1] = T(TXT.autoRange)
+            end
+        end
+        return table.concat(parts, " - ")
+    end
+    if not ship.reason then
+        return ""
+    end
+    return T(ship.reason, ship.arg ~= nil and tostring(ship.arg) or "")
+end
+
+local function candidateText(row)
+    local text = shipLabel(row.name or "?", row.idcode) .. " - " .. (row.roleName or row.roleOrderId or "?")
+    local level = row.qualification and row.qualification.pilotLevel
+    if level then
+        text = text .. " - " .. T(TXT.pilotLevel) .. " " .. tostring(level)
+    end
+    return text
+end
+
+local function addCopyRows(detail, copy, ctx)
+    local C = GT_FleetCopySettings.TEXT
+    local function text(value, color)
+        detail:addRow(false, {})[1]:setColSpan(2):createText(value, { wordwrap = true, color = color })
+    end
+    local indent = Helper.standardTextOffsetx + Helper.standardIndentStep
+    GT_UI.addSectionRow(detail, T(C.action), 2)
+    text(T(TXT.editScope, copy.total, copy.hidden, copy.gone))
+    if #copy.candidates == 0 then
+        text(T(C.noSource), Color["text_warning"])
+    elseif copy.state ~= "applied" then
+        local options = { dropdownOption("", "-") }
+        for _, row in ipairs(copy.candidates) do
+            options[#options + 1] = dropdownOption(row.id, candidateText(row))
+        end
+        local row = detail:addRow(true, {})
+        row[1]:createText(T(C.choose), { x = indent, wordwrap = true })
+        GT_UI.dropDown(row[2], options, copy.source and copy.source.id or "", function(id)
+            if id ~= "" then ctx.onCopy("source", id) end
+        end, nil, ctx.onEditing)
+    end
+    if copy.sourceError then
+        text(T(copy.sourceError, ""), Color["text_warning"])
+    end
+    if copy.source and copy.state ~= "pick" then
+        text(T(C.copyFrom, shipLabel(copy.source.name or "?", copy.source.idcode)))
+    end
+    if copy.sourceChanged then
+        text(T(C.sourceChanged), Color["text_warning"])
+    end
+    local c = copy.counts
+    if copy.state == "applied" then
+        text(T(TXT.appliedSummary, c.applied or 0, c.skipped or 0, c.rejected or 0, c.unknown or 0))
+        GT_UI.createButton(detail:addRow(true, { fixed = true })[1], T(TXT.close), { onClick = function() ctx.onCopy("close") end, fontSize = GT_UI.DEFAULTS.fontSize })
+    else
+        if copy.state == "preview" then
+            text(T(TXT.previewSummary, c.change or 0, c.same or 0, c.incompatible or 0, c.skipped or 0, c.rejected or 0))
+        end
+        local row = detail:addRow(true, { fixed = true })
+        local id = copy.id
+        GT_UI.createButton(row[1], T(TXT.apply), { onClick = function() ctx.onCopy("apply", id) end, active = copy.canApply, fontSize = GT_UI.DEFAULTS.fontSize })
+        GT_UI.createButton(row[2], T(TXT.cancel), { onClick = function() ctx.onCopy("close") end, fontSize = GT_UI.DEFAULTS.fontSize })
+    end
+    for _, ship in ipairs(copy.ships) do
+        local row = detail:addRow(false, {})
+        local warn = ship.status == "rejected" or ship.status == "unknown"
+        row[1]:createText(shipLabel(ship.row.name, ship.row.idcode), { x = indent, wordwrap = true })
+        local status = T(EDIT_STATUS[ship.status])
+        local detailText = copyShipText(ship)
+        row[2]:createText(detailText ~= "" and (status .. ": " .. detailText) or status,
+                          { wordwrap = true, color = warn and Color["text_warning"] or nil })
+    end
+    if copy.pageCount > 1 then
+        local row = detail:addRow(true, { fixed = true })
+        GT_UI.createButton(row[1], T(TXT.previous), { onClick = function() ctx.onCopy("page", copy.page - 1) end, active = copy.page > 1, fontSize = GT_UI.DEFAULTS.fontSize })
+        GT_UI.createButton(row[2], T(TXT.next), { onClick = function() ctx.onCopy("page", copy.page + 1) end, active = copy.page < copy.pageCount, fontSize = GT_UI.DEFAULTS.fontSize })
+    end
+end
+
 --[[
 ctx:
   width, height  info frame size
@@ -794,6 +906,8 @@ ctx:
   edit()         the open bulk edit (GT_FleetBulkEdit.editView) or nil
   onEdit(name, ...)  bulk edit intent: open(settingId, marked) | value(param, n|nil) | apply(planId)
                  | close() | page(n)
+  copy()         the open "Copy settings from..." (GT_FleetCopySettings.view) or nil
+  onCopy(name, ...)  copy intent: open(marked) | source(shipId) | apply(planId) | close() | page(n)
   topRow         list top row to restore, or nil
   frameborder    id of the panel frame border the tables attach to
   iconSize       tab button size (the native sidebar width)
@@ -1138,14 +1252,18 @@ local function renderFleet(frame, projection, ctx)
     -- The detail table is created only when it gets rows: an empty table pinned to the frame bottom has no
     -- vertical space and the widget system skips it with an error. An open edit sits above the list instead:
     -- its dropdowns open downwards over the list, which at the frame bottom would run off the screen.
-    local edit = ctx.edit()
+    local edit, copy = ctx.edit(), ctx.copy()
     local detail
     local listBottom = ctx.height
-    if edit or projection.selected or projection.selectedGone or projection.status == "ready" then
+    if edit or copy or projection.selected or projection.selectedGone or projection.status == "ready" then
         detail = GT_UI.addPanelTable(frame, 2, ctx.width, ctx.frameborder, { tabOrder = 3 })
-        detail:setColWidthPercent(1, edit and 45 or 35)
-        if edit then
-            addEditRows(detail, edit, ctx)
+        detail:setColWidthPercent(1, (edit or copy) and 45 or 35)
+        if edit or copy then
+            if copy then
+                addCopyRows(detail, copy, ctx)
+            else
+                addEditRows(detail, edit, ctx)
+            end
             detail.properties.maxVisibleHeight = math.floor(ctx.height / 2)
             detail.properties.y = listTop
             listTop = listTop + math.min(detail:getFullHeight(), detail.properties.maxVisibleHeight) + gap

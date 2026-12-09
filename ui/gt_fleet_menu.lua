@@ -1,8 +1,8 @@
 --[[
 GalaxyTrader fleet screen - MapMenu entry
 Composes FleetData (snapshots), FleetModel (fleet tab projection), FleetOverview (tabs, Pilots and Profit
-projections), FleetView (rendering), FleetActions (ship actions), FleetBulkEdit (bulk edit) and
-FleetMenuAdapter (MapMenu hosting). Holds the per-session view state only.
+projections), FleetView (rendering), FleetActions (ship actions), FleetBulkEdit (bulk edit),
+FleetCopySettings ("Copy settings from...") and FleetMenuAdapter (MapMenu hosting). Holds the per-session view state only.
 ]]
 
 local TXT = {
@@ -19,7 +19,7 @@ if not menu then
 end
 
 local Data, Model, View, Adapter, Actions = GT_FleetData, GT_FleetModel, GT_FleetView, GT_FleetMenuAdapter, GT_FleetActions
-local Bulk, Overview = GT_FleetBulkEdit, GT_FleetOverview
+local Bulk, Overview, CopySettings = GT_FleetBulkEdit, GT_FleetOverview, GT_FleetCopySettings
 local view = Model.newView()
 local overview = Overview.newView()
 local renderedListVersion = view.listVersion
@@ -61,6 +61,7 @@ end
 function host.onClose(session)
     Actions.close(session)
     Bulk.close(session)
+    CopySettings.close(session)
     Data.close(session)
 end
 
@@ -86,6 +87,9 @@ end
 -- Bulk edit intents. Apply is followed by one snapshot request so the list shows the new state.
 local function editIntent(session, name, ...)
     if name == "open" then
+        if CopySettings.view(session) then
+            return false
+        end
         return Bulk.openEdit(session, ...)
     elseif name == "value" then
         return Bulk.setEditValue(session, ...)
@@ -101,6 +105,32 @@ local function editIntent(session, name, ...)
         return Bulk.closeEdit(session)
     end
     error("unknown edit intent " .. tostring(name))
+end
+
+-- "Copy settings from..." intents. Only one of bulk edit and copy is open at a time. Open takes the
+-- snapshot's ships as source candidates and preselects the ship open in the detail pane. Apply is
+-- followed by one snapshot request, as the bulk edit's.
+local function copyIntent(session, name, ...)
+    if name == "open" then
+        local snapshot = Data.view(session).snapshot
+        if not snapshot or Bulk.editView(session) then
+            return false
+        end
+        return CopySettings.open(session, (...), snapshot.ships, view.selectedId)
+    elseif name == "source" then
+        return CopySettings.chooseSource(session, ...)
+    elseif name == "page" then
+        return CopySettings.setPage(session, ...)
+    elseif name == "apply" then
+        if CopySettings.apply(session, ...) then
+            Data.request(session)
+            return true
+        end
+        return false
+    elseif name == "close" then
+        return CopySettings.closeCopy(session)
+    end
+    error("unknown copy intent " .. tostring(name))
 end
 
 function host.render(frame, session, ctx)
@@ -202,6 +232,12 @@ function host.render(frame, session, ctx)
         actions = function(row) return Actions.describe(row, Data.view(session).snapshot) end,
         onAction = function(shipId, actionId) launchAction(session, shipId, actionId) end,
         edit = function() return Bulk.editView(session) end,
+        copy = function() return CopySettings.view(session) end,
+        onCopy = function(name, ...)
+            if copyIntent(session, name, ...) then
+                Adapter.invalidate(session)
+            end
+        end,
         onEdit = function(name, ...)
             if editIntent(session, name, ...) then
                 Adapter.invalidate(session)

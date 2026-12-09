@@ -16,6 +16,7 @@
     <file name="ui/vx_order_settings_copy.lua" />
     <file name="ui/gt_settings_copy_rules.lua" />
     <file name="ui/gt_fleet_bulk_edit.lua" />
+    <file name="ui/gt_fleet_copy_settings.lua" />
     <file name="ui/gt_fleet_overview.lua" />
     <file name="ui/gt_fleet_view.lua" />
     <file name="ui/gt_fleet_menu_adapter.lua" />
