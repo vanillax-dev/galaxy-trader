@@ -12,6 +12,9 @@
     <file name="ui/gt_fleet_data.lua" />
     <file name="ui/gt_fleet_model.lua" />
     <file name="ui/gt_fleet_actions.lua" />
+    <!-- Settings copy: shared Vanilla X core (no GT names), then GT's rules per order -->
+    <file name="ui/vx_order_settings_copy.lua" />
+    <file name="ui/gt_settings_copy_rules.lua" />
     <file name="ui/gt_fleet_bulk_edit.lua" />
     <file name="ui/gt_fleet_overview.lua" />
     <file name="ui/gt_fleet_view.lua" />
