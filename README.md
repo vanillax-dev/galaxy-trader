@@ -47,7 +47,7 @@ pilot gains experience as it goes.
 
 ## Install
 
-**Steam Workshop:** subscribe to [Galaxy Trader on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=<WORKSHOP_ITEM>).
+**Steam Workshop:** subscribe to [Galaxy Trader on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855160053).
 
 **Without Steam:**
 
@@ -65,7 +65,7 @@ Both use the same folder, `extensions/galaxy_trader`:
 
 ## Links
 
-- **Steam Workshop:** [Galaxy Trader](https://steamcommunity.com/sharedfiles/filedetails/?id=<WORKSHOP_ITEM>)
+- **Steam Workshop:** [Galaxy Trader](https://steamcommunity.com/sharedfiles/filedetails/?id=3855160053)
 - **Download without Steam:** [GitHub Releases](https://github.com/vanillax-dev/galaxy-trader/releases/latest)
 - **Documentation:** [vanillax.dev](https://vanillax.dev/galaxy-trader/)
 - **Bugs and questions:** [Vanilla X Discord](https://discord.gg/xQAZjBNrJg)

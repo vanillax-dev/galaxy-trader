@@ -5,7 +5,7 @@ Give your traders a brain. GalaxyTrader MK3 turns your freighters into intellige
 self-managing traders that search for profitable routes, earn XP, attend training,
 and handle repairs and equipment automatically.
 
-Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=<WORKSHOP_ITEM>
+Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3855160053
 Releases: https://github.com/vanillax-dev/galaxy-trader/releases/latest
 Documentation: https://vanillax.dev
 Support: Vanilla X Discord, https://discord.gg/xQAZjBNrJg
