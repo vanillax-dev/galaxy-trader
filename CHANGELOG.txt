@@ -1,7 +1,7 @@
 GalaxyTrader - Changelog
 ========================================
 
-Version 1.0.7 (unreleased)
+Version 1.0.7 (2026-12-13)
 
 General:
 NEW: **Galaxy Trader is on the Steam Workshop** - subscribe at https://steamcommunity.com/sharedfiles/filedetails/?id=3855160053. The GitHub download stays. Both install into extensions/galaxy_trader: if you installed GT by hand, delete that folder before you subscribe. Unsubscribing does not remove the folder.
