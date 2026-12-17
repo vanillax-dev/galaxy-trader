@@ -47,15 +47,26 @@ pilot gains experience as it goes.
 
 ## Install
 
-1. Download `galaxy_trader-<version>.zip` from the
-   [latest release](https://github.com/vanillax-dev/galaxy-trader/releases/latest).
+**Steam Workshop:** subscribe to [Galaxy Trader on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855160053).
+
+**Without Steam:**
+
+1. Download [galaxy_trader.zip](https://github.com/vanillax-dev/galaxy-trader/releases/latest/download/galaxy_trader.zip)
+   from the latest release.
 2. Extract it into the X4 `extensions` folder, so that you get
    `extensions/galaxy_trader/content.xml`.
 3. Start X4 and check that Galaxy Trader is enabled under Settings > Extensions.
 
+Both use the same folder, `extensions/galaxy_trader`:
+
+- If you installed GT by hand, delete that folder before you subscribe. Your saves keep
+  their traders, pilots and settings.
+- Unsubscribing does not remove the folder. Delete it yourself if you want GT gone.
+
 ## Links
 
-- **Download:** [GitHub Releases](https://github.com/vanillax-dev/galaxy-trader/releases/latest)
+- **Steam Workshop:** [Galaxy Trader](https://steamcommunity.com/sharedfiles/filedetails/?id=3855160053)
+- **Download without Steam:** [GitHub Releases](https://github.com/vanillax-dev/galaxy-trader/releases/latest)
 - **Documentation:** [vanillax.dev](https://vanillax.dev/galaxy-trader/)
 - **Bugs and questions:** [Vanilla X Discord](https://discord.gg/xQAZjBNrJg)
 
