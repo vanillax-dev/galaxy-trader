@@ -1,6 +1,11 @@
 GalaxyTrader - Changelog
 ========================================
 
+Version 1.0.8 (unreleased)
+
+Galaxy Miner:
+FIX: **Miners no longer get stuck on a ware you removed** - if you took a ware out of a miner's Resource Basket while some of it was still aboard and none of its stations bought it, the miner kept it for good, and with a full hold it stopped working. It now sells that cargo to any buyer in its sell range, even with Allow Overflow Sell to Others off (Player Stations Only still applies), and writes one logbook entry when it does. If no buyer takes it, the miner tries again ten minutes later.
+
 Version 1.0.7 (2026-12-13)
 
 General:

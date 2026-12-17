@@ -1498,6 +1498,42 @@
         </do_if>
       </do_if>
 
+      <!-- ============================================================================ -->
+      <!-- OFF-BASKET CARGO SEED                                                        -->
+      <!--                                                                              -->
+      <!-- Cargo whose ware is not (or no longer) in the Resource Basket and that no    -->
+      <!-- primary buys is sold like overflow, even with Allow Overflow Sell to Others  -->
+      <!-- off (CARGO-OVERFLOW-FIRST below). Admit it here so the no-candidates wait     -->
+      <!-- does not keep it aboard. this.$minerOffBasketRetryAt pauses this for 10 min  -->
+      <!-- after a delivery slice that sold none of it (set after the slice).           -->
+      <!-- ============================================================================ -->
+      <do_if value="$candidateWares.count == 0 and this.$resourceBasket? and this.$resourceBasket.count gt 0 and this.ship.cargo.list? and this.ship.cargo.list.count gt 0 and $demandStations? and $demandStations.count gt 0 and (not this.$minerOffBasketRetryAt? or player.age ge this.$minerOffBasketRetryAt)">
+        <do_for_each name="$obSeedWare" in="this.ship.cargo.list">
+          <do_if value="$obSeedWare? and $obSeedWare != null and not this.$resourceBasket.indexof.{$obSeedWare} and $obSeedWare.hastag.minable and ($obSeedWare.waretransport == waretransport.solid or $obSeedWare.waretransport == waretransport.liquid) and this.ship.cargo.{$obSeedWare}.count gt 0 and not $candidateWares.indexof.{$obSeedWare}">
+            <set_value name="$obSeedHasPrimary" exact="false"/>
+            <do_for_each name="$obSeedStation" in="$demandStations">
+              <do_if value="$obSeedHasPrimary">
+                <break/>
+              </do_if>
+              <do_if value="$obSeedStation? and $obSeedStation.exists">
+                <find_buy_offer buyer="$obSeedStation" wares="$obSeedWare" tradepartner="this.ship" result="$obSeedOffer"/>
+                <do_if value="$obSeedOffer and $obSeedOffer.offeramount.{this.ship} gt 0">
+                  <set_value name="$obSeedHasPrimary" exact="true"/>
+                </do_if>
+                <remove_value name="$obSeedOffer"/>
+              </do_if>
+            </do_for_each>
+            <do_if value="not $obSeedHasPrimary">
+              <append_to_list name="$candidateWares" exact="$obSeedWare"/>
+              <debug_text text="'[GT-Miner] ' + this.ship.idcode + ': OFF-BASKET seed - ' + $obSeedWare.name + ' x' + this.ship.cargo.{$obSeedWare}.count + ' is not in the Resource Basket and no primary buys it; admitted so it can be sold like overflow.'" chance="this.$debugchance"/>
+            </do_if>
+            <remove_value name="$obSeedHasPrimary"/>
+          </do_if>
+        </do_for_each>
+        <do_if value="$obSeedStation?"><remove_value name="$obSeedStation"/></do_if>
+        <do_if value="$obSeedWare?"><remove_value name="$obSeedWare"/></do_if>
+      </do_if>
+
       <do_if value="$candidateWares.count == 0">
         <!-- Differentiated diagnostic: distinguish "no demand stations have anything we     -->
         <!-- can mine" (the original case) from "no demand AND no deliverable cargo" (the    -->
@@ -2153,13 +2189,19 @@
       <!-- no primary is buying. When overflow-to-others is enabled, force a           -->
       <!-- delivery-only overflow slice for the largest such ware BEFORE mining        -->
       <!-- anything new. A primary buy offer keeps the ware, whatever the fill is.     -->
+      <!-- With overflow off, the same applies to wares that are not in the Resource   -->
+      <!-- Basket (OFF-BASKET CARGO SEED above): only those may go to other buyers,    -->
+      <!-- listed in $offBasketSellWares for the routine's sell step.                  -->
       <!-- ============================================================================ -->
       <set_value name="$cargoOverflowWare" exact="null"/>
       <set_value name="$cargoOverflowAmount" exact="0"/>
       <set_value name="$cargoOverflowSlice" exact="false"/>
-      <do_if value="this.$allowOverflowSellToOthers? and this.$allowOverflowSellToOthers and this.ship.cargo.list? and this.ship.cargo.list.count gt 0 and $demandStations? and $demandStations.count gt 0">
+      <set_value name="$offBasketSellWares" exact="[]"/>
+      <set_value name="$cowOverflowOn" exact="this.$allowOverflowSellToOthers? and this.$allowOverflowSellToOthers"/>
+      <set_value name="$cowOffBasketOn" exact="this.$resourceBasket? and this.$resourceBasket.count gt 0 and (not this.$minerOffBasketRetryAt? or player.age ge this.$minerOffBasketRetryAt)"/>
+      <do_if value="($cowOverflowOn or $cowOffBasketOn) and this.ship.cargo.list? and this.ship.cargo.list.count gt 0 and $demandStations? and $demandStations.count gt 0">
         <do_for_each name="$cowWare" in="this.ship.cargo.list">
-          <do_if value="$cowWare? and $cowWare != null and this.ship.cargo.{$cowWare}.count gt 0 and $cowWare.hastag.minable and ($cowWare.waretransport == waretransport.solid or $cowWare.waretransport == waretransport.liquid)">
+          <do_if value="$cowWare? and $cowWare != null and this.ship.cargo.{$cowWare}.count gt 0 and $cowWare.hastag.minable and ($cowWare.waretransport == waretransport.solid or $cowWare.waretransport == waretransport.liquid) and ($cowOverflowOn or not this.$resourceBasket.indexof.{$cowWare})">
             <set_value name="$cowHasPrimaryBuyer" exact="false"/>
             <do_for_each name="$cowStation" in="$demandStations">
               <do_if value="$cowHasPrimaryBuyer">
@@ -2198,10 +2240,16 @@
           <set_value name="$selectedWare" exact="$cargoOverflowWare"/>
           <set_value name="$bestWare" exact="$cargoOverflowWare"/>
           <set_value name="this.$minerDeliveryOnlySlice" exact="true"/>
-          <debug_text text="'[GT-Miner] ' + this.ship.idcode + ': CARGO-OVERFLOW-FIRST - ' + $cargoOverflowAmount + ' ' + $cargoOverflowWare.name + ' in bay has no primary buy offer; forcing overflow delivery slice before mining ' + (if $cargoOverflowScoredWare? and $cargoOverflowScoredWare != null then $cargoOverflowScoredWare.name else 'another ware') + '.'" chance="this.$debugchance"/>
+          <do_if value="not $cowOverflowOn">
+            <set_value name="$offBasketSellWares" exact="[$cargoOverflowWare]"/>
+            <set_value name="$offBasketSellBefore" exact="this.ship.cargo.{$cargoOverflowWare}.count"/>
+          </do_if>
+          <debug_text text="'[GT-Miner] ' + this.ship.idcode + ': CARGO-OVERFLOW-FIRST - ' + $cargoOverflowAmount + ' ' + $cargoOverflowWare.name + ' in bay has no primary buy offer' + (if $cowOverflowOn then '' else ' and is not in the Resource Basket') + '; forcing overflow delivery slice before mining ' + (if $cargoOverflowScoredWare? and $cargoOverflowScoredWare != null then $cargoOverflowScoredWare.name else 'another ware') + '.'" chance="this.$debugchance"/>
           <remove_value name="$cargoOverflowScoredWare"/>
         </do_if>
       </do_if>
+      <remove_value name="$cowOverflowOn"/>
+      <remove_value name="$cowOffBasketOn"/>
 
       <!-- Hardening: $selectedWare? is true even when set_value stored null (X4 set_value always materializes the variable).
            When scoring produces no reachable wares $bestWare stays null, the prior selection block then sets
@@ -2259,7 +2307,7 @@
         <set_value name="$overflowSellMode" exact="true"/>
         <set_value name="$primaryCapacityAvailable" exact="false"/>
       </do_elseif>
-      <do_if value="not this.$checkDemandFirst and this.ship.cargo.capacity.all gt 0 and this.ship.cargo.{$selectedWare}.free le 0 and not this.$allowOverflowSellToOthers and not $demandOffCargoHasWillingBuyer">
+      <do_if value="not this.$checkDemandFirst and this.ship.cargo.capacity.all gt 0 and this.ship.cargo.{$selectedWare}.free le 0 and not this.$allowOverflowSellToOthers and not $demandOffCargoHasWillingBuyer and not ($offBasketSellWares? and $offBasketSellWares.count gt 0)">
         <set_command_action commandaction="commandaction.standingby"/>
         <debug_text text="'[GT-Miner] ' + this.ship.idcode + ': Demand-off full-bay standby. selected=' + (if $selectedWare? and $selectedWare != null then $selectedWare.name else 'NONE') + ', cargoFree=0/' + this.ship.cargo.capacity.all + '. Standing by until a buyer becomes available or the player intervenes.'" chance="this.$debugchance"/>
         <set_value name="this.$minerDiagPayload" exact="table[$Ship = this.ship, $Timestamp = player.age, $StallReason = 'demand_off_full_bay', $TargetStationCount = $demandStations.count, $OverflowMode = false, $PrimaryCapacityAvailable = false]"/>
@@ -2644,7 +2692,7 @@
       <do_if value="$cargoOverflowWare?"><remove_value name="$cargoOverflowWare"/></do_if>
       <do_if value="$cargoOverflowAmount?"><remove_value name="$cargoOverflowAmount"/></do_if>
 
-      <do_if value="$overflowSellMode and not this.$allowOverflowSellToOthers">
+      <do_if value="$overflowSellMode and not this.$allowOverflowSellToOthers and not ($offBasketSellWares? and $offBasketSellWares.count gt 0)">
         <!-- Genuine standby: full or near-full cargo cannot be delivered (primary capped,
              overflow disabled). Set command action to standingby so the UI reflects reality
              instead of the stale "searching resources" carried over from script init. -->
@@ -3293,6 +3341,7 @@
         <param name="blockedstations" value="if this.$effectiveBlockedStations? then this.$effectiveBlockedStations else []"/>
         <param name="overflowSellMode" value="$overflowSellMode"/>
         <param name="allowOverflowSellToOthers" value="this.$allowOverflowSellToOthers"/>
+        <param name="offBasketWares" value="if $offBasketSellWares? then $offBasketSellWares else []"/>
         <param name="physicalStorageAbortPercent" value="this.$physicalStorageAbortPercent"/>
         <param name="checkDemandFirst" value="this.$checkDemandFirst"/>
         <param name="minbuy" value="$minbuy"/>
@@ -3308,6 +3357,36 @@
       </run_script>
       <remove_value name="this.$minerDeliveryOnlySlice"/>
       <remove_value name="this.$minerSliceGatherSpaces"/>
+
+      <!-- Off-basket sale (CARGO-OVERFLOW-FIRST with overflow off): one logbook line when some of it
+           was sold; if none was, wait 10 min before forcing another delivery slice for it, so mining
+           goes on while no buyer exists. -->
+      <do_if value="$offBasketSellWares? and $offBasketSellWares.count gt 0">
+        <set_value name="$obWare" exact="$offBasketSellWares.{1}"/>
+        <set_value name="$obSold" exact="(if $offBasketSellBefore? then $offBasketSellBefore else 0) - this.ship.cargo.{$obWare}.count"/>
+        <do_if value="$obSold gt 0">
+          <do_if value="this.$minerOffBasketRetryAt?"><remove_value name="this.$minerOffBasketRetryAt"/></do_if>
+          <debug_text text="'[GT-Miner] ' + this.ship.idcode + ': OFF-BASKET sold ' + $obSold + ' ' + $obWare.name + ' to other buyers.'" chance="this.$debugchance"/>
+          <do_if value="this.$logbookentries">
+            <signal_objects object="player.galaxy" param="'GT_WriteLogbook'" param2="table[
+              $Message = {77000,31204}.[this.ship.knownname, $obSold, $obWare.name],
+              $Category = 'upkeep',
+              $Title = {77000,31203}.[this.ship.knownname],
+              $Object = this.ship,
+              $Interaction = 'showonmap',
+              $CheckGlobalSettings = false
+            ]"/>
+          </do_if>
+        </do_if>
+        <do_else>
+          <set_value name="this.$minerOffBasketRetryAt" exact="player.age + 10min"/>
+          <debug_text text="'[GT-Miner] ' + this.ship.idcode + ': OFF-BASKET ' + $obWare.name + ' found no buyer; next try in 10 min.'" chance="this.$debugchance"/>
+        </do_else>
+        <remove_value name="$obWare"/>
+        <remove_value name="$obSold"/>
+      </do_if>
+      <do_if value="$offBasketSellWares?"><remove_value name="$offBasketSellWares"/></do_if>
+      <do_if value="$offBasketSellBefore?"><remove_value name="$offBasketSellBefore"/></do_if>
       <do_if value="this.$minerPrecomputedSellSpaces?"><remove_value name="this.$minerPrecomputedSellSpaces"/></do_if>
       <do_if value="this.$gtMinerSectorsResult?"><remove_value name="this.$gtMinerSectorsResult"/></do_if>
       <remove_value name="$resolvedSector"/>
@@ -3560,6 +3639,7 @@
     <do_if value="this.$minerPrecomputedSellSpaces?"><remove_value name="this.$minerPrecomputedSellSpaces"/></do_if>
     <do_if value="this.$gtMinerSectorsResult?"><remove_value name="this.$gtMinerSectorsResult"/></do_if>
     <do_if value="this.$minerDeliveryOnlySlice?"><remove_value name="this.$minerDeliveryOnlySlice"/></do_if>
+    <do_if value="this.$minerOffBasketRetryAt?"><remove_value name="this.$minerOffBasketRetryAt"/></do_if>
     <do_if value="this.$minerScoreDemandStations?"><remove_value name="this.$minerScoreDemandStations"/></do_if>
     <do_if value="this.$minerScoreWareUrgency?"><remove_value name="this.$minerScoreWareUrgency"/></do_if>
     <do_if value="this.$minerScoreWareHasPrimaryCapacity?"><remove_value name="this.$minerScoreWareHasPrimaryCapacity"/></do_if>
