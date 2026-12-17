@@ -1,6 +1,11 @@
 GalaxyTrader - Changelog
 ========================================
 
+Version 1.0.8 (unreleased)
+
+GalaxyTrader Fleet screen:
+NEW: **Copy a trader's settings to other ships in one go** - mark the ships you want to change, press "Copy settings from..." in the selection bar and pick the GT ship whose settings you like. Before anything changes you see, for each ship, which settings will be different. Each ship keeps its own home, and ranges are lowered to what its pilot can fly. Ships that run a different order, follow their commander's settings or have unconfirmed changes in their order menu are left as they are. Needs kuertee UI Extensions and HUD, like the rest of the Fleet screen.
+
 Version 1.0.7 (2026-12-13)
 
 General:
