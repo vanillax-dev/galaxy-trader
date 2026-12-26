@@ -1,7 +1,7 @@
 GalaxyTrader - Changelog
 ========================================
 
-Version 1.1.0 (unreleased)
+Version 1.1.0 (2026-12-27)
 
 Copy settings:
 NEW: **Copy and paste GT settings between ships** - right-click one of your GT ships on the map and choose Copy GT settings. Then right-click any of your ships (a new ship, a ship on a vanilla order, or a GT ship) and choose Paste GT settings (from <ship>): the ship gets that GT order and its settings in one step. Before anything changes you see, per ship, the order it gets, its home and the settings it takes over. If the ship you right-click is part of your map selection, every selected ship gets the paste. What you copied stays until you copy something else (not across loading a save), and later changes to the copied ship do not change it. Each ship keeps its own home: an MK1 trader uses the station it is assigned to, or you pick one of your stations in the window; MK3 and MK4 start from the sector the ship is in now. Ranges are lowered to what the ship's pilot can fly, and the preview says when a ship may wait because of that. Wares a ship cannot carry are left out. Ships without a pilot, ships in a fleet under another ship, the ship you are flying and ships with unconfirmed changes in their order menu are left as they are, with the reason shown. (Idea by GunpowderLullaby.)
