@@ -52,13 +52,12 @@
 
         <do_if value="@$station.exists and (@$station.isclass.station or @$station.isclass.buildstorage) and $orderId != null">
           <set_value name="$assignment" exact="$source.assignment"/>
-          <!-- Every parameter as the old commander has it (copyAll), ranges lowered to the new pilot's
+          <!-- Every parameter as the old commander has it, ranges lowered to the new pilot's
                limit: the shared order library (md/gt_order_create.xml). -->
           <run_actions ref="md.GT_OrderCreate.CreateDefaultOrder" result="$created">
             <param name="ship" value="$ship"/>
             <param name="source" value="$source"/>
             <param name="orderId" value="$orderId"/>
-            <param name="copyAll" value="true"/>
           </run_actions>
 
           <do_if value="@$ship.defaultorder.id == $orderId">

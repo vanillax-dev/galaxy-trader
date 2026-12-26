@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="GT_OrderCreate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
   <cues>
-    <!-- Shared creation of a GT default order from another ship's GT default order, every parameter by
-         name. Used by Promote's station step (md/gt_context_promote.xml) and by "Copy GT settings from..."
-         (md/gt_context_copy_to_ship.xml). The tests check that every parameter of the five order XMLs is
-         written here, and that the copy mode leaves exactly the parameters of ui/gt_settings_copy_rules.lua
-         ("never") to the ship itself. -->
+    <!-- Creation of GT default orders from MD (create_order default="true"): a Lua planned default of a new
+         order type can be refused by the ship's current order. CreateDefaultOrder copies another ship's GT
+         default order with every parameter by name (Promote's station step, md/gt_context_promote.xml; the tests
+         check that every parameter of the five order XMLs is written). CreateBareDefaultOrder creates an order
+         with its defaults and the ship's own home ("Paste GT settings", md/gt_context_copy_to_ship.xml, which then
+         writes the copied settings from Lua). PilotMaxJumps is the order XMLs' range limit. -->
 
     <!-- Range limit of the ship's pilot in jumps: the same rule as the per-pilot max of every capped
          range parameter in the order XMLs (25 with vanilla XP only; an unregistered pilot counts as
@@ -78,22 +79,57 @@
       </actions>
     </library>
 
-    <!-- Gives $ship the GT default order of $source ($orderId must be the source's default order).
-         copyAll (Promote): every parameter as the source has it, home fields included.
-         copy mode (copyAll false): the fields of the copy rules' never-lists are the ship's own: MK1's home
-         station is $homeStation (required) and its ware basket stays empty; the other orders' home fields
-         and debuglevel get the order's defaults (MK3/MK4 home: the ship's sector).
-         Both modes: ranges lowered to the ship's pilot limit (PilotMaxJumps), the Miner's drone count to the
+    <!-- Gives $ship the GT default order of $source ($orderId must be the source's default order) with every
+         parameter as the source has it, home fields included. Ranges lowered to the ship's pilot limit (PilotMaxJumps), the Miner's drone count to the
          ship's drone capacity, station and sector lists without entries that no longer exist, ware lists
          without wares the ship cannot carry (the Miner falls back to the ship's own basket when none is left).
          Returns true when the ship's default order is $orderId afterwards. -->
+    <!-- Gives $ship the GT default order $orderId with the order's defaults: the ship's own home (MK3/MK4: the
+         sector it is in, MK4 assigns it; MK2 and Miner: empty, as when set by hand) and MK1's required home station
+         $homeStation (its ware basket then comes from that station). Returns true when the ship's default order is
+         $orderId afterwards. -->
+    <library name="CreateBareDefaultOrder" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+        <param name="orderId"/>
+        <param name="homeStation" default="null"/>
+      </params>
+      <actions>
+        <do_if value="not @$ship.exists">
+          <return value="false"/>
+        </do_if>
+        <do_if value="$orderId == 'GalaxyTraderMK1'">
+          <do_if value="not @$homeStation.exists">
+            <return value="false"/>
+          </do_if>
+          <create_order id="'GalaxyTraderMK1'" object="$ship" default="true">
+            <param name="homeStation" value="$homeStation"/>
+          </create_order>
+        </do_if>
+        <do_elseif value="$orderId == 'GalaxyTraderMK2'">
+          <create_order id="'GalaxyTraderMK2'" object="$ship" default="true"/>
+        </do_elseif>
+        <do_elseif value="$orderId == 'GalaxyTraderMK3'">
+          <create_order id="'GalaxyTraderMK3'" object="$ship" default="true"/>
+        </do_elseif>
+        <do_elseif value="$orderId == 'GalaxyTraderMK4Supply'">
+          <create_order id="'GalaxyTraderMK4Supply'" object="$ship" default="true"/>
+        </do_elseif>
+        <do_elseif value="$orderId == 'GalaxyMiner'">
+          <create_order id="'GalaxyMiner'" object="$ship" default="true"/>
+        </do_elseif>
+        <do_else>
+          <return value="false"/>
+        </do_else>
+        <return value="@$ship.defaultorder.id == $orderId"/>
+      </actions>
+    </library>
+
     <library name="CreateDefaultOrder" purpose="run_actions">
       <params>
         <param name="ship"/>
         <param name="source"/>
         <param name="orderId"/>
-        <param name="copyAll" default="false"/>
-        <param name="homeStation" default="null"/>
       </params>
       <actions>
         <set_value name="$src" exact="@$source.defaultorder"/>
@@ -116,9 +152,9 @@
             <param name="list" value="$src.$resourceBasket"/>
           </run_actions>
           <create_order id="'GalaxyMiner'" object="$ship" default="true">
-            <param name="homeStation" value="if $copyAll then $src.$homeStation else null"/>
-            <param name="homePosition" value="if $copyAll then $src.$homePosition else null"/>
-            <param name="homeSector" value="if $copyAll then $src.$homeSector else null"/>
+            <param name="homeStation" value="$src.$homeStation"/>
+            <param name="homePosition" value="$src.$homePosition"/>
+            <param name="homeSector" value="$src.$homeSector"/>
             <param name="resourceBasket" value="if $resourceBasket.count gt 0 then $resourceBasket else $ship.warebasket.list"/>
             <param name="stationList" value="$stationList"/>
             <param name="blockedstations" value="$blockedstations"/>
@@ -144,7 +180,7 @@
             <param name="hardEmergencyDelta" value="$src.$hardEmergencyDelta"/>
             <param name="notifications" value="$src.$notifications"/>
             <param name="logbookentries" value="$src.$logbookentries"/>
-            <param name="debuglevel" value="if $copyAll then $src.$debuglevel else 1"/>
+            <param name="debuglevel" value="$src.$debuglevel"/>
           </create_order>
         </do_if>
         <do_elseif value="$orderId == 'GalaxyTraderMK3'">
@@ -163,7 +199,7 @@
             <param name="list" value="$src.$prioritywares"/>
           </run_actions>
           <create_order id="'GalaxyTraderMK3'" object="$ship" default="true">
-            <param name="home" value="if $copyAll then $src.$home else $ship.sector"/>
+            <param name="home" value="$src.$home"/>
             <param name="maxbuy" value="[$src.$maxbuy, $cap].min"/>
             <param name="maxsell" value="[$src.$maxsell, $cap].min"/>
             <param name="allowillegal" value="$src.$allowillegal"/>
@@ -189,25 +225,22 @@
             <param name="fleetcoordination" value="$src.$fleetcoordination"/>
             <param name="cargotarget" value="$src.$cargotarget"/>
             <param name="marketupdatefreq" value="$src.$marketupdatefreq"/>
-            <param name="debuglevel" value="if $copyAll then $src.$debuglevel else 1"/>
+            <param name="debuglevel" value="$src.$debuglevel"/>
             <param name="tradeeval" value="$src.$tradeeval"/>
           </create_order>
         </do_elseif>
         <do_elseif value="$orderId == 'GalaxyTraderMK1'">
-          <do_if value="not $copyAll and not @$homeStation.exists">
-            <return value="false"/>
-          </do_if>
           <run_actions ref="CarryableWares" result="$warebasket">
             <param name="ship" value="$ship"/>
             <param name="list" value="$src.$warebasket"/>
           </run_actions>
           <create_order id="'GalaxyTraderMK1'" object="$ship" default="true">
-            <param name="homeStation" value="if $copyAll then $src.$homeStation else $homeStation"/>
+            <param name="homeStation" value="$src.$homeStation"/>
             <param name="maxsell" value="[$src.$maxsell, $cap].min"/>
             <param name="ignoretraderules" value="$src.$ignoretraderules"/>
             <param name="allowillegal" value="$src.$allowillegal"/>
             <param name="enforceRouteIllegalLegality" value="$src.$enforceRouteIllegalLegality"/>
-            <param name="warebasket" value="if $copyAll then $warebasket else []"/>
+            <param name="warebasket" value="$warebasket"/>
             <param name="selltarget" value="$src.$selltarget"/>
             <param name="sellselectionmode" value="$src.$sellselectionmode"/>
             <param name="buytarget" value="$src.$buytarget"/>
@@ -216,7 +249,7 @@
             <param name="logbookentries" value="$src.$logbookentries"/>
             <param name="notifications" value="$src.$notifications"/>
             <param name="fleetcoordination" value="$src.$fleetcoordination"/>
-            <param name="debuglevel" value="if $copyAll then $src.$debuglevel else 1"/>
+            <param name="debuglevel" value="$src.$debuglevel"/>
             <param name="supply" value="$src.$supply"/>
             <param name="minstorage" value="$src.$minstorage"/>
             <param name="minsellstorage" value="$src.$minsellstorage"/>
@@ -237,11 +270,11 @@
             <param name="list" value="$src.$warebasket"/>
           </run_actions>
           <create_order id="'GalaxyTraderMK2'" object="$ship" default="true">
-            <param name="homeStation" value="if $copyAll then $src.$homeStation else null"/>
-            <param name="homeSector" value="if $copyAll then $src.$homeSector else null"/>
+            <param name="homeStation" value="$src.$homeStation"/>
+            <param name="homeSector" value="$src.$homeSector"/>
             <param name="destList" value="$destList"/>
             <param name="sourceList" value="$sourceList"/>
-            <param name="sourceStation" value="if $copyAll then $src.$sourceStation else null"/>
+            <param name="sourceStation" value="$src.$sourceStation"/>
             <param name="minStorage" value="$src.$minStorage"/>
             <param name="staticStorage" value="$src.$staticStorage"/>
             <param name="maxStorage" value="$src.$maxStorage"/>
@@ -257,7 +290,7 @@
             <param name="fleetcoordination" value="$src.$fleetcoordination"/>
             <param name="logbookentries" value="$src.$logbookentries"/>
             <param name="notifications" value="$src.$notifications"/>
-            <param name="debuglevel" value="if $copyAll then $src.$debuglevel else (if global.$GT_MK2_GlobalSettings? and global.$GT_MK2_GlobalSettings.$Debug? and global.$GT_MK2_GlobalSettings.$Debug.$DebugLevel? then global.$GT_MK2_GlobalSettings.$Debug.$DebugLevel else 1)"/>
+            <param name="debuglevel" value="$src.$debuglevel"/>
             <param name="allowlowvolume" value="$src.$allowlowvolume"/>
             <param name="lowvolumefloorpercent" value="$src.$lowvolumefloorpercent"/>
             <param name="idleParking" value="$src.$idleParking"/>
@@ -283,8 +316,8 @@
             <param name="list" value="$src.$prioritywares"/>
           </run_actions>
           <create_order id="'GalaxyTraderMK4Supply'" object="$ship" default="true">
-            <param name="home" value="if $copyAll then $src.$home else $ship.sector"/>
-            <param name="assignHome" value="if $copyAll then $src.$assignHome else true"/>
+            <param name="home" value="$src.$home"/>
+            <param name="assignHome" value="$src.$assignHome"/>
             <param name="jumpDistanceCoverage" value="[$src.$jumpDistanceCoverage, $cap].min"/>
             <param name="jumpDistanceBuy" value="[$src.$jumpDistanceBuy, $cap].min"/>
             <param name="serveHomeOnly" value="$src.$serveHomeOnly"/>
@@ -319,7 +352,7 @@
             <param name="distancepenalty" value="$src.$distancepenalty"/>
             <param name="fleetcoordination" value="$src.$fleetcoordination"/>
             <param name="marketupdatefreq" value="$src.$marketupdatefreq"/>
-            <param name="debuglevel" value="if $copyAll then $src.$debuglevel else 1"/>
+            <param name="debuglevel" value="$src.$debuglevel"/>
             <param name="tradeeval" value="$src.$tradeeval"/>
           </create_order>
         </do_elseif>

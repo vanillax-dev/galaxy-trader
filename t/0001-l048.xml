@@ -877,7 +877,7 @@
     <t id="8860">Ustawienia statku źródłowego się zmieniły - sprawdź podgląd ponownie</t>
     <t id="8861">Żaden inny statek GalaxyTrader nie wykonuje tego samego rozkazu co wybrane statki</t>
     <t id="8862">Statek źródłowy już nie istnieje lub wykonuje inny rozkaz</t>
-    <t id="8863">Kopiuj ustawienia GT z...</t>
+    <t id="8863">Kopiuj ustawienia GT</t>
     <t id="8864">Rozkaz: %1 -&gt; %2</t>
     <t id="8865">Baza: %1 \(tam, gdzie statek jest teraz\)</t>
     <t id="8866">Stacja domowa: %1</t>
@@ -889,12 +889,15 @@
     <t id="8872">Niesprawny</t>
     <t id="8873">Ten statek nie może wykonać tego rozkazu</t>
     <t id="8874">Oczekiwanie na grę...</t>
-    <t id="8875">Brak statku GalaxyTrader do skopiowania</t>
+    <t id="8875">Wklej ustawienia GT \(z %1\)</t>
     <t id="8876">Najpierw wybierz stację domową dla statków MK1</t>
     <t id="8877">Zachowuje własne wydobywane towary \(nie może wydobywać towarów źródła\)</t>
     <t id="8878">Stacja domowa dla statków MK1 bez stacji</t>
     <t id="8879">Nie masz stacji, której można użyć jako bazy</t>
     <t id="8880">Poziom pilota jest poniżej pierwszego poziomu premii dla tej klasy statku. Statek handluje normalnie, tylko bez premii GT do kadłuba i silników.</t>
+    <t id="8881">Skopiowano ustawienia GT z %1</t>
+    <t id="8882">Poziom pilota %1: maks. 1 skok. Statek może czekać, jeśli skopiowany zasięg wymaga więcej.</t>
+    <t id="8883">Poziom pilota %1, maks. liczba skoków: %2. Statek może czekać, jeśli skopiowany zasięg wymaga więcej.</t>
     <t id="9001">Zmień nazwę GT</t>
     <t id="9903">Trening ręczny w kolejce dla %1. Pilot rozpocznie szkolenie po bieżącym cyklu.</t>
     <t id="9904">Trening w kolejce po bieżącym cyklu</t>

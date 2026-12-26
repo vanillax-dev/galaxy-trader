@@ -1,13 +1,15 @@
--- GalaxyTrader - "Copy GT settings from..." window (MapMenu context frame)
+-- GalaxyTrader - "Copy GT settings" / "Paste GT settings" (right-click entries, MapMenu context frame)
 --
--- Opened from the right-click entry of md/gt_context_copy_to_ship.xml. The model is GT_CopyToShip
--- (ui/gt_copy_to_ship.lua); this file only gathers the target ships, asks MD for their facts and draws the
--- source picker, the preview and the outcome.
+-- The entries come from md/gt_context_copy_to_ship.xml. The model and the clipboard are GT_CopyToShip
+-- (ui/gt_copy_to_ship.lua); this file stores the copy, gathers the paste's target ships, asks MD for their facts
+-- and draws the preview and the outcome.
 --
 -- Events:
---   gt.openCopyToShip (clicked ship)      -> GT_CopyToShip / Facts (request, count, ship1..shipN)
+--   gt.copyGTSettings (ship)              -> clipboard; GT_CopyToShip / Copied (source) for MD's Paste entry
+--   gt.pasteGTSettings (clicked ship)     -> GT_CopyToShip / Facts (request, count, ship1..shipN); with an empty
+--                                            clipboard (UI reloaded) GT_CopyToShip / Clear instead
 --   gt.copyToShipFacts (request)          -> blackboard $GT_CopyToShip_Facts, the window opens
---   gt.copyToShipCreated (ship)           -> a new order was created (or refused): read back, redraw
+--   gt.copyToShipCreated (ship)           -> a bare order was created (or refused): write the settings, redraw
 
 local ffi = require("ffi")
 local C = ffi.C
@@ -52,11 +54,8 @@ local function shipLabel(name, idcode)
 end
 
 local function orderName(orderdef)
-    local id = Model.ORDER_NAME[orderdef]
-    if id then
-        return T(id)
-    end
-    return orderdef or "-"
+    local name = Model.orderName(orderdef)
+    return name ~= "" and name or "-"
 end
 
 local function option(id, text)
@@ -135,14 +134,12 @@ local function shipText(ship)
     if ship.status ~= "change" and ship.status ~= "applied" and ship.reason then
         parts[#parts + 1] = T(ship.reason, ship.arg ~= nil and tostring(ship.arg) or "")
     end
-    return table.concat(parts, " - ")
-end
-
-local function sourceText(entry)
-    if entry.kind == "ship" then
-        return orderName(entry.orderdef) .. ": " .. shipLabel(entry.name, entry.idcode) .. " - " .. (entry.sector ~= "" and entry.sector or "-")
+    -- A lowered range: say why the ship may wait (the pilot's GT level and its jump limit).
+    local facts = ship.target.facts
+    if ship.capped and facts.level and (ship.status == "change" or ship.status == "applied" or ship.status == "pending") then
+        parts[#parts + 1] = facts.cap == 1 and T(TXT.levelOne, facts.level) or T(TXT.levelMany, facts.level, facts.cap)
     end
-    return entry.name or "?"
+    return table.concat(parts, " - ")
 end
 
 local function addText(tbl, text, color)
@@ -165,37 +162,11 @@ function menu.createGTCopyToShipContext(frame)
                                    width = menu.contextMenuData.width, highlightMode = "off" })
     tbl:setColWidthPercent(1, 38)
     local title = tbl:addRow(nil, { fixed = true })
-    title[1]:setColSpan(2):createText(T(TXT.action), Helper.headerRowCenteredProperties)
+    title[1]:setColSpan(2):createText(T(TXT.paste, view.source.name), Helper.headerRowCenteredProperties)
 
+    addText(tbl, T(FLEET.copyFrom, shipLabel(view.source.name, view.source.idcode)) .. " - " .. orderName(view.source.orderdef))
     if view.total > 1 then
         addText(tbl, T(SHARED.selected, view.total))
-    end
-
-    local entries = 0
-    for _, group in ipairs(view.groups) do entries = entries + #group.entries end
-    if entries == 0 then
-        addText(tbl, T(TXT.noSource), Color["text_warning"])
-    elseif view.state ~= "applied" then
-        local options = { option("", "-") }
-        for _, group in ipairs(view.groups) do
-            for _, entry in ipairs(group.entries) do
-                options[#options + 1] = option(entry.key, sourceText(entry))
-            end
-        end
-        local row = tbl:addRow(true, {})
-        row[1]:createText(T(FLEET.choose), { wordwrap = true })
-        GT_UI.dropDown(row[2], options, view.source and view.source.key or "", function(key)
-            if key ~= "" and Model.chooseSource(key) then redraw() end
-        end)
-    end
-    if view.sourceError then
-        addText(tbl, T(view.sourceError, ""), Color["text_warning"])
-    end
-    if view.source and view.state ~= "pick" then
-        addText(tbl, T(FLEET.copyFrom, shipLabel(view.source.name, view.source.idcode)))
-    end
-    if view.sourceChanged then
-        addText(tbl, T(FLEET.sourceChanged), Color["text_warning"])
     end
 
     -- MK1 home station for targets without a station assignment (shown while one is needed or chosen).
@@ -238,7 +209,7 @@ function menu.createGTCopyToShipContext(frame)
             { text = T(SHARED.cancel), onClick = close })
     end
 
-    if view.state ~= "pick" then
+    do
         for _, ship in ipairs(view.ships) do
             local row = tbl:addRow(false, {})
             local warn = ship.status == "rejected" or ship.status == "unknown"
@@ -308,9 +279,27 @@ local function selectedShips()
     return list
 end
 
-RegisterEvent("gt.openCopyToShip", function(_, component)
+RegisterEvent("gt.copyGTSettings", function(_, component)
+    local ship = component and ConvertIDTo64Bit(component)
+    if not ship or ship == 0 then
+        return
+    end
+    local entry, reason = Model.copy(tostring(ship))
+    if entry then
+        AddUITriggeredEvent("GT_CopyToShip", "Copied", { source = ConvertStringToLuaID(entry.id) })
+    else
+        DebugError(string.format("[GT CopyToShip] copy from %s refused (text %s)", tostring(ship), tostring(reason)))
+    end
+end)
+
+RegisterEvent("gt.pasteGTSettings", function(_, component)
     local clicked = component and ConvertIDTo64Bit(component)
     if not clicked or clicked == 0 then
+        return
+    end
+    if not Model.clipboard() then
+        -- The UI was reloaded since the copy: drop MD's Paste entry.
+        AddUITriggeredEvent("GT_CopyToShip", "Clear", {})
         return
     end
     local ids = Model.targets(tostring(clicked), selectedShips())
@@ -330,8 +319,9 @@ RegisterEvent("gt.copyToShipFacts", function(_, request)
     local ids = waiting.ids
     waiting = nil
     local facts = GetNPCBlackboard(GT_PlayerBridge.GetPlayerBlackboardId(), "$GT_CopyToShip_Facts")
-    Model.open(ids, type(facts) == "table" and facts or {})
-    openWindow()
+    if Model.open(ids, type(facts) == "table" and facts or {}) then
+        openWindow()
+    end
 end)
 
 RegisterEvent("gt.copyToShipCreated", function(_, ship)

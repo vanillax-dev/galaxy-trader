@@ -877,7 +877,7 @@
     <t id="8860">Nastavení zdrojové lodi se změnilo - zkontrolujte náhled znovu</t>
     <t id="8861">Žádná jiná loď GalaxyTrader neplní stejný rozkaz jako vybrané lodě</t>
     <t id="8862">Zdrojová loď už neexistuje nebo plní jiný rozkaz</t>
-    <t id="8863">Kopírovat nastavení GT z...</t>
+    <t id="8863">Kopírovat nastavení GT</t>
     <t id="8864">Rozkaz: %1 -&gt; %2</t>
     <t id="8865">Domov: %1 \(kde je loď teď\)</t>
     <t id="8866">Domácí stanice: %1</t>
@@ -889,12 +889,15 @@
     <t id="8872">Není provozuschopná</t>
     <t id="8873">Tato loď nemůže plnit tento rozkaz</t>
     <t id="8874">Čekání na hru...</t>
-    <t id="8875">Žádná loď GalaxyTrader, ze které lze kopírovat</t>
+    <t id="8875">Vložit nastavení GT \(z %1\)</t>
     <t id="8876">Nejprve vyberte domácí stanici pro lodě MK1</t>
     <t id="8877">Ponechá si vlastní těžené zboží \(nemůže těžit zboží zdroje\)</t>
     <t id="8878">Domácí stanice pro lodě MK1 bez stanice</t>
     <t id="8879">Nemáte žádnou stanici, kterou lze použít jako domov</t>
     <t id="8880">Úroveň pilota je pod první bonusovou úrovní této třídy lodí. Loď obchoduje normálně, jen bez bonusu GT k trupu a motorům.</t>
+    <t id="8881">Nastavení GT zkopírováno z %1</t>
+    <t id="8882">Úroveň pilota %1: nejvýše 1 skok. Loď může čekat, pokud zkopírovaný dosah potřebuje víc.</t>
+    <t id="8883">Úroveň pilota %1, nejvyšší počet skoků: %2. Loď může čekat, pokud zkopírovaný dosah potřebuje víc.</t>
     <t id="9001">Přejmenování GT</t>
     <t id="9903">Ruční školení ve frontě pro %1. Pilot zahájí výcvik po aktuálním cyklu.</t>
     <t id="9904">Trénink ve frontě po aktuálním cyklu</t>

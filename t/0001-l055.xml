@@ -877,7 +877,7 @@
     <t id="8860">As configurações da nave de origem mudaram - confira a prévia de novo</t>
     <t id="8861">Nenhuma outra nave do GalaxyTrader executa a mesma ordem que as naves selecionadas</t>
     <t id="8862">A nave de origem não existe mais ou executa outra ordem</t>
-    <t id="8863">Copiar configurações do GT de...</t>
+    <t id="8863">Copiar configurações do GT</t>
     <t id="8864">Ordem: %1 -&gt; %2</t>
     <t id="8865">Base: %1 \(onde a nave está agora\)</t>
     <t id="8866">Estação inicial: %1</t>
@@ -889,12 +889,15 @@
     <t id="8872">Não operacional</t>
     <t id="8873">Esta nave não pode executar esta ordem</t>
     <t id="8874">Aguardando o jogo...</t>
-    <t id="8875">Nenhuma nave do GalaxyTrader para copiar</t>
+    <t id="8875">Colar configurações do GT \(de %1\)</t>
     <t id="8876">Escolha primeiro uma estação inicial para as naves MK1</t>
     <t id="8877">Mantém suas próprias mercadorias de mineração \(não pode minerar as da origem\)</t>
     <t id="8878">Estação inicial para naves MK1 sem estação</t>
     <t id="8879">Você não tem nenhuma estação para usar como base</t>
     <t id="8880">O nível do piloto está abaixo do primeiro nível de bônus desta classe de nave. A nave negocia normalmente, só que sem o bônus de casco e motor do GT.</t>
+    <t id="8881">Configurações do GT copiadas de %1</t>
+    <t id="8882">Nível do piloto %1: no máximo 1 salto. Esta nave pode ficar esperando se o alcance copiado precisar de mais.</t>
+    <t id="8883">Nível do piloto %1: no máximo %2 saltos. Esta nave pode ficar esperando se o alcance copiado precisar de mais.</t>
     <t id="9001">GT Renomear</t>
     <t id="9903">Treinamento manual na fila para %1. O piloto começará o treinamento após o ciclo atual.</t>
     <t id="9904">Treinamento na fila após o ciclo atual</t>

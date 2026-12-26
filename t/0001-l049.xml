@@ -877,7 +877,7 @@
     <t id="8860">Die Einstellungen des Quellschiffs haben sich geändert - Vorschau erneut prüfen</t>
     <t id="8861">Kein anderes GalaxyTrader-Schiff hat denselben Befehl wie die ausgewählten Schiffe</t>
     <t id="8862">Das Quellschiff existiert nicht mehr oder hat einen anderen Befehl</t>
-    <t id="8863">GT-Einstellungen kopieren von...</t>
+    <t id="8863">GT-Einstellungen kopieren</t>
     <t id="8864">Befehl: %1 -&gt; %2</t>
     <t id="8865">Heimat: %1 \(wo das Schiff jetzt ist\)</t>
     <t id="8866">Heimatstation: %1</t>
@@ -889,12 +889,15 @@
     <t id="8872">Nicht einsatzbereit</t>
     <t id="8873">Dieses Schiff kann diesen Befehl nicht ausführen</t>
     <t id="8874">Warte auf das Spiel...</t>
-    <t id="8875">Kein GalaxyTrader-Schiff zum Kopieren vorhanden</t>
+    <t id="8875">GT-Einstellungen einfügen \(von %1\)</t>
     <t id="8876">Zuerst eine Heimatstation für die MK1-Schiffe wählen</t>
     <t id="8877">Behält eigene Abbauwaren \(es kann die der Quelle nicht abbauen\)</t>
     <t id="8878">Heimatstation für MK1-Schiffe ohne Station</t>
     <t id="8879">Sie haben keine Station als Heimat</t>
     <t id="8880">Die Pilotenstufe liegt unter der ersten Bonusstufe dieser Schiffsklasse. Das Schiff handelt normal, nur ohne GTs Rumpf- und Triebwerksbonus.</t>
+    <t id="8881">GT-Einstellungen von %1 kopiert</t>
+    <t id="8882">Pilotenstufe %1: höchstens 1 Sprung. Das Schiff wartet eventuell, wenn die kopierte Reichweite mehr braucht.</t>
+    <t id="8883">Pilotenstufe %1: höchstens %2 Sprünge. Das Schiff wartet eventuell, wenn die kopierte Reichweite mehr braucht.</t>
     <t id="9001">GT umbenennen</t>
     <t id="9903">Manuelle Schulung für %1 in der Warteschlange. Der Pilot wird nach dem aktuellen Zyklus mit der Ausbildung beginnen.</t>
     <t id="9904">Das Training steht nach dem aktuellen Zyklus in der Warteschlange</t>

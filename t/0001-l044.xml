@@ -957,7 +957,7 @@
     <t id="8860">The source ship's settings changed - check the preview again</t>
     <t id="8861">No other GalaxyTrader ship runs the same order as the selected ships</t>
     <t id="8862">The source ship no longer exists or runs another order</t>
-    <t id="8863">Copy GT settings from...</t>
+    <t id="8863">Copy GT settings</t>
     <t id="8864">Order: %1 -&gt; %2</t>
     <t id="8865">Home: %1 \(where the ship is now\)</t>
     <t id="8866">Home station: %1</t>
@@ -969,12 +969,15 @@
     <t id="8872">Not operational</t>
     <t id="8873">This ship cannot run this order</t>
     <t id="8874">Waiting for the game...</t>
-    <t id="8875">No GalaxyTrader ship to copy from</t>
+    <t id="8875">Paste GT settings \(from %1\)</t>
     <t id="8876">Choose a home station for the MK1 ships first</t>
     <t id="8877">Keeps its own mining wares \(it cannot mine the source's\)</t>
     <t id="8878">Home station for MK1 ships without a station</t>
     <t id="8879">You have no station to use as home</t>
     <t id="8880">The pilot's level is below the first bonus level for this ship class. The ship trades normally, just without GT's hull and engine bonus.</t>
+    <t id="8881">GT settings copied from %1</t>
+    <t id="8882">Pilot level %1: max 1 jump. This ship may wait if the copied range needs more.</t>
+    <t id="8883">Pilot level %1: max %2 jumps. This ship may wait if the copied range needs more.</t>
     
     
     <t id="9001">GT Rename</t>

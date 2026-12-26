@@ -877,7 +877,7 @@
     <t id="8860">Les réglages du vaisseau source ont changé - vérifiez à nouveau l'aperçu</t>
     <t id="8861">Aucun autre vaisseau GalaxyTrader n'exécute le même ordre que les vaisseaux sélectionnés</t>
     <t id="8862">Le vaisseau source n'existe plus ou exécute un autre ordre</t>
-    <t id="8863">Copier les réglages GT depuis...</t>
+    <t id="8863">Copier les réglages GT</t>
     <t id="8864">Ordre : %1 -&gt; %2</t>
     <t id="8865">Base : %1 \(là où se trouve le vaisseau\)</t>
     <t id="8866">Station d'accueil : %1</t>
@@ -889,12 +889,15 @@
     <t id="8872">Hors service</t>
     <t id="8873">Ce vaisseau ne peut pas exécuter cet ordre</t>
     <t id="8874">En attente du jeu...</t>
-    <t id="8875">Aucun vaisseau GalaxyTrader à copier</t>
+    <t id="8875">Coller les réglages GT \(de %1\)</t>
     <t id="8876">Choisissez d'abord une station d'accueil pour les vaisseaux MK1</t>
     <t id="8877">Garde ses propres ressources minières \(il ne peut pas extraire celles de la source\)</t>
     <t id="8878">Station d'accueil pour les vaisseaux MK1 sans station</t>
     <t id="8879">Vous n'avez aucune station à utiliser comme base</t>
     <t id="8880">Le niveau du pilote est inférieur au premier niveau de bonus de cette classe de vaisseau. Le vaisseau commerce normalement, simplement sans le bonus de coque et de moteur de GT.</t>
+    <t id="8881">Réglages GT copiés depuis %1</t>
+    <t id="8882">Niveau du pilote %1 : 1 saut au maximum. Ce vaisseau peut attendre si la portée copiée en demande plus.</t>
+    <t id="8883">Niveau du pilote %1 : %2 sauts au maximum. Ce vaisseau peut attendre si la portée copiée en demande plus.</t>
     <t id="9001">GT Renommer</t>
     <t id="9903">Formation manuelle en file d'attente pour %1. Le pilote commencera sa formation après le cycle en cours.</t>
     <t id="9904">Formation mise en file d'attente après le cycle en cours</t>

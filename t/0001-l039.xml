@@ -877,7 +877,7 @@
     <t id="8860">Le impostazioni della nave di origine sono cambiate - controlla di nuovo l'anteprima</t>
     <t id="8861">Nessun'altra nave GalaxyTrader esegue lo stesso ordine delle navi selezionate</t>
     <t id="8862">La nave di origine non esiste più o esegue un altro ordine</t>
-    <t id="8863">Copia impostazioni GT da...</t>
+    <t id="8863">Copia impostazioni GT</t>
     <t id="8864">Ordine: %1 -&gt; %2</t>
     <t id="8865">Base: %1 \(dove si trova ora la nave\)</t>
     <t id="8866">Stazione domestica: %1</t>
@@ -889,12 +889,15 @@
     <t id="8872">Non operativa</t>
     <t id="8873">Questa nave non può eseguire questo ordine</t>
     <t id="8874">In attesa del gioco...</t>
-    <t id="8875">Nessuna nave GalaxyTrader da cui copiare</t>
+    <t id="8875">Incolla impostazioni GT \(da %1\)</t>
     <t id="8876">Scegli prima una stazione domestica per le navi MK1</t>
     <t id="8877">Mantiene le proprie merci di estrazione \(non può estrarre quelle della nave di origine\)</t>
     <t id="8878">Stazione domestica per le navi MK1 senza stazione</t>
     <t id="8879">Non hai nessuna stazione da usare come base</t>
     <t id="8880">Il livello del pilota è sotto il primo livello con bonus per questa classe di nave. La nave commercia normalmente, solo senza il bonus di scafo e motori di GT.</t>
+    <t id="8881">Impostazioni GT copiate da %1</t>
+    <t id="8882">Livello del pilota %1: massimo 1 salto. Questa nave potrebbe restare in attesa se il raggio copiato ne richiede di più.</t>
+    <t id="8883">Livello del pilota %1: massimo %2 salti. Questa nave potrebbe restare in attesa se il raggio copiato ne richiede di più.</t>
     <t id="9001">Rinomina GT</t>
     <t id="9903">Addestramento manuale in coda per %1. Il pilota inizierà l'addestramento dopo il ciclo corrente.</t>
     <t id="9904">Allenamento in coda dopo il ciclo corrente</t>

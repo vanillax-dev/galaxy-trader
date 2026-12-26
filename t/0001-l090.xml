@@ -877,7 +877,7 @@
     <t id="8860">Kaynak geminin ayarları değişti - önizlemeyi yeniden kontrol edin</t>
     <t id="8861">Seçili gemilerle aynı emri yürüten başka GalaxyTrader gemisi yok</t>
     <t id="8862">Kaynak gemi artık yok veya başka bir emir yürütüyor</t>
-    <t id="8863">GT ayarlarını şuradan kopyala...</t>
+    <t id="8863">GT ayarlarını kopyala</t>
     <t id="8864">Emir: %1 -&gt; %2</t>
     <t id="8865">Ana üs: %1 \(geminin şu anki yeri\)</t>
     <t id="8866">Ana İstasyon: %1</t>
@@ -889,12 +889,15 @@
     <t id="8872">Çalışır durumda değil</t>
     <t id="8873">Bu gemi bu emri yürütemez</t>
     <t id="8874">Oyun bekleniyor...</t>
-    <t id="8875">Kopyalanacak GalaxyTrader gemisi yok</t>
+    <t id="8875">GT ayarlarını yapıştır \(%1 gemisinden\)</t>
     <t id="8876">Önce MK1 gemileri için bir ana istasyon seçin</t>
     <t id="8877">Kendi maden mallarını korur \(kaynağınkileri çıkaramaz\)</t>
     <t id="8878">İstasyonu olmayan MK1 gemileri için ana istasyon</t>
     <t id="8879">Ana üs olarak kullanılacak istasyonunuz yok</t>
     <t id="8880">Pilot seviyesi bu gemi sınıfının ilk bonus seviyesinin altında. Gemi normal şekilde ticaret yapar, yalnızca GT'nin gövde ve motor bonusu olmadan.</t>
+    <t id="8881">GT ayarları %1 gemisinden kopyalandı</t>
+    <t id="8882">Pilot seviyesi %1: en fazla 1 atlama. Kopyalanan menzil daha fazlasını gerektiriyorsa bu gemi bekleyebilir.</t>
+    <t id="8883">Pilot seviyesi %1: en fazla %2 atlama. Kopyalanan menzil daha fazlasını gerektiriyorsa bu gemi bekleyebilir.</t>
     <t id="9001">GT Yeniden adlandır</t>
     <t id="9903">Manuel eğitim %1 için sıraya alındı. Pilot mevcut döngüden sonra eğitime başlayacak.</t>
     <t id="9904">Eğitim mevcut döngüden sonra kuyruğa alındı</t>
