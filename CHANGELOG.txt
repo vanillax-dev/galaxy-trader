@@ -4,10 +4,10 @@ GalaxyTrader - Changelog
 Version 1.0.9 (unreleased)
 
 Copy settings:
-NEW: **Presets: keep the settings you like under a name** - after Copy GT settings, right-click any of your ships, choose Save copied settings as preset... and give it a name. When you paste, your presets are listed above the current copy in the Paste window: pick one, check the preview and click Apply, with the same rules as pasting a copy. Presets are kept in your save, so they are still there after loading, and Paste GT settings is offered as soon as you have one, even with nothing copied. Pick a preset in the Paste window to rename or delete it.
+NEW: **Presets: keep the settings you like under a name** - after Copy GT settings, right-click any of your ships, choose Save copied settings as preset... and give it a name. To use one, right-click any of your ships (or your map selection) and choose Apply GT preset...: the list shows each preset with a short summary (order, ranges, lists). Pick one, check the preview and click Apply, with the same rules as pasting a copy. Rename and Delete are in the same list. Presets are kept in your save, so they are still there after loading.
 
 Threat Avoidance:
-NEW: **Distress notices** - when one of your GT ships is under attack and its shields drop below half, you get a logbook entry with the ship, the sector and the attacker, and Show on map takes you there, so you can send help in time. At most one entry per ship every 5 minutes. It works whether Threat Avoidance is on or off; turn it off under Global Settings, Threat Avoidance, Distress notices.
+NEW: **Distress notices** - when one of your GT ships is attacked, you get a logbook entry with the ship, the sector and the attacker, and Show on map takes you there, so you can send help in time. At most one entry per ship every 5 minutes. It works whether Threat Avoidance is on or off; turn it off under Global Settings, Threat Avoidance, Distress notices.
 
 Version 1.0.8 (unreleased)
 

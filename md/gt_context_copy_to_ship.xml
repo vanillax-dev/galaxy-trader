@@ -23,8 +23,9 @@
          asks for a name. Lua keeps the presets as one JSON text (ui/gt_copy_presets.lua) and sends every change as
          GT_CopyToShip / Presets (param3 = table[$data, $count]); PresetsStored keeps it in the save
          (global.$GT_CopyPresets, global.$GT_CopyPresetCount) and mirrors the text to player.entity.$GT_CopyPresets,
-         where Lua reads it (again after every load: GameLoaded). With presets, Paste is offered even when nothing
-         is copied.
+         where Lua reads it (again after every load: GameLoaded). "Paste GT settings (from <ship>)" pastes only the
+         clipboard; with presets, a separate "Apply GT preset..." (PresetAction, gt.applyGTPreset) opens the preset
+         list, also when nothing is copied.
   -->
   <cues>
 
@@ -49,15 +50,24 @@
                 $callback = CopyAction
               ]"/>
           </do_if>
-          <set_value name="$hasPresets" exact="@global.$GT_CopyPresetCount gt 0"/>
-          <do_if value="(player.entity.$GT_CopyToShip_Clip? or $hasPresets) and $target != player.occupiedship">
+          <do_if value="player.entity.$GT_CopyToShip_Clip? and $target != player.occupiedship">
             <signal_cue_instantly
               cue="md.Interact_Menu_API.Add_Action"
               param="table[
                 $id       = 'gt_paste_settings',
-                $text     = if player.entity.$GT_CopyToShip_Clip? then {77000,8875}.[player.entity.$GT_CopyToShip_Clip.$Name] else {77000,8887},
+                $text     = {77000,8875}.[player.entity.$GT_CopyToShip_Clip.$Name],
                 $section  = 'gt_actions',
                 $callback = PasteAction
+              ]"/>
+          </do_if>
+          <do_if value="@global.$GT_CopyPresetCount gt 0 and $target != player.occupiedship">
+            <signal_cue_instantly
+              cue="md.Interact_Menu_API.Add_Action"
+              param="table[
+                $id       = 'gt_apply_preset',
+                $text     = {77000,8907},
+                $section  = 'gt_actions',
+                $callback = PresetAction
               ]"/>
           </do_if>
           <do_if value="player.entity.$GT_CopyToShip_Clip?">
@@ -94,6 +104,18 @@
         <set_value name="$component" exact="event.param.$object"/>
         <do_if value="@$component.exists">
           <raise_lua_event name="'gt.pasteGTSettings'" param="$component"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="PresetAction" instantiate="true" namespace="this">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <set_value name="$component" exact="event.param.$object"/>
+        <do_if value="@$component.exists">
+          <raise_lua_event name="'gt.applyGTPreset'" param="$component"/>
         </do_if>
       </actions>
     </cue>

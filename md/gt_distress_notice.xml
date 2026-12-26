@@ -3,15 +3,16 @@
   <!--
     Distress notice (1.0.9; design: vx-tools tools/galaxy_trader/design-1.0.9-distress-beacon.md).
 
-    When a ship in GT service is attacked and its shields are below half, the player gets one logbook entry with
-    Show on map: ship, sector, attacker. Further hits on that ship within 5 minutes add nothing.
+    When a ship in GT service is attacked, the player gets one logbook entry with Show on map: ship, sector, attacker.
+    Further hits on that ship within 5 minutes add nothing. (Owner, 2026-12-26 after test round 1: any attack, no
+    longer "shields below half".)
 
     Global Setting global.$GT_GlobalSettings.$ThreatAvoidance.$DistressNotices: 'notify' (default) or 'off'
     (md/gt_global_settings.xml, menu row in md/glx_lib_settings_menu.xml). Independent of Threat Avoidance: this cue
     runs next to DetectAttackThreats (md/gt_threat_intelligence.xml), which does nothing while that is off.
 
     Cost per hit (the event fires per shot): the conditions drop everything but the player's ships; then the
-    cooldown lookup, then the shield check; only then the GT service check and the entry.
+    cooldown lookup; only then the GT service check and the entry.
     Cooldown: global.$GT_DistressNoticeAt.{'$' + idcode} = player.age of the last entry; entries older than the
     cooldown are removed whenever an entry is written, so the table never outgrows the ships attacked in 5 minutes.
   -->
@@ -30,7 +31,7 @@
         <do_if value="global.$GT_DistressNoticeAt? and global.$GT_DistressNoticeAt.{$key}? and player.age lt global.$GT_DistressNoticeAt.{$key} + $cooldown">
           <!-- In the cooldown: nothing else runs. -->
         </do_if>
-        <do_elseif value="$ship.shieldpercentage lt 50">
+        <do_else>
           <run_actions ref="md.GLX_Lib_Orders.GLX_ShipIsInGTService" result="$inService">
             <param name="ship" value="$ship"/>
           </run_actions>
@@ -62,7 +63,7 @@
               <debug_text text="'[GT-Distress] ' + $ship.idcode + ' attacked in ' + $sectorName + ' by ' + $attackerName + ', shields ' + $ship.shieldpercentage + '%'" chance="100"/>
             </do_if>
           </do_if>
-        </do_elseif>
+        </do_else>
       </actions>
     </cue>
 

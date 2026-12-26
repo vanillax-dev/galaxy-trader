@@ -981,11 +981,8 @@
     <t id="8884">Already has these settings</t>
     <t id="8885">Done: already had these settings</t>
     <t id="8886">Done: already had these settings: %1</t>
-    <t id="8887">Paste GT settings</t>
     <t id="8888">Save copied settings as preset...</t>
     <t id="8889">Preset name</t>
-    <t id="8890">Paste from:</t>
-    <t id="8891">Current copy: %1</t>
     <t id="8892">Preset: %1</t>
     <t id="8893">Rename</t>
     <t id="8894">Delete</t>
@@ -994,12 +991,15 @@
     <t id="8897">Saved by a newer GT version. Update GT to use this preset.</t>
     <t id="8898">Preset %1 saved</t>
     <t id="8900">Distress notices</t>
-    <t id="8901">A logbook entry with Show on map when one of your GT ships is under attack and its shields drop below half. At most one per ship every 5 minutes.</t>
+    <t id="8901">A logbook entry with Show on map when one of your GT ships is attacked. At most one per ship every 5 minutes.</t>
     <t id="8902">Notify</t>
     <t id="8903">Off</t>
     <t id="8904">%1 under attack</t>
-    <t id="8905">%1 is under attack in %2. Attacker: %3. Shields below half.</t>
+    <t id="8905">%1 is under attack in %2. Attacker: %3.</t>
     <t id="8906">unknown</t>
+    <t id="8907">Apply GT preset...</t>
+    <t id="8908">Apply GT preset</t>
+    <t id="8909">%1 settings</t>
     
     
     <t id="9001">GT Rename</t>

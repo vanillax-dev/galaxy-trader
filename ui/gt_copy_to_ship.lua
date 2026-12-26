@@ -25,9 +25,11 @@ the player flies, not be in a fleet under another ship, have no unconfirmed chan
 able to run the order (IsOrderSelectableFor).
 
 Sources: the clipboard is one entry { kind = "ship", name, idcode, orderdef, capture, list }. Presets
-(ui/gt_copy_presets.lua) are saved copies of it with a name, kind "preset"; the window lists them above the clipboard
-and the player picks one (CopyToShip.setSource). Planning and Apply only read the chosen entry, never a ship. A
-preset a newer GT saved is listed but cannot be pasted (status "rejected", reason TEXT.newerPreset).
+(ui/gt_copy_presets.lua) are saved copies of it with a name, kind "preset". Two separate ways in: "Paste GT settings"
+pastes the clipboard only (open(..., "clip")); "Apply GT preset..." opens the preset list (open(..., "preset")), where
+the player picks one (CopyToShip.setSource) and sees a short summary of each (CopyToShip.presetSummary). Planning and
+Apply only read the chosen entry, never a ship. A preset a newer GT saved is listed but cannot be applied (status
+"rejected", reason TEXT.newerPreset).
 ]]
 
 local ffi = require("ffi")
@@ -54,8 +56,9 @@ local TEXT = {
     noPilot = 8869, inFleet = 8870, playerShip = 8871, notReady = 8872, cannotRun = 8873, pending = 8874,
     paste = 8875, needsHome = 8876, ownBasket = 8877, pickStation = 8878, noStation = 8879,
     copiedFrom = 8881, levelOne = 8882, levelMany = 8883, hasAlready = 8884, hadAlready = 8885, alreadySummary = 8886,
-    pasteAny = 8887, savePreset = 8888, presetName = 8889, pasteFrom = 8890, currentCopy = 8891, preset = 8892,
+    savePreset = 8888, presetName = 8889, preset = 8892,
     rename = 8893, delete = 8894, deleteAsk = 8895, nameTaken = 8896, newerPreset = 8897, presetSaved = 8898,
+    applyPreset = 8907, applyPresetTitle = 8908, settingsCount = 8909,
 }
 CopyToShip.TEXT = TEXT
 CopyToShip.PAGE_SIZE = 10
@@ -160,13 +163,51 @@ local function sourceEntry(key)
     end
 end
 
--- The source a new paste starts with: the clipboard, else the first preset.
-local function defaultSourceKey()
-    if clipboard then
-        return "clip"
+-- The source a new paste starts with: "clip" pastes the clipboard, "preset" starts with the first preset.
+local function defaultSourceKey(kind)
+    if kind == "clip" then
+        return clipboard and "clip" or nil
     end
     local first = Presets().list()[1]
     return first and first.key or nil
+end
+
+--- A short summary of a preset for the list: the order, its ranges (the capped settings, as "label value"), the lists
+--- that have entries ("label: n") and how many settings it holds. Labels are the ones stored with the preset.
+--- Returns a list of strings (empty for an unknown key).
+function CopyToShip.presetSummary(key)
+    local entry, reason = Presets().entry(key)
+    local item
+    for _, p in ipairs(Presets().list()) do
+        if p.key == key then item = p end
+    end
+    if not item then
+        return {}
+    end
+    local parts = { CopyToShip.orderName(item.orderdef) }
+    if not entry then
+        if reason == "unusable" then parts[#parts + 1] = ReadText(77000, TEXT.newerPreset) end
+        return parts
+    end
+    local capture = entry.capture
+    local capped = (Rules().orders[capture.orderdef] or {}).capped or {}
+    local function label(name, source)
+        return (type(source.text) == "string" and source.text ~= "") and source.text or name
+    end
+    for _, name in ipairs(capture.names) do
+        local source = capture.values[name]
+        if capped[name] and type(source.value) == "number" then
+            parts[#parts + 1] = label(name, source) .. " " .. tostring(source.value)
+        end
+    end
+    for _, name in ipairs(capture.names) do
+        local source = capture.values[name]
+        if source.type == "list" and type(source.value) == "table" and #source.value > 0 then
+            parts[#parts + 1] = label(name, source) .. ": " .. #source.value
+        end
+    end
+    parts[#parts + 1] = (tostring(ReadText(77000, TEXT.settingsCount)):gsub("%%1", tostring(#capture.names)))
+    return parts
 end
 
 -- --- targets --------------------------------------------------------------------------------------------------
@@ -370,10 +411,12 @@ local function planTarget(target)
              ownBasket = ownBasket, home = home, count = #values, queued = 0 }
 end
 
---- Opens the paste onto the target ships, from the clipboard (else the first preset). factsList: MD's list in the
---- order of `ids`. Returns false with nothing to paste. Replaces an open paste.
-function CopyToShip.open(ids, factsList)
-    local key = defaultSourceKey()
+--- Opens the paste onto the target ships. kind "clip" (default): the clipboard; "preset": the preset list, starting
+--- with the first preset. factsList: MD's list in the order of `ids`. Returns false with nothing to paste. Replaces
+--- an open paste.
+function CopyToShip.open(ids, factsList, kind)
+    kind = kind == "preset" and "preset" or "clip"
+    local key = defaultSourceKey(kind)
     local source = key ~= nil and sourceEntry(key)
     if not source then
         return false
@@ -383,15 +426,15 @@ function CopyToShip.open(ids, factsList)
         targets[i] = { id = tostring(id), name = nameOf(id), idcode = idcodeOf(id),
                        facts = CopyToShip.normalFacts(factsList and factsList[i]) }
     end
-    session = { id = nextPlanId(), state = "preview", targets = targets, source = source, sourceKey = key, page = 1,
-                pending = {} }
+    session = { id = nextPlanId(), state = "preview", kind = kind, targets = targets, source = source, sourceKey = key,
+                page = 1, pending = {} }
     return true
 end
 
 --- Pastes from another source (a key of CopyToShip.sources()) in the open preview. Returns true when it changed.
 function CopyToShip.setSource(key)
     local s = session
-    if not s or s.state ~= "preview" or s.sourceKey == key then
+    if not s or s.state ~= "preview" or s.sourceKey == key or (key == "clip") ~= (s.kind == "clip") then
         return false
     end
     local source = sourceEntry(key)
@@ -403,8 +446,7 @@ function CopyToShip.setSource(key)
 end
 
 --- After the open preview's preset was renamed (keepKey = its key) or deleted (keepKey = nil): re-read the source;
---- a deleted one falls back to the clipboard, else the first preset. Returns false when nothing is left to paste
---- (the caller closes the window).
+--- a deleted one falls back to the first preset left. Returns false when none is left (the caller closes the window).
 function CopyToShip.sourcesChanged(keepKey)
     local s = session
     if not s then
@@ -412,7 +454,7 @@ function CopyToShip.sourcesChanged(keepKey)
     end
     local key = keepKey
     if key == nil then
-        key = defaultSourceKey()
+        key = defaultSourceKey(s.kind)
     end
     local source = key ~= nil and sourceEntry(key) or nil
     if not source then
@@ -550,7 +592,7 @@ function CopyToShip.view()
     if not s then
         return nil
     end
-    local view = { id = s.id, state = s.state, total = #s.targets, source = s.source, sourceKey = s.sourceKey,
+    local view = { id = s.id, state = s.state, kind = s.kind, total = #s.targets, source = s.source, sourceKey = s.sourceKey,
                    homeStation = s.homeStation,
                    counts = {}, ships = {}, page = 1, pageCount = 1, needsHome = false, pending = 0 }
     for _ in pairs(s.pending) do view.pending = view.pending + 1 end

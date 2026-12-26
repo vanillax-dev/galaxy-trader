@@ -12,7 +12,8 @@
 --   gt.copyToShipCreated (ship)           -> a bare order was created (or refused): write the settings, redraw
 --   gt.saveGTPreset (ship)                -> the name window for "Save copied settings as preset..."; a saved
 --                                            preset sends GT_CopyToShip / PresetSaved (name) for MD's notice
--- Presets (GT_CopyPresets, ui/gt_copy_presets.lua) are picked, renamed and deleted in the Paste window.
+--   gt.applyGTPreset (clicked ship)       -> like Paste, but the window lists the presets (GT_CopyPresets,
+--                                            ui/gt_copy_presets.lua) with a summary, Rename and Delete
 
 local ffi = require("ffi")
 local C = ffi.C
@@ -52,7 +53,7 @@ local STATUS = { change = 8771, same = 8772, skipped = 8773, applied = 8774, rej
                  unknown = 8629, pending = 8874, already = TXT.hadAlready }
 
 local lastRequest = 0
-local waiting   -- { request, ids } while MD gathers the facts
+local waiting   -- { request, ids, kind } while MD gathers the facts
 local editing   -- { kind = "save" | "rename" | "delete", key, text, error } while a name is typed or a delete asked
 local pendingEditBox   -- an edit box to activate once it is drawn
 local CONFIRM, CANCEL = ReadText(1001, 2821), ReadText(1001, 64)   -- vanilla "Confirm", "Cancel"
@@ -183,19 +184,6 @@ local function nameRow(tbl, onConfirm)
     end })
 end
 
-local function sourceOption(source)
-    local order = orderName(source.orderdef)
-    if source.kind == "preset" then
-        return option("p" .. source.key, T(TXT.preset, source.name) .. " - " .. order)
-    end
-    return option("clip", T(TXT.currentCopy, shipLabel(source.name, source.idcode)) .. " - " .. order)
-end
-
-local function sourceKeyOf(optionId)
-    if optionId == "clip" then return "clip" end
-    return tonumber(tostring(optionId):match("^p(%d+)$"))
-end
-
 local function renamePreset()
     local ok, reason = Presets.rename(editing.key, editing.text)
     if ok then
@@ -219,31 +207,27 @@ local function deletePreset()
     end
 end
 
--- The source choice (presets above the current copy) with Rename and Delete for a chosen preset.
+-- Where the settings come from: the clipboard ship, or (Apply GT preset) the preset list with a short summary of
+-- each, the chosen one marked, and Rename and Delete for it.
 local function sourceRows(tbl, view)
-    local sources = Model.sources()
     local source = view.source
-    if #sources <= 1 and source.kind ~= "preset" then
+    if view.kind ~= "preset" then
         addText(tbl, T(FLEET.copyFrom, shipLabel(source.name, source.idcode)) .. " - " .. orderName(source.orderdef))
         return
     end
-    local options, current = {}, source.kind == "preset" and ("p" .. tostring(view.sourceKey)) or "clip"
-    for _, item in ipairs(sources) do
-        options[#options + 1] = sourceOption(item)
+    local choosing = view.state == "preview" and not editing
+    for _, item in ipairs(Model.sources()) do
+        if item.kind == "preset" then
+            local chosen = item.key == view.sourceKey
+            local row = tbl:addRow(true, {})
+            GT_UI.createButton(row[1], item.name, {
+                halign = "left", active = choosing or chosen,
+                bgColor = chosen and GT_UI.COLORS.selectedBg or nil,
+                onClick = function() if choosing and Model.setSource(item.key) then redraw() end end })
+            row[2]:createText(table.concat(Model.presetSummary(item.key), " - "), { wordwrap = true })
+        end
     end
-    local row = tbl:addRow(true, {})
-    row[1]:createText(T(TXT.pasteFrom), { wordwrap = true })
-    if view.state == "preview" and not editing then
-        GT_UI.dropDown(row[2], options, current, function(id)
-            local key = sourceKeyOf(id)
-            if key ~= nil and Model.setSource(key) then redraw() end
-        end)
-    else
-        local text = ""
-        for _, o in ipairs(options) do if o.id == current then text = o.text end end
-        row[2]:createText(text, { wordwrap = true })
-    end
-    if source.kind ~= "preset" or view.state ~= "preview" then
+    if view.state ~= "preview" then
         return
     end
     if editing and editing.kind == "rename" then
@@ -274,7 +258,8 @@ function menu.createGTCopyToShipContext(frame)
                                    width = menu.contextMenuData.width, highlightMode = "off" })
     tbl:setColWidthPercent(1, 38)
     local title = tbl:addRow(nil, { fixed = true })
-    title[1]:setColSpan(2):createText(T(TXT.paste, view.source.name), Helper.headerRowCenteredProperties)
+    title[1]:setColSpan(2):createText(view.kind == "preset" and T(TXT.applyPresetTitle) or T(TXT.paste, view.source.name),
+                                      Helper.headerRowCenteredProperties)
 
     sourceRows(tbl, view)
     if view.total > 1 then
@@ -450,35 +435,48 @@ RegisterEvent("gt.copyGTSettings", function(_, component)
     end
 end)
 
-RegisterEvent("gt.pasteGTSettings", function(_, component)
-    local clicked = component and ConvertIDTo64Bit(component)
-    if not clicked or clicked == 0 then
-        return
-    end
-    if not Model.clipboard() and Presets.count() == 0 then
-        -- The UI was reloaded since the copy and there are no presets: drop MD's Paste entry.
-        AddUITriggeredEvent("GT_CopyToShip", "Clear", {})
-        return
-    end
+-- Gathers the target ships and asks MD for their facts; the window opens when they arrive. kind "clip" | "preset".
+local function requestFacts(clicked, kind)
     editing = nil
     local ids = Model.targets(tostring(clicked), selectedShips())
     lastRequest = lastRequest + 1
-    waiting = { request = lastRequest, ids = ids }
+    waiting = { request = lastRequest, ids = ids, kind = kind }
     local params = { request = lastRequest, count = #ids }
     for i, id in ipairs(ids) do
         params["ship" .. i] = ConvertStringToLuaID(id)
     end
     AddUITriggeredEvent("GT_CopyToShip", "Facts", params)
+end
+
+RegisterEvent("gt.pasteGTSettings", function(_, component)
+    local clicked = component and ConvertIDTo64Bit(component)
+    if not clicked or clicked == 0 then
+        return
+    end
+    if not Model.clipboard() then
+        -- The UI was reloaded since the copy: drop MD's Paste entry.
+        AddUITriggeredEvent("GT_CopyToShip", "Clear", {})
+        return
+    end
+    requestFacts(clicked, "clip")
+end)
+
+RegisterEvent("gt.applyGTPreset", function(_, component)
+    local clicked = component and ConvertIDTo64Bit(component)
+    if not clicked or clicked == 0 or Presets.count() == 0 then
+        return
+    end
+    requestFacts(clicked, "preset")
 end)
 
 RegisterEvent("gt.copyToShipFacts", function(_, request)
     if not waiting or tonumber(request) ~= waiting.request then
         return
     end
-    local ids = waiting.ids
+    local ids, kind = waiting.ids, waiting.kind
     waiting = nil
     local facts = GetNPCBlackboard(GT_PlayerBridge.GetPlayerBlackboardId(), "$GT_CopyToShip_Facts")
-    if Model.open(ids, type(facts) == "table" and facts or {}) then
+    if Model.open(ids, type(facts) == "table" and facts or {}, kind) then
         openWindow()
     end
 end)
