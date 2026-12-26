@@ -432,14 +432,10 @@ local function enqueuePromotedCommanderAttach(promotedCommander, parentCommander
     ))
 end
 
+-- The pilot's range limit in jumps: one table for every GT caller (ui/gt_settings_copy_rules.lua, same
+-- rule as the order XMLs and md/gt_order_create.xml PilotMaxJumps; an unknown level counts as level 1).
 local function pilotMaxJumps(level)
-    if not level then return 25 end
-    if level <= 2 then return 1 end
-    if level <= 5 then return 3 end
-    if level <= 8 then return 5 end
-    if level <= 11 then return 10 end
-    if level <= 13 then return 15 end
-    return 25
+    return GT_SettingsCopyRules.pilotMaxJumps(level)
 end
 
 local function clampDistanceParamsByPilotCap(orderId, paramsByName, ship)
@@ -989,7 +985,6 @@ local function promoteSubordinateToCommander(subordinateComponent)
         AddUITriggeredEvent("GT_Promote", "StationStep", {
             ship = ConvertStringToLuaID(tostring(newCommander)),
             source = ConvertStringToLuaID(tostring(oldCommander)),
-            jumpCap = pilotMaxJumps(getPilotLevel(newCommander)),
         })
         debugLog(string.format("[GT Promote] Station step requested ship=%s station=%s order=%s", formatComponentRef(newCommander), formatComponentRef(oldCommanderParent), tostring(defaultOrderSnapshot.orderId)))
         return

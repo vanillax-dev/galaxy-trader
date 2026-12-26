@@ -40,5 +40,18 @@ local Rules = {
     },
 }
 
+--- The pilot's range limit in jumps for a GT pilot level: the per-pilot max of every capped range in the
+--- order XMLs (md/gt_order_create.xml PilotMaxJumps is the same table). An unknown level (no GT pilot data)
+--- counts as level 1, as in the XMLs. With vanilla XP only the XMLs allow 25; callers that know it pass 25.
+function Rules.pilotMaxJumps(level)
+    level = tonumber(level)
+    if not level or level <= 2 then return 1 end
+    if level <= 5 then return 3 end
+    if level <= 8 then return 5 end
+    if level <= 11 then return 10 end
+    if level <= 13 then return 15 end
+    return 25
+end
+
 _G.GT_SettingsCopyRules = Rules
 return Rules

@@ -26,7 +26,7 @@ local TXT = {
     -- ticket 04 qualification (ids 8740-8753; "Status" and "Unknown" reuse the existing 8103 and 8629).
     qualification = 8740, shipClass = 8741, pilotLevel = 8742, requiredLevel = 8743, qualified = 8744,
     unqualified = 8745, status = 8103, researchNeeded = 8747, researchTier = 8748, unknownPilot = 8749,
-    unknownClass = 8750, onlyUnqualified = 8751, showAll = 8752, qualSummary = 8753,
+    unknownClass = 8750, onlyUnqualified = 8751, showAll = 8752, qualSummary = 8753, noBonusNote = 8880,
     -- ticket 05 detail section. Training and the home labels reuse existing texts (30010 Home Station,
     -- 31011 Home Sector); the home values are the ticket 03 row fields.
     activity = 8617, destination = 8618, cargo = 8619, home = 31011, homeStation = 30010, buy = 8630, sell = 8631,
@@ -83,7 +83,7 @@ local ACTIVITY_TEXT = {
 }
 -- One text per GT_FleetModel.ATTENTION code.
 local REASON_TEXT = {
-    unqualified = 8745, training_funds = 8800, training_station = 8801, funds = 8794, no_trade = 8793,
+    training_funds = 8800, training_station = 8801, funds = 8794, no_trade = 8793,
     trade_rules = 8795, route_blocked = 8796, no_home = 8797, unreachable = 8798, cargo_unsellable = 8799,
     no_trade_unknown = 8802,
 }
@@ -148,7 +148,7 @@ end
 local function badgeCell(row)
     local q = row.qualification
     if q.state == "unqualified" then
-        return T(TXT.unqualified), Color["text_warning"]
+        return T(TXT.unqualified)
     elseif q.state == "qualified" then
         return q.researchTier > 0 and T(TXT.researchNeeded) or ""
     end
@@ -466,7 +466,7 @@ local function addQualificationRows(detail, projection)
     end
     local status, color = T(TXT.unknown), nil
     if q.state == "unqualified" then
-        status, color = T(TXT.unqualified), Color["text_warning"]
+        status = T(TXT.unqualified)
     elseif q.state == "qualified" then
         status = q.researchTier > 0 and T(TXT.researchNeeded) or T(TXT.qualified)
     end
@@ -480,7 +480,9 @@ local function addQualificationRows(detail, projection)
     if q.requiredLevel then
         line(TXT.requiredLevel, tostring(q.requiredLevel))
     end
-    if q.state == "unknown_pilot" then
+    if q.state == "unqualified" then
+        note(T(TXT.noBonusNote))
+    elseif q.state == "unknown_pilot" then
         note(T(TXT.unknownPilot))
     elseif q.state == "unknown_class" then
         note(T(TXT.unknownClass))

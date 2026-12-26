@@ -343,5 +343,15 @@ function FleetCopySettings.view(session)
     return view
 end
 
+-- Shared with "Copy GT settings from..." on any ship (ui/gt_copy_to_ship.lua): the same source read, plan,
+-- write and checks, so both places copy by the same rules.
+FleetCopySettings.readSource = readSource
+FleetCopySettings.sameCapture = sameCapture
+FleetCopySettings.planTarget = planTarget
+FleetCopySettings.outcomeOf = outcomeOf
+FleetCopySettings.write = write
+FleetCopySettings.newError = newError
+FleetCopySettings.PLAN_ENV = PLAN_ENV
+
 _G.GT_FleetCopySettings = FleetCopySettings
 return FleetCopySettings
