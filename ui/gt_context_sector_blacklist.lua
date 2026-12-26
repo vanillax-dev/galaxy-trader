@@ -320,6 +320,9 @@ else
     DebugError("[GT SectorBL] MapMenu.registerCallback missing")
 end
 
+-- The window closes under the mouse (the frame's X): give the map its clicks back.
+GT_UI.trackMapContextModes(menu, { "gt_sector_blacklist" })
+
 RegisterEvent("gt.openSectorBlacklistReport", function(_, component)
     DebugError("[GT SectorBL] Lua: Event gt.openSectorBlacklistReport received")
     gtSectorBL.openReport(component)

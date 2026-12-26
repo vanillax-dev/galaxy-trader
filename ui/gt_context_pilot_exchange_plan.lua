@@ -124,6 +124,10 @@ local function finishOverlayClose()
     menu.contextMenuData = nil
     menu.noupdate = false
     clearOverlayFrame()
+    -- Accept/Cancel close the overlay under the mouse and bypass closeContextMenu: give the map its clicks back.
+    if GT_UI then
+        GT_UI.releaseMapInput(menu)
+    end
     overlayClosing = false
 end
 

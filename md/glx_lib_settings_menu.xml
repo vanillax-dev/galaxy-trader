@@ -775,6 +775,28 @@
               $onRightClick = GT_StrandedShips_Cycle,
               $echo = ['$ThreatAvoidance', '$StrandedShips', $strandedShipsMode]
             ]"/>
+
+            <!-- Distress Notices (1.1.0): Notify / Off -->
+            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
+              $col = 1,
+              $colSpan = 4,
+              $text = {77000,8900},
+              $mouseOverText = {77000,8901}
+            ]"/>
+            <set_value name="$distressMode" exact="if @global.$GT_GlobalSettings.$ThreatAvoidance.$DistressNotices == 'off' then 'off' else 'notify'"/>
+            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Button" param="table[
+              $col = 5,
+              $colSpan = 4,
+              $text = table[
+                $text = if $distressMode == 'off' then {77000,8903} else {77000,8902},
+                $color = if $distressMode == 'off' then 'Color.text_warning' else 'Color.text_normal',
+                $halign = 'center'
+              ],
+              $onClick = GT_DistressNotices_Cycle,
+              $onRightClick = GT_DistressNotices_Cycle,
+              $echo = ['$ThreatAvoidance', '$DistressNotices', $distressMode]
+            ]"/>
             
             <!-- Recreate Blacklist Button -->
             <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
@@ -3324,6 +3346,23 @@
       </actions>
     </cue>
     
+    <!-- Distress Notices cycle handler (notify <-> off). md/gt_distress_notice.xml reads it on every hit. -->
+    <cue name="GT_DistressNotices_Cycle" instantiate="true">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <do_if value="not global.$GT_GlobalSettings.$ThreatAvoidance?">
+          <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance" exact="table[]"/>
+        </do_if>
+        <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$DistressNotices" exact="if event.param.$echo.{3} == 'off' then 'notify' else 'off'"/>
+        <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+          <debug_text text="'[GalaxyTrader MK3] Distress notices setting = ' + global.$GT_GlobalSettings.$ThreatAvoidance.$DistressNotices" chance="100"/>
+        </do_if>
+        <signal_cue_instantly cue="md.Simple_Menu_API.Refresh_Menu"/>
+      </actions>
+    </cue>
+
     <!-- Number Format Cycle Handler -->
     <cue name="GT_Format_Cycle" instantiate="true">
       <conditions>
@@ -4523,6 +4562,7 @@
         <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$MaxBlacklistDetourJumps" exact="2"/>
         <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$BlacklistVoiceAlerts" exact="true"/>
         <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$StrandedShips" exact="'notify'"/>
+        <set_value name="global.$GT_GlobalSettings.$ThreatAvoidance.$DistressNotices" exact="'notify'"/>
         
         <!-- Debug Settings (reset to false by default) -->
         <set_value name="global.$GT_GlobalSettings.$Debug" exact="table[]"/>

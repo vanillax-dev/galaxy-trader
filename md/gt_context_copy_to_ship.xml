@@ -19,6 +19,13 @@
       4. For a ship that gets a new order, Lua sends GT_CopyToShip / Create (param3 = table[$ship, $orderId,
          $homeStation]); CopyToShipCreate creates the bare default order (md.GT_OrderCreate.CreateBareDefaultOrder)
          and raises gt.copyToShipCreated with the ship. Lua then writes the copied settings onto it and reads them back.
+      5. Presets (1.1.0): "Save copied settings as preset..." (while something is copied) raises gt.saveGTPreset; Lua
+         asks for a name. Lua keeps the presets as one JSON text (ui/gt_copy_presets.lua) and sends every change as
+         GT_CopyToShip / Presets (param3 = table[$data, $count]); PresetsStored keeps it in the save
+         (global.$GT_CopyPresets, global.$GT_CopyPresetCount) and mirrors the text to player.entity.$GT_CopyPresets,
+         where Lua reads it (again after every load: GameLoaded). "Paste GT settings (from <ship>)" pastes only the
+         clipboard; with presets, a separate "Apply GT preset..." (PresetAction, gt.applyGTPreset) opens the preset
+         list, also when nothing is copied.
   -->
   <cues>
 
@@ -53,6 +60,26 @@
                 $callback = PasteAction
               ]"/>
           </do_if>
+          <do_if value="@global.$GT_CopyPresetCount gt 0 and $target != player.occupiedship">
+            <signal_cue_instantly
+              cue="md.Interact_Menu_API.Add_Action"
+              param="table[
+                $id       = 'gt_apply_preset',
+                $text     = {77000,8907},
+                $section  = 'gt_actions',
+                $callback = PresetAction
+              ]"/>
+          </do_if>
+          <do_if value="player.entity.$GT_CopyToShip_Clip?">
+            <signal_cue_instantly
+              cue="md.Interact_Menu_API.Add_Action"
+              param="table[
+                $id       = 'gt_save_preset',
+                $text     = {77000,8888},
+                $section  = 'gt_actions',
+                $callback = SavePresetAction
+              ]"/>
+          </do_if>
         </do_if>
       </actions>
     </cue>
@@ -81,6 +108,55 @@
       </actions>
     </cue>
 
+    <cue name="PresetAction" instantiate="true" namespace="this">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <set_value name="$component" exact="event.param.$object"/>
+        <do_if value="@$component.exists">
+          <raise_lua_event name="'gt.applyGTPreset'" param="$component"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="SavePresetAction" instantiate="true" namespace="this">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <raise_lua_event name="'gt.saveGTPreset'" param="event.param.$object"/>
+      </actions>
+    </cue>
+
+    <!-- The presets as Lua sent them: kept in the save and mirrored where Lua reads them. -->
+    <cue name="PresetsStored" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_CopyToShip'" control="'Presets'"/>
+      </conditions>
+      <actions>
+        <do_if value="event.param3? and event.param3.$data? and event.param3.$count?">
+          <set_value name="global.$GT_CopyPresets" exact="event.param3.$data"/>
+          <set_value name="global.$GT_CopyPresetCount" exact="event.param3.$count"/>
+          <set_value name="player.entity.$GT_CopyPresets" exact="event.param3.$data"/>
+          <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+            <debug_text text="'[GT CopyToShip] presets stored: ' + event.param3.$count" chance="100"/>
+          </do_if>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="PresetSaved" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_CopyToShip'" control="'PresetSaved'"/>
+      </conditions>
+      <actions>
+        <do_if value="event.param3? and event.param3.$name?">
+          <show_notification text="{77000,8898}.[event.param3.$name]" timeout="4s"/>
+        </do_if>
+      </actions>
+    </cue>
+
     <cue name="CopiedFrom" instantiate="true">
       <conditions>
         <event_ui_triggered screen="'GT_CopyToShip'" control="'Copied'"/>
@@ -103,13 +179,17 @@
       </actions>
     </cue>
 
-    <!-- The clipboard is Lua state and not part of the save: no Paste entry after a load. -->
+    <!-- The clipboard is Lua state and not part of the save: no Paste entry after a load (unless there are presets).
+         The presets are: Lua reads them again from the player's blackboard. -->
     <cue name="GameLoaded" instantiate="true">
       <conditions>
         <event_game_loaded/>
       </conditions>
       <actions>
         <remove_value name="player.entity.$GT_CopyToShip_Clip"/>
+        <do_if value="global.$GT_CopyPresets?">
+          <set_value name="player.entity.$GT_CopyPresets" exact="global.$GT_CopyPresets"/>
+        </do_if>
       </actions>
     </cue>
 

@@ -315,6 +315,8 @@ function menu.closeContextMenu(...)
     if menu.contextMenuMode == MODE then session = nil end
     return originalClose(...)
 end
+-- The picker closes under the mouse (its buttons): give the map its clicks back.
+GT_UI.trackMapContextModes(menu, { MODE })
 if menu.registerCallback then
     local function customFrame(_, mode)
         if mode ~= MODE then return false end

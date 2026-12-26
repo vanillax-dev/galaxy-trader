@@ -448,6 +448,11 @@ else
     DebugError("[GT Academy] MapMenu.registerCallback missing")
 end
 
+-- The window closes under the mouse (its buttons): give the map its clicks back.
+if GT_UI then
+    GT_UI.trackMapContextModes(menu, { "gt_academy" })
+end
+
 RegisterEvent("gt.openAcademyContext", function(_, component)
     if not component then
         debugLog("gt.openAcademyContext fired without component - ignoring")

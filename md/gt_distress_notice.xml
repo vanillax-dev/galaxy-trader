@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="GT_DistressNotice" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
+  <!--
+    Distress notice (1.1.0; design: vx-tools tools/galaxy_trader/design-1.1.0-distress-beacon.md).
+
+    When a ship in GT service is attacked, the player gets one logbook entry with Show on map: ship, sector, attacker.
+    Further hits on that ship within 5 minutes add nothing. (Owner, 2026-12-26 after test round 1: any attack, no
+    longer "shields below half".)
+
+    Global Setting global.$GT_GlobalSettings.$ThreatAvoidance.$DistressNotices: 'notify' (default) or 'off'
+    (md/gt_global_settings.xml, menu row in md/glx_lib_settings_menu.xml). Independent of Threat Avoidance: this cue
+    runs next to DetectAttackThreats (md/gt_threat_intelligence.xml), which does nothing while that is off.
+
+    Cost per hit (the event fires per shot): the conditions drop everything but the player's ships; then the
+    cooldown lookup; only then the GT service check and the entry.
+    Cooldown: global.$GT_DistressNoticeAt.{'$' + idcode} = player.age of the last entry; entries older than the
+    cooldown are removed whenever an entry is written, so the table never outgrows the ships attacked in 5 minutes.
+  -->
+  <cues>
+
+    <cue name="DistressNotice" instantiate="true">
+      <conditions>
+        <event_object_attacked object="player.galaxy"/>
+        <check_value value="event.object.isplayerowned and event.object.isclass.{class.ship} and event.object != player.occupiedship"/>
+        <check_value value="@global.$GT_GlobalSettings.$ThreatAvoidance.$DistressNotices != 'off'"/>
+      </conditions>
+      <actions>
+        <set_value name="$ship" exact="event.object"/>
+        <set_value name="$key" exact="'$' + $ship.idcode"/>
+        <set_value name="$cooldown" exact="300s"/>
+        <do_if value="global.$GT_DistressNoticeAt? and global.$GT_DistressNoticeAt.{$key}? and player.age lt global.$GT_DistressNoticeAt.{$key} + $cooldown">
+          <!-- In the cooldown: nothing else runs. -->
+        </do_if>
+        <do_else>
+          <run_actions ref="md.GLX_Lib_Orders.GLX_ShipIsInGTService" result="$inService">
+            <param name="ship" value="$ship"/>
+          </run_actions>
+          <do_if value="$inService">
+            <do_if value="not global.$GT_DistressNoticeAt?">
+              <set_value name="global.$GT_DistressNoticeAt" exact="table[]"/>
+            </do_if>
+            <!-- Drop expired entries (ships that left GT service, were destroyed or are long safe). -->
+            <set_value name="$keys" exact="global.$GT_DistressNoticeAt.keys.list"/>
+            <do_all exact="$keys.count" counter="$i">
+              <do_if value="player.age ge global.$GT_DistressNoticeAt.{$keys.{$i}} + $cooldown">
+                <remove_value name="global.$GT_DistressNoticeAt.{$keys.{$i}}"/>
+              </do_if>
+            </do_all>
+            <set_value name="global.$GT_DistressNoticeAt.{$key}" exact="player.age"/>
+
+            <set_value name="$attacker" exact="event.param"/>
+            <set_value name="$attackerName" exact="if @$attacker.exists then $attacker.knownname else {77000,8906}"/>
+            <set_value name="$sectorName" exact="if @$ship.sector.exists then $ship.sector.knownname else {77000,8906}"/>
+            <run_actions ref="md.GT_Libraries_General.WriteLogbookMessage">
+              <param name="Message" value="{77000,8905}.[$ship.knownname, $sectorName, $attackerName]"/>
+              <param name="Category" value="'alerts'"/>
+              <param name="Title" value="{77000,8904}.[$ship.knownname]"/>
+              <param name="Object" value="$ship"/>
+              <param name="Interaction" value="'showonmap'"/>
+              <param name="CheckGlobalSettings" value="false"/>
+            </run_actions>
+            <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+              <debug_text text="'[GT-Distress] ' + $ship.idcode + ' attacked in ' + $sectorName + ' by ' + $attackerName + ', shields ' + $ship.shieldpercentage + '%'" chance="100"/>
+            </do_if>
+          </do_if>
+        </do_else>
+      </actions>
+    </cue>
+
+  </cues>
+</mdscript>
