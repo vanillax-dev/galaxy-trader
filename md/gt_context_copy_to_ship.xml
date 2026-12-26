@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="GT_Context_CopyToShip" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
+  <!--
+    "Copy GT settings" / "Paste GT settings" on player ships (right-click on the map). Lua side:
+    ui/gt_context_copy_to_ship.lua (entries, window) and ui/gt_copy_to_ship.lua (clipboard, model).
+
+    Flow:
+      1. AddCopyPasteActions adds "Copy GT settings" for a ship running a GT order with its own settings, and
+         "Paste GT settings (from <ship>)" for a player ship (not the one the player flies) while something is
+         copied (player.entity.$GT_CopyToShip_Clip).
+      2. Copy: CopyAction raises gt.copyGTSettings; Lua stores the order and settings in its clipboard and sends
+         GT_CopyToShip / Copied (param3 = table[$source]); CopiedFrom records the name for the Paste entry and shows
+         a notice. The clipboard itself lives in Lua and is not saved: GameLoaded drops the Paste entry.
+      3. Paste: PasteAction raises gt.pasteGTSettings; Lua gathers the target ships (the map selection when the
+         clicked ship is part of it) and asks for their facts (GT_CopyToShip / Facts, param3 = table[$request,
+         $count, $ship1 .. $shipN]); CopyToShipFacts writes player.entity.$GT_CopyToShip_Facts (one table per ship,
+         in the order sent) and raises gt.copyToShipFacts with the request number. The range cap must be the one
+         the order XMLs use (md.GT_OrderCreate.PilotMaxJumps), so the facts come from MD.
+      4. For a ship that gets a new order, Lua sends GT_CopyToShip / Create (param3 = table[$ship, $orderId,
+         $homeStation]); CopyToShipCreate creates the bare default order (md.GT_OrderCreate.CreateBareDefaultOrder)
+         and raises gt.copyToShipCreated with the ship. Lua then writes the copied settings onto it and reads them back.
+  -->
+  <cues>
+
+    <cue name="AddCopyPasteActions" instantiate="true">
+      <conditions>
+        <event_cue_signalled cue="md.Interact_Menu_API.Get_Actions"/>
+      </conditions>
+      <actions>
+        <set_value name="$target" exact="event.param.$object"/>
+        <do_if value="@$target.isclass.{class.ship} and $target.isplayerowned and global.$GT_Config?">
+          <set_value name="$orderId" exact="@$target.defaultorder.id"/>
+          <set_value name="$isGT" exact="$orderId == 'GalaxyTraderMK1' or $orderId == 'GalaxyTraderMK2' or $orderId == 'GalaxyTraderMK3' or $orderId == 'GalaxyTraderMK4Supply' or $orderId == 'GalaxyMiner'"/>
+          <!-- MK3/MK4 under a ship with the same order use their commander's settings (GT_FleetBulkEdit.readTarget). -->
+          <set_value name="$follows" exact="($orderId == 'GalaxyTraderMK3' or $orderId == 'GalaxyTraderMK4Supply') and @$target.commander.isclass.{class.ship} and @$target.commander.defaultorder.id == $orderId"/>
+          <do_if value="$isGT and not $follows">
+            <signal_cue_instantly
+              cue="md.Interact_Menu_API.Add_Action"
+              param="table[
+                $id       = 'gt_copy_settings',
+                $text     = {77000,8863},
+                $section  = 'gt_actions',
+                $callback = CopyAction
+              ]"/>
+          </do_if>
+          <do_if value="player.entity.$GT_CopyToShip_Clip? and $target != player.occupiedship">
+            <signal_cue_instantly
+              cue="md.Interact_Menu_API.Add_Action"
+              param="table[
+                $id       = 'gt_paste_settings',
+                $text     = {77000,8875}.[player.entity.$GT_CopyToShip_Clip.$Name],
+                $section  = 'gt_actions',
+                $callback = PasteAction
+              ]"/>
+          </do_if>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="CopyAction" instantiate="true" namespace="this">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <set_value name="$component" exact="event.param.$object"/>
+        <do_if value="@$component.exists">
+          <raise_lua_event name="'gt.copyGTSettings'" param="$component"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="PasteAction" instantiate="true" namespace="this">
+      <conditions>
+        <event_cue_signalled/>
+      </conditions>
+      <actions>
+        <set_value name="$component" exact="event.param.$object"/>
+        <do_if value="@$component.exists">
+          <raise_lua_event name="'gt.pasteGTSettings'" param="$component"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="CopiedFrom" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_CopyToShip'" control="'Copied'"/>
+      </conditions>
+      <actions>
+        <set_value name="$source" exact="if event.param3? and event.param3.$source? then event.param3.$source else null"/>
+        <do_if value="@$source.exists">
+          <set_value name="player.entity.$GT_CopyToShip_Clip" exact="table[$Name = $source.knownname]"/>
+          <show_notification text="{77000,8881}.[$source.knownname]" timeout="4s"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="ClipboardCleared" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_CopyToShip'" control="'Clear'"/>
+      </conditions>
+      <actions>
+        <remove_value name="player.entity.$GT_CopyToShip_Clip"/>
+      </actions>
+    </cue>
+
+    <!-- The clipboard is Lua state and not part of the save: no Paste entry after a load. -->
+    <cue name="GameLoaded" instantiate="true">
+      <conditions>
+        <event_game_loaded/>
+      </conditions>
+      <actions>
+        <remove_value name="player.entity.$GT_CopyToShip_Clip"/>
+      </actions>
+    </cue>
+
+    <!-- One ship's facts for the window. Flags as 1/0 (Lua reads them from the blackboard). $Level: the pilot's
+         GT level for the range note (an unregistered pilot counts as level 1, as in the order XMLs); null with
+         "vanilla XP only", where the ranges have no GT level limit. -->
+    <library name="CopyToShipFactsOf" purpose="run_actions">
+      <params>
+        <param name="ship"/>
+      </params>
+      <actions>
+        <set_value name="$commanderKind" exact="'none'"/>
+        <set_value name="$commander" exact="null"/>
+        <do_if value="@$ship.commander.exists">
+          <set_value name="$commander" exact="$ship.commander"/>
+          <set_value name="$commanderKind" exact="if $commander.isclass.{class.station} then 'station' else 'ship'"/>
+        </do_if>
+        <run_actions ref="md.GT_OrderCreate.PilotMaxJumps" result="$cap">
+          <param name="ship" value="$ship"/>
+        </run_actions>
+        <set_value name="$level" exact="null"/>
+        <do_if value="not (global.$GT_GlobalSettings? and global.$GT_GlobalSettings.$XP? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly? and global.$GT_GlobalSettings.$XP.$UseVanillaXPOnly)">
+          <set_value name="$level" exact="1"/>
+          <do_if value="@$ship.pilot.exists and global.$GT_Pilots? and global.$GT_Pilots.{$ship.pilot}? and global.$GT_Pilots.{$ship.pilot}.$Level?">
+            <set_value name="$level" exact="global.$GT_Pilots.{$ship.pilot}.$Level"/>
+          </do_if>
+        </do_if>
+        <return value="table[
+          $Ship = $ship,
+          $Pilot = if @$ship.pilot.exists then 1 else 0,
+          $Occupied = if $ship == player.occupiedship then 1 else 0,
+          $Operational = if @$ship.isoperational then 1 else 0,
+          $CommanderKind = $commanderKind,
+          $Commander = $commander,
+          $Cap = $cap,
+          $Level = $level,
+          $UnitsMax = [@$ship.units.maxcount, 0].max
+        ]"/>
+      </actions>
+    </library>
+
+    <cue name="CopyToShipFacts" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_CopyToShip'" control="'Facts'"/>
+      </conditions>
+      <actions>
+        <set_value name="$p" exact="event.param3"/>
+        <set_value name="$facts" exact="[]"/>
+        <set_value name="$count" exact="if $p? and $p.$count? then $p.$count else 0"/>
+        <do_all exact="$count" counter="$i">
+          <set_value name="$ship" exact="$p.{'$ship' + $i}"/>
+          <do_if value="@$ship.exists and @$ship.isclass.{class.ship}">
+            <run_actions ref="CopyToShipFactsOf" result="$shipFacts">
+              <param name="ship" value="$ship"/>
+            </run_actions>
+            <append_to_list name="$facts" exact="$shipFacts"/>
+          </do_if>
+          <do_else>
+            <append_to_list name="$facts" exact="table[$Ship = null, $Pilot = 0, $Occupied = 0, $Operational = 0, $CommanderKind = 'none', $Commander = null, $Cap = 1, $Level = null, $UnitsMax = 0]"/>
+          </do_else>
+        </do_all>
+        <set_value name="player.entity.$GT_CopyToShip_Facts" exact="$facts"/>
+        <raise_lua_event name="'gt.copyToShipFacts'" param="if $p? and $p.$request? then $p.$request else 0"/>
+      </actions>
+    </cue>
+
+    <cue name="CopyToShipCreate" instantiate="true">
+      <conditions>
+        <event_ui_triggered screen="'GT_CopyToShip'" control="'Create'"/>
+      </conditions>
+      <actions>
+        <set_value name="$p" exact="event.param3"/>
+        <set_value name="$ship" exact="if $p? and $p.$ship? then $p.$ship else null"/>
+        <set_value name="$orderId" exact="if $p? and $p.$orderId? then $p.$orderId else null"/>
+        <set_value name="$homeStation" exact="if $p? and $p.$homeStation? then $p.$homeStation else null"/>
+        <set_value name="$created" exact="false"/>
+        <!-- The same checks as the preview, again at the moment of writing: the window may be old. -->
+        <do_if value="@$ship.exists and $ship.isplayerowned and $ship != player.occupiedship and @$ship.pilot.exists and not @$ship.commander.isclass.{class.ship}">
+          <do_if value="$orderId == 'GalaxyTraderMK1' and @$ship.commander.isclass.{class.station}">
+            <set_value name="$homeStation" exact="$ship.commander"/>
+          </do_if>
+          <run_actions ref="md.GT_OrderCreate.CreateBareDefaultOrder" result="$created">
+            <param name="ship" value="$ship"/>
+            <param name="orderId" value="$orderId"/>
+            <param name="homeStation" value="$homeStation"/>
+          </run_actions>
+        </do_if>
+        <do_if value="@global.$GT_GlobalSettings.$Debug.$EnableDebugLogging">
+          <debug_text text="'[GT CopyToShip] create ' + $orderId + ' on ' + @$ship.idcode + ': ' + $created" chance="100"/>
+        </do_if>
+        <do_if value="$ship != null">
+          <raise_lua_event name="'gt.copyToShipCreated'" param="$ship"/>
+        </do_if>
+      </actions>
+    </cue>
+
+  </cues>
+</mdscript>

@@ -140,7 +140,6 @@ inferred from idle time; a ship with no recorded reason has no entry, whatever i
 FleetModel.ATTENTION lists the reason codes in display order with the FleetActions ids that are
 relevant to them (the entry offers these, with their availability).
 Sources (row fields from md GT_Fleet_ReadReasons):
-  qualification.state "unqualified"  only while qualification is shown
   trainingState                      training_unavailable_funds / _station (the pilot's last training attempt)
   noTrade                            latest no-trade retry reason of a MK3/MK4 ship. The record outlives the
                                      retry loop (it is cleared only by a found trade), so it is current only
@@ -149,7 +148,6 @@ Sources (row fields from md GT_Fleet_ReadReasons):
   opUnreachable, opCargoDisposal     op-state flags; not shown while the ship is working (resolving them)
 ]]
 FleetModel.ATTENTION = {
-    { code = "unqualified", actions = { academy = true } },
     { code = "training_funds", actions = { academy = true } },
     { code = "training_station", actions = { academy = true } },
     { code = "funds", actions = { diagnose = true } },
@@ -189,9 +187,6 @@ local function attentionEntry(row, observedAt, qualificationShown)
         if since and not reason.since then
             reason.since, reason.sinceExact, reason.duration = since, sinceExact, observedAt - since
         end
-    end
-    if qualificationShown and row.qualification.state == "unqualified" then
-        add("unqualified", nil, nil, false)
     end
     if TRAINING_REASONS[row.trainingState] then
         add(TRAINING_REASONS[row.trainingState], nil, nil, false)
