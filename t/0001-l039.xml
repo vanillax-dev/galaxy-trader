@@ -898,6 +898,9 @@
     <t id="8881">Impostazioni GT copiate da %1</t>
     <t id="8882">Livello del pilota %1: massimo 1 salto. Questa nave potrebbe restare in attesa se il raggio copiato ne richiede di più.</t>
     <t id="8883">Livello del pilota %1: massimo %2 salti. Questa nave potrebbe restare in attesa se il raggio copiato ne richiede di più.</t>
+    <t id="8884">Ha già queste impostazioni</t>
+    <t id="8885">Fatto: aveva già queste impostazioni</t>
+    <t id="8886">Fatto: aveva già queste impostazioni: %1</t>
     <t id="9001">Rinomina GT</t>
     <t id="9903">Addestramento manuale in coda per %1. Il pilota inizierà l'addestramento dopo il ciclo corrente.</t>
     <t id="9904">Allenamento in coda dopo il ciclo corrente</t>

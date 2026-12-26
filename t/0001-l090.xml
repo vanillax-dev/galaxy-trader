@@ -898,6 +898,9 @@
     <t id="8881">GT ayarları %1 gemisinden kopyalandı</t>
     <t id="8882">Pilot seviyesi %1: en fazla 1 atlama. Kopyalanan menzil daha fazlasını gerektiriyorsa bu gemi bekleyebilir.</t>
     <t id="8883">Pilot seviyesi %1: en fazla %2 atlama. Kopyalanan menzil daha fazlasını gerektiriyorsa bu gemi bekleyebilir.</t>
+    <t id="8884">Bu ayarlara zaten sahip</t>
+    <t id="8885">Tamamlandı: bu ayarlara zaten sahipti</t>
+    <t id="8886">Tamamlandı: bu ayarlara zaten sahipti: %1</t>
     <t id="9001">GT Yeniden adlandır</t>
     <t id="9903">Manuel eğitim %1 için sıraya alındı. Pilot mevcut döngüden sonra eğitime başlayacak.</t>
     <t id="9904">Eğitim mevcut döngüden sonra kuyruğa alındı</t>

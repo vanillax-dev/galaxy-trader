@@ -898,6 +898,9 @@
     <t id="8881">Nastavení GT zkopírováno z %1</t>
     <t id="8882">Úroveň pilota %1: nejvýše 1 skok. Loď může čekat, pokud zkopírovaný dosah potřebuje víc.</t>
     <t id="8883">Úroveň pilota %1, nejvyšší počet skoků: %2. Loď může čekat, pokud zkopírovaný dosah potřebuje víc.</t>
+    <t id="8884">Už má toto nastavení</t>
+    <t id="8885">Hotovo: nastavení už bylo stejné</t>
+    <t id="8886">Hotovo: nastavení už bylo stejné: %1</t>
     <t id="9001">Přejmenování GT</t>
     <t id="9903">Ruční školení ve frontě pro %1. Pilot zahájí výcvik po aktuálním cyklu.</t>
     <t id="9904">Trénink ve frontě po aktuálním cyklu</t>

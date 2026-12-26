@@ -898,6 +898,9 @@
     <t id="8881">Configuración de GT copiada de %1</t>
     <t id="8882">Nivel del piloto %1: máximo 1 salto. Esta nave puede quedarse esperando si el alcance copiado necesita más.</t>
     <t id="8883">Nivel del piloto %1: máximo %2 saltos. Esta nave puede quedarse esperando si el alcance copiado necesita más.</t>
+    <t id="8884">Ya tiene esta configuración</t>
+    <t id="8885">Hecho: ya tenía esta configuración</t>
+    <t id="8886">Hecho: ya tenía esta configuración: %1</t>
     <t id="9001">Cambiar nombre GT</t>
     <t id="9903">Entrenamiento manual en cola para %1. El piloto comenzará a entrenar después del ciclo actual.</t>
     <t id="9904">Entrenamiento en cola después del ciclo actual</t>

@@ -51,7 +51,7 @@ local TEXT = {
     copy = 8863, orderChange = 8864, homeSector = 8865, homeStation = 8866, copied = 8867, wares = 8868,
     noPilot = 8869, inFleet = 8870, playerShip = 8871, notReady = 8872, cannotRun = 8873, pending = 8874,
     paste = 8875, needsHome = 8876, ownBasket = 8877, pickStation = 8878, noStation = 8879,
-    copiedFrom = 8881, levelOne = 8882, levelMany = 8883,
+    copiedFrom = 8881, levelOne = 8882, levelMany = 8883, hasAlready = 8884, hadAlready = 8885, alreadySummary = 8886,
 }
 CopyToShip.TEXT = TEXT
 CopyToShip.PAGE_SIZE = 10
@@ -358,6 +358,14 @@ function CopyToShip.setPage(page)
     return true
 end
 
+-- One debug line per pasted ship and its result (pending ships log again when MD reports back).
+local function logPaste(s, target)
+    local outcome = target.outcome or {}
+    DebugError(string.format("[GT CopyToShip] paste %s (%s) -> %s (%s): %s%s", tostring(s.source.name),
+        tostring(s.source.idcode), tostring(target.name), tostring(target.idcode), tostring(outcome.status),
+        outcome.reason and (" (text " .. tostring(outcome.reason) .. ")") or ""))
+end
+
 local function requestCreate(target, planned)
     local params = { ship = ConvertStringToLuaID(target.id), orderId = planned.orderdef }
     if planned.home and planned.home.kind == "station" then
@@ -367,7 +375,8 @@ local function requestCreate(target, planned)
 end
 
 --- Applies plan `planId` once. Same-order targets are written now; new-order targets are sent to MD and wait
---- (status "pending") until CopyToShip.created reports them.
+--- (status "pending") until CopyToShip.created reports them. A target that already has the settings is
+--- confirmed as "already".
 function CopyToShip.apply(planId)
     local s = session
     if not s or s.id ~= planId or s.state ~= "preview" or not CopyToShip.view().canApply then
@@ -377,7 +386,9 @@ function CopyToShip.apply(planId)
     local E = Bulk().EDIT_TEXT
     for _, target in ipairs(s.targets) do
         local planned = planTarget(target)
-        if planned.status ~= "change" then
+        if planned.status == "same" then
+            target.outcome = { status = "already" }
+        elseif planned.status ~= "change" then
             target.outcome = Fleet().outcomeOf(planned)
         elseif planned.newOrder then
             target.outcome = { status = "pending", planned = planned }
@@ -389,13 +400,18 @@ function CopyToShip.apply(planId)
                 target.outcome = { status = "skipped", reason = E.orderChanged }
             else
                 local again = Fleet().planTarget(s.source.capture, nil, { id = target.id }, fresh)
-                target.outcome = again.status == "change" and Fleet().write({ id = target.id }, fresh.orderdef, again.changes)
-                    or Fleet().outcomeOf(again)
+                if again.status == "same" then
+                    target.outcome = { status = "already" }
+                else
+                    target.outcome = again.status == "change" and Fleet().write({ id = target.id }, fresh.orderdef, again.changes)
+                        or Fleet().outcomeOf(again)
+                end
                 if target.outcome.status == "applied" then
                     target.outcome.changes, target.outcome.notes = again.changes, again.notes
                 end
             end
         end
+        logPaste(s, target)
     end
     return true
 end
@@ -414,6 +430,7 @@ function CopyToShip.created(shipId)
     local fresh = Bulk().readTarget({ id = key })
     if fresh.blocked or fresh.orderdef ~= planned.orderdef then
         target.outcome = { status = "rejected", reason = E.refused, planned = planned }
+        logPaste(s, target)
         return true
     end
     local wanted = captureFor(s.source.capture, planned.values)
@@ -428,6 +445,7 @@ function CopyToShip.created(shipId)
     end
     outcome.planned = planned
     target.outcome = outcome
+    logPaste(s, target)
     return true
 end
 
@@ -439,6 +457,7 @@ The open paste, or nil:
   counts        by status; ships: this page { target, status, reason, arg, changes, notes, queued, autoRange,
                 newOrder, current, orderdef, count, home, ownBasket, capped (a range was lowered) }
   page, pageCount, canApply, pending (targets still waiting for MD)
+  Apply is on while a ship would change or already has the settings (it then confirms "already").
 ]]
 function CopyToShip.view()
     local s = session
@@ -467,7 +486,8 @@ function CopyToShip.view()
     for i = (view.page - 1) * size + 1, math.min(#all, view.page * size) do
         view.ships[#view.ships + 1] = all[i]
     end
-    view.canApply = s.state == "preview" and (view.counts.change or 0) > 0 and not view.needsHome
+    view.canApply = s.state == "preview" and ((view.counts.change or 0) + (view.counts.same or 0)) > 0
+        and not view.needsHome
     return view
 end
 

@@ -898,6 +898,9 @@
     <t id="8881">Réglages GT copiés depuis %1</t>
     <t id="8882">Niveau du pilote %1 : 1 saut au maximum. Ce vaisseau peut attendre si la portée copiée en demande plus.</t>
     <t id="8883">Niveau du pilote %1 : %2 sauts au maximum. Ce vaisseau peut attendre si la portée copiée en demande plus.</t>
+    <t id="8884">A déjà ces réglages</t>
+    <t id="8885">Terminé : avait déjà ces réglages</t>
+    <t id="8886">Terminé : avait déjà ces réglages : %1</t>
     <t id="9001">GT Renommer</t>
     <t id="9903">Formation manuelle en file d'attente pour %1. Le pilote commencera sa formation après le cycle en cours.</t>
     <t id="9904">Formation mise en file d'attente après le cycle en cours</t>

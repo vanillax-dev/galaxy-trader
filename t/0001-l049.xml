@@ -898,6 +898,9 @@
     <t id="8881">GT-Einstellungen von %1 kopiert</t>
     <t id="8882">Pilotenstufe %1: höchstens 1 Sprung. Das Schiff wartet eventuell, wenn die kopierte Reichweite mehr braucht.</t>
     <t id="8883">Pilotenstufe %1: höchstens %2 Sprünge. Das Schiff wartet eventuell, wenn die kopierte Reichweite mehr braucht.</t>
+    <t id="8884">Hat diese Einstellungen bereits</t>
+    <t id="8885">Erledigt: hatte diese Einstellungen bereits</t>
+    <t id="8886">Erledigt: hatten diese Einstellungen bereits: %1</t>
     <t id="9001">GT umbenennen</t>
     <t id="9903">Manuelle Schulung für %1 in der Warteschlange. Der Pilot wird nach dem aktuellen Zyklus mit der Ausbildung beginnen.</t>
     <t id="9904">Das Training steht nach dem aktuellen Zyklus in der Warteschlange</t>

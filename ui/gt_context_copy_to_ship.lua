@@ -44,7 +44,7 @@ local FLEET = GT_FleetCopySettings.TEXT
 local SHARED = { selected = 9925, previewSummary = 8765, appliedSummary = 8784, apply = 8766, cancel = 8767,
                  close = 8205, previous = 8692, next = 8693, now = 8769, afterQueued = 8770, autoRange = 8785 }
 local STATUS = { change = 8771, same = 8772, skipped = 8773, applied = 8774, rejected = 8775, incompatible = 8776,
-                 unknown = 8629, pending = 8874 }
+                 unknown = 8629, pending = 8874, already = TXT.hadAlready }
 
 local lastRequest = 0
 local waiting   -- { request, ids } while MD gathers the facts
@@ -190,6 +190,9 @@ function menu.createGTCopyToShipContext(frame)
     local c = view.counts
     if view.state == "applied" then
         addText(tbl, T(SHARED.appliedSummary, c.applied or 0, c.skipped or 0, c.rejected or 0, c.unknown or 0))
+        if (c.already or 0) > 0 then
+            addText(tbl, T(TXT.alreadySummary, c.already))
+        end
         if view.pending > 0 then
             addText(tbl, T(TXT.pending))
         end
@@ -214,7 +217,7 @@ function menu.createGTCopyToShipContext(frame)
             local row = tbl:addRow(false, {})
             local warn = ship.status == "rejected" or ship.status == "unknown"
             row[1]:createText(shipLabel(ship.target.name, ship.target.idcode), { wordwrap = true })
-            local status = T(STATUS[ship.status] or STATUS.unknown)
+            local status = ship.status == "same" and T(TXT.hasAlready) or T(STATUS[ship.status] or STATUS.unknown)
             local detail = shipText(ship)
             row[2]:createText(detail ~= "" and (status .. ": " .. detail) or status,
                               { wordwrap = true, color = warn and Color["text_warning"] or nil })

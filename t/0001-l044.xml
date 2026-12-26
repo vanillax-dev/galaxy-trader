@@ -978,6 +978,9 @@
     <t id="8881">GT settings copied from %1</t>
     <t id="8882">Pilot level %1: max 1 jump. This ship may wait if the copied range needs more.</t>
     <t id="8883">Pilot level %1: max %2 jumps. This ship may wait if the copied range needs more.</t>
+    <t id="8884">Already has these settings</t>
+    <t id="8885">Done: already had these settings</t>
+    <t id="8886">Done: already had these settings: %1</t>
     
     
     <t id="9001">GT Rename</t>

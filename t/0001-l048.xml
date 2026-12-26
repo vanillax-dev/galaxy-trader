@@ -898,6 +898,9 @@
     <t id="8881">Skopiowano ustawienia GT z %1</t>
     <t id="8882">Poziom pilota %1: maks. 1 skok. Statek może czekać, jeśli skopiowany zasięg wymaga więcej.</t>
     <t id="8883">Poziom pilota %1, maks. liczba skoków: %2. Statek może czekać, jeśli skopiowany zasięg wymaga więcej.</t>
+    <t id="8884">Ma już te ustawienia</t>
+    <t id="8885">Gotowe: już miał te ustawienia</t>
+    <t id="8886">Gotowe: już miał te ustawienia: %1</t>
     <t id="9001">Zmień nazwę GT</t>
     <t id="9903">Trening ręczny w kolejce dla %1. Pilot rozpocznie szkolenie po bieżącym cyklu.</t>
     <t id="9904">Trening w kolejce po bieżącym cyklu</t>

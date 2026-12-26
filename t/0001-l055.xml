@@ -898,6 +898,9 @@
     <t id="8881">Configurações do GT copiadas de %1</t>
     <t id="8882">Nível do piloto %1: no máximo 1 salto. Esta nave pode ficar esperando se o alcance copiado precisar de mais.</t>
     <t id="8883">Nível do piloto %1: no máximo %2 saltos. Esta nave pode ficar esperando se o alcance copiado precisar de mais.</t>
+    <t id="8884">Já tem estas configurações</t>
+    <t id="8885">Concluído: já tinha estas configurações</t>
+    <t id="8886">Concluído: já tinha estas configurações: %1</t>
     <t id="9001">GT Renomear</t>
     <t id="9903">Treinamento manual na fila para %1. O piloto começará o treinamento após o ciclo atual.</t>
     <t id="9904">Treinamento na fila após o ciclo atual</t>
