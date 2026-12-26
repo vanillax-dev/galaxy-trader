@@ -627,6 +627,50 @@ function GT_UI.paginate(totalRows, currentPage, maxPerPage)
 end
 
 -- =============================================================================
+-- MAP INPUT AFTER A GT CONTEXT WINDOW CLOSES
+-- =============================================================================
+-- While the mouse is over a menu table the map takes no clicks (menu_map onTableMouseOver sets
+-- menu.picking = false; the matching mouse-out sets it back). A window that closes under the mouse
+-- (its own Close/Cancel/Confirm button) never sends that mouse-out, so the map stayed deaf until another
+-- menu opened. Vanilla closeContextMenu resets it, but only for its own modes; this does the same for ours.
+
+--- Gives the map its clicks back (what vanilla closeContextMenu does for its own modes).
+function GT_UI.releaseMapInput(menu)
+    menu.currentMouseOverTable = nil
+    if menu.holomap and menu.holomap ~= 0 then
+        menu.picking = true
+    end
+end
+
+local mapContextModes = {}   -- menu -> { [mode] = true }
+
+--- Marks context menu modes as GT windows: when menu.closeContextMenu really closes one of them (every
+--- way: our buttons, Esc, the frame's X, a click outside), the map gets its clicks back. Wraps
+--- menu.closeContextMenu once per menu, at the first call; later calls only add modes.
+function GT_UI.trackMapContextModes(menu, modes)
+    local tracked = mapContextModes[menu]
+    if not tracked then
+        if type(menu.closeContextMenu) ~= "function" then
+            return
+        end
+        tracked = {}
+        mapContextModes[menu] = tracked
+        local originalCloseContextMenu = menu.closeContextMenu
+        menu.closeContextMenu = function(...)
+            local ours = tracked[menu.contextMenuMode]
+            local result = originalCloseContextMenu(...)
+            if ours and not tracked[menu.contextMenuMode] then
+                GT_UI.releaseMapInput(menu)
+            end
+            return result
+        end
+    end
+    for _, mode in ipairs(modes) do
+        tracked[mode] = true
+    end
+end
+
+-- =============================================================================
 -- MODULE EXPORT
 -- =============================================================================
 

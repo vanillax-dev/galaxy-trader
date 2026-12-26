@@ -189,6 +189,11 @@ else
     DebugError("[GT Context Rename] MapMenu.registerCallback missing")
 end
 
+-- The window closes under the mouse (Rename, Cancel): give the map its clicks back.
+if GT_UI then
+    GT_UI.trackMapContextModes(menu, { "gt_rename" })
+end
+
 -- Function to open GT Rename context menu (can be called from anywhere).
 -- targets: optional list of ship ids that all get the new name (MD skips ships not in GT service).
 function menu.openGTRenameContext(component, originalName, singleTarget, targets)

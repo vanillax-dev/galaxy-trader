@@ -673,6 +673,9 @@ else
     DebugError("[GT Diagnose] MapMenu.registerCallback missing")
 end
 
+-- The window closes under the mouse (Close, the frame's X): give the map its clicks back.
+GT_UI.trackMapContextModes(menu, { "gt_diagnose" })
+
 -- =============================================================================
 -- EVENT REGISTRATION
 -- =============================================================================
