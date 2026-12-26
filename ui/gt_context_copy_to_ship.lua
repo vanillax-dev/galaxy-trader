@@ -171,7 +171,8 @@ end
 local function nameRow(tbl, onConfirm)
     local row = tbl:addRow(true, { fixed = true })
     pendingEditBox = row[1]:setColSpan(2):createEditBox({ height = Helper.scaleY(Helper.standardTextHeight),
-                                                          description = T(TXT.presetName) }):setText(editing.text or "")
+                                                          description = T(TXT.presetName),
+                                                          maxChars = Presets.MAX_NAME }):setText(editing.text or "")
     row[1].handlers.onTextChanged = function(_, text) editing.text = text end
     row[1].handlers.onEditBoxDeactivated = function(_, text, _, confirmed)
         if confirmed then
@@ -188,6 +189,7 @@ local function nameRow(tbl, onConfirm)
 end
 
 local function renamePreset()
+    if not editing then return end   -- already done: Enter's deactivate ran first, then the Confirm click
     local ok, reason = Presets.rename(editing.key, editing.text)
     if ok then
         local key = editing.key
@@ -354,6 +356,7 @@ local function openWindow(mode)
 end
 
 local function savePreset()
+    if not editing then return end   -- already done: Enter's deactivate ran first, then the Confirm click
     local clip = Model.clipboard()
     if not clip then
         close()

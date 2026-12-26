@@ -56,7 +56,7 @@ local TEXT = {
     noPilot = 8869, inFleet = 8870, playerShip = 8871, notReady = 8872, cannotRun = 8873, pending = 8874,
     paste = 8875, needsHome = 8876, ownBasket = 8877, pickStation = 8878, noStation = 8879,
     copiedFrom = 8881, levelOne = 8882, levelMany = 8883, hasAlready = 8884, hadAlready = 8885, alreadySummary = 8886,
-    savePreset = 8888, presetName = 8889, preset = 8892,
+    savePreset = 8888, presetName = 8889,
     rename = 8893, delete = 8894, deleteAsk = 8895, nameTaken = 8896, newerPreset = 8897, presetSaved = 8898,
     applyPreset = 8907, applyPresetTitle = 8908, settingsCount = 8909,
 }

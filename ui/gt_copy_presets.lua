@@ -333,8 +333,17 @@ end
 
 local function cleanName(name)
     name = tostring(name or ""):gsub("[%c]", " "):gsub("^%s+", ""):gsub("%s+$", "")
-    if #name > Presets.MAX_NAME then
-        name = name:sub(1, Presets.MAX_NAME):gsub("[\128-\191]*$", ""):gsub("[\192-\255]$", "")
+    -- MAX_NAME counts characters, not bytes: a UTF-8 character starts with a byte outside 0x80-0xBF. Cut before
+    -- the first byte of character MAX_NAME + 1, so no multi-byte sequence is split.
+    local chars = 0
+    for pos = 1, #name do
+        local byte = name:byte(pos)
+        if byte < 128 or byte > 191 then
+            chars = chars + 1
+            if chars > Presets.MAX_NAME then
+                return (name:sub(1, pos - 1):gsub("%s+$", ""))
+            end
+        end
     end
     return name
 end
