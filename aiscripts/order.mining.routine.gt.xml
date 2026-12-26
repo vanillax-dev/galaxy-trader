@@ -81,6 +81,7 @@
       </param>
       <param name="overflowSellMode" default="false" type="internal" comment="When true, do not mine this ware for the primaries. Selling still uses a primary buy offer; other buyers only when none exists."/>
       <param name="allowOverflowSellToOthers" default="false" type="internal" comment="If true, overflow may be sold beyond primary target stations."/>
+      <param name="offBasketWares" default="[]" type="internal" comment="Galaxy Miner: wares no longer in the Resource Basket that no primary buys. Only these may go to other buyers when allowOverflowSellToOthers is false."/>
       <param name="physicalStorageAbortPercent" default="20" type="internal" comment="Headroom above station physical stock (percent) before level-6+ pilots stop collecting slice ware. 0 = disabled. Forwarded from GalaxyMiner order."/>
       <param name="checkDemandFirst" default="true" type="internal" comment="Forwarded from GalaxyMiner order. Physical storage gate is skipped when false (stockpile mode)."/>
       <param name="warebasket_override" default="[]" type="internal" comment="Wares (Manual). Only use this warebasket or a subset thereof.">
@@ -1440,7 +1441,7 @@
         <!-- Home and additional targets are primary.
              Automatic overflow buyers are everyone in range, or player stations only when that flag is on.
              A primary that can still take the ware is preferred over an automatic buyer. -->
-        <do_if value="$overflowSellMode and ($playerStationsOnly or (not $allowOverflowSellToOthers))">
+        <do_if value="$overflowSellMode and ($playerStationsOnly or (not $allowOverflowSellToOthers and not ($offBasketWares? and $offBasketWares.count gt 0)))">
           <set_value name="$sellOwnerFilter" exact="'player_only'"/>
           <set_value name="$sellIgnoreTradeRules" exact="true"/>
         </do_if>
@@ -1487,7 +1488,7 @@
              usable offer does not block overflow. -->
         <set_value name="$sellWarePrimaryCapacity" exact="table[]"/>
         <create_list name="$sellOverflowWares"/>
-        <do_if value="$allowOverflowSellToOthers">
+        <do_if value="$allowOverflowSellToOthers or ($offBasketWares? and $offBasketWares.count gt 0)">
           <do_all exact="$primaryBuyOffers.count" counter="$pcoi">
             <set_value name="$pcOffer" exact="$primaryBuyOffers.{$pcoi}"/>
             <set_value name="$pcWare" exact="@$pcOffer.ware"/>
@@ -1500,7 +1501,7 @@
             </do_if>
           </do_all>
           <do_all exact="$sellCargoWares.count" counter="$owi">
-            <do_if value="not $sellWarePrimaryCapacity.{$sellCargoWares.{$owi}}?">
+            <do_if value="not $sellWarePrimaryCapacity.{$sellCargoWares.{$owi}}? and ($allowOverflowSellToOthers or ($offBasketWares? and $offBasketWares.indexof.{$sellCargoWares.{$owi}}))">
               <append_to_list name="$sellOverflowWares" exact="$sellCargoWares.{$owi}"/>
             </do_if>
           </do_all>
@@ -1807,7 +1808,7 @@
             <!-- Home and additional targets win while any of them has a usable buy offer for this
                  ware, including when storage is already at the overflow threshold. Automatic buyers
                  are used only when none of those primaries can take it. -->
-            <set_value name="$sellWareOverflowMode" exact="$allowOverflowSellToOthers and not $sellWarePrimaryCapacity.{$sellWare}?"/>
+            <set_value name="$sellWareOverflowMode" exact="($allowOverflowSellToOthers or ($offBasketWares? and $offBasketWares.indexof.{$sellWare})) and not $sellWarePrimaryCapacity.{$sellWare}?"/>
             <do_if value="not $sellWareOverflowMode">
               <do_if value="not $isPrimarySellStation">
                 <set_value name="$sellSkipPolicy" operation="add"/>
