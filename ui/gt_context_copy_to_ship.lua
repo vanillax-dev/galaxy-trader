@@ -90,6 +90,28 @@ local function close()
     end
 end
 
+-- Map input after the window closes. While the mouse is over a menu table the map takes no clicks
+-- (menu.onTableMouseOver sets menu.picking = false; the matching mouse-out sets it back). A frame that closes
+-- under the mouse (Apply's Close, Cancel, Confirm) never sends that mouse-out, so the map stayed deaf until another
+-- menu opened. Vanilla resets it in closeContextMenu, but only for its own modes; this does the same for ours, on
+-- every way the window closes (our buttons, Esc, the frame's X, a click outside).
+local function releaseMapInput()
+    menu.currentMouseOverTable = nil
+    if menu.holomap and menu.holomap ~= 0 then
+        menu.picking = true
+    end
+end
+
+local originalCloseContextMenu = menu.closeContextMenu
+menu.closeContextMenu = function(...)
+    local ours = isOpen()
+    local result = originalCloseContextMenu(...)
+    if ours and not isOpen() then
+        releaseMapInput()
+    end
+    return result
+end
+
 -- One ship's detail line: what Apply would do (or did).
 local function shipText(ship)
     local parts = {}
