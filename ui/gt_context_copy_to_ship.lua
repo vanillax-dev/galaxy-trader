@@ -10,6 +10,9 @@
 --                                            clipboard (UI reloaded) GT_CopyToShip / Clear instead
 --   gt.copyToShipFacts (request)          -> blackboard $GT_CopyToShip_Facts, the window opens
 --   gt.copyToShipCreated (ship)           -> a bare order was created (or refused): write the settings, redraw
+--   gt.saveGTPreset (ship)                -> the name window for "Save copied settings as preset..."; a saved
+--                                            preset sends GT_CopyToShip / PresetSaved (name) for MD's notice
+-- Presets (GT_CopyPresets, ui/gt_copy_presets.lua) are picked, renamed and deleted in the Paste window.
 
 local ffi = require("ffi")
 local C = ffi.C
@@ -28,13 +31,15 @@ if not menu then
     DebugError("[GT CopyToShip] MapMenu not found - the copy window will not be available")
     return
 end
-if not (_G.GT_PlayerBridge and _G.GT_CopyToShip and _G.GT_FleetCopySettings) then
-    DebugError("[GT CopyToShip] ERROR: GT_PlayerBridge, GT_CopyToShip or GT_FleetCopySettings not loaded - check ui.xml load order")
+if not (_G.GT_PlayerBridge and _G.GT_CopyToShip and _G.GT_FleetCopySettings and _G.GT_CopyPresets) then
+    DebugError("[GT CopyToShip] ERROR: GT_PlayerBridge, GT_CopyToShip, GT_FleetCopySettings or GT_CopyPresets not loaded - check ui.xml load order")
     return
 end
 
 local Model = GT_CopyToShip
+local Presets = GT_CopyPresets
 local MODE = "gt_copy_to_ship"
+local MODE_SAVE = "gt_copy_preset_save"
 local CALLBACK_ID = "galaxytrader_copy_to_ship"
 local MENU_WIDTH = 720
 local T = GT_UI.text
@@ -48,6 +53,10 @@ local STATUS = { change = 8771, same = 8772, skipped = 8773, applied = 8774, rej
 
 local lastRequest = 0
 local waiting   -- { request, ids } while MD gathers the facts
+local editing   -- { kind = "save" | "rename" | "delete", key, text, error } while a name is typed or a delete asked
+local pendingEditBox   -- an edit box to activate once it is drawn
+local CONFIRM, CANCEL = ReadText(1001, 2821), ReadText(1001, 64)   -- vanilla "Confirm", "Cancel"
+local NAME_ERROR = { taken = TXT.nameTaken, readOnly = TXT.newerPreset }
 
 local function shipLabel(name, idcode)
     return (idcode and idcode ~= "") and (name .. " (" .. idcode .. ")") or name
@@ -63,7 +72,7 @@ local function option(id, text)
 end
 
 local function isOpen()
-    return menu.contextMenuMode == MODE
+    return menu.contextMenuMode == MODE or menu.contextMenuMode == MODE_SAVE
 end
 
 local function redraw()
@@ -74,6 +83,7 @@ end
 
 local function close()
     Model.close()
+    editing = nil
     if isOpen() then
         menu.closeContextMenu("back")
     end
@@ -153,6 +163,108 @@ local function buttonRow(tbl, left, right)
     if right then GT_UI.createButton(row[2], right.text, { onClick = right.onClick, active = right.active }) end
 end
 
+-- A name box (save or rename): the typed text in editing.text, Enter confirms.
+local function nameRow(tbl, onConfirm)
+    local row = tbl:addRow(true, { fixed = true })
+    pendingEditBox = row[1]:setColSpan(2):createEditBox({ height = Helper.scaleY(Helper.standardTextHeight),
+                                                          description = T(TXT.presetName) }):setText(editing.text or "")
+    row[1].handlers.onTextChanged = function(_, text) editing.text = text end
+    row[1].handlers.onEditBoxDeactivated = function(_, text, _, confirmed)
+        if confirmed then
+            editing.text = text
+            onConfirm()
+        end
+    end
+    if editing.error then
+        addText(tbl, T(editing.error), Color["text_warning"])
+    end
+    buttonRow(tbl, { text = CONFIRM, onClick = onConfirm }, { text = CANCEL, onClick = function()
+        if editing.kind == "save" then close() else editing = nil; redraw() end
+    end })
+end
+
+local function sourceOption(source)
+    local order = orderName(source.orderdef)
+    if source.kind == "preset" then
+        return option("p" .. source.key, T(TXT.preset, source.name) .. " - " .. order)
+    end
+    return option("clip", T(TXT.currentCopy, shipLabel(source.name, source.idcode)) .. " - " .. order)
+end
+
+local function sourceKeyOf(optionId)
+    if optionId == "clip" then return "clip" end
+    return tonumber(tostring(optionId):match("^p(%d+)$"))
+end
+
+local function renamePreset()
+    local ok, reason = Presets.rename(editing.key, editing.text)
+    if ok then
+        local key = editing.key
+        editing = nil
+        Model.sourcesChanged(key)
+    elseif reason ~= "empty" then
+        editing.error = NAME_ERROR[reason]
+    end
+    redraw()
+end
+
+local function deletePreset()
+    local key = editing.key
+    editing = nil
+    Presets.remove(key)
+    if Model.sourcesChanged(nil) then
+        redraw()
+    else
+        close()
+    end
+end
+
+-- The source choice (presets above the current copy) with Rename and Delete for a chosen preset.
+local function sourceRows(tbl, view)
+    local sources = Model.sources()
+    local source = view.source
+    if #sources <= 1 and source.kind ~= "preset" then
+        addText(tbl, T(FLEET.copyFrom, shipLabel(source.name, source.idcode)) .. " - " .. orderName(source.orderdef))
+        return
+    end
+    local options, current = {}, source.kind == "preset" and ("p" .. tostring(view.sourceKey)) or "clip"
+    for _, item in ipairs(sources) do
+        options[#options + 1] = sourceOption(item)
+    end
+    local row = tbl:addRow(true, {})
+    row[1]:createText(T(TXT.pasteFrom), { wordwrap = true })
+    if view.state == "preview" and not editing then
+        GT_UI.dropDown(row[2], options, current, function(id)
+            local key = sourceKeyOf(id)
+            if key ~= nil and Model.setSource(key) then redraw() end
+        end)
+    else
+        local text = ""
+        for _, o in ipairs(options) do if o.id == current then text = o.text end end
+        row[2]:createText(text, { wordwrap = true })
+    end
+    if source.kind ~= "preset" or view.state ~= "preview" then
+        return
+    end
+    if editing and editing.kind == "rename" then
+        nameRow(tbl, renamePreset)
+    elseif editing and editing.kind == "delete" then
+        addText(tbl, T(TXT.deleteAsk, source.name), Color["text_warning"])
+        buttonRow(tbl, { text = T(TXT.delete), onClick = deletePreset },
+                       { text = CANCEL, onClick = function() editing = nil; redraw() end })
+    elseif not Presets.readOnly() then
+        buttonRow(tbl,
+            { text = T(TXT.rename), onClick = function()
+                editing = { kind = "rename", key = view.sourceKey, text = source.name }
+                redraw()
+            end },
+            { text = T(TXT.delete), onClick = function()
+                editing = { kind = "delete", key = view.sourceKey }
+                redraw()
+            end })
+    end
+end
+
 function menu.createGTCopyToShipContext(frame)
     local view = Model.view()
     if not view then
@@ -164,7 +276,7 @@ function menu.createGTCopyToShipContext(frame)
     local title = tbl:addRow(nil, { fixed = true })
     title[1]:setColSpan(2):createText(T(TXT.paste, view.source.name), Helper.headerRowCenteredProperties)
 
-    addText(tbl, T(FLEET.copyFrom, shipLabel(view.source.name, view.source.idcode)) .. " - " .. orderName(view.source.orderdef))
+    sourceRows(tbl, view)
     if view.total > 1 then
         addText(tbl, T(SHARED.selected, view.total))
     end
@@ -188,7 +300,9 @@ function menu.createGTCopyToShipContext(frame)
     end
 
     local c = view.counts
-    if view.state == "applied" then
+    if editing then
+        -- Renaming or deleting a preset: no Apply until that is done.
+    elseif view.state == "applied" then
         addText(tbl, T(SHARED.appliedSummary, c.applied or 0, c.skipped or 0, c.rejected or 0, c.unknown or 0))
         if (c.already or 0) > 0 then
             addText(tbl, T(TXT.alreadySummary, c.already))
@@ -236,9 +350,9 @@ function menu.createGTCopyToShipContext(frame)
     end
 end
 
-local function openWindow()
+local function openWindow(mode)
     local mousepos = C.GetCenteredMousePos()
-    menu.contextMenuMode = MODE
+    menu.contextMenuMode = mode or MODE
     menu.contextMenuData = {
         xoffset = mousepos.x + Helper.viewWidth / 2,
         yoffset = mousepos.y + Helper.viewHeight / 2,
@@ -251,12 +365,47 @@ local function openWindow()
     menu.refreshContextFrame()
 end
 
+local function savePreset()
+    local clip = Model.clipboard()
+    if not clip then
+        close()
+        return
+    end
+    local key, reason = Presets.add(editing.text, clip)
+    if key then
+        AddUITriggeredEvent("GT_CopyToShip", "PresetSaved", { name = Presets.entry(key).name })
+        close()
+    elseif reason ~= "empty" then
+        editing.error = NAME_ERROR[reason]
+        redraw()
+    end
+end
+
+-- "Save copied settings as preset...": a name for the clipboard.
+local function createSaveFrame(frame)
+    local clip = Model.clipboard()
+    if not clip or not editing then
+        return
+    end
+    local tbl = frame:addTable(2, { tabOrder = 2, x = Helper.borderSize, y = Helper.borderSize,
+                                   width = menu.contextMenuData.width, highlightMode = "off" })
+    local title = tbl:addRow(nil, { fixed = true })
+    title[1]:setColSpan(2):createText(T(TXT.presetName), Helper.headerRowCenteredProperties)
+    addText(tbl, T(FLEET.copyFrom, shipLabel(clip.name, clip.idcode)) .. " - " .. orderName(clip.orderdef))
+    nameRow(tbl, savePreset)
+end
+
 local function onContextMode(frame, mode)
-    if mode ~= MODE then
+    if mode ~= MODE and mode ~= MODE_SAVE then
         return false
     end
     frame = frame or menu.contextFrame
     frame:setBackground("solid", { color = GT_UI.COLORS.frameBg })
+    if mode == MODE_SAVE then
+        createSaveFrame(frame)
+        frame.properties.height = math.min(Helper.viewHeight - frame.properties.y, frame:getUsedHeight() + Helper.borderSize)
+        return true
+    end
     menu.createGTCopyToShipContext(frame)
     frame.properties.height = math.min(Helper.viewHeight - frame.properties.y, frame:getUsedHeight() + Helper.borderSize)
     return true
@@ -265,6 +414,12 @@ end
 if menu.registerCallback then
     menu.registerCallback("createContextFrame_on_custom_mode", onContextMode, CALLBACK_ID)
     menu.registerCallback("refreshContextFrame_on_custom_mode", onContextMode, CALLBACK_ID)
+    menu.registerCallback("onUpdate_on_end", function()
+        if pendingEditBox and isOpen() then
+            ActivateEditBox(pendingEditBox.id)
+        end
+        pendingEditBox = nil
+    end, CALLBACK_ID)
 else
     DebugError("[GT CopyToShip] MapMenu.registerCallback missing")
 end
@@ -300,11 +455,12 @@ RegisterEvent("gt.pasteGTSettings", function(_, component)
     if not clicked or clicked == 0 then
         return
     end
-    if not Model.clipboard() then
-        -- The UI was reloaded since the copy: drop MD's Paste entry.
+    if not Model.clipboard() and Presets.count() == 0 then
+        -- The UI was reloaded since the copy and there are no presets: drop MD's Paste entry.
         AddUITriggeredEvent("GT_CopyToShip", "Clear", {})
         return
     end
+    editing = nil
     local ids = Model.targets(tostring(clicked), selectedShips())
     lastRequest = lastRequest + 1
     waiting = { request = lastRequest, ids = ids }
@@ -325,6 +481,17 @@ RegisterEvent("gt.copyToShipFacts", function(_, request)
     if Model.open(ids, type(facts) == "table" and facts or {}) then
         openWindow()
     end
+end)
+
+RegisterEvent("gt.saveGTPreset", function()
+    local clip = Model.clipboard()
+    if not clip then
+        AddUITriggeredEvent("GT_CopyToShip", "Clear", {})
+        return
+    end
+    Model.close()
+    editing = { kind = "save", text = clip.name }
+    openWindow(MODE_SAVE)
 end)
 
 RegisterEvent("gt.copyToShipCreated", function(_, ship)
