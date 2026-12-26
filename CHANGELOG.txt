@@ -9,8 +9,8 @@ NEW: **Presets: keep the settings you like under a name** - after Copy GT settin
 NEW: **Copy settings between GT ships on the Fleet screen** - open the map, click GalaxyTrader Fleet in the left sidebar, tick the ships you want to change, then click the two-arrow icon in the row below the list (mouse-over "Copy settings from...") and pick the GT ship whose settings you like. This works between ships that already run the same GT order. Needs kuertee UI Extensions and HUD, like the rest of the Fleet screen.
 
 GT ship actions:
-CHANGE: **Promote uses the pilot's GT level for ranges** - when Promote puts a ship under a station, it worked out the ship's range limit from an estimate based on the pilot's vanilla skill. It now uses the pilot's GT level, the same rule the order itself uses (`md/gt_order_create.xml`).
-FIX: **The map takes clicks again as soon as a GT window closes** - after a GT window closed (Copy and paste, presets, Trading Academy, Rename, Diagnose and the other GT windows), whether with Apply or Cancel, clicking another ship on the map did nothing until you had opened some other menu, for example with a right-click. The map now takes clicks straight away.
+CHANGE: **Promote uses the pilot's GT level for ranges** - Promote now sets ship ranges from the pilot's GT level, the same as the order itself.
+FIX: **The map takes clicks again as soon as a GT window closes** - The map takes clicks straight away after any GT window closes (copy and paste, presets, Trading Academy, Rename, Diagnose and the others).
 
 GalaxyTrader Fleet screen:
 CHANGE: **"Qualification" is now "Ship bonus"** - the section is only about GT's hull and engine bonus for a ship, not about whether the pilot can fly or trade it. The states now read Bonus active, No bonus yet and Bonus needs research; "Required level" is now "Bonus from level"; on the Pilots tab "Overqualified" is now "Fits a bigger ship". A ship with no bonus yet gets a short note that it trades normally, and it is no longer listed under Attention needed.
@@ -19,7 +19,7 @@ Threat Avoidance:
 NEW: **Distress notices** - when one of your GT ships is attacked, you get a logbook entry with the ship, the sector and the attacker, and Show on map takes you there, so you can send help in time. At most one entry per ship every 5 minutes. It works whether Threat Avoidance is on or off; turn it off under Global Settings, Threat Avoidance, Distress notices.
 
 Galaxy Miner:
-FIX: **Miners no longer get stuck on a ware you removed** - if you took a ware out of a miner's Resource Basket while some of it was still aboard and none of its stations bought it, the miner kept it for good, and with a full hold it stopped working. It now sells that cargo to any buyer in its sell range, even with Allow Overflow Sell to Others off (Player Stations Only still applies), and writes one logbook entry when it does. If no buyer takes it, the miner tries again ten minutes later.
+FIX: **Miners no longer get stuck on a ware you removed** - Galaxy Miners sell leftover cargo of a ware you took out of their Resource Basket and get back to mining, even with Allow Overflow Sell to Others off (Player Stations Only still applies). One logbook entry when it happens; if nobody buys, it tries again ten minutes later.
 
 Version 1.0.7 (2026-12-13)
 
