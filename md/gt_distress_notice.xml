@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="GT_DistressNotice" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/libraries/md.xsd">
   <!--
-    Distress notice (1.0.9; design: vx-tools tools/galaxy_trader/design-1.0.9-distress-beacon.md).
+    Distress notice (1.1.0; design: vx-tools tools/galaxy_trader/design-1.1.0-distress-beacon.md).
 
     When a ship in GT service is attacked, the player gets one logbook entry with Show on map: ship, sector, attacker.
     Further hits on that ship within 5 minutes add nothing. (Owner, 2026-12-26 after test round 1: any attack, no

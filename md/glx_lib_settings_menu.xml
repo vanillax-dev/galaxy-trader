@@ -776,7 +776,7 @@
               $echo = ['$ThreatAvoidance', '$StrandedShips', $strandedShipsMode]
             ]"/>
 
-            <!-- Distress Notices (1.0.9): Notify / Off -->
+            <!-- Distress Notices (1.1.0): Notify / Off -->
             <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
             <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[
               $col = 1,

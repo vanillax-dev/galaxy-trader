@@ -1,13 +1,14 @@
 GalaxyTrader - Changelog
 ========================================
 
-Version 1.0.9 (unreleased)
+Version 1.1.0 (unreleased)
 
 Copy settings:
 NEW: **Presets: keep the settings you like under a name** - after Copy GT settings, right-click any of your ships, choose Save copied settings as preset... and give it a name. To use one, right-click any of your ships (or your map selection) and choose Apply GT preset...: the list shows each preset with a short summary (order, ranges, lists). Pick one, check the preview and click Apply, with the same rules as pasting a copy. Rename and Delete are in the same list. Presets are kept in your save, so they are still there after loading.
 
 Threat Avoidance:
 NEW: **Distress notices** - when one of your GT ships is attacked, you get a logbook entry with the ship, the sector and the attacker, and Show on map takes you there, so you can send help in time. At most one entry per ship every 5 minutes. It works whether Threat Avoidance is on or off; turn it off under Global Settings, Threat Avoidance, Distress notices.
+NOTE: **Your ships can call the local police for help** - this is the game's own distress call, not a GT setting: when a ship's "Attacked" response is Escape (or Use judgement and it decides to flee), it flees and calls for help. Police and patrol ships in that sector may come and fight the attacker, if the sector has police and you are not hostile to them.
 
 Version 1.0.8 (unreleased)
 

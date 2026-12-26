@@ -19,7 +19,7 @@
       4. For a ship that gets a new order, Lua sends GT_CopyToShip / Create (param3 = table[$ship, $orderId,
          $homeStation]); CopyToShipCreate creates the bare default order (md.GT_OrderCreate.CreateBareDefaultOrder)
          and raises gt.copyToShipCreated with the ship. Lua then writes the copied settings onto it and reads them back.
-      5. Presets (1.0.9): "Save copied settings as preset..." (while something is copied) raises gt.saveGTPreset; Lua
+      5. Presets (1.1.0): "Save copied settings as preset..." (while something is copied) raises gt.saveGTPreset; Lua
          asks for a name. Lua keeps the presets as one JSON text (ui/gt_copy_presets.lua) and sends every change as
          GT_CopyToShip / Presets (param3 = table[$data, $count]); PresetsStored keeps it in the save
          (global.$GT_CopyPresets, global.$GT_CopyPresetCount) and mirrors the text to player.entity.$GT_CopyPresets,
